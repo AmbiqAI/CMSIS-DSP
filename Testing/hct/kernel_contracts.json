@@ -20724,5 +20724,2470 @@
         }
       ]
     }
+  ],
+  "types": [
+    {
+      "name": "arm_bilinear_interp_instance_f16",
+      "header": "Include/dsp/interpolation_functions_f16.h",
+      "fields": [
+        {
+          "name": "numRows",
+          "type": "uint16_t"
+        },
+        {
+          "name": "numCols",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pData",
+          "type": "const float16_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_bilinear_interp_instance_f32",
+      "header": "Include/dsp/interpolation_functions.h",
+      "fields": [
+        {
+          "name": "numRows",
+          "type": "uint16_t"
+        },
+        {
+          "name": "numCols",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pData",
+          "type": "const float32_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_bilinear_interp_instance_q15",
+      "header": "Include/dsp/interpolation_functions.h",
+      "fields": [
+        {
+          "name": "numRows",
+          "type": "uint16_t"
+        },
+        {
+          "name": "numCols",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pData",
+          "type": "const q15_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_bilinear_interp_instance_q31",
+      "header": "Include/dsp/interpolation_functions.h",
+      "fields": [
+        {
+          "name": "numRows",
+          "type": "uint16_t"
+        },
+        {
+          "name": "numCols",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pData",
+          "type": "const q31_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_bilinear_interp_instance_q7",
+      "header": "Include/dsp/interpolation_functions.h",
+      "fields": [
+        {
+          "name": "numRows",
+          "type": "uint16_t"
+        },
+        {
+          "name": "numCols",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pData",
+          "type": "const q7_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_biquad_cas_df1_32x64_ins_q31",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "numStages",
+          "type": "uint8_t"
+        },
+        {
+          "name": "pState",
+          "type": "q63_t *"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "const q31_t *"
+        },
+        {
+          "name": "postShift",
+          "type": "uint8_t"
+        }
+      ]
+    },
+    {
+      "name": "arm_biquad_cascade_df2T_instance_f16",
+      "header": "Include/dsp/filtering_functions_f16.h",
+      "fields": [
+        {
+          "name": "numStages",
+          "type": "uint8_t"
+        },
+        {
+          "name": "pState",
+          "type": "float16_t *"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "const float16_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_biquad_cascade_df2T_instance_f32",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "numStages",
+          "type": "uint8_t"
+        },
+        {
+          "name": "pState",
+          "type": "float32_t *"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "const float32_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_biquad_cascade_df2T_instance_f64",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "numStages",
+          "type": "uint8_t"
+        },
+        {
+          "name": "pState",
+          "type": "float64_t *"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "const float64_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_biquad_cascade_stereo_df2T_instance_f16",
+      "header": "Include/dsp/filtering_functions_f16.h",
+      "fields": [
+        {
+          "name": "numStages",
+          "type": "uint8_t"
+        },
+        {
+          "name": "pState",
+          "type": "float16_t *"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "const float16_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_biquad_cascade_stereo_df2T_instance_f32",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "numStages",
+          "type": "uint8_t"
+        },
+        {
+          "name": "pState",
+          "type": "float32_t *"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "const float32_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_biquad_casd_df1_inst_f16",
+      "header": "Include/dsp/filtering_functions_f16.h",
+      "fields": [
+        {
+          "name": "numStages",
+          "type": "uint32_t"
+        },
+        {
+          "name": "pState",
+          "type": "float16_t *"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "const float16_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_biquad_casd_df1_inst_f32",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "numStages",
+          "type": "uint32_t"
+        },
+        {
+          "name": "pState",
+          "type": "float32_t *"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "const float32_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_biquad_casd_df1_inst_q15",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "numStages",
+          "type": "int8_t"
+        },
+        {
+          "name": "pState",
+          "type": "q15_t *"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "const q15_t *"
+        },
+        {
+          "name": "postShift",
+          "type": "int8_t"
+        }
+      ]
+    },
+    {
+      "name": "arm_biquad_casd_df1_inst_q31",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "numStages",
+          "type": "uint32_t"
+        },
+        {
+          "name": "pState",
+          "type": "q31_t *"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "const q31_t *"
+        },
+        {
+          "name": "postShift",
+          "type": "uint8_t"
+        }
+      ]
+    },
+    {
+      "name": "arm_biquad_mod_coef_f16",
+      "header": "Include/dsp/filtering_functions_f16.h",
+      "fields": [
+        {
+          "name": "coeffs",
+          "type": "float16_t",
+          "extent": "[12][8]"
+        }
+      ]
+    },
+    {
+      "name": "arm_biquad_mod_coef_f32",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "coeffs",
+          "type": "float32_t",
+          "extent": "[8][4]"
+        }
+      ]
+    },
+    {
+      "name": "arm_cfft_instance_f16",
+      "header": "Include/dsp/transform_functions_f16.h",
+      "fields": [
+        {
+          "name": "fftLen",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pTwiddle",
+          "type": "const float16_t *"
+        },
+        {
+          "name": "pBitRevTable",
+          "type": "const uint16_t *"
+        },
+        {
+          "name": "bitRevLength",
+          "type": "uint16_t"
+        },
+        {
+          "name": "rearranged_twiddle_tab_stride1_arr",
+          "type": "const uint32_t *"
+        },
+        {
+          "name": "rearranged_twiddle_tab_stride2_arr",
+          "type": "const uint32_t *"
+        },
+        {
+          "name": "rearranged_twiddle_tab_stride3_arr",
+          "type": "const uint32_t *"
+        },
+        {
+          "name": "rearranged_twiddle_stride1",
+          "type": "const float16_t *"
+        },
+        {
+          "name": "rearranged_twiddle_stride2",
+          "type": "const float16_t *"
+        },
+        {
+          "name": "rearranged_twiddle_stride3",
+          "type": "const float16_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_cfft_instance_f32",
+      "header": "Include/dsp/transform_functions.h",
+      "fields": [
+        {
+          "name": "fftLen",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pTwiddle",
+          "type": "const float32_t *"
+        },
+        {
+          "name": "pBitRevTable",
+          "type": "const uint16_t *"
+        },
+        {
+          "name": "bitRevLength",
+          "type": "uint16_t"
+        },
+        {
+          "name": "rearranged_twiddle_tab_stride1_arr",
+          "type": "const uint32_t *"
+        },
+        {
+          "name": "rearranged_twiddle_tab_stride2_arr",
+          "type": "const uint32_t *"
+        },
+        {
+          "name": "rearranged_twiddle_tab_stride3_arr",
+          "type": "const uint32_t *"
+        },
+        {
+          "name": "rearranged_twiddle_stride1",
+          "type": "const float32_t *"
+        },
+        {
+          "name": "rearranged_twiddle_stride2",
+          "type": "const float32_t *"
+        },
+        {
+          "name": "rearranged_twiddle_stride3",
+          "type": "const float32_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_cfft_instance_f64",
+      "header": "Include/dsp/transform_functions.h",
+      "fields": [
+        {
+          "name": "fftLen",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pTwiddle",
+          "type": "const float64_t *"
+        },
+        {
+          "name": "pBitRevTable",
+          "type": "const uint16_t *"
+        },
+        {
+          "name": "bitRevLength",
+          "type": "uint16_t"
+        }
+      ]
+    },
+    {
+      "name": "arm_cfft_instance_q15",
+      "header": "Include/dsp/transform_functions.h",
+      "fields": [
+        {
+          "name": "fftLen",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pTwiddle",
+          "type": "const q15_t *"
+        },
+        {
+          "name": "pBitRevTable",
+          "type": "const uint16_t *"
+        },
+        {
+          "name": "bitRevLength",
+          "type": "uint16_t"
+        },
+        {
+          "name": "rearranged_twiddle_tab_stride1_arr",
+          "type": "const uint32_t *"
+        },
+        {
+          "name": "rearranged_twiddle_tab_stride2_arr",
+          "type": "const uint32_t *"
+        },
+        {
+          "name": "rearranged_twiddle_tab_stride3_arr",
+          "type": "const uint32_t *"
+        },
+        {
+          "name": "rearranged_twiddle_stride1",
+          "type": "const q15_t *"
+        },
+        {
+          "name": "rearranged_twiddle_stride2",
+          "type": "const q15_t *"
+        },
+        {
+          "name": "rearranged_twiddle_stride3",
+          "type": "const q15_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_cfft_instance_q31",
+      "header": "Include/dsp/transform_functions.h",
+      "fields": [
+        {
+          "name": "fftLen",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pTwiddle",
+          "type": "const q31_t *"
+        },
+        {
+          "name": "pBitRevTable",
+          "type": "const uint16_t *"
+        },
+        {
+          "name": "bitRevLength",
+          "type": "uint16_t"
+        },
+        {
+          "name": "rearranged_twiddle_tab_stride1_arr",
+          "type": "const uint32_t *"
+        },
+        {
+          "name": "rearranged_twiddle_tab_stride2_arr",
+          "type": "const uint32_t *"
+        },
+        {
+          "name": "rearranged_twiddle_tab_stride3_arr",
+          "type": "const uint32_t *"
+        },
+        {
+          "name": "rearranged_twiddle_stride1",
+          "type": "const q31_t *"
+        },
+        {
+          "name": "rearranged_twiddle_stride2",
+          "type": "const q31_t *"
+        },
+        {
+          "name": "rearranged_twiddle_stride3",
+          "type": "const q31_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_cfft_radix2_instance_f16",
+      "header": "Include/dsp/transform_functions_f16.h",
+      "fields": [
+        {
+          "name": "fftLen",
+          "type": "uint16_t"
+        },
+        {
+          "name": "ifftFlag",
+          "type": "uint8_t"
+        },
+        {
+          "name": "bitReverseFlag",
+          "type": "uint8_t"
+        },
+        {
+          "name": "pTwiddle",
+          "type": "const float16_t *"
+        },
+        {
+          "name": "pBitRevTable",
+          "type": "const uint16_t *"
+        },
+        {
+          "name": "twidCoefModifier",
+          "type": "uint16_t"
+        },
+        {
+          "name": "bitRevFactor",
+          "type": "uint16_t"
+        },
+        {
+          "name": "onebyfftLen",
+          "type": "float16_t"
+        }
+      ]
+    },
+    {
+      "name": "arm_cfft_radix2_instance_f32",
+      "header": "Include/dsp/transform_functions.h",
+      "fields": [
+        {
+          "name": "fftLen",
+          "type": "uint16_t"
+        },
+        {
+          "name": "ifftFlag",
+          "type": "uint8_t"
+        },
+        {
+          "name": "bitReverseFlag",
+          "type": "uint8_t"
+        },
+        {
+          "name": "pTwiddle",
+          "type": "const float32_t *"
+        },
+        {
+          "name": "pBitRevTable",
+          "type": "const uint16_t *"
+        },
+        {
+          "name": "twidCoefModifier",
+          "type": "uint16_t"
+        },
+        {
+          "name": "bitRevFactor",
+          "type": "uint16_t"
+        },
+        {
+          "name": "onebyfftLen",
+          "type": "float32_t"
+        }
+      ]
+    },
+    {
+      "name": "arm_cfft_radix2_instance_q15",
+      "header": "Include/dsp/transform_functions.h",
+      "fields": [
+        {
+          "name": "fftLen",
+          "type": "uint16_t"
+        },
+        {
+          "name": "ifftFlag",
+          "type": "uint8_t"
+        },
+        {
+          "name": "bitReverseFlag",
+          "type": "uint8_t"
+        },
+        {
+          "name": "pTwiddle",
+          "type": "const q15_t *"
+        },
+        {
+          "name": "pBitRevTable",
+          "type": "const uint16_t *"
+        },
+        {
+          "name": "twidCoefModifier",
+          "type": "uint16_t"
+        },
+        {
+          "name": "bitRevFactor",
+          "type": "uint16_t"
+        }
+      ]
+    },
+    {
+      "name": "arm_cfft_radix2_instance_q31",
+      "header": "Include/dsp/transform_functions.h",
+      "fields": [
+        {
+          "name": "fftLen",
+          "type": "uint16_t"
+        },
+        {
+          "name": "ifftFlag",
+          "type": "uint8_t"
+        },
+        {
+          "name": "bitReverseFlag",
+          "type": "uint8_t"
+        },
+        {
+          "name": "pTwiddle",
+          "type": "const q31_t *"
+        },
+        {
+          "name": "pBitRevTable",
+          "type": "const uint16_t *"
+        },
+        {
+          "name": "twidCoefModifier",
+          "type": "uint16_t"
+        },
+        {
+          "name": "bitRevFactor",
+          "type": "uint16_t"
+        }
+      ]
+    },
+    {
+      "name": "arm_cfft_radix4_instance_f16",
+      "header": "Include/dsp/transform_functions_f16.h",
+      "fields": [
+        {
+          "name": "fftLen",
+          "type": "uint16_t"
+        },
+        {
+          "name": "ifftFlag",
+          "type": "uint8_t"
+        },
+        {
+          "name": "bitReverseFlag",
+          "type": "uint8_t"
+        },
+        {
+          "name": "pTwiddle",
+          "type": "const float16_t *"
+        },
+        {
+          "name": "pBitRevTable",
+          "type": "const uint16_t *"
+        },
+        {
+          "name": "twidCoefModifier",
+          "type": "uint16_t"
+        },
+        {
+          "name": "bitRevFactor",
+          "type": "uint16_t"
+        },
+        {
+          "name": "onebyfftLen",
+          "type": "float16_t"
+        }
+      ]
+    },
+    {
+      "name": "arm_cfft_radix4_instance_f32",
+      "header": "Include/dsp/transform_functions.h",
+      "fields": [
+        {
+          "name": "fftLen",
+          "type": "uint16_t"
+        },
+        {
+          "name": "ifftFlag",
+          "type": "uint8_t"
+        },
+        {
+          "name": "bitReverseFlag",
+          "type": "uint8_t"
+        },
+        {
+          "name": "pTwiddle",
+          "type": "const float32_t *"
+        },
+        {
+          "name": "pBitRevTable",
+          "type": "const uint16_t *"
+        },
+        {
+          "name": "twidCoefModifier",
+          "type": "uint16_t"
+        },
+        {
+          "name": "bitRevFactor",
+          "type": "uint16_t"
+        },
+        {
+          "name": "onebyfftLen",
+          "type": "float32_t"
+        }
+      ]
+    },
+    {
+      "name": "arm_cfft_radix4_instance_q15",
+      "header": "Include/dsp/transform_functions.h",
+      "fields": [
+        {
+          "name": "fftLen",
+          "type": "uint16_t"
+        },
+        {
+          "name": "ifftFlag",
+          "type": "uint8_t"
+        },
+        {
+          "name": "bitReverseFlag",
+          "type": "uint8_t"
+        },
+        {
+          "name": "pTwiddle",
+          "type": "const q15_t *"
+        },
+        {
+          "name": "pBitRevTable",
+          "type": "const uint16_t *"
+        },
+        {
+          "name": "twidCoefModifier",
+          "type": "uint16_t"
+        },
+        {
+          "name": "bitRevFactor",
+          "type": "uint16_t"
+        }
+      ]
+    },
+    {
+      "name": "arm_cfft_radix4_instance_q31",
+      "header": "Include/dsp/transform_functions.h",
+      "fields": [
+        {
+          "name": "fftLen",
+          "type": "uint16_t"
+        },
+        {
+          "name": "ifftFlag",
+          "type": "uint8_t"
+        },
+        {
+          "name": "bitReverseFlag",
+          "type": "uint8_t"
+        },
+        {
+          "name": "pTwiddle",
+          "type": "const q31_t *"
+        },
+        {
+          "name": "pBitRevTable",
+          "type": "const uint16_t *"
+        },
+        {
+          "name": "twidCoefModifier",
+          "type": "uint16_t"
+        },
+        {
+          "name": "bitRevFactor",
+          "type": "uint16_t"
+        }
+      ]
+    },
+    {
+      "name": "arm_fir_decimate_instance_f32",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "M",
+          "type": "uint8_t"
+        },
+        {
+          "name": "numTaps",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "const float32_t *"
+        },
+        {
+          "name": "pState",
+          "type": "float32_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_fir_decimate_instance_f64",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "M",
+          "type": "uint8_t"
+        },
+        {
+          "name": "numTaps",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "const float64_t *"
+        },
+        {
+          "name": "pState",
+          "type": "float64_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_fir_decimate_instance_q15",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "M",
+          "type": "uint8_t"
+        },
+        {
+          "name": "numTaps",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "const q15_t *"
+        },
+        {
+          "name": "pState",
+          "type": "q15_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_fir_decimate_instance_q31",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "M",
+          "type": "uint8_t"
+        },
+        {
+          "name": "numTaps",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "const q31_t *"
+        },
+        {
+          "name": "pState",
+          "type": "q31_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_fir_instance_f16",
+      "header": "Include/dsp/filtering_functions_f16.h",
+      "fields": [
+        {
+          "name": "numTaps",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pState",
+          "type": "float16_t *"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "const float16_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_fir_instance_f32",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "numTaps",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pState",
+          "type": "float32_t *"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "const float32_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_fir_instance_f64",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "numTaps",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pState",
+          "type": "float64_t *"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "const float64_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_fir_instance_q15",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "numTaps",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pState",
+          "type": "q15_t *"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "const q15_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_fir_instance_q31",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "numTaps",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pState",
+          "type": "q31_t *"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "const q31_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_fir_instance_q7",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "numTaps",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pState",
+          "type": "q7_t *"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "const q7_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_fir_interpolate_instance_f32",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "L",
+          "type": "uint8_t"
+        },
+        {
+          "name": "phaseLength",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "const float32_t *"
+        },
+        {
+          "name": "pState",
+          "type": "float32_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_fir_interpolate_instance_q15",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "L",
+          "type": "uint8_t"
+        },
+        {
+          "name": "phaseLength",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "const q15_t *"
+        },
+        {
+          "name": "pState",
+          "type": "q15_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_fir_interpolate_instance_q31",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "L",
+          "type": "uint8_t"
+        },
+        {
+          "name": "phaseLength",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "const q31_t *"
+        },
+        {
+          "name": "pState",
+          "type": "q31_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_fir_lattice_instance_f32",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "numStages",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pState",
+          "type": "float32_t *"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "const float32_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_fir_lattice_instance_q15",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "numStages",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pState",
+          "type": "q15_t *"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "const q15_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_fir_lattice_instance_q31",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "numStages",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pState",
+          "type": "q31_t *"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "const q31_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_fir_sparse_instance_f32",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "numTaps",
+          "type": "uint16_t"
+        },
+        {
+          "name": "stateIndex",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pState",
+          "type": "float32_t *"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "const float32_t *"
+        },
+        {
+          "name": "maxDelay",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pTapDelay",
+          "type": "int32_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_fir_sparse_instance_q15",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "numTaps",
+          "type": "uint16_t"
+        },
+        {
+          "name": "stateIndex",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pState",
+          "type": "q15_t *"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "const q15_t *"
+        },
+        {
+          "name": "maxDelay",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pTapDelay",
+          "type": "int32_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_fir_sparse_instance_q31",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "numTaps",
+          "type": "uint16_t"
+        },
+        {
+          "name": "stateIndex",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pState",
+          "type": "q31_t *"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "const q31_t *"
+        },
+        {
+          "name": "maxDelay",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pTapDelay",
+          "type": "int32_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_fir_sparse_instance_q7",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "numTaps",
+          "type": "uint16_t"
+        },
+        {
+          "name": "stateIndex",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pState",
+          "type": "q7_t *"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "const q7_t *"
+        },
+        {
+          "name": "maxDelay",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pTapDelay",
+          "type": "int32_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_gaussian_naive_bayes_instance_f16",
+      "header": "Include/dsp/bayes_functions_f16.h",
+      "fields": [
+        {
+          "name": "vectorDimension",
+          "type": "uint32_t"
+        },
+        {
+          "name": "numberOfClasses",
+          "type": "uint32_t"
+        },
+        {
+          "name": "theta",
+          "type": "const float16_t *"
+        },
+        {
+          "name": "sigma",
+          "type": "const float16_t *"
+        },
+        {
+          "name": "classPriors",
+          "type": "const float16_t *"
+        },
+        {
+          "name": "epsilon",
+          "type": "float16_t"
+        }
+      ]
+    },
+    {
+      "name": "arm_gaussian_naive_bayes_instance_f32",
+      "header": "Include/dsp/bayes_functions.h",
+      "fields": [
+        {
+          "name": "vectorDimension",
+          "type": "uint32_t"
+        },
+        {
+          "name": "numberOfClasses",
+          "type": "uint32_t"
+        },
+        {
+          "name": "theta",
+          "type": "const float32_t *"
+        },
+        {
+          "name": "sigma",
+          "type": "const float32_t *"
+        },
+        {
+          "name": "classPriors",
+          "type": "const float32_t *"
+        },
+        {
+          "name": "epsilon",
+          "type": "float32_t"
+        }
+      ]
+    },
+    {
+      "name": "arm_iir_lattice_instance_f32",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "numStages",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pState",
+          "type": "float32_t *"
+        },
+        {
+          "name": "pkCoeffs",
+          "type": "float32_t *"
+        },
+        {
+          "name": "pvCoeffs",
+          "type": "float32_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_iir_lattice_instance_q15",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "numStages",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pState",
+          "type": "q15_t *"
+        },
+        {
+          "name": "pkCoeffs",
+          "type": "q15_t *"
+        },
+        {
+          "name": "pvCoeffs",
+          "type": "q15_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_iir_lattice_instance_q31",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "numStages",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pState",
+          "type": "q31_t *"
+        },
+        {
+          "name": "pkCoeffs",
+          "type": "q31_t *"
+        },
+        {
+          "name": "pvCoeffs",
+          "type": "q31_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_linear_interp_instance_f16",
+      "header": "Include/dsp/interpolation_functions_f16.h",
+      "fields": [
+        {
+          "name": "nValues",
+          "type": "uint32_t"
+        },
+        {
+          "name": "x1",
+          "type": "float16_t"
+        },
+        {
+          "name": "xSpacing",
+          "type": "float16_t"
+        },
+        {
+          "name": "pYData",
+          "type": "const float16_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_linear_interp_instance_f32",
+      "header": "Include/dsp/interpolation_functions.h",
+      "fields": [
+        {
+          "name": "nValues",
+          "type": "uint32_t"
+        },
+        {
+          "name": "x1",
+          "type": "float32_t"
+        },
+        {
+          "name": "xSpacing",
+          "type": "float32_t"
+        },
+        {
+          "name": "pYData",
+          "type": "const float32_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_lms_instance_f32",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "numTaps",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pState",
+          "type": "float32_t *"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "float32_t *"
+        },
+        {
+          "name": "mu",
+          "type": "float32_t"
+        }
+      ]
+    },
+    {
+      "name": "arm_lms_instance_q15",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "numTaps",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pState",
+          "type": "q15_t *"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "q15_t *"
+        },
+        {
+          "name": "mu",
+          "type": "q15_t"
+        },
+        {
+          "name": "postShift",
+          "type": "uint32_t"
+        }
+      ]
+    },
+    {
+      "name": "arm_lms_instance_q31",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "numTaps",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pState",
+          "type": "q31_t *"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "q31_t *"
+        },
+        {
+          "name": "mu",
+          "type": "q31_t"
+        },
+        {
+          "name": "postShift",
+          "type": "uint32_t"
+        }
+      ]
+    },
+    {
+      "name": "arm_lms_norm_instance_f32",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "numTaps",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pState",
+          "type": "float32_t *"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "float32_t *"
+        },
+        {
+          "name": "mu",
+          "type": "float32_t"
+        },
+        {
+          "name": "energy",
+          "type": "float32_t"
+        },
+        {
+          "name": "x0",
+          "type": "float32_t"
+        }
+      ]
+    },
+    {
+      "name": "arm_lms_norm_instance_q15",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "numTaps",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pState",
+          "type": "q15_t *"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "q15_t *"
+        },
+        {
+          "name": "mu",
+          "type": "q15_t"
+        },
+        {
+          "name": "postShift",
+          "type": "uint8_t"
+        },
+        {
+          "name": "recipTable",
+          "type": "const q15_t *"
+        },
+        {
+          "name": "energy",
+          "type": "q15_t"
+        },
+        {
+          "name": "x0",
+          "type": "q15_t"
+        }
+      ]
+    },
+    {
+      "name": "arm_lms_norm_instance_q31",
+      "header": "Include/dsp/filtering_functions.h",
+      "fields": [
+        {
+          "name": "numTaps",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pState",
+          "type": "q31_t *"
+        },
+        {
+          "name": "pCoeffs",
+          "type": "q31_t *"
+        },
+        {
+          "name": "mu",
+          "type": "q31_t"
+        },
+        {
+          "name": "postShift",
+          "type": "uint8_t"
+        },
+        {
+          "name": "recipTable",
+          "type": "const q31_t *"
+        },
+        {
+          "name": "energy",
+          "type": "q31_t"
+        },
+        {
+          "name": "x0",
+          "type": "q31_t"
+        }
+      ]
+    },
+    {
+      "name": "arm_matrix_instance_f16",
+      "header": "Include/dsp/matrix_functions_f16.h",
+      "fields": [
+        {
+          "name": "numRows",
+          "type": "uint16_t"
+        },
+        {
+          "name": "numCols",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pData",
+          "type": "float16_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_matrix_instance_f32",
+      "header": "Include/dsp/matrix_functions.h",
+      "fields": [
+        {
+          "name": "numRows",
+          "type": "uint16_t"
+        },
+        {
+          "name": "numCols",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pData",
+          "type": "float32_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_matrix_instance_f64",
+      "header": "Include/dsp/matrix_functions.h",
+      "fields": [
+        {
+          "name": "numRows",
+          "type": "uint16_t"
+        },
+        {
+          "name": "numCols",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pData",
+          "type": "float64_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_matrix_instance_q15",
+      "header": "Include/dsp/matrix_functions.h",
+      "fields": [
+        {
+          "name": "numRows",
+          "type": "uint16_t"
+        },
+        {
+          "name": "numCols",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pData",
+          "type": "q15_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_matrix_instance_q31",
+      "header": "Include/dsp/matrix_functions.h",
+      "fields": [
+        {
+          "name": "numRows",
+          "type": "uint16_t"
+        },
+        {
+          "name": "numCols",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pData",
+          "type": "q31_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_matrix_instance_q7",
+      "header": "Include/dsp/matrix_functions.h",
+      "fields": [
+        {
+          "name": "numRows",
+          "type": "uint16_t"
+        },
+        {
+          "name": "numCols",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pData",
+          "type": "q7_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_merge_sort_instance_f32",
+      "header": "Include/dsp/support_functions.h",
+      "fields": [
+        {
+          "name": "dir",
+          "type": "arm_sort_dir"
+        },
+        {
+          "name": "buffer",
+          "type": "float32_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_mfcc_instance_f16",
+      "header": "Include/dsp/transform_functions_f16.h",
+      "fields": [
+        {
+          "name": "dctCoefs",
+          "type": "const float16_t *"
+        },
+        {
+          "name": "filterCoefs",
+          "type": "const float16_t *"
+        },
+        {
+          "name": "windowCoefs",
+          "type": "const float16_t *"
+        },
+        {
+          "name": "filterPos",
+          "type": "const uint32_t *"
+        },
+        {
+          "name": "filterLengths",
+          "type": "const uint32_t *"
+        },
+        {
+          "name": "fftLen",
+          "type": "uint32_t"
+        },
+        {
+          "name": "nbMelFilters",
+          "type": "uint32_t"
+        },
+        {
+          "name": "nbDctOutputs",
+          "type": "uint32_t"
+        },
+        {
+          "name": "rfft",
+          "type": "arm_rfft_fast_instance_f16"
+        }
+      ]
+    },
+    {
+      "name": "arm_mfcc_instance_f32",
+      "header": "Include/dsp/transform_functions.h",
+      "fields": [
+        {
+          "name": "dctCoefs",
+          "type": "const float32_t *"
+        },
+        {
+          "name": "filterCoefs",
+          "type": "const float32_t *"
+        },
+        {
+          "name": "windowCoefs",
+          "type": "const float32_t *"
+        },
+        {
+          "name": "filterPos",
+          "type": "const uint32_t *"
+        },
+        {
+          "name": "filterLengths",
+          "type": "const uint32_t *"
+        },
+        {
+          "name": "fftLen",
+          "type": "uint32_t"
+        },
+        {
+          "name": "nbMelFilters",
+          "type": "uint32_t"
+        },
+        {
+          "name": "nbDctOutputs",
+          "type": "uint32_t"
+        },
+        {
+          "name": "rfft",
+          "type": "arm_rfft_fast_instance_f32"
+        }
+      ]
+    },
+    {
+      "name": "arm_mfcc_instance_q15",
+      "header": "Include/dsp/transform_functions.h",
+      "fields": [
+        {
+          "name": "dctCoefs",
+          "type": "const q15_t *"
+        },
+        {
+          "name": "filterCoefs",
+          "type": "const q15_t *"
+        },
+        {
+          "name": "windowCoefs",
+          "type": "const q15_t *"
+        },
+        {
+          "name": "filterPos",
+          "type": "const uint32_t *"
+        },
+        {
+          "name": "filterLengths",
+          "type": "const uint32_t *"
+        },
+        {
+          "name": "fftLen",
+          "type": "uint32_t"
+        },
+        {
+          "name": "nbMelFilters",
+          "type": "uint32_t"
+        },
+        {
+          "name": "nbDctOutputs",
+          "type": "uint32_t"
+        },
+        {
+          "name": "rfft",
+          "type": "arm_rfft_instance_q15"
+        }
+      ]
+    },
+    {
+      "name": "arm_mfcc_instance_q31",
+      "header": "Include/dsp/transform_functions.h",
+      "fields": [
+        {
+          "name": "dctCoefs",
+          "type": "const q31_t *"
+        },
+        {
+          "name": "filterCoefs",
+          "type": "const q31_t *"
+        },
+        {
+          "name": "windowCoefs",
+          "type": "const q31_t *"
+        },
+        {
+          "name": "filterPos",
+          "type": "const uint32_t *"
+        },
+        {
+          "name": "filterLengths",
+          "type": "const uint32_t *"
+        },
+        {
+          "name": "fftLen",
+          "type": "uint32_t"
+        },
+        {
+          "name": "nbMelFilters",
+          "type": "uint32_t"
+        },
+        {
+          "name": "nbDctOutputs",
+          "type": "uint32_t"
+        },
+        {
+          "name": "rfft",
+          "type": "arm_rfft_instance_q31"
+        }
+      ]
+    },
+    {
+      "name": "arm_pid_instance_f32",
+      "header": "Include/dsp/controller_functions.h",
+      "fields": [
+        {
+          "name": "A0",
+          "type": "float32_t"
+        },
+        {
+          "name": "A1",
+          "type": "float32_t"
+        },
+        {
+          "name": "A2",
+          "type": "float32_t"
+        },
+        {
+          "name": "state",
+          "type": "float32_t",
+          "extent": "[3]"
+        },
+        {
+          "name": "Kp",
+          "type": "float32_t"
+        },
+        {
+          "name": "Ki",
+          "type": "float32_t"
+        },
+        {
+          "name": "Kd",
+          "type": "float32_t"
+        }
+      ]
+    },
+    {
+      "name": "arm_pid_instance_q15",
+      "header": "Include/dsp/controller_functions.h",
+      "fields": [
+        {
+          "name": "A0",
+          "type": "q15_t"
+        },
+        {
+          "name": "A1",
+          "type": "q31_t"
+        },
+        {
+          "name": "state",
+          "type": "q15_t",
+          "extent": "[3]"
+        },
+        {
+          "name": "Kp",
+          "type": "q15_t"
+        },
+        {
+          "name": "Ki",
+          "type": "q15_t"
+        },
+        {
+          "name": "Kd",
+          "type": "q15_t"
+        }
+      ]
+    },
+    {
+      "name": "arm_pid_instance_q31",
+      "header": "Include/dsp/controller_functions.h",
+      "fields": [
+        {
+          "name": "A0",
+          "type": "q31_t"
+        },
+        {
+          "name": "A1",
+          "type": "q31_t"
+        },
+        {
+          "name": "A2",
+          "type": "q31_t"
+        },
+        {
+          "name": "state",
+          "type": "q31_t",
+          "extent": "[3]"
+        },
+        {
+          "name": "Kp",
+          "type": "q31_t"
+        },
+        {
+          "name": "Ki",
+          "type": "q31_t"
+        },
+        {
+          "name": "Kd",
+          "type": "q31_t"
+        }
+      ]
+    },
+    {
+      "name": "arm_rfft_fast_instance_f16",
+      "header": "Include/dsp/transform_functions_f16.h",
+      "fields": [
+        {
+          "name": "Sint",
+          "type": "arm_cfft_instance_f16"
+        },
+        {
+          "name": "fftLenRFFT",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pTwiddleRFFT",
+          "type": "const float16_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_rfft_fast_instance_f32",
+      "header": "Include/dsp/transform_functions.h",
+      "fields": [
+        {
+          "name": "Sint",
+          "type": "arm_cfft_instance_f32"
+        },
+        {
+          "name": "fftLenRFFT",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pTwiddleRFFT",
+          "type": "const float32_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_rfft_fast_instance_f64",
+      "header": "Include/dsp/transform_functions.h",
+      "fields": [
+        {
+          "name": "Sint",
+          "type": "arm_cfft_instance_f64"
+        },
+        {
+          "name": "fftLenRFFT",
+          "type": "uint16_t"
+        },
+        {
+          "name": "pTwiddleRFFT",
+          "type": "const float64_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_rfft_instance_f32",
+      "header": "Include/dsp/transform_functions.h",
+      "fields": [
+        {
+          "name": "fftLenReal",
+          "type": "uint32_t"
+        },
+        {
+          "name": "fftLenBy2",
+          "type": "uint16_t"
+        },
+        {
+          "name": "ifftFlagR",
+          "type": "uint8_t"
+        },
+        {
+          "name": "bitReverseFlagR",
+          "type": "uint8_t"
+        },
+        {
+          "name": "twidCoefRModifier",
+          "type": "uint32_t"
+        },
+        {
+          "name": "pTwiddleAReal",
+          "type": "const float32_t *"
+        },
+        {
+          "name": "pTwiddleBReal",
+          "type": "const float32_t *"
+        },
+        {
+          "name": "pCfft",
+          "type": "arm_cfft_radix4_instance_f32 *"
+        }
+      ]
+    },
+    {
+      "name": "arm_rfft_instance_q15",
+      "header": "Include/dsp/transform_functions.h",
+      "fields": [
+        {
+          "name": "fftLenReal",
+          "type": "uint32_t"
+        },
+        {
+          "name": "ifftFlagR",
+          "type": "uint8_t"
+        },
+        {
+          "name": "bitReverseFlagR",
+          "type": "uint8_t"
+        },
+        {
+          "name": "twidCoefRModifier",
+          "type": "uint32_t"
+        },
+        {
+          "name": "pTwiddleAReal",
+          "type": "const q15_t *"
+        },
+        {
+          "name": "pTwiddleBReal",
+          "type": "const q15_t *"
+        },
+        {
+          "name": "cfftInst",
+          "type": "arm_cfft_instance_q15"
+        }
+      ]
+    },
+    {
+      "name": "arm_rfft_instance_q31",
+      "header": "Include/dsp/transform_functions.h",
+      "fields": [
+        {
+          "name": "fftLenReal",
+          "type": "uint32_t"
+        },
+        {
+          "name": "ifftFlagR",
+          "type": "uint8_t"
+        },
+        {
+          "name": "bitReverseFlagR",
+          "type": "uint8_t"
+        },
+        {
+          "name": "twidCoefRModifier",
+          "type": "uint32_t"
+        },
+        {
+          "name": "pTwiddleAReal",
+          "type": "const q31_t *"
+        },
+        {
+          "name": "pTwiddleBReal",
+          "type": "const q31_t *"
+        },
+        {
+          "name": "cfftInst",
+          "type": "arm_cfft_instance_q31"
+        }
+      ]
+    },
+    {
+      "name": "arm_sort_instance_f32",
+      "header": "Include/dsp/support_functions.h",
+      "fields": [
+        {
+          "name": "alg",
+          "type": "arm_sort_alg"
+        },
+        {
+          "name": "dir",
+          "type": "arm_sort_dir"
+        }
+      ]
+    },
+    {
+      "name": "arm_spline_instance_f32",
+      "header": "Include/dsp/interpolation_functions.h",
+      "fields": [
+        {
+          "name": "type",
+          "type": "arm_spline_type"
+        },
+        {
+          "name": "x",
+          "type": "const float32_t *"
+        },
+        {
+          "name": "y",
+          "type": "const float32_t *"
+        },
+        {
+          "name": "n_x",
+          "type": "uint32_t"
+        },
+        {
+          "name": "coeffs",
+          "type": "float32_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_svm_linear_instance_f16",
+      "header": "Include/dsp/svm_functions_f16.h",
+      "fields": [
+        {
+          "name": "nbOfSupportVectors",
+          "type": "uint32_t"
+        },
+        {
+          "name": "vectorDimension",
+          "type": "uint32_t"
+        },
+        {
+          "name": "intercept",
+          "type": "float16_t"
+        },
+        {
+          "name": "dualCoefficients",
+          "type": "const float16_t *"
+        },
+        {
+          "name": "supportVectors",
+          "type": "const float16_t *"
+        },
+        {
+          "name": "classes",
+          "type": "const int32_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_svm_linear_instance_f32",
+      "header": "Include/dsp/svm_functions.h",
+      "fields": [
+        {
+          "name": "nbOfSupportVectors",
+          "type": "uint32_t"
+        },
+        {
+          "name": "vectorDimension",
+          "type": "uint32_t"
+        },
+        {
+          "name": "intercept",
+          "type": "float32_t"
+        },
+        {
+          "name": "dualCoefficients",
+          "type": "const float32_t *"
+        },
+        {
+          "name": "supportVectors",
+          "type": "const float32_t *"
+        },
+        {
+          "name": "classes",
+          "type": "const int32_t *"
+        }
+      ]
+    },
+    {
+      "name": "arm_svm_polynomial_instance_f16",
+      "header": "Include/dsp/svm_functions_f16.h",
+      "fields": [
+        {
+          "name": "nbOfSupportVectors",
+          "type": "uint32_t"
+        },
+        {
+          "name": "vectorDimension",
+          "type": "uint32_t"
+        },
+        {
+          "name": "intercept",
+          "type": "float16_t"
+        },
+        {
+          "name": "dualCoefficients",
+          "type": "const float16_t *"
+        },
+        {
+          "name": "supportVectors",
+          "type": "const float16_t *"
+        },
+        {
+          "name": "classes",
+          "type": "const int32_t *"
+        },
+        {
+          "name": "degree",
+          "type": "int32_t"
+        },
+        {
+          "name": "coef0",
+          "type": "float16_t"
+        },
+        {
+          "name": "gamma",
+          "type": "float16_t"
+        }
+      ]
+    },
+    {
+      "name": "arm_svm_polynomial_instance_f32",
+      "header": "Include/dsp/svm_functions.h",
+      "fields": [
+        {
+          "name": "nbOfSupportVectors",
+          "type": "uint32_t"
+        },
+        {
+          "name": "vectorDimension",
+          "type": "uint32_t"
+        },
+        {
+          "name": "intercept",
+          "type": "float32_t"
+        },
+        {
+          "name": "dualCoefficients",
+          "type": "const float32_t *"
+        },
+        {
+          "name": "supportVectors",
+          "type": "const float32_t *"
+        },
+        {
+          "name": "classes",
+          "type": "const int32_t *"
+        },
+        {
+          "name": "degree",
+          "type": "int32_t"
+        },
+        {
+          "name": "coef0",
+          "type": "float32_t"
+        },
+        {
+          "name": "gamma",
+          "type": "float32_t"
+        }
+      ]
+    },
+    {
+      "name": "arm_svm_rbf_instance_f16",
+      "header": "Include/dsp/svm_functions_f16.h",
+      "fields": [
+        {
+          "name": "nbOfSupportVectors",
+          "type": "uint32_t"
+        },
+        {
+          "name": "vectorDimension",
+          "type": "uint32_t"
+        },
+        {
+          "name": "intercept",
+          "type": "float16_t"
+        },
+        {
+          "name": "dualCoefficients",
+          "type": "const float16_t *"
+        },
+        {
+          "name": "supportVectors",
+          "type": "const float16_t *"
+        },
+        {
+          "name": "classes",
+          "type": "const int32_t *"
+        },
+        {
+          "name": "gamma",
+          "type": "float16_t"
+        }
+      ]
+    },
+    {
+      "name": "arm_svm_rbf_instance_f32",
+      "header": "Include/dsp/svm_functions.h",
+      "fields": [
+        {
+          "name": "nbOfSupportVectors",
+          "type": "uint32_t"
+        },
+        {
+          "name": "vectorDimension",
+          "type": "uint32_t"
+        },
+        {
+          "name": "intercept",
+          "type": "float32_t"
+        },
+        {
+          "name": "dualCoefficients",
+          "type": "const float32_t *"
+        },
+        {
+          "name": "supportVectors",
+          "type": "const float32_t *"
+        },
+        {
+          "name": "classes",
+          "type": "const int32_t *"
+        },
+        {
+          "name": "gamma",
+          "type": "float32_t"
+        }
+      ]
+    },
+    {
+      "name": "arm_svm_sigmoid_instance_f16",
+      "header": "Include/dsp/svm_functions_f16.h",
+      "fields": [
+        {
+          "name": "nbOfSupportVectors",
+          "type": "uint32_t"
+        },
+        {
+          "name": "vectorDimension",
+          "type": "uint32_t"
+        },
+        {
+          "name": "intercept",
+          "type": "float16_t"
+        },
+        {
+          "name": "dualCoefficients",
+          "type": "const float16_t *"
+        },
+        {
+          "name": "supportVectors",
+          "type": "const float16_t *"
+        },
+        {
+          "name": "classes",
+          "type": "const int32_t *"
+        },
+        {
+          "name": "coef0",
+          "type": "float16_t"
+        },
+        {
+          "name": "gamma",
+          "type": "float16_t"
+        }
+      ]
+    },
+    {
+      "name": "arm_svm_sigmoid_instance_f32",
+      "header": "Include/dsp/svm_functions.h",
+      "fields": [
+        {
+          "name": "nbOfSupportVectors",
+          "type": "uint32_t"
+        },
+        {
+          "name": "vectorDimension",
+          "type": "uint32_t"
+        },
+        {
+          "name": "intercept",
+          "type": "float32_t"
+        },
+        {
+          "name": "dualCoefficients",
+          "type": "const float32_t *"
+        },
+        {
+          "name": "supportVectors",
+          "type": "const float32_t *"
+        },
+        {
+          "name": "classes",
+          "type": "const int32_t *"
+        },
+        {
+          "name": "coef0",
+          "type": "float32_t"
+        },
+        {
+          "name": "gamma",
+          "type": "float32_t"
+        }
+      ]
+    }
   ]
 }
