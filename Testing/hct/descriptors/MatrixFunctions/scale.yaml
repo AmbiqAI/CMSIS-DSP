@@ -1,0 +1,1375 @@
+schema: hct/descriptor/1
+name: mat_scale_f32_1x1x1_unit_s0p5
+entry: arm_mat_scale_f32
+params:
+  rows: 1
+  inner: 1
+  cols: 1
+  values: unit
+  scale: 0.5
+---
+schema: hct/descriptor/1
+name: mat_scale_f32_1x1x1_unit_sm3
+entry: arm_mat_scale_f32
+params:
+  rows: 1
+  inner: 1
+  cols: 1
+  values: unit
+  scale: -3.0
+---
+schema: hct/descriptor/1
+name: mat_scale_f32_2x2x2_unit_s0p5
+entry: arm_mat_scale_f32
+params:
+  rows: 2
+  inner: 2
+  cols: 2
+  values: unit
+  scale: 0.5
+---
+schema: hct/descriptor/1
+name: mat_scale_f32_2x2x2_unit_sm3
+entry: arm_mat_scale_f32
+params:
+  rows: 2
+  inner: 2
+  cols: 2
+  values: unit
+  scale: -3.0
+---
+schema: hct/descriptor/1
+name: mat_scale_f32_3x3x3_unit_s0p5
+entry: arm_mat_scale_f32
+params:
+  rows: 3
+  inner: 3
+  cols: 3
+  values: unit
+  scale: 0.5
+---
+schema: hct/descriptor/1
+name: mat_scale_f32_3x3x3_unit_sm3
+entry: arm_mat_scale_f32
+params:
+  rows: 3
+  inner: 3
+  cols: 3
+  values: unit
+  scale: -3.0
+---
+schema: hct/descriptor/1
+name: mat_scale_f32_4x4x4_unit_s0p5
+entry: arm_mat_scale_f32
+params:
+  rows: 4
+  inner: 4
+  cols: 4
+  values: unit
+  scale: 0.5
+---
+schema: hct/descriptor/1
+name: mat_scale_f32_4x4x4_unit_sm3
+entry: arm_mat_scale_f32
+params:
+  rows: 4
+  inner: 4
+  cols: 4
+  values: unit
+  scale: -3.0
+---
+schema: hct/descriptor/1
+name: mat_scale_f32_2x3x5_unit_s0p5
+entry: arm_mat_scale_f32
+params:
+  rows: 2
+  inner: 3
+  cols: 5
+  values: unit
+  scale: 0.5
+---
+schema: hct/descriptor/1
+name: mat_scale_f32_2x3x5_unit_sm3
+entry: arm_mat_scale_f32
+params:
+  rows: 2
+  inner: 3
+  cols: 5
+  values: unit
+  scale: -3.0
+---
+schema: hct/descriptor/1
+name: mat_scale_f32_5x7x3_unit_s0p5
+entry: arm_mat_scale_f32
+params:
+  rows: 5
+  inner: 7
+  cols: 3
+  values: unit
+  scale: 0.5
+---
+schema: hct/descriptor/1
+name: mat_scale_f32_5x7x3_unit_sm3
+entry: arm_mat_scale_f32
+params:
+  rows: 5
+  inner: 7
+  cols: 3
+  values: unit
+  scale: -3.0
+---
+schema: hct/descriptor/1
+name: mat_scale_f32_8x9x7_unit_s0p5
+entry: arm_mat_scale_f32
+params:
+  rows: 8
+  inner: 9
+  cols: 7
+  values: unit
+  scale: 0.5
+---
+schema: hct/descriptor/1
+name: mat_scale_f32_8x9x7_unit_sm3
+entry: arm_mat_scale_f32
+params:
+  rows: 8
+  inner: 9
+  cols: 7
+  values: unit
+  scale: -3.0
+---
+schema: hct/descriptor/1
+name: mat_scale_f32_16x17x9_unit_s0p5
+entry: arm_mat_scale_f32
+params:
+  rows: 16
+  inner: 17
+  cols: 9
+  values: unit
+  scale: 0.5
+---
+schema: hct/descriptor/1
+name: mat_scale_f32_16x17x9_unit_sm3
+entry: arm_mat_scale_f32
+params:
+  rows: 16
+  inner: 17
+  cols: 9
+  values: unit
+  scale: -3.0
+---
+schema: hct/descriptor/1
+name: mat_scale_f32_1x1x1_wide_s0p5
+entry: arm_mat_scale_f32
+params:
+  rows: 1
+  inner: 1
+  cols: 1
+  values: wide
+  scale: 0.5
+---
+schema: hct/descriptor/1
+name: mat_scale_f32_1x1x1_wide_sm3
+entry: arm_mat_scale_f32
+params:
+  rows: 1
+  inner: 1
+  cols: 1
+  values: wide
+  scale: -3.0
+---
+schema: hct/descriptor/1
+name: mat_scale_f32_2x2x2_wide_s0p5
+entry: arm_mat_scale_f32
+params:
+  rows: 2
+  inner: 2
+  cols: 2
+  values: wide
+  scale: 0.5
+---
+schema: hct/descriptor/1
+name: mat_scale_f32_2x2x2_wide_sm3
+entry: arm_mat_scale_f32
+params:
+  rows: 2
+  inner: 2
+  cols: 2
+  values: wide
+  scale: -3.0
+---
+schema: hct/descriptor/1
+name: mat_scale_f32_3x3x3_wide_s0p5
+entry: arm_mat_scale_f32
+params:
+  rows: 3
+  inner: 3
+  cols: 3
+  values: wide
+  scale: 0.5
+---
+schema: hct/descriptor/1
+name: mat_scale_f32_3x3x3_wide_sm3
+entry: arm_mat_scale_f32
+params:
+  rows: 3
+  inner: 3
+  cols: 3
+  values: wide
+  scale: -3.0
+---
+schema: hct/descriptor/1
+name: mat_scale_f32_4x4x4_wide_s0p5
+entry: arm_mat_scale_f32
+params:
+  rows: 4
+  inner: 4
+  cols: 4
+  values: wide
+  scale: 0.5
+---
+schema: hct/descriptor/1
+name: mat_scale_f32_4x4x4_wide_sm3
+entry: arm_mat_scale_f32
+params:
+  rows: 4
+  inner: 4
+  cols: 4
+  values: wide
+  scale: -3.0
+---
+schema: hct/descriptor/1
+name: mat_scale_f32_2x3x5_wide_s0p5
+entry: arm_mat_scale_f32
+params:
+  rows: 2
+  inner: 3
+  cols: 5
+  values: wide
+  scale: 0.5
+---
+schema: hct/descriptor/1
+name: mat_scale_f32_2x3x5_wide_sm3
+entry: arm_mat_scale_f32
+params:
+  rows: 2
+  inner: 3
+  cols: 5
+  values: wide
+  scale: -3.0
+---
+schema: hct/descriptor/1
+name: mat_scale_f32_5x7x3_wide_s0p5
+entry: arm_mat_scale_f32
+params:
+  rows: 5
+  inner: 7
+  cols: 3
+  values: wide
+  scale: 0.5
+---
+schema: hct/descriptor/1
+name: mat_scale_f32_5x7x3_wide_sm3
+entry: arm_mat_scale_f32
+params:
+  rows: 5
+  inner: 7
+  cols: 3
+  values: wide
+  scale: -3.0
+---
+schema: hct/descriptor/1
+name: mat_scale_f32_8x9x7_wide_s0p5
+entry: arm_mat_scale_f32
+params:
+  rows: 8
+  inner: 9
+  cols: 7
+  values: wide
+  scale: 0.5
+---
+schema: hct/descriptor/1
+name: mat_scale_f32_8x9x7_wide_sm3
+entry: arm_mat_scale_f32
+params:
+  rows: 8
+  inner: 9
+  cols: 7
+  values: wide
+  scale: -3.0
+---
+schema: hct/descriptor/1
+name: mat_scale_f32_16x17x9_wide_s0p5
+entry: arm_mat_scale_f32
+params:
+  rows: 16
+  inner: 17
+  cols: 9
+  values: wide
+  scale: 0.5
+---
+schema: hct/descriptor/1
+name: mat_scale_f32_16x17x9_wide_sm3
+entry: arm_mat_scale_f32
+params:
+  rows: 16
+  inner: 17
+  cols: 9
+  values: wide
+  scale: -3.0
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_1x1x1_full_half
+entry: arm_mat_scale_q15
+params:
+  rows: 1
+  inner: 1
+  cols: 1
+  values: full
+  scale: 16383
+  shift: 0
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_1x1x1_full_max_sh1
+entry: arm_mat_scale_q15
+params:
+  rows: 1
+  inner: 1
+  cols: 1
+  values: full
+  scale: 32767
+  shift: 1
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_1x1x1_full_min_shm2
+entry: arm_mat_scale_q15
+params:
+  rows: 1
+  inner: 1
+  cols: 1
+  values: full
+  scale: -32768
+  shift: -2
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_2x2x2_full_half
+entry: arm_mat_scale_q15
+params:
+  rows: 2
+  inner: 2
+  cols: 2
+  values: full
+  scale: 16383
+  shift: 0
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_2x2x2_full_max_sh1
+entry: arm_mat_scale_q15
+params:
+  rows: 2
+  inner: 2
+  cols: 2
+  values: full
+  scale: 32767
+  shift: 1
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_2x2x2_full_min_shm2
+entry: arm_mat_scale_q15
+params:
+  rows: 2
+  inner: 2
+  cols: 2
+  values: full
+  scale: -32768
+  shift: -2
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_3x3x3_full_half
+entry: arm_mat_scale_q15
+params:
+  rows: 3
+  inner: 3
+  cols: 3
+  values: full
+  scale: 16383
+  shift: 0
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_3x3x3_full_max_sh1
+entry: arm_mat_scale_q15
+params:
+  rows: 3
+  inner: 3
+  cols: 3
+  values: full
+  scale: 32767
+  shift: 1
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_3x3x3_full_min_shm2
+entry: arm_mat_scale_q15
+params:
+  rows: 3
+  inner: 3
+  cols: 3
+  values: full
+  scale: -32768
+  shift: -2
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_4x4x4_full_half
+entry: arm_mat_scale_q15
+params:
+  rows: 4
+  inner: 4
+  cols: 4
+  values: full
+  scale: 16383
+  shift: 0
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_4x4x4_full_max_sh1
+entry: arm_mat_scale_q15
+params:
+  rows: 4
+  inner: 4
+  cols: 4
+  values: full
+  scale: 32767
+  shift: 1
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_4x4x4_full_min_shm2
+entry: arm_mat_scale_q15
+params:
+  rows: 4
+  inner: 4
+  cols: 4
+  values: full
+  scale: -32768
+  shift: -2
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_2x3x5_full_half
+entry: arm_mat_scale_q15
+params:
+  rows: 2
+  inner: 3
+  cols: 5
+  values: full
+  scale: 16383
+  shift: 0
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_2x3x5_full_max_sh1
+entry: arm_mat_scale_q15
+params:
+  rows: 2
+  inner: 3
+  cols: 5
+  values: full
+  scale: 32767
+  shift: 1
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_2x3x5_full_min_shm2
+entry: arm_mat_scale_q15
+params:
+  rows: 2
+  inner: 3
+  cols: 5
+  values: full
+  scale: -32768
+  shift: -2
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_5x7x3_full_half
+entry: arm_mat_scale_q15
+params:
+  rows: 5
+  inner: 7
+  cols: 3
+  values: full
+  scale: 16383
+  shift: 0
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_5x7x3_full_max_sh1
+entry: arm_mat_scale_q15
+params:
+  rows: 5
+  inner: 7
+  cols: 3
+  values: full
+  scale: 32767
+  shift: 1
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_5x7x3_full_min_shm2
+entry: arm_mat_scale_q15
+params:
+  rows: 5
+  inner: 7
+  cols: 3
+  values: full
+  scale: -32768
+  shift: -2
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_8x9x7_full_half
+entry: arm_mat_scale_q15
+params:
+  rows: 8
+  inner: 9
+  cols: 7
+  values: full
+  scale: 16383
+  shift: 0
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_8x9x7_full_max_sh1
+entry: arm_mat_scale_q15
+params:
+  rows: 8
+  inner: 9
+  cols: 7
+  values: full
+  scale: 32767
+  shift: 1
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_8x9x7_full_min_shm2
+entry: arm_mat_scale_q15
+params:
+  rows: 8
+  inner: 9
+  cols: 7
+  values: full
+  scale: -32768
+  shift: -2
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_16x17x9_full_half
+entry: arm_mat_scale_q15
+params:
+  rows: 16
+  inner: 17
+  cols: 9
+  values: full
+  scale: 16383
+  shift: 0
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_16x17x9_full_max_sh1
+entry: arm_mat_scale_q15
+params:
+  rows: 16
+  inner: 17
+  cols: 9
+  values: full
+  scale: 32767
+  shift: 1
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_16x17x9_full_min_shm2
+entry: arm_mat_scale_q15
+params:
+  rows: 16
+  inner: 17
+  cols: 9
+  values: full
+  scale: -32768
+  shift: -2
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_1x1x1_edges_half
+entry: arm_mat_scale_q15
+params:
+  rows: 1
+  inner: 1
+  cols: 1
+  values: edges
+  scale: 16383
+  shift: 0
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_1x1x1_edges_max_sh1
+entry: arm_mat_scale_q15
+params:
+  rows: 1
+  inner: 1
+  cols: 1
+  values: edges
+  scale: 32767
+  shift: 1
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_1x1x1_edges_min_shm2
+entry: arm_mat_scale_q15
+params:
+  rows: 1
+  inner: 1
+  cols: 1
+  values: edges
+  scale: -32768
+  shift: -2
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_2x2x2_edges_half
+entry: arm_mat_scale_q15
+params:
+  rows: 2
+  inner: 2
+  cols: 2
+  values: edges
+  scale: 16383
+  shift: 0
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_2x2x2_edges_max_sh1
+entry: arm_mat_scale_q15
+params:
+  rows: 2
+  inner: 2
+  cols: 2
+  values: edges
+  scale: 32767
+  shift: 1
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_2x2x2_edges_min_shm2
+entry: arm_mat_scale_q15
+params:
+  rows: 2
+  inner: 2
+  cols: 2
+  values: edges
+  scale: -32768
+  shift: -2
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_3x3x3_edges_half
+entry: arm_mat_scale_q15
+params:
+  rows: 3
+  inner: 3
+  cols: 3
+  values: edges
+  scale: 16383
+  shift: 0
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_3x3x3_edges_max_sh1
+entry: arm_mat_scale_q15
+params:
+  rows: 3
+  inner: 3
+  cols: 3
+  values: edges
+  scale: 32767
+  shift: 1
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_3x3x3_edges_min_shm2
+entry: arm_mat_scale_q15
+params:
+  rows: 3
+  inner: 3
+  cols: 3
+  values: edges
+  scale: -32768
+  shift: -2
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_4x4x4_edges_half
+entry: arm_mat_scale_q15
+params:
+  rows: 4
+  inner: 4
+  cols: 4
+  values: edges
+  scale: 16383
+  shift: 0
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_4x4x4_edges_max_sh1
+entry: arm_mat_scale_q15
+params:
+  rows: 4
+  inner: 4
+  cols: 4
+  values: edges
+  scale: 32767
+  shift: 1
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_4x4x4_edges_min_shm2
+entry: arm_mat_scale_q15
+params:
+  rows: 4
+  inner: 4
+  cols: 4
+  values: edges
+  scale: -32768
+  shift: -2
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_2x3x5_edges_half
+entry: arm_mat_scale_q15
+params:
+  rows: 2
+  inner: 3
+  cols: 5
+  values: edges
+  scale: 16383
+  shift: 0
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_2x3x5_edges_max_sh1
+entry: arm_mat_scale_q15
+params:
+  rows: 2
+  inner: 3
+  cols: 5
+  values: edges
+  scale: 32767
+  shift: 1
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_2x3x5_edges_min_shm2
+entry: arm_mat_scale_q15
+params:
+  rows: 2
+  inner: 3
+  cols: 5
+  values: edges
+  scale: -32768
+  shift: -2
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_5x7x3_edges_half
+entry: arm_mat_scale_q15
+params:
+  rows: 5
+  inner: 7
+  cols: 3
+  values: edges
+  scale: 16383
+  shift: 0
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_5x7x3_edges_max_sh1
+entry: arm_mat_scale_q15
+params:
+  rows: 5
+  inner: 7
+  cols: 3
+  values: edges
+  scale: 32767
+  shift: 1
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_5x7x3_edges_min_shm2
+entry: arm_mat_scale_q15
+params:
+  rows: 5
+  inner: 7
+  cols: 3
+  values: edges
+  scale: -32768
+  shift: -2
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_8x9x7_edges_half
+entry: arm_mat_scale_q15
+params:
+  rows: 8
+  inner: 9
+  cols: 7
+  values: edges
+  scale: 16383
+  shift: 0
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_8x9x7_edges_max_sh1
+entry: arm_mat_scale_q15
+params:
+  rows: 8
+  inner: 9
+  cols: 7
+  values: edges
+  scale: 32767
+  shift: 1
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_8x9x7_edges_min_shm2
+entry: arm_mat_scale_q15
+params:
+  rows: 8
+  inner: 9
+  cols: 7
+  values: edges
+  scale: -32768
+  shift: -2
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_16x17x9_edges_half
+entry: arm_mat_scale_q15
+params:
+  rows: 16
+  inner: 17
+  cols: 9
+  values: edges
+  scale: 16383
+  shift: 0
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_16x17x9_edges_max_sh1
+entry: arm_mat_scale_q15
+params:
+  rows: 16
+  inner: 17
+  cols: 9
+  values: edges
+  scale: 32767
+  shift: 1
+---
+schema: hct/descriptor/1
+name: mat_scale_q15_16x17x9_edges_min_shm2
+entry: arm_mat_scale_q15
+params:
+  rows: 16
+  inner: 17
+  cols: 9
+  values: edges
+  scale: -32768
+  shift: -2
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_1x1x1_full_half
+entry: arm_mat_scale_q31
+params:
+  rows: 1
+  inner: 1
+  cols: 1
+  values: full
+  scale: 1073741823
+  shift: 0
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_1x1x1_full_max_sh1
+entry: arm_mat_scale_q31
+params:
+  rows: 1
+  inner: 1
+  cols: 1
+  values: full
+  scale: 2147483647
+  shift: 1
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_1x1x1_full_min_shm2
+entry: arm_mat_scale_q31
+params:
+  rows: 1
+  inner: 1
+  cols: 1
+  values: full
+  scale: -2147483648
+  shift: -2
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_2x2x2_full_half
+entry: arm_mat_scale_q31
+params:
+  rows: 2
+  inner: 2
+  cols: 2
+  values: full
+  scale: 1073741823
+  shift: 0
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_2x2x2_full_max_sh1
+entry: arm_mat_scale_q31
+params:
+  rows: 2
+  inner: 2
+  cols: 2
+  values: full
+  scale: 2147483647
+  shift: 1
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_2x2x2_full_min_shm2
+entry: arm_mat_scale_q31
+params:
+  rows: 2
+  inner: 2
+  cols: 2
+  values: full
+  scale: -2147483648
+  shift: -2
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_3x3x3_full_half
+entry: arm_mat_scale_q31
+params:
+  rows: 3
+  inner: 3
+  cols: 3
+  values: full
+  scale: 1073741823
+  shift: 0
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_3x3x3_full_max_sh1
+entry: arm_mat_scale_q31
+params:
+  rows: 3
+  inner: 3
+  cols: 3
+  values: full
+  scale: 2147483647
+  shift: 1
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_3x3x3_full_min_shm2
+entry: arm_mat_scale_q31
+params:
+  rows: 3
+  inner: 3
+  cols: 3
+  values: full
+  scale: -2147483648
+  shift: -2
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_4x4x4_full_half
+entry: arm_mat_scale_q31
+params:
+  rows: 4
+  inner: 4
+  cols: 4
+  values: full
+  scale: 1073741823
+  shift: 0
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_4x4x4_full_max_sh1
+entry: arm_mat_scale_q31
+params:
+  rows: 4
+  inner: 4
+  cols: 4
+  values: full
+  scale: 2147483647
+  shift: 1
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_4x4x4_full_min_shm2
+entry: arm_mat_scale_q31
+params:
+  rows: 4
+  inner: 4
+  cols: 4
+  values: full
+  scale: -2147483648
+  shift: -2
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_2x3x5_full_half
+entry: arm_mat_scale_q31
+params:
+  rows: 2
+  inner: 3
+  cols: 5
+  values: full
+  scale: 1073741823
+  shift: 0
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_2x3x5_full_max_sh1
+entry: arm_mat_scale_q31
+params:
+  rows: 2
+  inner: 3
+  cols: 5
+  values: full
+  scale: 2147483647
+  shift: 1
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_2x3x5_full_min_shm2
+entry: arm_mat_scale_q31
+params:
+  rows: 2
+  inner: 3
+  cols: 5
+  values: full
+  scale: -2147483648
+  shift: -2
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_5x7x3_full_half
+entry: arm_mat_scale_q31
+params:
+  rows: 5
+  inner: 7
+  cols: 3
+  values: full
+  scale: 1073741823
+  shift: 0
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_5x7x3_full_max_sh1
+entry: arm_mat_scale_q31
+params:
+  rows: 5
+  inner: 7
+  cols: 3
+  values: full
+  scale: 2147483647
+  shift: 1
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_5x7x3_full_min_shm2
+entry: arm_mat_scale_q31
+params:
+  rows: 5
+  inner: 7
+  cols: 3
+  values: full
+  scale: -2147483648
+  shift: -2
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_8x9x7_full_half
+entry: arm_mat_scale_q31
+params:
+  rows: 8
+  inner: 9
+  cols: 7
+  values: full
+  scale: 1073741823
+  shift: 0
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_8x9x7_full_max_sh1
+entry: arm_mat_scale_q31
+params:
+  rows: 8
+  inner: 9
+  cols: 7
+  values: full
+  scale: 2147483647
+  shift: 1
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_8x9x7_full_min_shm2
+entry: arm_mat_scale_q31
+params:
+  rows: 8
+  inner: 9
+  cols: 7
+  values: full
+  scale: -2147483648
+  shift: -2
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_16x17x9_full_half
+entry: arm_mat_scale_q31
+params:
+  rows: 16
+  inner: 17
+  cols: 9
+  values: full
+  scale: 1073741823
+  shift: 0
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_16x17x9_full_max_sh1
+entry: arm_mat_scale_q31
+params:
+  rows: 16
+  inner: 17
+  cols: 9
+  values: full
+  scale: 2147483647
+  shift: 1
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_16x17x9_full_min_shm2
+entry: arm_mat_scale_q31
+params:
+  rows: 16
+  inner: 17
+  cols: 9
+  values: full
+  scale: -2147483648
+  shift: -2
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_1x1x1_edges_half
+entry: arm_mat_scale_q31
+params:
+  rows: 1
+  inner: 1
+  cols: 1
+  values: edges
+  scale: 1073741823
+  shift: 0
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_1x1x1_edges_max_sh1
+entry: arm_mat_scale_q31
+params:
+  rows: 1
+  inner: 1
+  cols: 1
+  values: edges
+  scale: 2147483647
+  shift: 1
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_1x1x1_edges_min_shm2
+entry: arm_mat_scale_q31
+params:
+  rows: 1
+  inner: 1
+  cols: 1
+  values: edges
+  scale: -2147483648
+  shift: -2
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_2x2x2_edges_half
+entry: arm_mat_scale_q31
+params:
+  rows: 2
+  inner: 2
+  cols: 2
+  values: edges
+  scale: 1073741823
+  shift: 0
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_2x2x2_edges_max_sh1
+entry: arm_mat_scale_q31
+params:
+  rows: 2
+  inner: 2
+  cols: 2
+  values: edges
+  scale: 2147483647
+  shift: 1
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_2x2x2_edges_min_shm2
+entry: arm_mat_scale_q31
+params:
+  rows: 2
+  inner: 2
+  cols: 2
+  values: edges
+  scale: -2147483648
+  shift: -2
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_3x3x3_edges_half
+entry: arm_mat_scale_q31
+params:
+  rows: 3
+  inner: 3
+  cols: 3
+  values: edges
+  scale: 1073741823
+  shift: 0
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_3x3x3_edges_max_sh1
+entry: arm_mat_scale_q31
+params:
+  rows: 3
+  inner: 3
+  cols: 3
+  values: edges
+  scale: 2147483647
+  shift: 1
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_3x3x3_edges_min_shm2
+entry: arm_mat_scale_q31
+params:
+  rows: 3
+  inner: 3
+  cols: 3
+  values: edges
+  scale: -2147483648
+  shift: -2
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_4x4x4_edges_half
+entry: arm_mat_scale_q31
+params:
+  rows: 4
+  inner: 4
+  cols: 4
+  values: edges
+  scale: 1073741823
+  shift: 0
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_4x4x4_edges_max_sh1
+entry: arm_mat_scale_q31
+params:
+  rows: 4
+  inner: 4
+  cols: 4
+  values: edges
+  scale: 2147483647
+  shift: 1
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_4x4x4_edges_min_shm2
+entry: arm_mat_scale_q31
+params:
+  rows: 4
+  inner: 4
+  cols: 4
+  values: edges
+  scale: -2147483648
+  shift: -2
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_2x3x5_edges_half
+entry: arm_mat_scale_q31
+params:
+  rows: 2
+  inner: 3
+  cols: 5
+  values: edges
+  scale: 1073741823
+  shift: 0
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_2x3x5_edges_max_sh1
+entry: arm_mat_scale_q31
+params:
+  rows: 2
+  inner: 3
+  cols: 5
+  values: edges
+  scale: 2147483647
+  shift: 1
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_2x3x5_edges_min_shm2
+entry: arm_mat_scale_q31
+params:
+  rows: 2
+  inner: 3
+  cols: 5
+  values: edges
+  scale: -2147483648
+  shift: -2
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_5x7x3_edges_half
+entry: arm_mat_scale_q31
+params:
+  rows: 5
+  inner: 7
+  cols: 3
+  values: edges
+  scale: 1073741823
+  shift: 0
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_5x7x3_edges_max_sh1
+entry: arm_mat_scale_q31
+params:
+  rows: 5
+  inner: 7
+  cols: 3
+  values: edges
+  scale: 2147483647
+  shift: 1
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_5x7x3_edges_min_shm2
+entry: arm_mat_scale_q31
+params:
+  rows: 5
+  inner: 7
+  cols: 3
+  values: edges
+  scale: -2147483648
+  shift: -2
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_8x9x7_edges_half
+entry: arm_mat_scale_q31
+params:
+  rows: 8
+  inner: 9
+  cols: 7
+  values: edges
+  scale: 1073741823
+  shift: 0
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_8x9x7_edges_max_sh1
+entry: arm_mat_scale_q31
+params:
+  rows: 8
+  inner: 9
+  cols: 7
+  values: edges
+  scale: 2147483647
+  shift: 1
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_8x9x7_edges_min_shm2
+entry: arm_mat_scale_q31
+params:
+  rows: 8
+  inner: 9
+  cols: 7
+  values: edges
+  scale: -2147483648
+  shift: -2
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_16x17x9_edges_half
+entry: arm_mat_scale_q31
+params:
+  rows: 16
+  inner: 17
+  cols: 9
+  values: edges
+  scale: 1073741823
+  shift: 0
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_16x17x9_edges_max_sh1
+entry: arm_mat_scale_q31
+params:
+  rows: 16
+  inner: 17
+  cols: 9
+  values: edges
+  scale: 2147483647
+  shift: 1
+---
+schema: hct/descriptor/1
+name: mat_scale_q31_16x17x9_edges_min_shm2
+entry: arm_mat_scale_q31
+params:
+  rows: 16
+  inner: 17
+  cols: 9
+  values: edges
+  scale: -2147483648
+  shift: -2

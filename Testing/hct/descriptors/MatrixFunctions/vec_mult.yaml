@@ -1,0 +1,575 @@
+schema: hct/descriptor/1
+name: mat_vec_mult_f32_1x1x1_unit
+entry: arm_mat_vec_mult_f32
+params:
+  rows: 1
+  inner: 1
+  cols: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_f32_2x2x2_unit
+entry: arm_mat_vec_mult_f32
+params:
+  rows: 2
+  inner: 2
+  cols: 2
+  values: unit
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_f32_3x3x3_unit
+entry: arm_mat_vec_mult_f32
+params:
+  rows: 3
+  inner: 3
+  cols: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_f32_4x4x4_unit
+entry: arm_mat_vec_mult_f32
+params:
+  rows: 4
+  inner: 4
+  cols: 4
+  values: unit
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_f32_2x3x5_unit
+entry: arm_mat_vec_mult_f32
+params:
+  rows: 2
+  inner: 3
+  cols: 5
+  values: unit
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_f32_5x7x3_unit
+entry: arm_mat_vec_mult_f32
+params:
+  rows: 5
+  inner: 7
+  cols: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_f32_8x9x7_unit
+entry: arm_mat_vec_mult_f32
+params:
+  rows: 8
+  inner: 9
+  cols: 7
+  values: unit
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_f32_16x17x9_unit
+entry: arm_mat_vec_mult_f32
+params:
+  rows: 16
+  inner: 17
+  cols: 9
+  values: unit
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_f32_1x1x1_wide
+entry: arm_mat_vec_mult_f32
+params:
+  rows: 1
+  inner: 1
+  cols: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_f32_2x2x2_wide
+entry: arm_mat_vec_mult_f32
+params:
+  rows: 2
+  inner: 2
+  cols: 2
+  values: wide
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_f32_3x3x3_wide
+entry: arm_mat_vec_mult_f32
+params:
+  rows: 3
+  inner: 3
+  cols: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_f32_4x4x4_wide
+entry: arm_mat_vec_mult_f32
+params:
+  rows: 4
+  inner: 4
+  cols: 4
+  values: wide
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_f32_2x3x5_wide
+entry: arm_mat_vec_mult_f32
+params:
+  rows: 2
+  inner: 3
+  cols: 5
+  values: wide
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_f32_5x7x3_wide
+entry: arm_mat_vec_mult_f32
+params:
+  rows: 5
+  inner: 7
+  cols: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_f32_8x9x7_wide
+entry: arm_mat_vec_mult_f32
+params:
+  rows: 8
+  inner: 9
+  cols: 7
+  values: wide
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_f32_16x17x9_wide
+entry: arm_mat_vec_mult_f32
+params:
+  rows: 16
+  inner: 17
+  cols: 9
+  values: wide
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q7_1x1x1_full
+entry: arm_mat_vec_mult_q7
+params:
+  rows: 1
+  inner: 1
+  cols: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q7_2x2x2_full
+entry: arm_mat_vec_mult_q7
+params:
+  rows: 2
+  inner: 2
+  cols: 2
+  values: full
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q7_3x3x3_full
+entry: arm_mat_vec_mult_q7
+params:
+  rows: 3
+  inner: 3
+  cols: 3
+  values: full
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q7_4x4x4_full
+entry: arm_mat_vec_mult_q7
+params:
+  rows: 4
+  inner: 4
+  cols: 4
+  values: full
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q7_2x3x5_full
+entry: arm_mat_vec_mult_q7
+params:
+  rows: 2
+  inner: 3
+  cols: 5
+  values: full
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q7_5x7x3_full
+entry: arm_mat_vec_mult_q7
+params:
+  rows: 5
+  inner: 7
+  cols: 3
+  values: full
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q7_8x9x7_full
+entry: arm_mat_vec_mult_q7
+params:
+  rows: 8
+  inner: 9
+  cols: 7
+  values: full
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q7_16x17x9_full
+entry: arm_mat_vec_mult_q7
+params:
+  rows: 16
+  inner: 17
+  cols: 9
+  values: full
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q7_1x1x1_edges
+entry: arm_mat_vec_mult_q7
+params:
+  rows: 1
+  inner: 1
+  cols: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q7_2x2x2_edges
+entry: arm_mat_vec_mult_q7
+params:
+  rows: 2
+  inner: 2
+  cols: 2
+  values: edges
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q7_3x3x3_edges
+entry: arm_mat_vec_mult_q7
+params:
+  rows: 3
+  inner: 3
+  cols: 3
+  values: edges
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q7_4x4x4_edges
+entry: arm_mat_vec_mult_q7
+params:
+  rows: 4
+  inner: 4
+  cols: 4
+  values: edges
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q7_2x3x5_edges
+entry: arm_mat_vec_mult_q7
+params:
+  rows: 2
+  inner: 3
+  cols: 5
+  values: edges
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q7_5x7x3_edges
+entry: arm_mat_vec_mult_q7
+params:
+  rows: 5
+  inner: 7
+  cols: 3
+  values: edges
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q7_8x9x7_edges
+entry: arm_mat_vec_mult_q7
+params:
+  rows: 8
+  inner: 9
+  cols: 7
+  values: edges
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q7_16x17x9_edges
+entry: arm_mat_vec_mult_q7
+params:
+  rows: 16
+  inner: 17
+  cols: 9
+  values: edges
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q15_1x1x1_full
+entry: arm_mat_vec_mult_q15
+params:
+  rows: 1
+  inner: 1
+  cols: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q15_2x2x2_full
+entry: arm_mat_vec_mult_q15
+params:
+  rows: 2
+  inner: 2
+  cols: 2
+  values: full
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q15_3x3x3_full
+entry: arm_mat_vec_mult_q15
+params:
+  rows: 3
+  inner: 3
+  cols: 3
+  values: full
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q15_4x4x4_full
+entry: arm_mat_vec_mult_q15
+params:
+  rows: 4
+  inner: 4
+  cols: 4
+  values: full
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q15_2x3x5_full
+entry: arm_mat_vec_mult_q15
+params:
+  rows: 2
+  inner: 3
+  cols: 5
+  values: full
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q15_5x7x3_full
+entry: arm_mat_vec_mult_q15
+params:
+  rows: 5
+  inner: 7
+  cols: 3
+  values: full
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q15_8x9x7_full
+entry: arm_mat_vec_mult_q15
+params:
+  rows: 8
+  inner: 9
+  cols: 7
+  values: full
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q15_16x17x9_full
+entry: arm_mat_vec_mult_q15
+params:
+  rows: 16
+  inner: 17
+  cols: 9
+  values: full
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q15_1x1x1_edges
+entry: arm_mat_vec_mult_q15
+params:
+  rows: 1
+  inner: 1
+  cols: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q15_2x2x2_edges
+entry: arm_mat_vec_mult_q15
+params:
+  rows: 2
+  inner: 2
+  cols: 2
+  values: edges
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q15_3x3x3_edges
+entry: arm_mat_vec_mult_q15
+params:
+  rows: 3
+  inner: 3
+  cols: 3
+  values: edges
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q15_4x4x4_edges
+entry: arm_mat_vec_mult_q15
+params:
+  rows: 4
+  inner: 4
+  cols: 4
+  values: edges
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q15_2x3x5_edges
+entry: arm_mat_vec_mult_q15
+params:
+  rows: 2
+  inner: 3
+  cols: 5
+  values: edges
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q15_5x7x3_edges
+entry: arm_mat_vec_mult_q15
+params:
+  rows: 5
+  inner: 7
+  cols: 3
+  values: edges
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q15_8x9x7_edges
+entry: arm_mat_vec_mult_q15
+params:
+  rows: 8
+  inner: 9
+  cols: 7
+  values: edges
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q15_16x17x9_edges
+entry: arm_mat_vec_mult_q15
+params:
+  rows: 16
+  inner: 17
+  cols: 9
+  values: edges
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q31_1x1x1_full
+entry: arm_mat_vec_mult_q31
+params:
+  rows: 1
+  inner: 1
+  cols: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q31_2x2x2_full
+entry: arm_mat_vec_mult_q31
+params:
+  rows: 2
+  inner: 2
+  cols: 2
+  values: full
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q31_3x3x3_full
+entry: arm_mat_vec_mult_q31
+params:
+  rows: 3
+  inner: 3
+  cols: 3
+  values: full
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q31_4x4x4_full
+entry: arm_mat_vec_mult_q31
+params:
+  rows: 4
+  inner: 4
+  cols: 4
+  values: full
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q31_2x3x5_full
+entry: arm_mat_vec_mult_q31
+params:
+  rows: 2
+  inner: 3
+  cols: 5
+  values: full
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q31_5x7x3_full
+entry: arm_mat_vec_mult_q31
+params:
+  rows: 5
+  inner: 7
+  cols: 3
+  values: full
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q31_8x9x7_full
+entry: arm_mat_vec_mult_q31
+params:
+  rows: 8
+  inner: 9
+  cols: 7
+  values: full
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q31_16x17x9_full
+entry: arm_mat_vec_mult_q31
+params:
+  rows: 16
+  inner: 17
+  cols: 9
+  values: full
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q31_1x1x1_edges
+entry: arm_mat_vec_mult_q31
+params:
+  rows: 1
+  inner: 1
+  cols: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q31_2x2x2_edges
+entry: arm_mat_vec_mult_q31
+params:
+  rows: 2
+  inner: 2
+  cols: 2
+  values: edges
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q31_3x3x3_edges
+entry: arm_mat_vec_mult_q31
+params:
+  rows: 3
+  inner: 3
+  cols: 3
+  values: edges
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q31_4x4x4_edges
+entry: arm_mat_vec_mult_q31
+params:
+  rows: 4
+  inner: 4
+  cols: 4
+  values: edges
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q31_2x3x5_edges
+entry: arm_mat_vec_mult_q31
+params:
+  rows: 2
+  inner: 3
+  cols: 5
+  values: edges
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q31_5x7x3_edges
+entry: arm_mat_vec_mult_q31
+params:
+  rows: 5
+  inner: 7
+  cols: 3
+  values: edges
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q31_8x9x7_edges
+entry: arm_mat_vec_mult_q31
+params:
+  rows: 8
+  inner: 9
+  cols: 7
+  values: edges
+---
+schema: hct/descriptor/1
+name: mat_vec_mult_q31_16x17x9_edges
+entry: arm_mat_vec_mult_q31
+params:
+  rows: 16
+  inner: 17
+  cols: 9
+  values: edges
