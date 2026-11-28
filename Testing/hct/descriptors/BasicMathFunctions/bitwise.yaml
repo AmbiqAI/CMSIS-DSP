@@ -1,4 +1,102 @@
 schema: hct/descriptor/1
+name: and_u8_n0_full
+entry: arm_and_u8
+params:
+  n: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: and_u8_n1_full
+entry: arm_and_u8
+params:
+  n: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: and_u8_n15_full
+entry: arm_and_u8
+params:
+  n: 15
+  values: full
+---
+schema: hct/descriptor/1
+name: and_u8_n16_full
+entry: arm_and_u8
+params:
+  n: 16
+  values: full
+---
+schema: hct/descriptor/1
+name: and_u8_n17_full
+entry: arm_and_u8
+params:
+  n: 17
+  values: full
+---
+schema: hct/descriptor/1
+name: and_u8_n67_full
+entry: arm_and_u8
+params:
+  n: 67
+  values: full
+---
+schema: hct/descriptor/1
+name: and_u8_n255_full
+entry: arm_and_u8
+params:
+  n: 255
+  values: full
+---
+schema: hct/descriptor/1
+name: and_u8_n0_edges
+entry: arm_and_u8
+params:
+  n: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: and_u8_n1_edges
+entry: arm_and_u8
+params:
+  n: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: and_u8_n15_edges
+entry: arm_and_u8
+params:
+  n: 15
+  values: edges
+---
+schema: hct/descriptor/1
+name: and_u8_n16_edges
+entry: arm_and_u8
+params:
+  n: 16
+  values: edges
+---
+schema: hct/descriptor/1
+name: and_u8_n17_edges
+entry: arm_and_u8
+params:
+  n: 17
+  values: edges
+---
+schema: hct/descriptor/1
+name: and_u8_n67_edges
+entry: arm_and_u8
+params:
+  n: 67
+  values: edges
+---
+schema: hct/descriptor/1
+name: and_u8_n255_edges
+entry: arm_and_u8
+params:
+  n: 255
+  values: edges
+---
+schema: hct/descriptor/1
 name: and_u16_n0_full
 entry: arm_and_u16
 params:
@@ -92,6 +190,202 @@ params:
 schema: hct/descriptor/1
 name: and_u16_n255_edges
 entry: arm_and_u16
+params:
+  n: 255
+  values: edges
+---
+schema: hct/descriptor/1
+name: and_u32_n0_full
+entry: arm_and_u32
+params:
+  n: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: and_u32_n1_full
+entry: arm_and_u32
+params:
+  n: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: and_u32_n3_full
+entry: arm_and_u32
+params:
+  n: 3
+  values: full
+---
+schema: hct/descriptor/1
+name: and_u32_n4_full
+entry: arm_and_u32
+params:
+  n: 4
+  values: full
+---
+schema: hct/descriptor/1
+name: and_u32_n5_full
+entry: arm_and_u32
+params:
+  n: 5
+  values: full
+---
+schema: hct/descriptor/1
+name: and_u32_n19_full
+entry: arm_and_u32
+params:
+  n: 19
+  values: full
+---
+schema: hct/descriptor/1
+name: and_u32_n255_full
+entry: arm_and_u32
+params:
+  n: 255
+  values: full
+---
+schema: hct/descriptor/1
+name: and_u32_n0_edges
+entry: arm_and_u32
+params:
+  n: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: and_u32_n1_edges
+entry: arm_and_u32
+params:
+  n: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: and_u32_n3_edges
+entry: arm_and_u32
+params:
+  n: 3
+  values: edges
+---
+schema: hct/descriptor/1
+name: and_u32_n4_edges
+entry: arm_and_u32
+params:
+  n: 4
+  values: edges
+---
+schema: hct/descriptor/1
+name: and_u32_n5_edges
+entry: arm_and_u32
+params:
+  n: 5
+  values: edges
+---
+schema: hct/descriptor/1
+name: and_u32_n19_edges
+entry: arm_and_u32
+params:
+  n: 19
+  values: edges
+---
+schema: hct/descriptor/1
+name: and_u32_n255_edges
+entry: arm_and_u32
+params:
+  n: 255
+  values: edges
+---
+schema: hct/descriptor/1
+name: or_u8_n0_full
+entry: arm_or_u8
+params:
+  n: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: or_u8_n1_full
+entry: arm_or_u8
+params:
+  n: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: or_u8_n15_full
+entry: arm_or_u8
+params:
+  n: 15
+  values: full
+---
+schema: hct/descriptor/1
+name: or_u8_n16_full
+entry: arm_or_u8
+params:
+  n: 16
+  values: full
+---
+schema: hct/descriptor/1
+name: or_u8_n17_full
+entry: arm_or_u8
+params:
+  n: 17
+  values: full
+---
+schema: hct/descriptor/1
+name: or_u8_n67_full
+entry: arm_or_u8
+params:
+  n: 67
+  values: full
+---
+schema: hct/descriptor/1
+name: or_u8_n255_full
+entry: arm_or_u8
+params:
+  n: 255
+  values: full
+---
+schema: hct/descriptor/1
+name: or_u8_n0_edges
+entry: arm_or_u8
+params:
+  n: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: or_u8_n1_edges
+entry: arm_or_u8
+params:
+  n: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: or_u8_n15_edges
+entry: arm_or_u8
+params:
+  n: 15
+  values: edges
+---
+schema: hct/descriptor/1
+name: or_u8_n16_edges
+entry: arm_or_u8
+params:
+  n: 16
+  values: edges
+---
+schema: hct/descriptor/1
+name: or_u8_n17_edges
+entry: arm_or_u8
+params:
+  n: 17
+  values: edges
+---
+schema: hct/descriptor/1
+name: or_u8_n67_edges
+entry: arm_or_u8
+params:
+  n: 67
+  values: edges
+---
+schema: hct/descriptor/1
+name: or_u8_n255_edges
+entry: arm_or_u8
 params:
   n: 255
   values: edges
@@ -195,6 +489,202 @@ params:
   values: edges
 ---
 schema: hct/descriptor/1
+name: or_u32_n0_full
+entry: arm_or_u32
+params:
+  n: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: or_u32_n1_full
+entry: arm_or_u32
+params:
+  n: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: or_u32_n3_full
+entry: arm_or_u32
+params:
+  n: 3
+  values: full
+---
+schema: hct/descriptor/1
+name: or_u32_n4_full
+entry: arm_or_u32
+params:
+  n: 4
+  values: full
+---
+schema: hct/descriptor/1
+name: or_u32_n5_full
+entry: arm_or_u32
+params:
+  n: 5
+  values: full
+---
+schema: hct/descriptor/1
+name: or_u32_n19_full
+entry: arm_or_u32
+params:
+  n: 19
+  values: full
+---
+schema: hct/descriptor/1
+name: or_u32_n255_full
+entry: arm_or_u32
+params:
+  n: 255
+  values: full
+---
+schema: hct/descriptor/1
+name: or_u32_n0_edges
+entry: arm_or_u32
+params:
+  n: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: or_u32_n1_edges
+entry: arm_or_u32
+params:
+  n: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: or_u32_n3_edges
+entry: arm_or_u32
+params:
+  n: 3
+  values: edges
+---
+schema: hct/descriptor/1
+name: or_u32_n4_edges
+entry: arm_or_u32
+params:
+  n: 4
+  values: edges
+---
+schema: hct/descriptor/1
+name: or_u32_n5_edges
+entry: arm_or_u32
+params:
+  n: 5
+  values: edges
+---
+schema: hct/descriptor/1
+name: or_u32_n19_edges
+entry: arm_or_u32
+params:
+  n: 19
+  values: edges
+---
+schema: hct/descriptor/1
+name: or_u32_n255_edges
+entry: arm_or_u32
+params:
+  n: 255
+  values: edges
+---
+schema: hct/descriptor/1
+name: xor_u8_n0_full
+entry: arm_xor_u8
+params:
+  n: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: xor_u8_n1_full
+entry: arm_xor_u8
+params:
+  n: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: xor_u8_n15_full
+entry: arm_xor_u8
+params:
+  n: 15
+  values: full
+---
+schema: hct/descriptor/1
+name: xor_u8_n16_full
+entry: arm_xor_u8
+params:
+  n: 16
+  values: full
+---
+schema: hct/descriptor/1
+name: xor_u8_n17_full
+entry: arm_xor_u8
+params:
+  n: 17
+  values: full
+---
+schema: hct/descriptor/1
+name: xor_u8_n67_full
+entry: arm_xor_u8
+params:
+  n: 67
+  values: full
+---
+schema: hct/descriptor/1
+name: xor_u8_n255_full
+entry: arm_xor_u8
+params:
+  n: 255
+  values: full
+---
+schema: hct/descriptor/1
+name: xor_u8_n0_edges
+entry: arm_xor_u8
+params:
+  n: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: xor_u8_n1_edges
+entry: arm_xor_u8
+params:
+  n: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: xor_u8_n15_edges
+entry: arm_xor_u8
+params:
+  n: 15
+  values: edges
+---
+schema: hct/descriptor/1
+name: xor_u8_n16_edges
+entry: arm_xor_u8
+params:
+  n: 16
+  values: edges
+---
+schema: hct/descriptor/1
+name: xor_u8_n17_edges
+entry: arm_xor_u8
+params:
+  n: 17
+  values: edges
+---
+schema: hct/descriptor/1
+name: xor_u8_n67_edges
+entry: arm_xor_u8
+params:
+  n: 67
+  values: edges
+---
+schema: hct/descriptor/1
+name: xor_u8_n255_edges
+entry: arm_xor_u8
+params:
+  n: 255
+  values: edges
+---
+schema: hct/descriptor/1
 name: xor_u16_n0_full
 entry: arm_xor_u16
 params:
@@ -293,6 +783,202 @@ params:
   values: edges
 ---
 schema: hct/descriptor/1
+name: xor_u32_n0_full
+entry: arm_xor_u32
+params:
+  n: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: xor_u32_n1_full
+entry: arm_xor_u32
+params:
+  n: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: xor_u32_n3_full
+entry: arm_xor_u32
+params:
+  n: 3
+  values: full
+---
+schema: hct/descriptor/1
+name: xor_u32_n4_full
+entry: arm_xor_u32
+params:
+  n: 4
+  values: full
+---
+schema: hct/descriptor/1
+name: xor_u32_n5_full
+entry: arm_xor_u32
+params:
+  n: 5
+  values: full
+---
+schema: hct/descriptor/1
+name: xor_u32_n19_full
+entry: arm_xor_u32
+params:
+  n: 19
+  values: full
+---
+schema: hct/descriptor/1
+name: xor_u32_n255_full
+entry: arm_xor_u32
+params:
+  n: 255
+  values: full
+---
+schema: hct/descriptor/1
+name: xor_u32_n0_edges
+entry: arm_xor_u32
+params:
+  n: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: xor_u32_n1_edges
+entry: arm_xor_u32
+params:
+  n: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: xor_u32_n3_edges
+entry: arm_xor_u32
+params:
+  n: 3
+  values: edges
+---
+schema: hct/descriptor/1
+name: xor_u32_n4_edges
+entry: arm_xor_u32
+params:
+  n: 4
+  values: edges
+---
+schema: hct/descriptor/1
+name: xor_u32_n5_edges
+entry: arm_xor_u32
+params:
+  n: 5
+  values: edges
+---
+schema: hct/descriptor/1
+name: xor_u32_n19_edges
+entry: arm_xor_u32
+params:
+  n: 19
+  values: edges
+---
+schema: hct/descriptor/1
+name: xor_u32_n255_edges
+entry: arm_xor_u32
+params:
+  n: 255
+  values: edges
+---
+schema: hct/descriptor/1
+name: not_u8_n0_full
+entry: arm_not_u8
+params:
+  n: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: not_u8_n1_full
+entry: arm_not_u8
+params:
+  n: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: not_u8_n15_full
+entry: arm_not_u8
+params:
+  n: 15
+  values: full
+---
+schema: hct/descriptor/1
+name: not_u8_n16_full
+entry: arm_not_u8
+params:
+  n: 16
+  values: full
+---
+schema: hct/descriptor/1
+name: not_u8_n17_full
+entry: arm_not_u8
+params:
+  n: 17
+  values: full
+---
+schema: hct/descriptor/1
+name: not_u8_n67_full
+entry: arm_not_u8
+params:
+  n: 67
+  values: full
+---
+schema: hct/descriptor/1
+name: not_u8_n255_full
+entry: arm_not_u8
+params:
+  n: 255
+  values: full
+---
+schema: hct/descriptor/1
+name: not_u8_n0_edges
+entry: arm_not_u8
+params:
+  n: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: not_u8_n1_edges
+entry: arm_not_u8
+params:
+  n: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: not_u8_n15_edges
+entry: arm_not_u8
+params:
+  n: 15
+  values: edges
+---
+schema: hct/descriptor/1
+name: not_u8_n16_edges
+entry: arm_not_u8
+params:
+  n: 16
+  values: edges
+---
+schema: hct/descriptor/1
+name: not_u8_n17_edges
+entry: arm_not_u8
+params:
+  n: 17
+  values: edges
+---
+schema: hct/descriptor/1
+name: not_u8_n67_edges
+entry: arm_not_u8
+params:
+  n: 67
+  values: edges
+---
+schema: hct/descriptor/1
+name: not_u8_n255_edges
+entry: arm_not_u8
+params:
+  n: 255
+  values: edges
+---
+schema: hct/descriptor/1
 name: not_u16_n0_full
 entry: arm_not_u16
 params:
@@ -386,6 +1072,104 @@ params:
 schema: hct/descriptor/1
 name: not_u16_n255_edges
 entry: arm_not_u16
+params:
+  n: 255
+  values: edges
+---
+schema: hct/descriptor/1
+name: not_u32_n0_full
+entry: arm_not_u32
+params:
+  n: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: not_u32_n1_full
+entry: arm_not_u32
+params:
+  n: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: not_u32_n3_full
+entry: arm_not_u32
+params:
+  n: 3
+  values: full
+---
+schema: hct/descriptor/1
+name: not_u32_n4_full
+entry: arm_not_u32
+params:
+  n: 4
+  values: full
+---
+schema: hct/descriptor/1
+name: not_u32_n5_full
+entry: arm_not_u32
+params:
+  n: 5
+  values: full
+---
+schema: hct/descriptor/1
+name: not_u32_n19_full
+entry: arm_not_u32
+params:
+  n: 19
+  values: full
+---
+schema: hct/descriptor/1
+name: not_u32_n255_full
+entry: arm_not_u32
+params:
+  n: 255
+  values: full
+---
+schema: hct/descriptor/1
+name: not_u32_n0_edges
+entry: arm_not_u32
+params:
+  n: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: not_u32_n1_edges
+entry: arm_not_u32
+params:
+  n: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: not_u32_n3_edges
+entry: arm_not_u32
+params:
+  n: 3
+  values: edges
+---
+schema: hct/descriptor/1
+name: not_u32_n4_edges
+entry: arm_not_u32
+params:
+  n: 4
+  values: edges
+---
+schema: hct/descriptor/1
+name: not_u32_n5_edges
+entry: arm_not_u32
+params:
+  n: 5
+  values: edges
+---
+schema: hct/descriptor/1
+name: not_u32_n19_edges
+entry: arm_not_u32
+params:
+  n: 19
+  values: edges
+---
+schema: hct/descriptor/1
+name: not_u32_n255_edges
+entry: arm_not_u32
 params:
   n: 255
   values: edges
