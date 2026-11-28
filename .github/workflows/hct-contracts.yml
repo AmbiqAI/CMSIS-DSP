@@ -66,6 +66,6 @@ jobs:
       - name: Validate with helia-core-tester
         working-directory: .hct
         run: uv run --frozen -p 3.12 helia_core_tester contract validate --library "$GITHUB_WORKSPACE/Testing/hct"
-      - name: Check the pack's descriptors are what basic_math.py makes
+      - name: Check the pack's descriptors are what its modules make
         working-directory: .hct
         run: uv run --frozen -p 3.12 helia_core_tester pack check --library "$GITHUB_WORKSPACE/Testing/hct"
