@@ -69,3 +69,12 @@ jobs:
       - name: Check the pack's descriptors are what its modules make
         working-directory: .hct
         run: uv run --frozen -p 3.12 helia_core_tester pack check --library "$GITHUB_WORKSPACE/Testing/hct"
+      # pack check compares descriptors only; generating runs every case generator, checks the CaseSpec it
+      # returns against the contract and records its golden from the host reference.
+      - name: Generate every case with recorded goldens
+        working-directory: .hct
+        run: |
+          for suite in int float; do
+            uv run --frozen -p 3.12 helia_core_tester generate --library "$GITHUB_WORKSPACE/Testing/hct" \
+              --golden record --cpu cortex-m55 --suite "$suite" --float-precision f32 --seed 7
+          done
