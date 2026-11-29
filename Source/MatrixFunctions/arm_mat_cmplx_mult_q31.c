@@ -99,10 +99,10 @@ __STATIC_INLINE arm_status arm_mat_cmplx_mult_q31_2x2_mve(
     acc2 = vmlsldavq_s32(vecA, vecB);
     acc3 = vmlaldavxq_s32(vecA, vecB);
 
-    pOut[0 * CMPLX_DIM * MATRIX_DIM2 + 0] = (q31_t) asrl(acc0, 31);
-    pOut[0 * CMPLX_DIM * MATRIX_DIM2 + 1] = (q31_t) asrl(acc1, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM2 + 0] = (q31_t) asrl(acc2, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM2 + 1] = (q31_t) asrl(acc3, 31);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM2 + 0] = (q31_t) clip_q63_to_q31(acc0 >> 31);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM2 + 1] = (q31_t) clip_q63_to_q31(acc1 >> 31);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM2 + 0] = (q31_t) clip_q63_to_q31(acc2 >> 31);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM2 + 1] = (q31_t) clip_q63_to_q31(acc3 >> 31);
     /*
      * move to next B column
      */
@@ -119,10 +119,10 @@ __STATIC_INLINE arm_status arm_mat_cmplx_mult_q31_2x2_mve(
 
     pOut += CMPLX_DIM;
 
-    pOut[0 * CMPLX_DIM * MATRIX_DIM2 + 0] = (q31_t) asrl(acc0, 31);
-    pOut[0 * CMPLX_DIM * MATRIX_DIM2 + 1] = (q31_t) asrl(acc1, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM2 + 0] = (q31_t) asrl(acc2, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM2 + 1] = (q31_t) asrl(acc3, 31);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM2 + 0] = (q31_t) clip_q63_to_q31(acc0 >> 31);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM2 + 1] = (q31_t) clip_q63_to_q31(acc1 >> 31);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM2 + 0] = (q31_t) clip_q63_to_q31(acc2 >> 31);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM2 + 1] = (q31_t) clip_q63_to_q31(acc3 >> 31);
     /*
      * Return to application
      */
@@ -181,10 +181,10 @@ __STATIC_INLINE arm_status arm_mat_cmplx_mult_q31_3x3_mve(
     acc2 = vmlsldavaq_s32(acc2, vecA, vecB1);
     acc3 = vmlaldavaxq_s32(acc3, vecA, vecB1);
 
-    pOut[0 * CMPLX_DIM * MATRIX_DIM3 + 0] = (q31_t) asrl(acc0, 31);
-    pOut[0 * CMPLX_DIM * MATRIX_DIM3 + 1] = (q31_t) asrl(acc1, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM3 + 0] = (q31_t) asrl(acc2, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM3 + 1] = (q31_t) asrl(acc3, 31);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM3 + 0] = (q31_t) clip_q63_to_q31(acc0 >> 31);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM3 + 1] = (q31_t) clip_q63_to_q31(acc1 >> 31);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM3 + 0] = (q31_t) clip_q63_to_q31(acc2 >> 31);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM3 + 1] = (q31_t) clip_q63_to_q31(acc3 >> 31);
 
     vecA = vldrwq_s32(pInA2);
     acc0 = vmlsldavq_s32(vecA, vecB);
@@ -194,8 +194,8 @@ __STATIC_INLINE arm_status arm_mat_cmplx_mult_q31_3x3_mve(
     acc0 = vmlsldavaq_s32(acc0, vecA, vecB1);
     acc1 = vmlaldavaxq_s32(acc1, vecA, vecB1);
 
-    pOut[2 * CMPLX_DIM * MATRIX_DIM3 + 0] = (q31_t) asrl(acc0, 31);
-    pOut[2 * CMPLX_DIM * MATRIX_DIM3 + 1] = (q31_t) asrl(acc1, 31);
+    pOut[2 * CMPLX_DIM * MATRIX_DIM3 + 0] = (q31_t) clip_q63_to_q31(acc0 >> 31);
+    pOut[2 * CMPLX_DIM * MATRIX_DIM3 + 1] = (q31_t) clip_q63_to_q31(acc1 >> 31);
     pOut += CMPLX_DIM;
 
     /*
@@ -222,10 +222,10 @@ __STATIC_INLINE arm_status arm_mat_cmplx_mult_q31_3x3_mve(
     acc2 = vmlsldavaq_s32(acc2, vecA, vecB1);
     acc3 = vmlaldavaxq_s32(acc3, vecA, vecB1);
 
-    pOut[0 * CMPLX_DIM * MATRIX_DIM3 + 0] = (q31_t) asrl(acc0, 31);
-    pOut[0 * CMPLX_DIM * MATRIX_DIM3 + 1] = (q31_t) asrl(acc1, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM3 + 0] = (q31_t) asrl(acc2, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM3 + 1] = (q31_t) asrl(acc3, 31);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM3 + 0] = (q31_t) clip_q63_to_q31(acc0 >> 31);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM3 + 1] = (q31_t) clip_q63_to_q31(acc1 >> 31);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM3 + 0] = (q31_t) clip_q63_to_q31(acc2 >> 31);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM3 + 1] = (q31_t) clip_q63_to_q31(acc3 >> 31);
 
     vecA = vldrwq_s32(pInA2);
     acc0 = vmlsldavq_s32(vecA, vecB);
@@ -235,8 +235,8 @@ __STATIC_INLINE arm_status arm_mat_cmplx_mult_q31_3x3_mve(
     acc0 = vmlsldavaq_s32(acc0, vecA, vecB1);
     acc1 = vmlaldavaxq_s32(acc1, vecA, vecB1);
 
-    pOut[2 * CMPLX_DIM * MATRIX_DIM3 + 0] = (q31_t) asrl(acc0, 31);
-    pOut[2 * CMPLX_DIM * MATRIX_DIM3 + 1] = (q31_t) asrl(acc1, 31);
+    pOut[2 * CMPLX_DIM * MATRIX_DIM3 + 0] = (q31_t) clip_q63_to_q31(acc0 >> 31);
+    pOut[2 * CMPLX_DIM * MATRIX_DIM3 + 1] = (q31_t) clip_q63_to_q31(acc1 >> 31);
     pOut += CMPLX_DIM;
 
     /*
@@ -263,10 +263,10 @@ __STATIC_INLINE arm_status arm_mat_cmplx_mult_q31_3x3_mve(
     acc2 = vmlsldavaq_s32(acc2, vecA, vecB1);
     acc3 = vmlaldavaxq_s32(acc3, vecA, vecB1);
 
-    pOut[0 * CMPLX_DIM * MATRIX_DIM3 + 0] = (q31_t) asrl(acc0, 31);
-    pOut[0 * CMPLX_DIM * MATRIX_DIM3 + 1] = (q31_t) asrl(acc1, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM3 + 0] = (q31_t) asrl(acc2, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM3 + 1] = (q31_t) asrl(acc3, 31);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM3 + 0] = (q31_t) clip_q63_to_q31(acc0 >> 31);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM3 + 1] = (q31_t) clip_q63_to_q31(acc1 >> 31);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM3 + 0] = (q31_t) clip_q63_to_q31(acc2 >> 31);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM3 + 1] = (q31_t) clip_q63_to_q31(acc3 >> 31);
 
     vecA = vldrwq_s32(pInA2);
     acc0 = vmlsldavq_s32(vecA, vecB);
@@ -276,8 +276,8 @@ __STATIC_INLINE arm_status arm_mat_cmplx_mult_q31_3x3_mve(
     acc0 = vmlsldavaq_s32(acc0, vecA, vecB1);
     acc1 = vmlaldavaxq_s32(acc1, vecA, vecB1);
 
-    pOut[2 * CMPLX_DIM * MATRIX_DIM3 + 0] = (q31_t) asrl(acc0, 31);
-    pOut[2 * CMPLX_DIM * MATRIX_DIM3 + 1] = (q31_t) asrl(acc1, 31);
+    pOut[2 * CMPLX_DIM * MATRIX_DIM3 + 0] = (q31_t) clip_q63_to_q31(acc0 >> 31);
+    pOut[2 * CMPLX_DIM * MATRIX_DIM3 + 1] = (q31_t) clip_q63_to_q31(acc1 >> 31);
     /*
      * Return to application
      */
@@ -333,10 +333,10 @@ __STATIC_INLINE arm_status arm_mat_cmplx_mult_q31_4x4_mve(
     acc2 = vmlsldavaq_s32(acc2, vecA, vecB1);
     acc3 = vmlaldavaxq_s32(acc3, vecA, vecB1);
 
-    pOut[0 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) asrl(acc0, 31);
-    pOut[0 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) asrl(acc1, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) asrl(acc2, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) asrl(acc3, 31);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) clip_q63_to_q31(acc0 >> 31);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) clip_q63_to_q31(acc1 >> 31);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) clip_q63_to_q31(acc2 >> 31);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) clip_q63_to_q31(acc3 >> 31);
 
     vecA = vldrwq_s32(pInA2);
     acc0 = vmlsldavq_s32(vecA, vecB);
@@ -354,10 +354,10 @@ __STATIC_INLINE arm_status arm_mat_cmplx_mult_q31_4x4_mve(
     acc2 = vmlsldavaq_s32(acc2, vecA, vecB1);
     acc3 = vmlaldavaxq_s32(acc3, vecA, vecB1);
 
-    pOut[2 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) asrl(acc0, 31);
-    pOut[2 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) asrl(acc1, 31);
-    pOut[3 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) asrl(acc2, 31);
-    pOut[3 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) asrl(acc3, 31);
+    pOut[2 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) clip_q63_to_q31(acc0 >> 31);
+    pOut[2 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) clip_q63_to_q31(acc1 >> 31);
+    pOut[3 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) clip_q63_to_q31(acc2 >> 31);
+    pOut[3 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) clip_q63_to_q31(acc3 >> 31);
     pOut += CMPLX_DIM;
 
     /*
@@ -384,10 +384,10 @@ __STATIC_INLINE arm_status arm_mat_cmplx_mult_q31_4x4_mve(
     acc2 = vmlsldavaq_s32(acc2, vecA, vecB1);
     acc3 = vmlaldavaxq_s32(acc3, vecA, vecB1);
 
-    pOut[0 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) asrl(acc0, 31);
-    pOut[0 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) asrl(acc1, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) asrl(acc2, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) asrl(acc3, 31);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) clip_q63_to_q31(acc0 >> 31);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) clip_q63_to_q31(acc1 >> 31);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) clip_q63_to_q31(acc2 >> 31);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) clip_q63_to_q31(acc3 >> 31);
 
     vecA = vldrwq_s32(pInA2);
     acc0 = vmlsldavq_s32(vecA, vecB);
@@ -405,10 +405,10 @@ __STATIC_INLINE arm_status arm_mat_cmplx_mult_q31_4x4_mve(
     acc2 = vmlsldavaq_s32(acc2, vecA, vecB1);
     acc3 = vmlaldavaxq_s32(acc3, vecA, vecB1);
 
-    pOut[2 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) asrl(acc0, 31);
-    pOut[2 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) asrl(acc1, 31);
-    pOut[3 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) asrl(acc2, 31);
-    pOut[3 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) asrl(acc3, 31);
+    pOut[2 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) clip_q63_to_q31(acc0 >> 31);
+    pOut[2 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) clip_q63_to_q31(acc1 >> 31);
+    pOut[3 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) clip_q63_to_q31(acc2 >> 31);
+    pOut[3 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) clip_q63_to_q31(acc3 >> 31);
     pOut += CMPLX_DIM;
     /*
      * move to next B column
@@ -434,10 +434,10 @@ __STATIC_INLINE arm_status arm_mat_cmplx_mult_q31_4x4_mve(
     acc2 = vmlsldavaq_s32(acc2, vecA, vecB1);
     acc3 = vmlaldavaxq_s32(acc3, vecA, vecB1);
 
-    pOut[0 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) asrl(acc0, 31);
-    pOut[0 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) asrl(acc1, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) asrl(acc2, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) asrl(acc3, 31);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) clip_q63_to_q31(acc0 >> 31);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) clip_q63_to_q31(acc1 >> 31);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) clip_q63_to_q31(acc2 >> 31);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) clip_q63_to_q31(acc3 >> 31);
 
     vecA = vldrwq_s32(pInA2);
     acc0 = vmlsldavq_s32(vecA, vecB);
@@ -455,10 +455,10 @@ __STATIC_INLINE arm_status arm_mat_cmplx_mult_q31_4x4_mve(
     acc2 = vmlsldavaq_s32(acc2, vecA, vecB1);
     acc3 = vmlaldavaxq_s32(acc3, vecA, vecB1);
 
-    pOut[2 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) asrl(acc0, 31);
-    pOut[2 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) asrl(acc1, 31);
-    pOut[3 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) asrl(acc2, 31);
-    pOut[3 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) asrl(acc3, 31);
+    pOut[2 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) clip_q63_to_q31(acc0 >> 31);
+    pOut[2 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) clip_q63_to_q31(acc1 >> 31);
+    pOut[3 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) clip_q63_to_q31(acc2 >> 31);
+    pOut[3 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) clip_q63_to_q31(acc3 >> 31);
     pOut += CMPLX_DIM;
 
     /*
@@ -485,10 +485,10 @@ __STATIC_INLINE arm_status arm_mat_cmplx_mult_q31_4x4_mve(
     acc2 = vmlsldavaq_s32(acc2, vecA, vecB1);
     acc3 = vmlaldavaxq_s32(acc3, vecA, vecB1);
 
-    pOut[0 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) asrl(acc0, 31);
-    pOut[0 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) asrl(acc1, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) asrl(acc2, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) asrl(acc3, 31);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) clip_q63_to_q31(acc0 >> 31);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) clip_q63_to_q31(acc1 >> 31);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) clip_q63_to_q31(acc2 >> 31);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) clip_q63_to_q31(acc3 >> 31);
 
     vecA = vldrwq_s32(pInA2);
     acc0 = vmlsldavq_s32(vecA, vecB);
@@ -506,10 +506,10 @@ __STATIC_INLINE arm_status arm_mat_cmplx_mult_q31_4x4_mve(
     acc2 = vmlsldavaq_s32(acc2, vecA, vecB1);
     acc3 = vmlaldavaxq_s32(acc3, vecA, vecB1);
 
-    pOut[2 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) asrl(acc0, 31);
-    pOut[2 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) asrl(acc1, 31);
-    pOut[3 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) asrl(acc2, 31);
-    pOut[3 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) asrl(acc3, 31);
+    pOut[2 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) clip_q63_to_q31(acc0 >> 31);
+    pOut[2 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) clip_q63_to_q31(acc1 >> 31);
+    pOut[3 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) clip_q63_to_q31(acc2 >> 31);
+    pOut[3 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) clip_q63_to_q31(acc3 >> 31);
     /*
      * Return to application
      */

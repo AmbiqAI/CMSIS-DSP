@@ -58,8 +58,8 @@
                    overflows. The input is thus scaled down by log2(numColsA) bits
                    to avoid overflows, as a total of numColsA additions are performed internally.
                    The result is in 1.31 format.
-                   The Helium implementation may avoid some intermediate overflows, but the same scaling constraints
-                   as for the scalar implementation should be followed.
+                   The Helium implementation gives the scalar implementation's result bit for bit, including
+                   when the accumulator wraps, so the same scaling constraints apply.
   @remark
                    Refer to \ref arm_mat_mult_fast_q31() for a faster but less precise implementation of this function.
  */
@@ -97,11 +97,11 @@ __STATIC_INLINE arm_status arm_mat_mult_q31_2x2_mve(
     vecA0 = vldrwq_s32(pInA0);
     vecA1 = vldrwq_s32(pInA1);
 
-    acc0 = vrmlaldavhq(vecA0, vecB);
-    acc1 = vrmlaldavhq(vecA1, vecB);
+    acc0 = vmlaldavq(vecA0, vecB);
+    acc1 = vmlaldavq(vecA1, vecB);
 
-    acc0 = asrl(acc0, 23);
-    acc1 = asrl(acc1, 23);
+    acc0 = asrl(acc0, 31);
+    acc1 = asrl(acc1, 31);
 
     pOut[0 * MATRIX_DIM2] = (q31_t) acc0;
     pOut[1 * MATRIX_DIM2] = (q31_t) acc1;
@@ -112,11 +112,11 @@ __STATIC_INLINE arm_status arm_mat_mult_q31_2x2_mve(
 
     vecB = vldrwq_gather_shifted_offset_z_s32(pInB, vecColBOffs, p0);
 
-    acc0 = vrmlaldavhq(vecA0, vecB);
-    acc1 = vrmlaldavhq(vecA1, vecB);
+    acc0 = vmlaldavq(vecA0, vecB);
+    acc1 = vmlaldavq(vecA1, vecB);
 
-    acc0 = asrl(acc0, 23);
-    acc1 = asrl(acc1, 23);
+    acc0 = asrl(acc0, 31);
+    acc1 = asrl(acc1, 31);
 
     pOut[0 * MATRIX_DIM2] = (q31_t) acc0;
     pOut[1 * MATRIX_DIM2] = (q31_t) acc1;
@@ -153,15 +153,15 @@ __STATIC_INLINE arm_status arm_mat_mult_q31_3x3_mve(
     vecB = vldrwq_gather_shifted_offset_z_s32(pInB, vecColBOffs, p0);
 
     vecA = vldrwq_s32(pInA0);
-    acc0 = vrmlaldavhq(vecA, vecB);
+    acc0 = vmlaldavq(vecA, vecB);
     vecA = vldrwq_s32(pInA1);
-    acc1 = vrmlaldavhq(vecA, vecB);
+    acc1 = vmlaldavq(vecA, vecB);
     vecA = vldrwq_s32(pInA2);
-    acc2 = vrmlaldavhq(vecA, vecB);
+    acc2 = vmlaldavq(vecA, vecB);
 
-    acc0 = asrl(acc0, 23);
-    acc1 = asrl(acc1, 23);
-    acc2 = asrl(acc2, 23);
+    acc0 = asrl(acc0, 31);
+    acc1 = asrl(acc1, 31);
+    acc2 = asrl(acc2, 31);
 
     pOut[0 * MATRIX_DIM3] = (q31_t) acc0;
     pOut[1 * MATRIX_DIM3] = (q31_t) acc1;
@@ -174,15 +174,15 @@ __STATIC_INLINE arm_status arm_mat_mult_q31_3x3_mve(
     vecB = vldrwq_gather_shifted_offset_z_s32(pInB, vecColBOffs, p0);
 
     vecA = vldrwq_s32(pInA0);
-    acc0 = vrmlaldavhq(vecA, vecB);
+    acc0 = vmlaldavq(vecA, vecB);
     vecA = vldrwq_s32(pInA1);
-    acc1 = vrmlaldavhq(vecA, vecB);
+    acc1 = vmlaldavq(vecA, vecB);
     vecA = vldrwq_s32(pInA2);
-    acc2 = vrmlaldavhq(vecA, vecB);
+    acc2 = vmlaldavq(vecA, vecB);
 
-    acc0 = asrl(acc0, 23);
-    acc1 = asrl(acc1, 23);
-    acc2 = asrl(acc2, 23);
+    acc0 = asrl(acc0, 31);
+    acc1 = asrl(acc1, 31);
+    acc2 = asrl(acc2, 31);
 
     pOut[0 * MATRIX_DIM3] = (q31_t) acc0;
     pOut[1 * MATRIX_DIM3] = (q31_t) acc1;
@@ -195,15 +195,15 @@ __STATIC_INLINE arm_status arm_mat_mult_q31_3x3_mve(
     vecB = vldrwq_gather_shifted_offset_z_s32(pInB, vecColBOffs, p0);
 
     vecA = vldrwq_s32(pInA0);
-    acc0 = vrmlaldavhq(vecA, vecB);
+    acc0 = vmlaldavq(vecA, vecB);
     vecA = vldrwq_s32(pInA1);
-    acc1 = vrmlaldavhq(vecA, vecB);
+    acc1 = vmlaldavq(vecA, vecB);
     vecA = vldrwq_s32(pInA2);
-    acc2 = vrmlaldavhq(vecA, vecB);
+    acc2 = vmlaldavq(vecA, vecB);
 
-    acc0 = asrl(acc0, 23);
-    acc1 = asrl(acc1, 23);
-    acc2 = asrl(acc2, 23);
+    acc0 = asrl(acc0, 31);
+    acc1 = asrl(acc1, 31);
+    acc2 = asrl(acc2, 31);
 
     pOut[0 * MATRIX_DIM3] = (q31_t) acc0;
     pOut[1 * MATRIX_DIM3] = (q31_t) acc1;
@@ -237,18 +237,18 @@ __STATIC_INLINE arm_status arm_mat_mult_q31_4x4_mve(
     vecB = vldrwq_gather_shifted_offset_s32(pInB, vecColBOffs);
 
     vecA = vldrwq_s32(pInA0);
-    acc0 = vrmlaldavhq(vecA, vecB);
+    acc0 = vmlaldavq(vecA, vecB);
     vecA = vldrwq_s32(pInA1);
-    acc1 = vrmlaldavhq(vecA, vecB);
+    acc1 = vmlaldavq(vecA, vecB);
     vecA = vldrwq_s32(pInA2);
-    acc2 = vrmlaldavhq(vecA, vecB);
+    acc2 = vmlaldavq(vecA, vecB);
     vecA = vldrwq_s32(pInA3);
-    acc3 = vrmlaldavhq(vecA, vecB);
+    acc3 = vmlaldavq(vecA, vecB);
 
-    acc0 = asrl(acc0, 23);
-    acc1 = asrl(acc1, 23);
-    acc2 = asrl(acc2, 23);
-    acc3 = asrl(acc3, 23);
+    acc0 = asrl(acc0, 31);
+    acc1 = asrl(acc1, 31);
+    acc2 = asrl(acc2, 31);
+    acc3 = asrl(acc3, 31);
 
     pOut[0 * MATRIX_DIM4] = (q31_t) acc0;
     pOut[1 * MATRIX_DIM4] = (q31_t) acc1;
@@ -262,44 +262,18 @@ __STATIC_INLINE arm_status arm_mat_mult_q31_4x4_mve(
     vecB = vldrwq_gather_shifted_offset_s32(pInB, vecColBOffs);
 
     vecA = vldrwq_s32(pInA0);
-    acc0 = vrmlaldavhq(vecA, vecB);
+    acc0 = vmlaldavq(vecA, vecB);
     vecA = vldrwq_s32(pInA1);
-    acc1 = vrmlaldavhq(vecA, vecB);
+    acc1 = vmlaldavq(vecA, vecB);
     vecA = vldrwq_s32(pInA2);
-    acc2 = vrmlaldavhq(vecA, vecB);
+    acc2 = vmlaldavq(vecA, vecB);
     vecA = vldrwq_s32(pInA3);
-    acc3 = vrmlaldavhq(vecA, vecB);
+    acc3 = vmlaldavq(vecA, vecB);
 
-    acc0 = asrl(acc0, 23);
-    acc1 = asrl(acc1, 23);
-    acc2 = asrl(acc2, 23);
-    acc3 = asrl(acc3, 23);
-
-    pOut[0 * MATRIX_DIM4] = (q31_t) acc0;
-    pOut[1 * MATRIX_DIM4] = (q31_t) acc1;
-    pOut[2 * MATRIX_DIM4] = (q31_t) acc2;
-    pOut[3 * MATRIX_DIM4] = (q31_t) acc3;
-
-    pOut++;
-
-    /* move to next B column */
-    pInB = pInB + 1;
-
-    vecB = vldrwq_gather_shifted_offset_s32(pInB, vecColBOffs);
-
-    vecA = vldrwq_s32(pInA0);
-    acc0 = vrmlaldavhq(vecA, vecB);
-    vecA = vldrwq_s32(pInA1);
-    acc1 = vrmlaldavhq(vecA, vecB);
-    vecA = vldrwq_s32(pInA2);
-    acc2 = vrmlaldavhq(vecA, vecB);
-    vecA = vldrwq_s32(pInA3);
-    acc3 = vrmlaldavhq(vecA, vecB);
-
-    acc0 = asrl(acc0, 23);
-    acc1 = asrl(acc1, 23);
-    acc2 = asrl(acc2, 23);
-    acc3 = asrl(acc3, 23);
+    acc0 = asrl(acc0, 31);
+    acc1 = asrl(acc1, 31);
+    acc2 = asrl(acc2, 31);
+    acc3 = asrl(acc3, 31);
 
     pOut[0 * MATRIX_DIM4] = (q31_t) acc0;
     pOut[1 * MATRIX_DIM4] = (q31_t) acc1;
@@ -314,18 +288,44 @@ __STATIC_INLINE arm_status arm_mat_mult_q31_4x4_mve(
     vecB = vldrwq_gather_shifted_offset_s32(pInB, vecColBOffs);
 
     vecA = vldrwq_s32(pInA0);
-    acc0 = vrmlaldavhq(vecA, vecB);
+    acc0 = vmlaldavq(vecA, vecB);
     vecA = vldrwq_s32(pInA1);
-    acc1 = vrmlaldavhq(vecA, vecB);
+    acc1 = vmlaldavq(vecA, vecB);
     vecA = vldrwq_s32(pInA2);
-    acc2 = vrmlaldavhq(vecA, vecB);
+    acc2 = vmlaldavq(vecA, vecB);
     vecA = vldrwq_s32(pInA3);
-    acc3 = vrmlaldavhq(vecA, vecB);
+    acc3 = vmlaldavq(vecA, vecB);
 
-    acc0 = asrl(acc0, 23);
-    acc1 = asrl(acc1, 23);
-    acc2 = asrl(acc2, 23);
-    acc3 = asrl(acc3, 23);
+    acc0 = asrl(acc0, 31);
+    acc1 = asrl(acc1, 31);
+    acc2 = asrl(acc2, 31);
+    acc3 = asrl(acc3, 31);
+
+    pOut[0 * MATRIX_DIM4] = (q31_t) acc0;
+    pOut[1 * MATRIX_DIM4] = (q31_t) acc1;
+    pOut[2 * MATRIX_DIM4] = (q31_t) acc2;
+    pOut[3 * MATRIX_DIM4] = (q31_t) acc3;
+
+    pOut++;
+
+    /* move to next B column */
+    pInB = pInB + 1;
+
+    vecB = vldrwq_gather_shifted_offset_s32(pInB, vecColBOffs);
+
+    vecA = vldrwq_s32(pInA0);
+    acc0 = vmlaldavq(vecA, vecB);
+    vecA = vldrwq_s32(pInA1);
+    acc1 = vmlaldavq(vecA, vecB);
+    vecA = vldrwq_s32(pInA2);
+    acc2 = vmlaldavq(vecA, vecB);
+    vecA = vldrwq_s32(pInA3);
+    acc3 = vmlaldavq(vecA, vecB);
+
+    acc0 = asrl(acc0, 31);
+    acc1 = asrl(acc1, 31);
+    acc2 = asrl(acc2, 31);
+    acc3 = asrl(acc3, 31);
 
     pOut[0 * MATRIX_DIM4] = (q31_t) acc0;
     pOut[1 * MATRIX_DIM4] = (q31_t) acc1;
@@ -454,13 +454,13 @@ ARM_DSP_ATTRIBUTE arm_status arm_mat_mult_q31(
                 vecOffs = vecOffs + (uint32_t) (numColsB * 4);
 
                 vecA = vld1q(pSrcA0Vec);  pSrcA0Vec += 4;
-                acc0 = vrmlaldavhaq(acc0, vecA, vecB);
+                acc0 = vmlaldavaq(acc0, vecA, vecB);
                 vecA = vld1q(pSrcA1Vec);  pSrcA1Vec += 4;
-                acc1 = vrmlaldavhaq(acc1, vecA, vecB);
+                acc1 = vmlaldavaq(acc1, vecA, vecB);
                 vecA = vld1q(pSrcA2Vec);  pSrcA2Vec += 4;
-                acc2 = vrmlaldavhaq(acc2, vecA, vecB);
+                acc2 = vmlaldavaq(acc2, vecA, vecB);
                 vecA = vld1q(pSrcA3Vec);  pSrcA3Vec += 4;
-                acc3 = vrmlaldavhaq(acc3, vecA, vecB);
+                acc3 = vmlaldavaq(acc3, vecA, vecB);
                 blkCnt--;
             }
 
@@ -478,19 +478,19 @@ ARM_DSP_ATTRIBUTE arm_status arm_mat_mult_q31(
                 //vecOffs = vecOffs + (uint32_t) (numColsB * 4);
 
                 vecA = vld1q(pSrcA0Vec);  pSrcA0Vec += 4;
-                acc0 = vrmlaldavhaq(acc0, vecA, vecB);
+                acc0 = vmlaldavaq(acc0, vecA, vecB);
                 vecA = vld1q(pSrcA1Vec);  pSrcA1Vec += 4;
-                acc1 = vrmlaldavhaq(acc1, vecA, vecB);
+                acc1 = vmlaldavaq(acc1, vecA, vecB);
                 vecA = vld1q(pSrcA2Vec);  pSrcA2Vec += 4;
-                acc2 = vrmlaldavhaq(acc2, vecA, vecB);
+                acc2 = vmlaldavaq(acc2, vecA, vecB);
                 vecA = vld1q(pSrcA3Vec);  pSrcA3Vec += 4;
-                acc3 = vrmlaldavhaq(acc3, vecA, vecB);
+                acc3 = vmlaldavaq(acc3, vecA, vecB);
             }
 
-            acc0 = asrl(acc0, 23);
-            acc1 = asrl(acc1, 23);
-            acc2 = asrl(acc2, 23);
-            acc3 = asrl(acc3, 23);
+            acc0 = asrl(acc0, 31);
+            acc1 = asrl(acc1, 31);
+            acc2 = asrl(acc2, 31);
+            acc3 = asrl(acc3, 31);
 
             px[0] = (q31_t) acc0;
             px[1 * numColsB] = (q31_t) acc1;
@@ -568,7 +568,7 @@ ARM_DSP_ATTRIBUTE arm_status arm_mat_mult_q31(
                 vecOffs = vecOffs + (uint32_t) (numColsB * 4);
 
                 vecA = vld1q(pSrcA0Vec);  pSrcA0Vec += 4;
-                acc0 = vrmlaldavhaq(acc0, vecA, vecB);
+                acc0 = vmlaldavaq(acc0, vecA, vecB);
               
                 blkCnt--;
             }
@@ -588,11 +588,11 @@ ARM_DSP_ATTRIBUTE arm_status arm_mat_mult_q31(
 
                 vecA = vld1q(pSrcA0Vec);  
                 pSrcA0Vec += 4;
-                acc0 = vrmlaldavhaq(acc0, vecA, vecB);
+                acc0 = vmlaldavaq(acc0, vecA, vecB);
                 
             }
 
-            acc0 = asrl(acc0, 23);
+            acc0 = asrl(acc0, 31);
            
 
             px[0] = (q31_t) acc0;
