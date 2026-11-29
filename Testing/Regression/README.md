@@ -377,6 +377,19 @@ passes the earlier kernels through `--source`; the real products accumulated wit
 the sum at bit 8, and the complex 2x2, 3x3 and 4x4 cases wrapped instead of saturating, so the run must report
 `FAIL: arm_mat_mult_q31 1x1x4 small: element 0 got 0 expected -1`, the same line for `arm_mat_mult_opt_q31`,
 and `FAIL: arm_mat_cmplx_mult_q31 2x2x2 edges: element 4 got 1073741825 expected -2147483648`.
+## MVE Q31 mean-square-error regression
+
+`mve_mse_q31_exact.c` checks the Helium `arm_mse_q31` bit for bit against the scalar path: per element
+d = `__QSUB(a >> 1, b >> 1)`, the sum of (d·d) >> 14 in 64 bits, and the result `(q31_t)((sum / n) >> 15)`.
+`run_mve_mse_q31_exact.py` computes the expected values from that formula in Python integers, the final cast
+wrapping to 32 bits as it does for large differences. Its 51 cases are random inputs at n = 1–9, 16, 17 and 255;
+extremes (`INT32_MIN` against `INT32_MAX` both ways, alternating signs, `INT32_MIN` against itself and against
+zero, an edge-value set); small random values; and, at the same lengths as the random cases, boundary cases whose
+differences all satisfy d·d ≡ −7 (mod 2^29), so each truncated square drops just under 2^14 and the scalar mean
+lands one below a multiple of 2^15. It takes the options of the min/max runner (`--compiler`, `--linker`, `--opt`,
+`--source`) and expects `PASS: 51 arm_mse_q31 cases bit-exact`. The negative control passes the earlier kernel
+through `--source`; it accumulated with `vrmlaldavhaq`, which rounds the running sum at bit 8, and must report
+`FAIL: 12 of 51 arm_mse_q31 cases`, the first being `FAIL: boundary_n1 n=1 got 83192243 expected 83192242`.
 ## Q15 matrix scale and complex-multiply regression
 
 `mat_q15_scale_cmplx_exact.c` checks `arm_mat_scale_q15` and `arm_mat_cmplx_mult_q15` bit for bit against their
