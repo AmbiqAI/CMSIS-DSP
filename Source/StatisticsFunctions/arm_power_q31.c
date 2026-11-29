@@ -62,42 +62,35 @@ ARM_DSP_ATTRIBUTE void arm_power_q31(
         uint32_t blockSize,
         q63_t * pResult)
 {
-    uint32_t     blkCnt;           /* loop counters */
+    uint32_t     blkCnt;
     q31x4_t     vecSrc;
     q63_t       sum = 0LL;
-    q31_t       in;
+    uint64_t    low = 0ULL;
 
-    /* Compute 4 outputs at a time */
-    blkCnt = blockSize >> 2U;
+    /*
+     * Each square is truncated by 14 bits, as in the scalar variant.
+     * With x = xh * 2^14 + xl (xl in [0, 2^14)):
+     * (x * x) >> 14 = x * xh + xh * xl + ((xl * xl) >> 14), all exact.
+     */
+    blkCnt = (blockSize >> 2U) + ((blockSize & 3U) != 0U);
     while (blkCnt > 0U)
     {
-        vecSrc = vldrwq_s32(pSrc);
-        /*
-         * sum lanes
-         */
-        sum = vrmlaldavhaq(sum, vecSrc, vecSrc);
+        mve_pred16_t p0 = vctp32q(blockSize);
+        vecSrc = vld1q_z(pSrc, p0);
 
-        blkCnt --;
+        uint32x4_t vecLow = vandq(vreinterpretq_u32_s32(vecSrc), vdupq_n_u32(0x3FFFU));
+        q31x4_t vecHigh = vshrq(vecSrc, 14);
+
+        sum = vmlaldavaq(sum, vecSrc, vecHigh);
+        sum = vmlaldavaq(sum, vecHigh, vreinterpretq_s32_u32(vecLow));
+        low = vaddlvaq(low, vshrq(vmulq(vecLow, vecLow), 14));
+
+        blockSize -= 4U;
+        blkCnt--;
         pSrc += 4;
     }
 
-    /*
-     * tail
-     */
-    blkCnt = blockSize & 0x3;
-    while (blkCnt > 0U)
-    {
-       /* C = A[0] * A[0] + A[1] * A[1] + ... + A[blockSize-1] * A[blockSize-1] */
-
-       /* Compute Power and store result in a temporary variable, sum. */
-       in = *pSrc++;
-       sum += ((q63_t) in * in) >> 8;
-
-       /* Decrement loop counter */
-       blkCnt--;
-    }
-
-    *pResult = asrl(sum, 6);
+    *pResult = sum + (q63_t) low;
 }
 #else
 ARM_DSP_ATTRIBUTE void arm_power_q31(
