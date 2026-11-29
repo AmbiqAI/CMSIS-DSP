@@ -55,53 +55,42 @@ ARM_DSP_ATTRIBUTE void arm_mse_q31(
         uint32_t blockSize,
         q31_t * pResult)
 {
-    uint32_t  blkCnt;           /* loop counters */
-    q31x4_t vecSrcA,vecSrcB;
-    q63_t   sum = 0LL;
+    uint32_t  blkCnt;
+    uint32_t  remaining = blockSize;
+    q31x4_t   vecSrcA, vecSrcB, vecDiff, vecHigh;
+    uint32x4_t vecLow;
+    q63_t     sum = 0LL;
+    uint64_t  low = 0ULL;
 
-   /* Compute 4 outputs at a time */
-    blkCnt = blockSize >> 2U;
+    /*
+     * Each square is truncated by 14 bits, as in the scalar variant.
+     * With d = dh * 2^14 + dl (dl in [0, 2^14)):
+     * (d * d) >> 14 = d * dh + dh * dl + ((dl * dl) >> 14), all exact.
+     */
+    blkCnt = (blockSize >> 2U) + ((blockSize & 3U) != 0U);
     while (blkCnt > 0U)
     {
-        vecSrcA = vld1q(pSrcA);
-        vecSrcB = vld1q(pSrcB);
+        mve_pred16_t p0 = vctp32q(remaining);
+        vecSrcA = vld1q_z(pSrcA, p0);
+        vecSrcB = vld1q_z(pSrcB, p0);
 
-        vecSrcA = vshrq(vecSrcA,1);
-        vecSrcB = vshrq(vecSrcB,1);
+        vecDiff = vqsubq(vshrq(vecSrcA, 1), vshrq(vecSrcB, 1));
 
+        vecLow = vandq(vreinterpretq_u32_s32(vecDiff), vdupq_n_u32(0x3FFFU));
+        vecHigh = vshrq(vecDiff, 14);
 
-        vecSrcA = vqsubq(vecSrcA,vecSrcB);
-        /*
-         * sum lanes
-         */
-        sum = vrmlaldavhaq(sum, vecSrcA, vecSrcA);
+        sum = vmlaldavaq(sum, vecDiff, vecHigh);
+        sum = vmlaldavaq(sum, vecHigh, vreinterpretq_s32_u32(vecLow));
+        low = vaddlvaq(low, vshrq(vmulq(vecLow, vecLow), 14));
 
+        remaining -= 4U;
         blkCnt--;
         pSrcA += 4;
         pSrcB += 4;
     }
 
-    /*
-     * tail
-     */
-    blkCnt = blockSize & 3;
-    if (blkCnt > 0U)
-    {
-        mve_pred16_t p0 = vctp32q(blkCnt);
-        vecSrcA = vld1q_z(pSrcA, p0);
-        vecSrcB = vld1q_z(pSrcB, p0);
-
-        vecSrcA = vshrq(vecSrcA,1);
-        vecSrcB = vshrq(vecSrcB,1);
-
-        vecSrcA = vqsubq(vecSrcA,vecSrcB);
-
-        sum = vrmlaldavhaq_p(sum, vecSrcA, vecSrcA, p0);
-    }
-
-    
-    *pResult = (q31_t) ((sum / blockSize)>>21);
-
+    sum += (q63_t) low;
+    *pResult = (q31_t) ((sum / blockSize)>>15);
 }
 #else
 ARM_DSP_ATTRIBUTE void arm_mse_q31(

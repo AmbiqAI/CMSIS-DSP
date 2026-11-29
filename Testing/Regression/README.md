@@ -334,3 +334,17 @@ the last element catches a write past it. The runner compiles the kernel on the 
 earlier source through `--mult-source`; it must report
 `FAIL: n=1 i=0 a=-2147483648 b=-2147483648 got 2147483646 expected 2147483647`. Workflow `mult-q31-exact.yml` runs
 it on pull requests that change the kernel or the headers it uses.
+
+## MVE Q31 mean-square-error regression
+
+`mve_mse_q31_exact.c` checks the Helium `arm_mse_q31` bit for bit against the scalar path: per element
+d = `__QSUB(a >> 1, b >> 1)`, the sum of (d·d) >> 14 in 64 bits, and the result `(q31_t)((sum / n) >> 15)`.
+`run_mve_mse_q31_exact.py` computes the expected values from that formula in Python integers, the final cast
+wrapping to 32 bits as it does for large differences. Its 51 cases are random inputs at n = 1–9, 16, 17 and 255;
+extremes (`INT32_MIN` against `INT32_MAX` both ways, alternating signs, `INT32_MIN` against itself and against
+zero, an edge-value set); small random values; and, at the same lengths as the random cases, boundary cases whose
+differences all satisfy d·d ≡ −7 (mod 2^29), so each truncated square drops just under 2^14 and the scalar mean
+lands one below a multiple of 2^15. It takes the options of the min/max runner (`--compiler`, `--linker`, `--opt`,
+`--source`) and expects `PASS: 51 arm_mse_q31 cases bit-exact`. The negative control passes the earlier kernel
+through `--source`; it accumulated with `vrmlaldavhaq`, which rounds the running sum at bit 8, and must report
+`FAIL: 12 of 51 arm_mse_q31 cases`, the first being `FAIL: boundary_n1 n=1 got 83192243 expected 83192242`.
