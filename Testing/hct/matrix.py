@@ -6,6 +6,11 @@ the output compared. Shapes cover 1x1, the 2x2, 3x3 and 4x4 sizes the Helium ker
 sizes around the lane count of the element type. Fixed-point results compare bit-exactly against the host
 scalar build.
 
+The q31 products and arm_mat_mult_fast_q15 accumulate with too few guard bits for full-range inputs;
+their documentation asks for an input scaled down by log2(numColsA) bits, so A's values are shifted right
+by that much (by log2(2 * numColsA) for the complex product, whose every term adds two products). The q31
+scale shifts by shift + 1, which must not be negative, so its negative shift is -1.
+
 Not covered yet: float16, as its goldens are recorded on x86-64 only, and the decompositions and solvers
 (inverse, Cholesky, LDLT, QR, triangular solves, Householder), whose inputs must be conditioned first.
 """
@@ -33,6 +38,9 @@ OPS = {
 }
 # (rows, inner, cols): the destination is rows x cols; elementwise and transpose cases use rows x inner.
 SHAPES = ((1, 1, 1), (2, 2, 2), (3, 3, 3), (4, 4, 4), (2, 3, 5), (5, 7, 3), (8, 9, 7), (16, 17, 9))
+# Entries whose documentation asks for an input scaled down by log2 of the terms each output sums.
+SCALED = {"arm_mat_mult_q31", "arm_mat_mult_opt_q31", "arm_mat_mult_fast_q31", "arm_mat_mult_fast_q15",
+          "arm_mat_cmplx_mult_q31"}
 # Scratch each kernel is given, as a multiple of the transposed B (inner x cols elements).
 SCRATCH = {"arm_mat_mult_q7": ("pState", 1), "arm_mat_mult_q15": ("pState", 1),
            "arm_mat_mult_fast_q15": ("pState", 1), "arm_mat_mult_opt_q31": ("pState", 1),
@@ -61,6 +69,11 @@ def _values(case, suffix, n):
     return bm._values(case, bm.SUFFIXES[suffix], n)
 
 
+def _headroom(values, terms):
+    """`values` shifted right by ceil(log2(terms)) bits."""
+    return values >> max(0, int(np.ceil(np.log2(terms)))) if terms > 1 else values
+
+
 def generate(case):
     op, suffix = _op(case.entry)
     rows, inner, cols = _shape(case)
@@ -70,7 +83,10 @@ def generate(case):
                         instances={"pSrcMat": _matrix(suffix, rows, inner, _values(case, suffix, rows * inner))})
     instances, arrays, scalars = {}, {}, {}
     if op in ("mult", "mult_fast", "mult_opt", "cmplx_mult"):
-        a = _matrix(suffix, rows, inner, _values(case, suffix, lanes * rows * inner))
+        a_values = _values(case, suffix, lanes * rows * inner)
+        if case.entry in SCALED:
+            a_values = _headroom(a_values, lanes * inner)
+        a = _matrix(suffix, rows, inner, a_values)
         b = _matrix(suffix, inner, cols, _values(case, suffix, lanes * inner * cols))
         instances = {"pSrcA": a, "pSrcB": b}
         out_rows, out_cols = rows, cols
@@ -100,8 +116,9 @@ def _scales(suffix):
     if suffix in bm.FLOATS:
         return {"s0p5": {"scale": 0.5}, "sm3": {"scale": -3.0}}
     info = np.iinfo(bm.DTYPES[bm.SUFFIXES[suffix]])
+    negative = {"q31": -1}.get(suffix, -2)
     return {"half": {"scale": int(info.max // 2), "shift": 0}, "max_sh1": {"scale": int(info.max), "shift": 1},
-            "min_shm2": {"scale": int(info.min), "shift": -2}}
+            f"min_shm{-negative}": {"scale": int(info.min), "shift": negative}}
 
 
 def descriptors(contracts):

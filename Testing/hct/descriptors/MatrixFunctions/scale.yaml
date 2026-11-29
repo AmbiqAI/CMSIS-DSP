@@ -869,7 +869,7 @@ params:
   shift: 1
 ---
 schema: hct/descriptor/1
-name: mat_scale_q31_1x1x1_full_min_shm2
+name: mat_scale_q31_1x1x1_full_min_shm1
 entry: arm_mat_scale_q31
 params:
   rows: 1
@@ -877,7 +877,7 @@ params:
   cols: 1
   values: full
   scale: -2147483648
-  shift: -2
+  shift: -1
 ---
 schema: hct/descriptor/1
 name: mat_scale_q31_2x2x2_full_half
@@ -902,7 +902,7 @@ params:
   shift: 1
 ---
 schema: hct/descriptor/1
-name: mat_scale_q31_2x2x2_full_min_shm2
+name: mat_scale_q31_2x2x2_full_min_shm1
 entry: arm_mat_scale_q31
 params:
   rows: 2
@@ -910,7 +910,7 @@ params:
   cols: 2
   values: full
   scale: -2147483648
-  shift: -2
+  shift: -1
 ---
 schema: hct/descriptor/1
 name: mat_scale_q31_3x3x3_full_half
@@ -935,7 +935,7 @@ params:
   shift: 1
 ---
 schema: hct/descriptor/1
-name: mat_scale_q31_3x3x3_full_min_shm2
+name: mat_scale_q31_3x3x3_full_min_shm1
 entry: arm_mat_scale_q31
 params:
   rows: 3
@@ -943,7 +943,7 @@ params:
   cols: 3
   values: full
   scale: -2147483648
-  shift: -2
+  shift: -1
 ---
 schema: hct/descriptor/1
 name: mat_scale_q31_4x4x4_full_half
@@ -968,7 +968,7 @@ params:
   shift: 1
 ---
 schema: hct/descriptor/1
-name: mat_scale_q31_4x4x4_full_min_shm2
+name: mat_scale_q31_4x4x4_full_min_shm1
 entry: arm_mat_scale_q31
 params:
   rows: 4
@@ -976,7 +976,7 @@ params:
   cols: 4
   values: full
   scale: -2147483648
-  shift: -2
+  shift: -1
 ---
 schema: hct/descriptor/1
 name: mat_scale_q31_2x3x5_full_half
@@ -1001,7 +1001,7 @@ params:
   shift: 1
 ---
 schema: hct/descriptor/1
-name: mat_scale_q31_2x3x5_full_min_shm2
+name: mat_scale_q31_2x3x5_full_min_shm1
 entry: arm_mat_scale_q31
 params:
   rows: 2
@@ -1009,7 +1009,7 @@ params:
   cols: 5
   values: full
   scale: -2147483648
-  shift: -2
+  shift: -1
 ---
 schema: hct/descriptor/1
 name: mat_scale_q31_5x7x3_full_half
@@ -1034,7 +1034,7 @@ params:
   shift: 1
 ---
 schema: hct/descriptor/1
-name: mat_scale_q31_5x7x3_full_min_shm2
+name: mat_scale_q31_5x7x3_full_min_shm1
 entry: arm_mat_scale_q31
 params:
   rows: 5
@@ -1042,7 +1042,7 @@ params:
   cols: 3
   values: full
   scale: -2147483648
-  shift: -2
+  shift: -1
 ---
 schema: hct/descriptor/1
 name: mat_scale_q31_8x9x7_full_half
@@ -1067,7 +1067,7 @@ params:
   shift: 1
 ---
 schema: hct/descriptor/1
-name: mat_scale_q31_8x9x7_full_min_shm2
+name: mat_scale_q31_8x9x7_full_min_shm1
 entry: arm_mat_scale_q31
 params:
   rows: 8
@@ -1075,7 +1075,7 @@ params:
   cols: 7
   values: full
   scale: -2147483648
-  shift: -2
+  shift: -1
 ---
 schema: hct/descriptor/1
 name: mat_scale_q31_16x17x9_full_half
@@ -1100,7 +1100,7 @@ params:
   shift: 1
 ---
 schema: hct/descriptor/1
-name: mat_scale_q31_16x17x9_full_min_shm2
+name: mat_scale_q31_16x17x9_full_min_shm1
 entry: arm_mat_scale_q31
 params:
   rows: 16
@@ -1108,7 +1108,7 @@ params:
   cols: 9
   values: full
   scale: -2147483648
-  shift: -2
+  shift: -1
 ---
 schema: hct/descriptor/1
 name: mat_scale_q31_1x1x1_edges_half
@@ -1133,7 +1133,7 @@ params:
   shift: 1
 ---
 schema: hct/descriptor/1
-name: mat_scale_q31_1x1x1_edges_min_shm2
+name: mat_scale_q31_1x1x1_edges_min_shm1
 entry: arm_mat_scale_q31
 params:
   rows: 1
@@ -1141,7 +1141,7 @@ params:
   cols: 1
   values: edges
   scale: -2147483648
-  shift: -2
+  shift: -1
 ---
 schema: hct/descriptor/1
 name: mat_scale_q31_2x2x2_edges_half
@@ -1166,7 +1166,7 @@ params:
   shift: 1
 ---
 schema: hct/descriptor/1
-name: mat_scale_q31_2x2x2_edges_min_shm2
+name: mat_scale_q31_2x2x2_edges_min_shm1
 entry: arm_mat_scale_q31
 params:
   rows: 2
@@ -1174,7 +1174,7 @@ params:
   cols: 2
   values: edges
   scale: -2147483648
-  shift: -2
+  shift: -1
 ---
 schema: hct/descriptor/1
 name: mat_scale_q31_3x3x3_edges_half
@@ -1199,7 +1199,7 @@ params:
   shift: 1
 ---
 schema: hct/descriptor/1
-name: mat_scale_q31_3x3x3_edges_min_shm2
+name: mat_scale_q31_3x3x3_edges_min_shm1
 entry: arm_mat_scale_q31
 params:
   rows: 3
@@ -1207,7 +1207,7 @@ params:
   cols: 3
   values: edges
   scale: -2147483648
-  shift: -2
+  shift: -1
 ---
 schema: hct/descriptor/1
 name: mat_scale_q31_4x4x4_edges_half
@@ -1232,7 +1232,7 @@ params:
   shift: 1
 ---
 schema: hct/descriptor/1
-name: mat_scale_q31_4x4x4_edges_min_shm2
+name: mat_scale_q31_4x4x4_edges_min_shm1
 entry: arm_mat_scale_q31
 params:
   rows: 4
@@ -1240,7 +1240,7 @@ params:
   cols: 4
   values: edges
   scale: -2147483648
-  shift: -2
+  shift: -1
 ---
 schema: hct/descriptor/1
 name: mat_scale_q31_2x3x5_edges_half
@@ -1265,7 +1265,7 @@ params:
   shift: 1
 ---
 schema: hct/descriptor/1
-name: mat_scale_q31_2x3x5_edges_min_shm2
+name: mat_scale_q31_2x3x5_edges_min_shm1
 entry: arm_mat_scale_q31
 params:
   rows: 2
@@ -1273,7 +1273,7 @@ params:
   cols: 5
   values: edges
   scale: -2147483648
-  shift: -2
+  shift: -1
 ---
 schema: hct/descriptor/1
 name: mat_scale_q31_5x7x3_edges_half
@@ -1298,7 +1298,7 @@ params:
   shift: 1
 ---
 schema: hct/descriptor/1
-name: mat_scale_q31_5x7x3_edges_min_shm2
+name: mat_scale_q31_5x7x3_edges_min_shm1
 entry: arm_mat_scale_q31
 params:
   rows: 5
@@ -1306,7 +1306,7 @@ params:
   cols: 3
   values: edges
   scale: -2147483648
-  shift: -2
+  shift: -1
 ---
 schema: hct/descriptor/1
 name: mat_scale_q31_8x9x7_edges_half
@@ -1331,7 +1331,7 @@ params:
   shift: 1
 ---
 schema: hct/descriptor/1
-name: mat_scale_q31_8x9x7_edges_min_shm2
+name: mat_scale_q31_8x9x7_edges_min_shm1
 entry: arm_mat_scale_q31
 params:
   rows: 8
@@ -1339,7 +1339,7 @@ params:
   cols: 7
   values: edges
   scale: -2147483648
-  shift: -2
+  shift: -1
 ---
 schema: hct/descriptor/1
 name: mat_scale_q31_16x17x9_edges_half
@@ -1364,7 +1364,7 @@ params:
   shift: 1
 ---
 schema: hct/descriptor/1
-name: mat_scale_q31_16x17x9_edges_min_shm2
+name: mat_scale_q31_16x17x9_edges_min_shm1
 entry: arm_mat_scale_q31
 params:
   rows: 16
@@ -1372,4 +1372,4 @@ params:
   cols: 9
   values: edges
   scale: -2147483648
-  shift: -2
+  shift: -1
