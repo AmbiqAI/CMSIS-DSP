@@ -64,6 +64,7 @@ class Plan(unittest.TestCase):
         self.assertEqual(run_changed(['Source/StatisticsFunctions/arm_mse_q31.c']),
                          ['mve_mse_q31_exact', 'mve_tail_loads_fixed'])
         self.assertEqual(run_changed(['Testing/Regression/run_mve_matvec_tail.py']), ['mve_matvec_tail'])
+        self.assertEqual(run_changed(['Testing/Regression/mve_tail_loads_f16.c']), ['mve_tail_loads_f16'])
 
     def test_unrelated_change_selects_nothing(self):
         self.assertEqual(run_changed(['README.md', 'Source/SVMFunctions/arm_svm_linear_predict_f32.c']), [])

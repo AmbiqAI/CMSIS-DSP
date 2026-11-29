@@ -35,7 +35,7 @@ CFFT_TYPES = ['f32', 'q31', 'q15', 'f16']
 
 def mve_tail_loads(group, sources, control):
     return {'name': f'mve_tail_loads_{group}', 'script': 'run_mve_tail_loads.py', 'args': ['--group', group],
-            'opts': O2_O3, 'compilers': BOTH, 'paths': sources + ['Testing/Regression/mve_tail_loads_*.c'],
+            'opts': O2_O3, 'compilers': BOTH, 'paths': sources + [f'Testing/Regression/mve_tail_loads_{group}.c'],
             'control': ['--source', '@' + control]}
 
 
