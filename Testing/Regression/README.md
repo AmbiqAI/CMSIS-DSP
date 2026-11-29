@@ -368,3 +368,14 @@ it on pull requests that change the kernel or the headers it uses.
 the repository with `add_subdirectory`, calls `arm_std_f64` and links `CMSISDSP` alone, for Cortex-M55 and
 Cortex-M4 with `FASTBUILD`. It expects `PASS: <cpu> consumer links CMSISDSP alone` for each. Run from a checkout
 before `CMSISDSP` exported `m`, the link fails with undefined references to `log` and `logf`.
+## MVE Q31 product-truncation regression
+
+`mve_q31_product_truncation.c` checks the Helium `arm_dot_prod_q31` and `arm_power_q31` bit for bit against
+their documentation: each 2.62 product is truncated to 2.48 by discarding its low 14 bits, and the 2.48 values
+are added without saturation into a 16.48 result. `run_mve_q31_product_truncation.py` computes the expected sums
+in Python integers, wrapped to 64 bits, over every prefix length 0–20, 31–33, 255, 256, 1023 and 1024 of one
+input set: the extremes, ±1, values around 2^14 and random values, with four equal squares of 100000 as the
+first vector. It takes the options of the min/max runner (`--compiler`, `--linker`, `--opt`, `--source`) and
+expects `PASS: 56 MVE Q31 product-truncation cases`. The negative control passes the earlier kernels through
+`--source`; they accumulated with `vrmlaldavhaq`, which rounds the running sum at bit 8, and must report
+`FAIL: arm_dot_prod_q31 n=2 got 0 expected -1` and `FAIL: arm_power_q31 n=2 got 1220703 expected 1220702`.
