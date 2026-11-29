@@ -33,7 +33,10 @@ builds; the Ethos-U core-platform `targets/corstone-300/platform.ld` still works
 A runner given an upstream kernel (`--source`, or its `--matrix-source`,
 `--fir-source`, `--decimate-source` or `--tables-source`) is a negative
 control: it exits 0 only when the run reports a `FAIL:` line and not the
-`PASS:` line, and 1 otherwise.
+`PASS:` line, and 1 otherwise. `.github/workflows/fvp-regressions.yml` runs
+each runner that a pull request touches at `-O2` and `-O3` with Arm GNU
+14.3.1 and, where the runner takes `--linker`, ATfE 20.1.0, then its negative
+control against the upstream base; `fvp_ci_plan.py` holds the mapping.
 
 For the negative control, save the unpatched `arm_mat_vec_mult_f32.c` outside
 the checkout and pass its absolute path through `--matrix-source`. It must

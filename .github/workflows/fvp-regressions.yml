@@ -1,0 +1,153 @@
+name: FVP regressions
+
+# The Corstone-300 regressions under Testing/Regression. Testing/Regression/fvp_ci_plan.py maps the changed
+# files to the runners they affect; each runner builds at -O2 and -O3 with Arm GNU and, where it takes
+# --compiler and --linker, with ATfE clang, then runs its negative control against the upstream base.
+on:
+  pull_request:
+    branches: [ambiq/integration]
+    paths:
+      - 'Source/**'
+      - 'Include/**'
+      - 'PrivateInclude/**'
+      - 'Testing/Regression/**'
+      - 'Testing/cmake/target/corstone300_tests.ld'
+      - 'Testing/cmake/target/tests_sections.ld'
+      - '.github/workflows/fvp-regressions.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fvp-regressions-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  ARM_GCC_URL: https://artifacts.tools.arm.com/arm-none-eabi-gcc/14.3.1/arm-gnu-toolchain-x86_64-arm-none-eabi.tar.xz
+  ATFE_URL: https://github.com/arm/arm-toolchain/releases/download/release-20.1.0-ATfE/ATfE-20.1.0-Linux-x86_64.tar.xz
+  ATFE_SHA256: c1179396608c07bf68f3014923cfdfcd11c8402a3732f310c23d07c9a726b275
+  CMSIS_6_REF: 8753b993c7544f0329b2ccc61bfbc967fdb3b112
+  CORTEX_DFP_REF: v1.2.0
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      any: ${{ steps.plan.outputs.any }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Test the planner
+        run: python3 -m unittest Testing/Regression/test_fvp_ci_plan.py -v
+      - name: Choose the runners
+        id: plan
+        run: |
+          if [ "${{ github.event_name }}" = pull_request ]; then
+            # The pull request's merge commit: its first parent is the base branch.
+            git diff --name-only HEAD^1 HEAD > "$RUNNER_TEMP/changed.txt"
+            scope=(--changed "$RUNNER_TEMP/changed.txt")
+          else
+            scope=(--all)
+          fi
+          matrix=$(python3 Testing/Regression/fvp_ci_plan.py "${scope[@]}")
+          echo "$matrix" | python3 -m json.tool
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          any=$(echo "$matrix" | python3 -c 'import json, sys; print(str(bool(json.load(sys.stdin)["include"])).lower())')
+          echo "any=$any" >> "$GITHUB_OUTPUT"
+
+  fvp:
+    needs: plan
+    if: needs.plan.outputs.any == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: ARM-software/CMSIS_6
+          ref: ${{ env.CMSIS_6_REF }}
+          path: ci-deps/CMSIS_6
+      - uses: actions/checkout@v4
+        with:
+          repository: ARM-software/Cortex_DFP
+          ref: ${{ env.CORTEX_DFP_REF }}
+          path: ci-deps/Cortex_DFP
+      - name: Install the Arm GNU toolchain
+        run: |
+          mkdir -p "$RUNNER_TEMP/arm-gcc"
+          curl -sSfL "$ARM_GCC_URL" | tar -xJ -C "$RUNNER_TEMP/arm-gcc" --strip-components=1
+          echo "$RUNNER_TEMP/arm-gcc/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/arm-gcc/bin/arm-none-eabi-gcc" --version | head -1
+      - name: Install ATfE
+        if: contains(matrix.compilers, 'clang')
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/atfe.tar.xz" "$ATFE_URL"
+          echo "$ATFE_SHA256  $RUNNER_TEMP/atfe.tar.xz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/atfe"
+          tar -xJf "$RUNNER_TEMP/atfe.tar.xz" -C "$RUNNER_TEMP/atfe" --strip-components=1
+          rm "$RUNNER_TEMP/atfe.tar.xz"
+          "$RUNNER_TEMP/atfe/bin/clang" --version | head -1
+      - name: Install the Corstone-300 FVP
+        uses: ARM-software/cmsis-actions/vcpkg@v1
+        with:
+          config: ./Testing/cmake/vcpkg-configuration.json
+          cache: -fvp-regressions
+      - name: Locate the FVP
+        run: |
+          fvp="$AVH_FVP_PLUGINS/../bin/FVP_Corstone_SSE-300_Ethos-U55"
+          test -x "$fvp" || { echo "no Corstone-300 FVP at $fvp"; exit 1; }
+          echo "FVP=$(realpath "$fvp")" >> "$GITHUB_ENV"
+      - name: Run ${{ matrix.script }} ${{ matrix.args }}
+        env:
+          SCRIPT: ${{ matrix.script }}
+          ARGS: ${{ matrix.args }}
+          OPTS: ${{ matrix.opts }}
+          COMPILERS: ${{ matrix.compilers }}
+        run: |
+          common=(--cmsis-core "$PWD/ci-deps/CMSIS_6/CMSIS/Core" --cortex-dfp "$PWD/ci-deps/Cortex_DFP" --fvp "$FVP")
+          read -ra extra <<< "$ARGS"
+          failed=()
+          for compiler in $COMPILERS; do
+            for opt in $OPTS; do
+              tool=(--compiler arm-none-eabi-gcc)
+              if [ "$compiler" = clang ]; then
+                tool=(--compiler "$RUNNER_TEMP/atfe/bin/clang" --linker arm-none-eabi-gcc)
+              fi
+              level=()
+              if [ "$opt" != default ]; then level=(--opt "$opt"); fi
+              echo "::group::$compiler $opt"
+              if ! python3 "Testing/Regression/$SCRIPT" "${common[@]}" "${extra[@]}" "${tool[@]}" "${level[@]}" \
+                  --build-dir "build/$compiler-$opt"; then
+                failed+=("$compiler $opt")
+              fi
+              echo "::endgroup::"
+            done
+          done
+          if [ ${#failed[@]} -ne 0 ]; then
+            echo "::error::failed builds: ${failed[*]}"
+            exit 1
+          fi
+      - name: Negative control against the upstream base
+        if: matrix.control != ''
+        env:
+          SCRIPT: ${{ matrix.script }}
+          ARGS: ${{ matrix.args }}
+          CONTROL: ${{ matrix.control }}
+        run: |
+          base=$(git merge-base HEAD origin/main)
+          echo "upstream base: $(git log -1 --format='%h %s' "$base")"
+          git worktree add --detach "$RUNNER_TEMP/upstream" "$base"
+          read -ra extra <<< "$ARGS"
+          read -ra control <<< "$CONTROL"
+          control=("${control[@]/#@/$RUNNER_TEMP/upstream/}")
+          python3 "Testing/Regression/$SCRIPT" --cmsis-core "$PWD/ci-deps/CMSIS_6/CMSIS/Core" \
+            --cortex-dfp "$PWD/ci-deps/Cortex_DFP" --fvp "$FVP" "${extra[@]}" "${control[@]}" --build-dir build/control

@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ambiq Micro, Inc.
+# SPDX-License-Identifier: Apache-2.0
+"""Choose the Corstone-300 FVP regressions a change needs, for .github/workflows/fvp-regressions.yml.
+
+Each entry names a runner, the files whose change selects it, the builds it runs and its negative control.
+A control argument starting with '@' is a path in a checkout of the upstream base, which the workflow
+substitutes. Prints the GitHub Actions matrix as JSON: {"include": [...]}, empty when nothing is selected.
+"""
+import argparse
+import fnmatch
+import json
+from pathlib import Path
+import sys
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
+SHARED = ['Include/**', 'PrivateInclude/**', 'Testing/Regression/corstone300_console.c',
+          'Testing/Regression/regression_checks.h', 'Testing/cmake/target/corstone300_tests.ld',
+          'Testing/cmake/target/tests_sections.ld', 'Testing/Regression/fvp_ci_plan.py',
+          '.github/workflows/fvp-regressions.yml']
+GCC = ['gcc']
+BOTH = ['gcc', 'clang']
+O2_O3 = ['O2', 'O3']
+FIXED = ['default']  # the runner has no --opt and builds at -O3
+
+S = 'Source/'
+BM, CT, CM = S + 'BasicMathFunctions/', S + 'CommonTables/', S + 'ComplexMathFunctions/'
+FI, MA, ST = S + 'FilteringFunctions/', S + 'MatrixFunctions/', S + 'StatisticsFunctions/'
+SU, TR = S + 'SupportFunctions/', S + 'TransformFunctions/'
+MIN_MAX = ['min', 'max', 'absmin', 'absmax']
+CFFT_TYPES = ['f32', 'q31', 'q15', 'f16']
+
+
+def mve_tail_loads(group, sources, control):
+    return {'name': f'mve_tail_loads_{group}', 'script': 'run_mve_tail_loads.py', 'args': ['--group', group],
+            'opts': O2_O3, 'compilers': BOTH, 'paths': sources + ['Testing/Regression/mve_tail_loads_*.c'],
+            'control': ['--source', '@' + control]}
+
+
+RUNNERS = [
+    {'name': 'mve_q31_product_truncation', 'script': 'run_mve_q31_product_truncation.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH, 'paths': [BM + 'arm_dot_prod_q31.c', ST + 'arm_power_q31.c'],
+     'control': ['--source', '@' + BM + 'arm_dot_prod_q31.c', '--source', '@' + ST + 'arm_power_q31.c']},
+    {'name': 'mve_mat_q31_products', 'script': 'run_mve_mat_q31_products.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [MA + f for f in ('arm_mat_mult_q31.c', 'arm_mat_mult_opt_q31.c', 'arm_mat_cmplx_mult_q31.c',
+                                'arm_mat_trans_q31.c')],
+     'control': [a for f in ('arm_mat_mult_q31.c', 'arm_mat_mult_opt_q31.c', 'arm_mat_cmplx_mult_q31.c')
+                 for a in ('--source', '@' + MA + f)]},
+    {'name': 'mat_q15_scale_cmplx_exact', 'script': 'run_mat_q15_scale_cmplx_exact.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [MA + f for f in ('arm_mat_scale_q15.c', 'arm_mat_cmplx_mult_q15.c', 'arm_mat_init_q15.c')],
+     'control': ['--source', '@' + MA + 'arm_mat_scale_q15.c', '--source', '@' + MA + 'arm_mat_cmplx_mult_q15.c']},
+    {'name': 'mve_min_max_ties', 'script': 'run_mve_min_max_ties.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [ST + f'arm_{op}_{t}.c' for t in ('q7', 'q15', 'q31') for op in MIN_MAX],
+     'control': [a for t in ('q7', 'q15', 'q31') for op in MIN_MAX
+                 for a in ('--source', '@' + ST + f'arm_{op}_{t}.c')]},
+    {'name': 'mve_min_max_index', 'script': 'run_mve_min_max_index.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [ST + f'arm_{op}_{t}.c' for t in ('f32', 'q31', 'q15', 'q7', 'f16') for op in MIN_MAX],
+     'control': ['--source', '@' + ST + 'arm_min_f32.c']},
+    {'name': 'mve_mse_q31_exact', 'script': 'run_mve_mse_q31_exact.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH, 'paths': [ST + 'arm_mse_q31.c'],
+     'control': ['--source', '@' + ST + 'arm_mse_q31.c']},
+    # The upstream arm_cfft_q31.c passes this guard test with Arm GNU 14.3.1 (it fails only under 15.2.1).
+    {'name': 'mve_cfft_q31_guard', 'script': 'run_mve_cfft_q31_guard.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [TR + f for f in ('arm_cfft_q31.c', 'arm_cfft_init_q31.c', 'arm_cfft_radix4_q31.c',
+                                'arm_bitreversal2.c')]
+     + [CT + f for f in ('arm_common_tables.c', 'arm_const_structs.c', 'arm_mve_tables.c')],
+     'control': None},
+    {'name': 'mve_cfft_overread', 'script': 'run_mve_cfft_overread.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [TR + f'arm_cfft_{t}.c' for t in CFFT_TYPES] + [TR + f'arm_cfft_init_{t}.c' for t in CFFT_TYPES]
+     + [TR + f for f in ('arm_cfft_radix4_f32.c', 'arm_cfft_radix4_q31.c', 'arm_cfft_radix4_q15.c',
+                         'arm_cfft_radix8_f32.c', 'arm_cfft_radix8_f16.c', 'arm_bitreversal2.c')]
+     + [CT + f for f in ('arm_common_tables.c', 'arm_const_structs.c', 'arm_mve_tables.c',
+                         'arm_common_tables_f16.c', 'arm_const_structs_f16.c', 'arm_mve_tables_f16.c')]
+     + [BM + 'arm_shift_q31.c', BM + 'arm_shift_q15.c'],
+     'control': [a for t in CFFT_TYPES for a in ('--source', '@' + TR + f'arm_cfft_{t}.c')]},
+    {'name': 'mve_matvec_tail', 'script': 'run_mve_matvec_tail.py', 'args': [],
+     'opts': FIXED, 'compilers': GCC, 'paths': [MA + 'arm_mat_vec_mult_f32.c'],
+     'control': ['--matrix-source', '@' + MA + 'arm_mat_vec_mult_f32.c']},
+    {'name': 'mve_matvec_tail_fixed', 'script': 'run_mve_matvec_tail_fixed.py', 'args': [],
+     'opts': FIXED, 'compilers': GCC, 'paths': [MA + f'arm_mat_vec_mult_{t}.c' for t in ('q7', 'q15', 'q31')],
+     'control': ['--datatype', 'q15', '--matrix-source', '@' + MA + 'arm_mat_vec_mult_q15.c']},
+    {'name': 'mve_matvec_tail_f16', 'script': 'run_mve_matvec_tail_f16.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH, 'paths': [MA + 'arm_mat_vec_mult_f16.c'],
+     'control': ['--matrix-source', '@' + MA + 'arm_mat_vec_mult_f16.c']},
+    {'name': 'mve_fir_f32_state_bound', 'script': 'run_mve_fir_f32_state_bound.py', 'args': [],
+     'opts': FIXED, 'compilers': GCC, 'paths': [FI + 'arm_fir_f32.c', FI + 'arm_fir_init_f32.c'],
+     'control': ['--fir-source', '@' + FI + 'arm_fir_f32.c']},
+    {'name': 'mve_fir_decimate_f32_state', 'script': 'run_mve_fir_decimate_f32_state.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH, 'paths': [FI + 'arm_fir_decimate_f32.c', FI + 'arm_fir_decimate_init_f32.c'],
+     'control': ['--decimate-source', '@' + FI + 'arm_fir_decimate_f32.c']},
+    {'name': 'mve_fir_decimate_fixed_state', 'script': 'run_mve_fir_decimate_fixed_state.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [FI + f'arm_fir_decimate{i}_{t}.c' for t in ('q15', 'q31') for i in ('', '_init')],
+     'control': ['--datatype', 'q15', '--decimate-source', '@' + FI + 'arm_fir_decimate_q15.c']},
+    {'name': 'mve_rfft_table_guards', 'script': 'run_mve_rfft_table_guards.py', 'args': [],
+     'opts': FIXED, 'compilers': GCC,
+     'paths': [CT + 'arm_common_tables.c', TR + 'arm_rfft_q15.c', TR + 'arm_rfft_q31.c'],
+     'control': ['--tables-source', '@' + CT + 'arm_common_tables.c', '--tables-include', '@Include']},
+    mve_tail_loads('f32', [BM + '*_f32.c', BM + '*_u32.c', MA + 'arm_mat_*_f32.c', ST + '*_f32.c'],
+                   BM + 'arm_abs_f32.c'),
+    mve_tail_loads('fixed', [BM + '*_q7.c', BM + '*_q15.c', BM + '*_q31.c', BM + '*_u8.c', BM + '*_u16.c',
+                             MA + 'arm_mat_*_q*.c', ST + 'arm_mse_q*.c'], BM + 'arm_abs_q15.c'),
+    mve_tail_loads('f16', [BM + '*_f16.c', CM + 'arm_cmplx_mult_real_f16.c', MA + 'arm_mat_*_f16.c',
+                           ST + '*_f16.c', SU + 'arm_q15_to_f16.c'], BM + 'arm_abs_f16.c'),
+    mve_tail_loads('remainder', [CM + 'arm_cmplx_mag_f16.c', CM + 'arm_cmplx_mag_squared_f16.c',
+                                 MA + 'arm_mat_add_f32.c', MA + 'arm_mat_sub_f32.c', SU + 'arm_float_to_f16.c'],
+                   CM + 'arm_cmplx_mag_f16.c'),
+]
+
+
+def own_files(runner):
+    stem = runner['script'][len('run_'):-len('.py')]
+    return [f'Testing/Regression/{runner["script"]}', f'Testing/Regression/{stem}.c']
+
+
+def selected(runner, changed):
+    patterns = runner['paths'] + own_files(runner) + SHARED
+    return any(fnmatch.fnmatchcase(f, p) for f in changed for p in patterns)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    scope = parser.add_mutually_exclusive_group(required=True)
+    scope.add_argument('--all', action='store_true', help='Select every runner')
+    scope.add_argument('--changed', type=Path, help='File listing the changed paths, one per line')
+    args = parser.parse_args(argv)
+    if args.all:
+        chosen = RUNNERS
+    else:
+        changed = [line.strip() for line in args.changed.read_text().splitlines() if line.strip()]
+        chosen = [r for r in RUNNERS if selected(r, changed)]
+    include = [{'name': r['name'], 'script': r['script'], 'args': ' '.join(r['args']), 'opts': ' '.join(r['opts']),
+                'compilers': ' '.join(r['compilers']), 'control': ' '.join(r['control'] or [])} for r in chosen]
+    print(json.dumps({'include': include}))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
