@@ -9,3 +9,15 @@ BinaryTestsF32
 BinaryTestsQ31
 BinaryTestsQ15
 BinaryTestsQ7
+# E05: Statistics
+StatsTestsF64
+StatsTestsF32
+StatsTestsQ31
+StatsTestsQ15
+StatsTestsQ7
+# E18: Matrix Unary
+UnaryTestsF64
+UnaryTestsF32
+UnaryTestsQ31
+UnaryTestsQ15
+UnaryTestsQ7
