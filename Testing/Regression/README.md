@@ -362,6 +362,34 @@ earlier source through `--mult-source`; it must report
 `FAIL: n=1 i=0 a=-2147483648 b=-2147483648 got 2147483646 expected 2147483647`. Workflow `mult-q31-exact.yml` runs
 it on pull requests that change the kernel or the headers it uses.
 
+## MVE Q31 mean-square-error regression
+
+`mve_mse_q31_exact.c` checks the Helium `arm_mse_q31` bit for bit against the scalar path: per element
+d = `__QSUB(a >> 1, b >> 1)`, the sum of (d·d) >> 14 in 64 bits, and the result `(q31_t)((sum / n) >> 15)`.
+`run_mve_mse_q31_exact.py` computes the expected values from that formula in Python integers, the final cast
+wrapping to 32 bits as it does for large differences. Its 51 cases are random inputs at n = 1–9, 16, 17 and 255;
+extremes (`INT32_MIN` against `INT32_MAX` both ways, alternating signs, `INT32_MIN` against itself and against
+zero, an edge-value set); small random values; and, at the same lengths as the random cases, boundary cases whose
+differences all satisfy d·d ≡ −7 (mod 2^29), so each truncated square drops just under 2^14 and the scalar mean
+lands one below a multiple of 2^15. It takes the options of the min/max runner (`--compiler`, `--linker`, `--opt`,
+`--source`) and expects `PASS: 51 arm_mse_q31 cases bit-exact`. The negative control passes the earlier kernel
+through `--source`; it accumulated with `vrmlaldavhaq`, which rounds the running sum at bit 8, and must report
+`FAIL: 12 of 51 arm_mse_q31 cases`, the first being `FAIL: boundary_n1 n=1 got 83192243 expected 83192242`.
+## Q15 matrix scale and complex-multiply regression
+
+`mat_q15_scale_cmplx_exact.c` checks `arm_mat_scale_q15` and `arm_mat_cmplx_mult_q15` bit for bit against their
+scalar definitions. `run_mat_q15_scale_cmplx_exact.py` computes the expected outputs in Python integers:
+sat16((x·scale) >> (15 − shift)) for the scale, with every shift in [−16, 15] the scalar shift defines (−16, −3,
+−1, 0, 1, 2, 7, 15), eight scales including −32768, −1, 0 and 32767, and shapes 1×1 to 1×17, 8×9 and 16×17;
+sat16(Σ >> 15) of the exact real and imaginary sums for the complex multiply, over eleven shapes, three of them
+with every input −32768. It builds and runs two images, one with Helium (`-mcpu=cortex-m55`) and one on the
+DSP-extension path (`-mcpu=cortex-m55+nomve`); each must report `PASS: 1227 Q15 matrix scale and complex-multiply
+cases (helium)` or `(dsp)`. It takes the options of the min/max runner (`--compiler`, `--linker`, `--opt`,
+`--source`). The negative controls pass the earlier kernels through `--source`: the earlier Helium scale, which
+took the high half of the product before shifting, must report `FAIL: arm_mat_scale_q15 1x2 scale=-32768 shift=0
+i=1 x=-32767 got 32766 expected 32767` in the Helium image, and the earlier complex multiply, whose 32-bit
+`__SMUADX` wraps when all four operands are −32768, must report `FAIL: arm_mat_cmplx_mult_q15 1x1x1 (all_min) i=1
+got -32768 expected 32767` in the DSP image.
 ## libm usage requirement
 
 `test_cmake_libm.py --cmsis-core <CMSIS/Core>` configures `cmake_libm/`, a bare-metal Arm GNU consumer that adds
