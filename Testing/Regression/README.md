@@ -334,3 +334,15 @@ the last element catches a write past it. The runner compiles the kernel on the 
 earlier source through `--mult-source`; it must report
 `FAIL: n=1 i=0 a=-2147483648 b=-2147483648 got 2147483646 expected 2147483647`. Workflow `mult-q31-exact.yml` runs
 it on pull requests that change the kernel or the headers it uses.
+
+## MVE Q31 product-truncation regression
+
+`mve_q31_product_truncation.c` checks the Helium `arm_dot_prod_q31` and `arm_power_q31` bit for bit against
+their documentation: each 2.62 product is truncated to 2.48 by discarding its low 14 bits, and the 2.48 values
+are added without saturation into a 16.48 result. `run_mve_q31_product_truncation.py` computes the expected sums
+in Python integers, wrapped to 64 bits, over every prefix length 0–20, 31–33, 255, 256, 1023 and 1024 of one
+input set: the extremes, ±1, values around 2^14 and random values, with four equal squares of 100000 as the
+first vector. It takes the options of the min/max runner (`--compiler`, `--linker`, `--opt`, `--source`) and
+expects `PASS: 56 MVE Q31 product-truncation cases`. The negative control passes the earlier kernels through
+`--source`; they accumulated with `vrmlaldavhaq`, which rounds the running sum at bit 8, and must report
+`FAIL: arm_dot_prod_q31 n=2 got 0 expected -1` and `FAIL: arm_power_q31 n=2 got 1220703 expected 1220702`.
