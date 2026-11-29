@@ -26,7 +26,8 @@ Expect `PASS: 36 MVE RFFT table-guard cases`. For the negative control,
 save upstream's unpatched `arm_common_tables.c` and `arm_common_tables.h`
 outside the checkout. Supply `--tables-source /path/to/arm_common_tables.c`
 and `--tables-include /path/to/header-directory`. Expect
-`FAIL: Q15 length=32 table=A guard access` and a nonzero runner exit.
+`FAIL: Q15 length=32 table=A guard access`; the runner then exits 0, and 1
+if the run does not fail.
 
 The runner checks output markers, since UART shutdown alone returns zero even
 for a failure. It downloads no dependencies. The common console adapter is

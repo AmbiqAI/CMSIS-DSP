@@ -122,6 +122,7 @@ if args.fvp_root:
 else:
     model_exe = args.fvp.resolve()
 failed = False
+control_failed = False
 for build_name, cpu in BUILDS:
     build = args.build_dir.resolve() / build_name
     build.mkdir(parents=True, exist_ok=True)
@@ -160,4 +161,13 @@ for build_name, cpu in BUILDS:
     # The UART shutdown path returns zero even when the test reports failure.
     if result.returncode or 'FAIL:' in log or expected not in log:
         failed = True
+    if 'FAIL:' in log and expected not in log:
+        control_failed = True
+if args.source:
+    # A negative control succeeds when the image that runs the replaced kernel's faulty path fails.
+    if not control_failed:
+        print('negative control did not fail as expected')
+        raise SystemExit(1)
+    print('negative control failed as expected')
+    raise SystemExit(0)
 raise SystemExit(1 if failed else 0)

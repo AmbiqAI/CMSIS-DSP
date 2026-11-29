@@ -116,5 +116,10 @@ if args.control:
         print(f'control {args.control} did not fail as expected')
         raise SystemExit(1)
     print(f'control {args.control} failed as expected')
+elif args.source:
+    if 'FAIL:' not in log or EXPECTED in log:
+        print('negative control did not fail as expected')
+        raise SystemExit(1)
+    print('negative control failed as expected')
 elif result.returncode or 'FAIL:' in log or EXPECTED not in log:
     raise SystemExit(1)

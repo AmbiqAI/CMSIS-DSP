@@ -128,5 +128,10 @@ log = result.stdout + result.stderr
 (build / 'run.log').write_text(log)
 print(log)
 # The UART shutdown path returns zero even when the test reports failure.
-if result.returncode or 'FAIL:' in log or EXPECTED not in log:
+if args.source:
+    if 'FAIL:' not in log or EXPECTED in log:
+        print('negative control did not fail as expected')
+        raise SystemExit(1)
+    print('negative control failed as expected')
+elif result.returncode or 'FAIL:' in log or EXPECTED not in log:
     raise SystemExit(1)

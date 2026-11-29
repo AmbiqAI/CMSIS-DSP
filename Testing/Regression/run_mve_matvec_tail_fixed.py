@@ -78,10 +78,12 @@ log = result.stdout + result.stderr
 print(log)
 # The UART shutdown path returns zero even when the test reports failure.
 expected = f'PASS: {119 * len(types)} MVE fixed-point matrix-tail cases'
-if args.control:
+if args.control or args.matrix_source:
     if 'FAIL:' not in log or expected in log:
-        print(f'control {args.control} did not fail as expected')
+        print(f'control {args.control} did not fail as expected' if args.control
+              else 'negative control did not fail as expected')
         raise SystemExit(1)
-    print(f'control {args.control} failed as expected')
+    print(f'control {args.control} failed as expected' if args.control
+          else 'negative control failed as expected')
 elif result.returncode or 'FAIL:' in log or expected not in log:
     raise SystemExit(1)

@@ -30,6 +30,11 @@ names the model package (with `models/Linux64_GCC-9.3/`); `--fvp` names the
 `Testing/cmake/target/corstone300_tests.ld`, the layout of the CMake target
 builds; the Ethos-U core-platform `targets/corstone-300/platform.ld` still works.
 
+A runner given an upstream kernel (`--source`, or its `--matrix-source`,
+`--fir-source`, `--decimate-source` or `--tables-source`) is a negative
+control: it exits 0 only when the run reports a `FAIL:` line and not the
+`PASS:` line, and 1 otherwise.
+
 For the negative control, save the unpatched `arm_mat_vec_mult_f32.c` outside
 the checkout and pass its absolute path through `--matrix-source`. It must
 report `FAIL: matrix tail access rows=1 cols=1`; the patched source must report
