@@ -1355,3 +1355,195 @@ params:
   n: 255
   values: wide
   scale: -3.25
+---
+schema: hct/descriptor/1
+name: scale_f64_n0_unit_half
+entry: arm_scale_f64
+params:
+  n: 0
+  values: unit
+  scale: 0.5
+---
+schema: hct/descriptor/1
+name: scale_f64_n0_unit_neg
+entry: arm_scale_f64
+params:
+  n: 0
+  values: unit
+  scale: -3.25
+---
+schema: hct/descriptor/1
+name: scale_f64_n1_unit_half
+entry: arm_scale_f64
+params:
+  n: 1
+  values: unit
+  scale: 0.5
+---
+schema: hct/descriptor/1
+name: scale_f64_n1_unit_neg
+entry: arm_scale_f64
+params:
+  n: 1
+  values: unit
+  scale: -3.25
+---
+schema: hct/descriptor/1
+name: scale_f64_n2_unit_half
+entry: arm_scale_f64
+params:
+  n: 2
+  values: unit
+  scale: 0.5
+---
+schema: hct/descriptor/1
+name: scale_f64_n2_unit_neg
+entry: arm_scale_f64
+params:
+  n: 2
+  values: unit
+  scale: -3.25
+---
+schema: hct/descriptor/1
+name: scale_f64_n3_unit_half
+entry: arm_scale_f64
+params:
+  n: 3
+  values: unit
+  scale: 0.5
+---
+schema: hct/descriptor/1
+name: scale_f64_n3_unit_neg
+entry: arm_scale_f64
+params:
+  n: 3
+  values: unit
+  scale: -3.25
+---
+schema: hct/descriptor/1
+name: scale_f64_n11_unit_half
+entry: arm_scale_f64
+params:
+  n: 11
+  values: unit
+  scale: 0.5
+---
+schema: hct/descriptor/1
+name: scale_f64_n11_unit_neg
+entry: arm_scale_f64
+params:
+  n: 11
+  values: unit
+  scale: -3.25
+---
+schema: hct/descriptor/1
+name: scale_f64_n255_unit_half
+entry: arm_scale_f64
+params:
+  n: 255
+  values: unit
+  scale: 0.5
+---
+schema: hct/descriptor/1
+name: scale_f64_n255_unit_neg
+entry: arm_scale_f64
+params:
+  n: 255
+  values: unit
+  scale: -3.25
+---
+schema: hct/descriptor/1
+name: scale_f64_n0_wide_half
+entry: arm_scale_f64
+params:
+  n: 0
+  values: wide
+  scale: 0.5
+---
+schema: hct/descriptor/1
+name: scale_f64_n0_wide_neg
+entry: arm_scale_f64
+params:
+  n: 0
+  values: wide
+  scale: -3.25
+---
+schema: hct/descriptor/1
+name: scale_f64_n1_wide_half
+entry: arm_scale_f64
+params:
+  n: 1
+  values: wide
+  scale: 0.5
+---
+schema: hct/descriptor/1
+name: scale_f64_n1_wide_neg
+entry: arm_scale_f64
+params:
+  n: 1
+  values: wide
+  scale: -3.25
+---
+schema: hct/descriptor/1
+name: scale_f64_n2_wide_half
+entry: arm_scale_f64
+params:
+  n: 2
+  values: wide
+  scale: 0.5
+---
+schema: hct/descriptor/1
+name: scale_f64_n2_wide_neg
+entry: arm_scale_f64
+params:
+  n: 2
+  values: wide
+  scale: -3.25
+---
+schema: hct/descriptor/1
+name: scale_f64_n3_wide_half
+entry: arm_scale_f64
+params:
+  n: 3
+  values: wide
+  scale: 0.5
+---
+schema: hct/descriptor/1
+name: scale_f64_n3_wide_neg
+entry: arm_scale_f64
+params:
+  n: 3
+  values: wide
+  scale: -3.25
+---
+schema: hct/descriptor/1
+name: scale_f64_n11_wide_half
+entry: arm_scale_f64
+params:
+  n: 11
+  values: wide
+  scale: 0.5
+---
+schema: hct/descriptor/1
+name: scale_f64_n11_wide_neg
+entry: arm_scale_f64
+params:
+  n: 11
+  values: wide
+  scale: -3.25
+---
+schema: hct/descriptor/1
+name: scale_f64_n255_wide_half
+entry: arm_scale_f64
+params:
+  n: 255
+  values: wide
+  scale: 0.5
+---
+schema: hct/descriptor/1
+name: scale_f64_n255_wide_neg
+entry: arm_scale_f64
+params:
+  n: 255
+  values: wide
+  scale: -3.25

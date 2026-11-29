@@ -389,3 +389,87 @@ entry: arm_add_f32
 params:
   n: 255
   values: wide
+---
+schema: hct/descriptor/1
+name: add_f64_n0_unit
+entry: arm_add_f64
+params:
+  n: 0
+  values: unit
+---
+schema: hct/descriptor/1
+name: add_f64_n1_unit
+entry: arm_add_f64
+params:
+  n: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: add_f64_n2_unit
+entry: arm_add_f64
+params:
+  n: 2
+  values: unit
+---
+schema: hct/descriptor/1
+name: add_f64_n3_unit
+entry: arm_add_f64
+params:
+  n: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: add_f64_n11_unit
+entry: arm_add_f64
+params:
+  n: 11
+  values: unit
+---
+schema: hct/descriptor/1
+name: add_f64_n255_unit
+entry: arm_add_f64
+params:
+  n: 255
+  values: unit
+---
+schema: hct/descriptor/1
+name: add_f64_n0_wide
+entry: arm_add_f64
+params:
+  n: 0
+  values: wide
+---
+schema: hct/descriptor/1
+name: add_f64_n1_wide
+entry: arm_add_f64
+params:
+  n: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: add_f64_n2_wide
+entry: arm_add_f64
+params:
+  n: 2
+  values: wide
+---
+schema: hct/descriptor/1
+name: add_f64_n3_wide
+entry: arm_add_f64
+params:
+  n: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: add_f64_n11_wide
+entry: arm_add_f64
+params:
+  n: 11
+  values: wide
+---
+schema: hct/descriptor/1
+name: add_f64_n255_wide
+entry: arm_add_f64
+params:
+  n: 255
+  values: wide
