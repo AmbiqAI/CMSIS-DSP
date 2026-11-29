@@ -55,6 +55,16 @@
                    These are multiplied to yield a 2.30 intermediate result and this is shifted with saturation to 1.15 format.
  */
 #if defined(ARM_MATH_MVEI) && !defined(ARM_MATH_AUTOVECTORIZE)
+/* Full 32-bit products of the even and odd lanes, shifted with truncation and narrowed with saturation. */
+__STATIC_FORCEINLINE q15x8_t arm_mat_scale_q15_vec(q15x8_t vecIn, q15_t scaleFract, int32_t totShift)
+{
+  q15x8_t vecScale = vdupq_n_s16(scaleFract);
+  q31x4_t prodEven = vqshlq_r(vmullbq_int(vecIn, vecScale), totShift);
+  q31x4_t prodOdd = vqshlq_r(vmulltq_int(vecIn, vecScale), totShift);
+  /* vqmovnt overwrites the odd lanes vqmovnb leaves, so vecIn only fills them in between. */
+  return vqmovntq(vqmovnbq(vecIn, prodEven), prodOdd);
+}
+
 ARM_DSP_ATTRIBUTE arm_status arm_mat_scale_q15(
   const arm_matrix_instance_q15 * pSrc,
         q15_t                     scaleFract,
@@ -62,15 +72,12 @@ ARM_DSP_ATTRIBUTE arm_status arm_mat_scale_q15(
         arm_matrix_instance_q15 * pDst)
 {
   arm_status status;                             /* Status of matrix scaling */
-  q15_t *pIn = pSrc->pData;       /* input data matrix pointer */
-  q15_t *pOut = pDst->pData;      /* output data matrix pointer */
-  uint32_t  numSamples;           /* total number of elements in the matrix */
-  uint32_t  blkCnt;               /* loop counters */
-  q15x8_t vecIn, vecOut;
-  q15_t const *pInVec;
-  int32_t totShift = shift + 1;   /* shift to apply after scaling */
-  
-  pInVec = (q15_t const *) pIn;
+  q15_t const *pIn = pSrc->pData;
+  q15_t *pOut = pDst->pData;
+  uint32_t  numSamples;
+  uint32_t  blkCnt;
+  /* As the scalar variant: the 2.30 product, shifted right by 15 - shift, saturated to 1.15. */
+  int32_t totShift = shift - 15;
 
   #ifdef ARM_MATH_MATRIX_CHECK
 
@@ -86,45 +93,23 @@ ARM_DSP_ATTRIBUTE arm_status arm_mat_scale_q15(
 #endif /* #ifdef ARM_MATH_MATRIX_CHECK */
 
   {
-    /*
-     * Total number of samples in the input matrix
-     */
     numSamples = (uint32_t) pSrc->numRows * pSrc->numCols;
     blkCnt = numSamples >> 3;
     while (blkCnt > 0U)
     {
-        /*
-         * C(m,n) = A(m,n) * scale
-         * Scaling and results are stored in the destination buffer.
-         */
-        vecIn = vld1q(pInVec); pInVec += 8;
-
-        /* multiply input with scaler value */
-        vecOut = vmulhq(vecIn, vdupq_n_s16(scaleFract));
-         /* apply shifting */
-        vecOut = vqshlq_r(vecOut, totShift);
-
-        vst1q(pOut, vecOut); pOut += 8;
-
-        /*
-         * Decrement the blockSize loop counter
-         */
+        vst1q(pOut, arm_mat_scale_q15_vec(vld1q(pIn), scaleFract, totShift));
+        pIn += 8;
+        pOut += 8;
         blkCnt--;
     }
-    /*
-     * tail
-     * (will be merged thru tail predication)
-     */
-    blkCnt = numSamples & 7;
-    if (blkCnt > 0U)
+    /* The tail stays out of the loop: GCC 14 turns a vctp loop into dlstp/letp, which also predicates the
+       32-bit lanes of vmullb/vmullt by halfword and leaves the top half of the last product stale. */
+    numSamples &= 7U;
+    if (numSamples > 0U)
     {
-        mve_pred16_t p0 = vctp16q(blkCnt);
-        vecIn = vld1q_z(pInVec, p0); pInVec += 8;
-        vecOut = vmulhq(vecIn, vdupq_n_s16(scaleFract));
-        vecOut = vqshlq_r(vecOut, totShift);
-        vstrhq_p(pOut, vecOut, p0);
+        mve_pred16_t p0 = vctp16q(numSamples);
+        vstrhq_p(pOut, arm_mat_scale_q15_vec(vld1q_z(pIn, p0), scaleFract, totShift), p0);
     }
-     /* Set status as ARM_MATH_SUCCESS */
     status = ARM_MATH_SUCCESS;
   }
 
