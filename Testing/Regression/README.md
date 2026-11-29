@@ -362,6 +362,21 @@ earlier source through `--mult-source`; it must report
 `FAIL: n=1 i=0 a=-2147483648 b=-2147483648 got 2147483646 expected 2147483647`. Workflow `mult-q31-exact.yml` runs
 it on pull requests that change the kernel or the headers it uses.
 
+## MVE Q31 matrix-product regression
+
+`mve_mat_q31_products.c` checks the Helium `arm_mat_mult_q31`, `arm_mat_mult_opt_q31` and
+`arm_mat_cmplx_mult_q31` bit for bit against their scalar paths: the exact sum of products, wrapped to 64 bits
+and shifted right by 31, then truncated to 32 bits for the real products and saturated to 1.31 for the complex
+one. `run_mve_mat_q31_products.py` computes the expected results in Python integers for every shape with rows,
+inner dimension and columns 1–5 (real) or 1–4 (complex), which covers the 2x2, 3x3 and 4x4 special cases, and
+for larger shapes up to 16x17x9 that take the generic loops. Each shape runs with values in −3..3, with
+extremes (`INT_MIN`, `INT_MAX`, ±1, ±2^30, 0; sums that wrap and complex results that saturate) and with random
+values, and each output is followed by a canary. It takes the options of the min/max runner (`--compiler`,
+`--linker`, `--opt`, `--source`) and expects `PASS: 981 MVE Q31 matrix-product cases`. The negative control
+passes the earlier kernels through `--source`; the real products accumulated with `vrmlaldavhq`, which rounds
+the sum at bit 8, and the complex 2x2, 3x3 and 4x4 cases wrapped instead of saturating, so the run must report
+`FAIL: arm_mat_mult_q31 1x1x4 small: element 0 got 0 expected -1`, the same line for `arm_mat_mult_opt_q31`,
+and `FAIL: arm_mat_cmplx_mult_q31 2x2x2 edges: element 4 got 1073741825 expected -2147483648`.
 ## MVE Q31 mean-square-error regression
 
 `mve_mse_q31_exact.c` checks the Helium `arm_mse_q31` bit for bit against the scalar path: per element

@@ -61,6 +61,12 @@
  */
 #if defined(ARM_MATH_MVEI) && !defined(ARM_MATH_AUTOVECTORIZE)
 
+/* clip_q63_to_q31(acc >> 31) without a branch: acc << 1 saturates exactly when acc >> 31 leaves the Q31 range. */
+__STATIC_FORCEINLINE q31_t arm_mat_cmplx_mult_q31_narrow(q63_t acc)
+{
+    return (q31_t) asrl(sqshll(acc, 1), 32);
+}
+
 #include "arm_helium_utils.h"
 
 #define MATRIX_DIM2 2
@@ -99,10 +105,10 @@ __STATIC_INLINE arm_status arm_mat_cmplx_mult_q31_2x2_mve(
     acc2 = vmlsldavq_s32(vecA, vecB);
     acc3 = vmlaldavxq_s32(vecA, vecB);
 
-    pOut[0 * CMPLX_DIM * MATRIX_DIM2 + 0] = (q31_t) asrl(acc0, 31);
-    pOut[0 * CMPLX_DIM * MATRIX_DIM2 + 1] = (q31_t) asrl(acc1, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM2 + 0] = (q31_t) asrl(acc2, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM2 + 1] = (q31_t) asrl(acc3, 31);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM2 + 0] = arm_mat_cmplx_mult_q31_narrow(acc0);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM2 + 1] = arm_mat_cmplx_mult_q31_narrow(acc1);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM2 + 0] = arm_mat_cmplx_mult_q31_narrow(acc2);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM2 + 1] = arm_mat_cmplx_mult_q31_narrow(acc3);
     /*
      * move to next B column
      */
@@ -119,10 +125,10 @@ __STATIC_INLINE arm_status arm_mat_cmplx_mult_q31_2x2_mve(
 
     pOut += CMPLX_DIM;
 
-    pOut[0 * CMPLX_DIM * MATRIX_DIM2 + 0] = (q31_t) asrl(acc0, 31);
-    pOut[0 * CMPLX_DIM * MATRIX_DIM2 + 1] = (q31_t) asrl(acc1, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM2 + 0] = (q31_t) asrl(acc2, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM2 + 1] = (q31_t) asrl(acc3, 31);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM2 + 0] = arm_mat_cmplx_mult_q31_narrow(acc0);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM2 + 1] = arm_mat_cmplx_mult_q31_narrow(acc1);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM2 + 0] = arm_mat_cmplx_mult_q31_narrow(acc2);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM2 + 1] = arm_mat_cmplx_mult_q31_narrow(acc3);
     /*
      * Return to application
      */
@@ -181,10 +187,10 @@ __STATIC_INLINE arm_status arm_mat_cmplx_mult_q31_3x3_mve(
     acc2 = vmlsldavaq_s32(acc2, vecA, vecB1);
     acc3 = vmlaldavaxq_s32(acc3, vecA, vecB1);
 
-    pOut[0 * CMPLX_DIM * MATRIX_DIM3 + 0] = (q31_t) asrl(acc0, 31);
-    pOut[0 * CMPLX_DIM * MATRIX_DIM3 + 1] = (q31_t) asrl(acc1, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM3 + 0] = (q31_t) asrl(acc2, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM3 + 1] = (q31_t) asrl(acc3, 31);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM3 + 0] = arm_mat_cmplx_mult_q31_narrow(acc0);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM3 + 1] = arm_mat_cmplx_mult_q31_narrow(acc1);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM3 + 0] = arm_mat_cmplx_mult_q31_narrow(acc2);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM3 + 1] = arm_mat_cmplx_mult_q31_narrow(acc3);
 
     vecA = vldrwq_s32(pInA2);
     acc0 = vmlsldavq_s32(vecA, vecB);
@@ -194,8 +200,8 @@ __STATIC_INLINE arm_status arm_mat_cmplx_mult_q31_3x3_mve(
     acc0 = vmlsldavaq_s32(acc0, vecA, vecB1);
     acc1 = vmlaldavaxq_s32(acc1, vecA, vecB1);
 
-    pOut[2 * CMPLX_DIM * MATRIX_DIM3 + 0] = (q31_t) asrl(acc0, 31);
-    pOut[2 * CMPLX_DIM * MATRIX_DIM3 + 1] = (q31_t) asrl(acc1, 31);
+    pOut[2 * CMPLX_DIM * MATRIX_DIM3 + 0] = arm_mat_cmplx_mult_q31_narrow(acc0);
+    pOut[2 * CMPLX_DIM * MATRIX_DIM3 + 1] = arm_mat_cmplx_mult_q31_narrow(acc1);
     pOut += CMPLX_DIM;
 
     /*
@@ -222,10 +228,10 @@ __STATIC_INLINE arm_status arm_mat_cmplx_mult_q31_3x3_mve(
     acc2 = vmlsldavaq_s32(acc2, vecA, vecB1);
     acc3 = vmlaldavaxq_s32(acc3, vecA, vecB1);
 
-    pOut[0 * CMPLX_DIM * MATRIX_DIM3 + 0] = (q31_t) asrl(acc0, 31);
-    pOut[0 * CMPLX_DIM * MATRIX_DIM3 + 1] = (q31_t) asrl(acc1, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM3 + 0] = (q31_t) asrl(acc2, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM3 + 1] = (q31_t) asrl(acc3, 31);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM3 + 0] = arm_mat_cmplx_mult_q31_narrow(acc0);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM3 + 1] = arm_mat_cmplx_mult_q31_narrow(acc1);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM3 + 0] = arm_mat_cmplx_mult_q31_narrow(acc2);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM3 + 1] = arm_mat_cmplx_mult_q31_narrow(acc3);
 
     vecA = vldrwq_s32(pInA2);
     acc0 = vmlsldavq_s32(vecA, vecB);
@@ -235,8 +241,8 @@ __STATIC_INLINE arm_status arm_mat_cmplx_mult_q31_3x3_mve(
     acc0 = vmlsldavaq_s32(acc0, vecA, vecB1);
     acc1 = vmlaldavaxq_s32(acc1, vecA, vecB1);
 
-    pOut[2 * CMPLX_DIM * MATRIX_DIM3 + 0] = (q31_t) asrl(acc0, 31);
-    pOut[2 * CMPLX_DIM * MATRIX_DIM3 + 1] = (q31_t) asrl(acc1, 31);
+    pOut[2 * CMPLX_DIM * MATRIX_DIM3 + 0] = arm_mat_cmplx_mult_q31_narrow(acc0);
+    pOut[2 * CMPLX_DIM * MATRIX_DIM3 + 1] = arm_mat_cmplx_mult_q31_narrow(acc1);
     pOut += CMPLX_DIM;
 
     /*
@@ -263,10 +269,10 @@ __STATIC_INLINE arm_status arm_mat_cmplx_mult_q31_3x3_mve(
     acc2 = vmlsldavaq_s32(acc2, vecA, vecB1);
     acc3 = vmlaldavaxq_s32(acc3, vecA, vecB1);
 
-    pOut[0 * CMPLX_DIM * MATRIX_DIM3 + 0] = (q31_t) asrl(acc0, 31);
-    pOut[0 * CMPLX_DIM * MATRIX_DIM3 + 1] = (q31_t) asrl(acc1, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM3 + 0] = (q31_t) asrl(acc2, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM3 + 1] = (q31_t) asrl(acc3, 31);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM3 + 0] = arm_mat_cmplx_mult_q31_narrow(acc0);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM3 + 1] = arm_mat_cmplx_mult_q31_narrow(acc1);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM3 + 0] = arm_mat_cmplx_mult_q31_narrow(acc2);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM3 + 1] = arm_mat_cmplx_mult_q31_narrow(acc3);
 
     vecA = vldrwq_s32(pInA2);
     acc0 = vmlsldavq_s32(vecA, vecB);
@@ -276,8 +282,8 @@ __STATIC_INLINE arm_status arm_mat_cmplx_mult_q31_3x3_mve(
     acc0 = vmlsldavaq_s32(acc0, vecA, vecB1);
     acc1 = vmlaldavaxq_s32(acc1, vecA, vecB1);
 
-    pOut[2 * CMPLX_DIM * MATRIX_DIM3 + 0] = (q31_t) asrl(acc0, 31);
-    pOut[2 * CMPLX_DIM * MATRIX_DIM3 + 1] = (q31_t) asrl(acc1, 31);
+    pOut[2 * CMPLX_DIM * MATRIX_DIM3 + 0] = arm_mat_cmplx_mult_q31_narrow(acc0);
+    pOut[2 * CMPLX_DIM * MATRIX_DIM3 + 1] = arm_mat_cmplx_mult_q31_narrow(acc1);
     /*
      * Return to application
      */
@@ -333,10 +339,10 @@ __STATIC_INLINE arm_status arm_mat_cmplx_mult_q31_4x4_mve(
     acc2 = vmlsldavaq_s32(acc2, vecA, vecB1);
     acc3 = vmlaldavaxq_s32(acc3, vecA, vecB1);
 
-    pOut[0 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) asrl(acc0, 31);
-    pOut[0 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) asrl(acc1, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) asrl(acc2, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) asrl(acc3, 31);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM4 + 0] = arm_mat_cmplx_mult_q31_narrow(acc0);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM4 + 1] = arm_mat_cmplx_mult_q31_narrow(acc1);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM4 + 0] = arm_mat_cmplx_mult_q31_narrow(acc2);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM4 + 1] = arm_mat_cmplx_mult_q31_narrow(acc3);
 
     vecA = vldrwq_s32(pInA2);
     acc0 = vmlsldavq_s32(vecA, vecB);
@@ -354,10 +360,10 @@ __STATIC_INLINE arm_status arm_mat_cmplx_mult_q31_4x4_mve(
     acc2 = vmlsldavaq_s32(acc2, vecA, vecB1);
     acc3 = vmlaldavaxq_s32(acc3, vecA, vecB1);
 
-    pOut[2 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) asrl(acc0, 31);
-    pOut[2 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) asrl(acc1, 31);
-    pOut[3 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) asrl(acc2, 31);
-    pOut[3 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) asrl(acc3, 31);
+    pOut[2 * CMPLX_DIM * MATRIX_DIM4 + 0] = arm_mat_cmplx_mult_q31_narrow(acc0);
+    pOut[2 * CMPLX_DIM * MATRIX_DIM4 + 1] = arm_mat_cmplx_mult_q31_narrow(acc1);
+    pOut[3 * CMPLX_DIM * MATRIX_DIM4 + 0] = arm_mat_cmplx_mult_q31_narrow(acc2);
+    pOut[3 * CMPLX_DIM * MATRIX_DIM4 + 1] = arm_mat_cmplx_mult_q31_narrow(acc3);
     pOut += CMPLX_DIM;
 
     /*
@@ -384,10 +390,10 @@ __STATIC_INLINE arm_status arm_mat_cmplx_mult_q31_4x4_mve(
     acc2 = vmlsldavaq_s32(acc2, vecA, vecB1);
     acc3 = vmlaldavaxq_s32(acc3, vecA, vecB1);
 
-    pOut[0 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) asrl(acc0, 31);
-    pOut[0 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) asrl(acc1, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) asrl(acc2, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) asrl(acc3, 31);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM4 + 0] = arm_mat_cmplx_mult_q31_narrow(acc0);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM4 + 1] = arm_mat_cmplx_mult_q31_narrow(acc1);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM4 + 0] = arm_mat_cmplx_mult_q31_narrow(acc2);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM4 + 1] = arm_mat_cmplx_mult_q31_narrow(acc3);
 
     vecA = vldrwq_s32(pInA2);
     acc0 = vmlsldavq_s32(vecA, vecB);
@@ -405,10 +411,10 @@ __STATIC_INLINE arm_status arm_mat_cmplx_mult_q31_4x4_mve(
     acc2 = vmlsldavaq_s32(acc2, vecA, vecB1);
     acc3 = vmlaldavaxq_s32(acc3, vecA, vecB1);
 
-    pOut[2 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) asrl(acc0, 31);
-    pOut[2 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) asrl(acc1, 31);
-    pOut[3 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) asrl(acc2, 31);
-    pOut[3 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) asrl(acc3, 31);
+    pOut[2 * CMPLX_DIM * MATRIX_DIM4 + 0] = arm_mat_cmplx_mult_q31_narrow(acc0);
+    pOut[2 * CMPLX_DIM * MATRIX_DIM4 + 1] = arm_mat_cmplx_mult_q31_narrow(acc1);
+    pOut[3 * CMPLX_DIM * MATRIX_DIM4 + 0] = arm_mat_cmplx_mult_q31_narrow(acc2);
+    pOut[3 * CMPLX_DIM * MATRIX_DIM4 + 1] = arm_mat_cmplx_mult_q31_narrow(acc3);
     pOut += CMPLX_DIM;
     /*
      * move to next B column
@@ -434,10 +440,10 @@ __STATIC_INLINE arm_status arm_mat_cmplx_mult_q31_4x4_mve(
     acc2 = vmlsldavaq_s32(acc2, vecA, vecB1);
     acc3 = vmlaldavaxq_s32(acc3, vecA, vecB1);
 
-    pOut[0 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) asrl(acc0, 31);
-    pOut[0 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) asrl(acc1, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) asrl(acc2, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) asrl(acc3, 31);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM4 + 0] = arm_mat_cmplx_mult_q31_narrow(acc0);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM4 + 1] = arm_mat_cmplx_mult_q31_narrow(acc1);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM4 + 0] = arm_mat_cmplx_mult_q31_narrow(acc2);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM4 + 1] = arm_mat_cmplx_mult_q31_narrow(acc3);
 
     vecA = vldrwq_s32(pInA2);
     acc0 = vmlsldavq_s32(vecA, vecB);
@@ -455,10 +461,10 @@ __STATIC_INLINE arm_status arm_mat_cmplx_mult_q31_4x4_mve(
     acc2 = vmlsldavaq_s32(acc2, vecA, vecB1);
     acc3 = vmlaldavaxq_s32(acc3, vecA, vecB1);
 
-    pOut[2 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) asrl(acc0, 31);
-    pOut[2 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) asrl(acc1, 31);
-    pOut[3 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) asrl(acc2, 31);
-    pOut[3 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) asrl(acc3, 31);
+    pOut[2 * CMPLX_DIM * MATRIX_DIM4 + 0] = arm_mat_cmplx_mult_q31_narrow(acc0);
+    pOut[2 * CMPLX_DIM * MATRIX_DIM4 + 1] = arm_mat_cmplx_mult_q31_narrow(acc1);
+    pOut[3 * CMPLX_DIM * MATRIX_DIM4 + 0] = arm_mat_cmplx_mult_q31_narrow(acc2);
+    pOut[3 * CMPLX_DIM * MATRIX_DIM4 + 1] = arm_mat_cmplx_mult_q31_narrow(acc3);
     pOut += CMPLX_DIM;
 
     /*
@@ -485,10 +491,10 @@ __STATIC_INLINE arm_status arm_mat_cmplx_mult_q31_4x4_mve(
     acc2 = vmlsldavaq_s32(acc2, vecA, vecB1);
     acc3 = vmlaldavaxq_s32(acc3, vecA, vecB1);
 
-    pOut[0 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) asrl(acc0, 31);
-    pOut[0 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) asrl(acc1, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) asrl(acc2, 31);
-    pOut[1 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) asrl(acc3, 31);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM4 + 0] = arm_mat_cmplx_mult_q31_narrow(acc0);
+    pOut[0 * CMPLX_DIM * MATRIX_DIM4 + 1] = arm_mat_cmplx_mult_q31_narrow(acc1);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM4 + 0] = arm_mat_cmplx_mult_q31_narrow(acc2);
+    pOut[1 * CMPLX_DIM * MATRIX_DIM4 + 1] = arm_mat_cmplx_mult_q31_narrow(acc3);
 
     vecA = vldrwq_s32(pInA2);
     acc0 = vmlsldavq_s32(vecA, vecB);
@@ -506,10 +512,10 @@ __STATIC_INLINE arm_status arm_mat_cmplx_mult_q31_4x4_mve(
     acc2 = vmlsldavaq_s32(acc2, vecA, vecB1);
     acc3 = vmlaldavaxq_s32(acc3, vecA, vecB1);
 
-    pOut[2 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) asrl(acc0, 31);
-    pOut[2 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) asrl(acc1, 31);
-    pOut[3 * CMPLX_DIM * MATRIX_DIM4 + 0] = (q31_t) asrl(acc2, 31);
-    pOut[3 * CMPLX_DIM * MATRIX_DIM4 + 1] = (q31_t) asrl(acc3, 31);
+    pOut[2 * CMPLX_DIM * MATRIX_DIM4 + 0] = arm_mat_cmplx_mult_q31_narrow(acc0);
+    pOut[2 * CMPLX_DIM * MATRIX_DIM4 + 1] = arm_mat_cmplx_mult_q31_narrow(acc1);
+    pOut[3 * CMPLX_DIM * MATRIX_DIM4 + 0] = arm_mat_cmplx_mult_q31_narrow(acc2);
+    pOut[3 * CMPLX_DIM * MATRIX_DIM4 + 1] = arm_mat_cmplx_mult_q31_narrow(acc3);
     /*
      * Return to application
      */
@@ -690,10 +696,10 @@ ARM_DSP_ATTRIBUTE arm_status arm_mat_cmplx_mult_q31(
 
             }
 
-            px[0 * CMPLX_DIM * numColsB + 0] = (q31_t) clip_q63_to_q31(acc0 >> 31);
-            px[0 * CMPLX_DIM * numColsB + 1] = (q31_t) clip_q63_to_q31(acc1 >> 31);
-            px[1 * CMPLX_DIM * numColsB + 0] = (q31_t) clip_q63_to_q31(acc2 >> 31);
-            px[1 * CMPLX_DIM * numColsB + 1] = (q31_t) clip_q63_to_q31(acc3 >> 31);
+            px[0 * CMPLX_DIM * numColsB + 0] = arm_mat_cmplx_mult_q31_narrow(acc0);
+            px[0 * CMPLX_DIM * numColsB + 1] = arm_mat_cmplx_mult_q31_narrow(acc1);
+            px[1 * CMPLX_DIM * numColsB + 0] = arm_mat_cmplx_mult_q31_narrow(acc2);
+            px[1 * CMPLX_DIM * numColsB + 1] = arm_mat_cmplx_mult_q31_narrow(acc3);
             px += CMPLX_DIM;
             /*
              * Decrement the column loop counter
@@ -805,8 +811,8 @@ ARM_DSP_ATTRIBUTE arm_status arm_mat_cmplx_mult_q31(
 
             }
 
-            px[0] = (q31_t) clip_q63_to_q31(acc0 >> 31);
-            px[1] = (q31_t) clip_q63_to_q31(acc1 >> 31);
+            px[0] = arm_mat_cmplx_mult_q31_narrow(acc0);
+            px[1] = arm_mat_cmplx_mult_q31_narrow(acc1);
 
            
             px += CMPLX_DIM;
