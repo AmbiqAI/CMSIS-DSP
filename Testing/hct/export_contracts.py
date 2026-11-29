@@ -15,6 +15,9 @@ Where each part of a record comes from:
   compounds located in those headers. The fields are the Helium build's: a struct whose fields sit
   under `#if` (the CFFT instances' MVE twiddle tables) lists the fields Doxygen's PREDEFINED
   macros select, so such an instance is built by its init function, not field by field.
+- Enum types (arm_status, the sort, spline, DTW and buffer-size selectors) and their enumerators come
+  from a scan of every public header (Include/*.h, Include/dsp/*.h). Each enumerator must give its
+  value as an integer literal that fits a 32-bit int.
 - Return and parameter types come from Doxygen's XML over Include/dsp and Source/. Each
   parameter's direction is every @param[in|out] the header and the Source file give it: Doxygen's
   merged blocks and a direct scan of both files, since Doxygen keeps only one block when the two
@@ -50,6 +53,7 @@ DEFAULT_ROOT = os.path.dirname(os.path.dirname(HERE))
 DEFAULT_OUTPUT = os.path.join(HERE, "kernel_contracts.json")
 OVERRIDES = os.path.join(HERE, "contract_overrides.json")
 HEADER_PATTERNS = ("Include/dsp/*_functions.h", "Include/dsp/*_functions_f16.h")
+ENUM_HEADER_PATTERNS = ("Include/*.h", "Include/dsp/*.h")
 # Macros whose value the export fixes: the Cortex-M build with the default MFCC and FFT choices.
 CONFIGURATION = {
     "ARM_MATH_NEON": False,
@@ -77,6 +81,11 @@ _DOC_BLOCK = re.compile(r"/\*.*?\*/", re.S)
 _CALL = re.compile(r"\b(\w+)\s*\(")
 _PARAM_DOC = re.compile(r"[@\\]param\s*\[\s*(in|out|in\s*,\s*out|inout)\s*\]\s*\**\s*(\w+)(.*?)(?=[@\\][a-z]+\b|\Z)",
                         re.S)
+_ENUM_KEYWORD = re.compile(r"\benum\b")
+_TYPEDEF_ENUM = re.compile(r"\btypedef\s+enum\s*(?:\w+\s*)?\{([^{}]*)\}\s*(\w+)\s*;")
+_ENUMERATOR = re.compile(r"\s*([A-Za-z_]\w*)\s*(?:=\s*(.*?))?\s*")
+_INTEGER_LITERAL = re.compile(r"([+-]?)\s*(0[xX][0-9A-Fa-f]+|0[0-7]*|[1-9][0-9]*)[uUlL]*")
+INT32_MIN, INT32_MAX = -2 ** 31, 2 ** 31 - 1
 _MODIFIED = re.compile(r"\bmodified\b", re.I)
 SOURCE_PATTERNS = ("Source/**/*.c",)
 # Files Doxygen and the @param scan both leave out: included templates, not translation units of their own.
@@ -251,6 +260,82 @@ def scan_header(path, relpath):
         found[name] = (line, list(state[line - 1][1]), _split_params(live[match.end():close - 1]),
                        _return_text(live, match.start()))
     return found
+
+
+def _enum_value(text, where):
+    if text is None or not text.strip():
+        raise ExportError("%s has no value; every enumerator gives one as an integer literal" % where)
+    match = _INTEGER_LITERAL.fullmatch(text.strip())
+    if match is None:
+        raise ExportError("%s = %r is not an integer literal" % (where, text.strip()))
+    digits = match.group(2)
+    value = int(digits, 16) if digits[:2] in ("0x", "0X") else int(digits, 8) if digits[0] == "0" else int(digits)
+    value = -value if match.group(1) == "-" else value
+    if not INT32_MIN <= value <= INT32_MAX:
+        raise ExportError("%s = %d does not fit a 32-bit int" % (where, value))
+    return value
+
+
+def scan_enums(path, relpath):
+    """[{name, header, enumerators: [{name, value}]}] for each `typedef enum {...} name;` the exported
+    build compiles, in header order. Any other use of `enum` is refused."""
+    try:
+        with open(path, encoding="utf-8") as handle:
+            text = handle.read()
+    except (OSError, UnicodeDecodeError) as exc:
+        raise ExportError("%s: cannot read (%s)" % (relpath, exc)) from None
+    lines = _strip_comments(text).split("\n")
+    state = _conditions(lines, relpath)
+    live = "\n".join(line if active and not _DEFINE.match(line) else "" for line, (active, _) in zip(lines, state))
+    matches = list(_TYPEDEF_ENUM.finditer(live))
+    if len(_ENUM_KEYWORD.findall(live)) != len(matches):
+        raise ExportError("%s: an enum that is not a `typedef enum {...} name;`" % relpath)
+    enums = []
+    for match in matches:
+        name, body = match.group(2), match.group(1).strip()
+        items = body.split(",")
+        if items and not items[-1].strip():
+            items.pop()
+        if not items:
+            raise ExportError("%s: enum %s has no enumerators" % (relpath, name))
+        enumerators, seen = [], set()
+        for item in items:
+            parsed = _ENUMERATOR.fullmatch(item)
+            if parsed is None:
+                raise ExportError("%s: enum %s: cannot read enumerator %r" % (relpath, name, " ".join(item.split())))
+            where = "%s: %s.%s" % (relpath, name, parsed.group(1))
+            if parsed.group(1) in seen:
+                raise ExportError("%s is named twice" % where)
+            seen.add(parsed.group(1))
+            enumerators.append({"name": parsed.group(1), "value": _enum_value(parsed.group(2), where)})
+        enums.append({"name": name, "header": relpath, "enumerators": enumerators})
+    return enums
+
+
+def read_enums(root):
+    """scan_enums over every public header: enum type and enumerator names are unique across them."""
+    enums, problems, types, enumerators = [], [], {}, {}
+    for pattern in ENUM_HEADER_PATTERNS:
+        for path in sorted(glob.glob(os.path.join(root, pattern))):
+            relpath = os.path.relpath(path, root).replace(os.sep, "/")
+            try:
+                found = scan_enums(path, relpath)
+            except ExportError as error:
+                problems.append(str(error))
+                continue
+            for record in found:
+                if record["name"] in types:
+                    problems.append("enum %s is defined in %s and %s" % (record["name"], types[record["name"]], relpath))
+                    continue
+                clashes = [e["name"] for e in record["enumerators"] if e["name"] in enumerators]
+                if clashes:
+                    problems.append("%s: enum %s: %s already named in enum %s"
+                                    % (relpath, record["name"], ", ".join(clashes), enumerators[clashes[0]]))
+                    continue
+                types[record["name"]] = relpath
+                enumerators.update((e["name"], record["name"]) for e in record["enumerators"])
+                enums.append(record)
+    return sorted(enums, key=lambda record: record["name"]), problems
 
 
 def scan_param_docs(path, relpath, public=None):
@@ -499,6 +584,10 @@ def build(root, xml_dir, overrides):
                                 "returns": returns, "params": exported})
     types, type_problems = read_doxygen_types(xml_dir, root)
     problems.extend(type_problems)
+    enums, enum_problems = read_enums(root)
+    problems.extend(enum_problems)
+    structs = {record["name"] for record in types}
+    problems.extend("%s is both a struct and an enum" % record["name"] for record in enums if record["name"] in structs)
     stale = sorted(set(overrides) - used)
     if stale:
         problems.append("contract_overrides.json names parameters the export does not have: %s" % ", ".join(stale))
@@ -509,7 +598,8 @@ def build(root, xml_dir, overrides):
         if record["name"] in seen:
             raise ExportError("%s is declared in two public headers" % record["name"])
         seen.add(record["name"])
-    return {"schema": SCHEMA, "library": LIBRARY, "functions": records, "types": types}
+    return {"schema": SCHEMA, "library": LIBRARY, "functions": records, "types": types,
+            "enums": enums}
 
 
 def render(document):

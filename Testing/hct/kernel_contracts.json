@@ -23189,5 +23189,191 @@
         }
       ]
     }
+  ],
+  "enums": [
+    {
+      "name": "arm_dtw_window",
+      "header": "Include/dsp/distance_functions.h",
+      "enumerators": [
+        {
+          "name": "ARM_DTW_SAKOE_CHIBA_WINDOW",
+          "value": 1
+        },
+        {
+          "name": "ARM_DTW_SLANTED_BAND_WINDOW",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "name": "arm_math_datatype",
+      "header": "Include/arm_math_types.h",
+      "enumerators": [
+        {
+          "name": "ARM_MATH_F16",
+          "value": 16
+        },
+        {
+          "name": "ARM_MATH_F32",
+          "value": 32
+        },
+        {
+          "name": "ARM_MATH_F64",
+          "value": 64
+        },
+        {
+          "name": "ARM_MATH_Q7",
+          "value": 7
+        },
+        {
+          "name": "ARM_MATH_Q15",
+          "value": 15
+        },
+        {
+          "name": "ARM_MATH_Q31",
+          "value": 31
+        }
+      ]
+    },
+    {
+      "name": "arm_math_target_arch",
+      "header": "Include/arm_math_types.h",
+      "enumerators": [
+        {
+          "name": "ARM_MATH_SCALAR_ARCH",
+          "value": 1
+        },
+        {
+          "name": "ARM_MATH_DSP_EXTENSIONS_ARCH",
+          "value": 2
+        },
+        {
+          "name": "ARM_MATH_HELIUM_ARCH",
+          "value": 3
+        },
+        {
+          "name": "ARM_MATH_NEON_ARCH",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "name": "arm_ml_kernel_type",
+      "header": "Include/dsp/svm_defines.h",
+      "enumerators": [
+        {
+          "name": "ARM_ML_KERNEL_LINEAR",
+          "value": 0
+        },
+        {
+          "name": "ARM_ML_KERNEL_POLYNOMIAL",
+          "value": 1
+        },
+        {
+          "name": "ARM_ML_KERNEL_RBF",
+          "value": 2
+        },
+        {
+          "name": "ARM_ML_KERNEL_SIGMOID",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "name": "arm_sort_alg",
+      "header": "Include/dsp/support_functions.h",
+      "enumerators": [
+        {
+          "name": "ARM_SORT_BITONIC",
+          "value": 0
+        },
+        {
+          "name": "ARM_SORT_BUBBLE",
+          "value": 1
+        },
+        {
+          "name": "ARM_SORT_HEAP",
+          "value": 2
+        },
+        {
+          "name": "ARM_SORT_INSERTION",
+          "value": 3
+        },
+        {
+          "name": "ARM_SORT_QUICK",
+          "value": 4
+        },
+        {
+          "name": "ARM_SORT_SELECTION",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "name": "arm_sort_dir",
+      "header": "Include/dsp/support_functions.h",
+      "enumerators": [
+        {
+          "name": "ARM_SORT_DESCENDING",
+          "value": 0
+        },
+        {
+          "name": "ARM_SORT_ASCENDING",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "arm_spline_type",
+      "header": "Include/dsp/interpolation_functions.h",
+      "enumerators": [
+        {
+          "name": "ARM_SPLINE_NATURAL",
+          "value": 0
+        },
+        {
+          "name": "ARM_SPLINE_PARABOLIC_RUNOUT",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "arm_status",
+      "header": "Include/arm_math_types.h",
+      "enumerators": [
+        {
+          "name": "ARM_MATH_SUCCESS",
+          "value": 0
+        },
+        {
+          "name": "ARM_MATH_ARGUMENT_ERROR",
+          "value": -1
+        },
+        {
+          "name": "ARM_MATH_LENGTH_ERROR",
+          "value": -2
+        },
+        {
+          "name": "ARM_MATH_SIZE_MISMATCH",
+          "value": -3
+        },
+        {
+          "name": "ARM_MATH_NANINF",
+          "value": -4
+        },
+        {
+          "name": "ARM_MATH_SINGULAR",
+          "value": -5
+        },
+        {
+          "name": "ARM_MATH_TEST_FAILURE",
+          "value": -6
+        },
+        {
+          "name": "ARM_MATH_DECOMPOSITION_FAILURE",
+          "value": -7
+        }
+      ]
+    }
   ]
 }
