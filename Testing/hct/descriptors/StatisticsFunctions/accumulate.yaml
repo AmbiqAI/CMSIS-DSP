@@ -1,0 +1,153 @@
+schema: hct/descriptor/1
+name: accumulate_f32_n1_unit
+entry: arm_accumulate_f32
+params:
+  n: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: accumulate_f32_n3_unit
+entry: arm_accumulate_f32
+params:
+  n: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: accumulate_f32_n4_unit
+entry: arm_accumulate_f32
+params:
+  n: 4
+  values: unit
+---
+schema: hct/descriptor/1
+name: accumulate_f32_n5_unit
+entry: arm_accumulate_f32
+params:
+  n: 5
+  values: unit
+---
+schema: hct/descriptor/1
+name: accumulate_f32_n19_unit
+entry: arm_accumulate_f32
+params:
+  n: 19
+  values: unit
+---
+schema: hct/descriptor/1
+name: accumulate_f32_n255_unit
+entry: arm_accumulate_f32
+params:
+  n: 255
+  values: unit
+---
+schema: hct/descriptor/1
+name: accumulate_f32_n1_wide
+entry: arm_accumulate_f32
+params:
+  n: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: accumulate_f32_n3_wide
+entry: arm_accumulate_f32
+params:
+  n: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: accumulate_f32_n4_wide
+entry: arm_accumulate_f32
+params:
+  n: 4
+  values: wide
+---
+schema: hct/descriptor/1
+name: accumulate_f32_n5_wide
+entry: arm_accumulate_f32
+params:
+  n: 5
+  values: wide
+---
+schema: hct/descriptor/1
+name: accumulate_f32_n19_wide
+entry: arm_accumulate_f32
+params:
+  n: 19
+  values: wide
+---
+schema: hct/descriptor/1
+name: accumulate_f32_n255_wide
+entry: arm_accumulate_f32
+params:
+  n: 255
+  values: wide
+---
+schema: hct/descriptor/1
+name: accumulate_f64_n1_unit
+entry: arm_accumulate_f64
+params:
+  n: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: accumulate_f64_n2_unit
+entry: arm_accumulate_f64
+params:
+  n: 2
+  values: unit
+---
+schema: hct/descriptor/1
+name: accumulate_f64_n3_unit
+entry: arm_accumulate_f64
+params:
+  n: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: accumulate_f64_n11_unit
+entry: arm_accumulate_f64
+params:
+  n: 11
+  values: unit
+---
+schema: hct/descriptor/1
+name: accumulate_f64_n255_unit
+entry: arm_accumulate_f64
+params:
+  n: 255
+  values: unit
+---
+schema: hct/descriptor/1
+name: accumulate_f64_n1_wide
+entry: arm_accumulate_f64
+params:
+  n: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: accumulate_f64_n2_wide
+entry: arm_accumulate_f64
+params:
+  n: 2
+  values: wide
+---
+schema: hct/descriptor/1
+name: accumulate_f64_n3_wide
+entry: arm_accumulate_f64
+params:
+  n: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: accumulate_f64_n11_wide
+entry: arm_accumulate_f64
+params:
+  n: 11
+  values: wide
+---
+schema: hct/descriptor/1
+name: accumulate_f64_n255_wide
+entry: arm_accumulate_f64
+params:
+  n: 255
+  values: wide
