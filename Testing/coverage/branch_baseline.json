@@ -1,1 +1,13 @@
-{}
+{
+  "Source/MatrixFunctions/arm_mat_cmplx_mult_f32.c": 95.1612,
+  "Source/MatrixFunctions/arm_mat_cmplx_mult_q15.c": 89.7727,
+  "Source/MatrixFunctions/arm_mat_cmplx_mult_q31.c": 79.7619,
+  "Source/MatrixFunctions/arm_mat_mult_f32.c": 95.5882,
+  "Source/MatrixFunctions/arm_mat_mult_f64.c": 91.1764,
+  "Source/MatrixFunctions/arm_mat_mult_fast_q15.c": 95.0,
+  "Source/MatrixFunctions/arm_mat_mult_fast_q31.c": 96.8085,
+  "Source/MatrixFunctions/arm_mat_mult_opt_q31.c": 95.7142,
+  "Source/MatrixFunctions/arm_mat_mult_q15.c": 92.4242,
+  "Source/MatrixFunctions/arm_mat_mult_q31.c": 95.1612,
+  "Source/MatrixFunctions/arm_mat_mult_q7.c": 91.6666
+}

@@ -375,3 +375,14 @@ lands one below a multiple of 2^15. It takes the options of the min/max runner (
 `--source`) and expects `PASS: 51 arm_mse_q31 cases bit-exact`. The negative control passes the earlier kernel
 through `--source`; it accumulated with `vrmlaldavhaq`, which rounds the running sum at bit 8, and must report
 `FAIL: 12 of 51 arm_mse_q31 cases`, the first being `FAIL: boundary_n1 n=1 got 83192243 expected 83192242`.
+## MVE Q31 product-truncation regression
+
+`mve_q31_product_truncation.c` checks the Helium `arm_dot_prod_q31` and `arm_power_q31` bit for bit against
+their documentation: each 2.62 product is truncated to 2.48 by discarding its low 14 bits, and the 2.48 values
+are added without saturation into a 16.48 result. `run_mve_q31_product_truncation.py` computes the expected sums
+in Python integers, wrapped to 64 bits, over every prefix length 0–20, 31–33, 255, 256, 1023 and 1024 of one
+input set: the extremes, ±1, values around 2^14 and random values, with four equal squares of 100000 as the
+first vector. It takes the options of the min/max runner (`--compiler`, `--linker`, `--opt`, `--source`) and
+expects `PASS: 56 MVE Q31 product-truncation cases`. The negative control passes the earlier kernels through
+`--source`; they accumulated with `vrmlaldavhaq`, which rounds the running sum at bit 8, and must report
+`FAIL: arm_dot_prod_q31 n=2 got 0 expected -1` and `FAIL: arm_power_q31 n=2 got 1220703 expected 1220702`.
