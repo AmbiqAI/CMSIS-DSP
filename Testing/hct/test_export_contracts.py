@@ -70,6 +70,14 @@ def _xml(directory, members):
     return xml_dir
 
 
+def _struct(directory, name, header, fields):
+    members = "".join("<memberdef kind=\"variable\"><type>%s</type><name>%s</name><argsstring>%s</argsstring>"
+                      "</memberdef>" % (t, n, e) for n, t, e in fields)
+    _write(os.path.join(directory, "xml"), "struct%s.xml" % name,
+           "<doxygen><compounddef kind=\"struct\"><compoundname>%s</compoundname><sectiondef>%s</sectiondef>"
+           "<location file=\"%s\"/></compounddef></doxygen>" % (name, members, header))
+
+
 class FixedValueTest(unittest.TestCase):
     def test_configuration_macros_are_evaluated(self):
         self.assertFalse(ec.fixed_value("defined(ARM_MATH_NEON)"))
@@ -186,6 +194,44 @@ class BuildTest(unittest.TestCase):
                 {"direction": "in", "name": "pSrcA", "type": "const float32_t *"},
                 {"direction": "out", "name": "pDst", "type": "float32_t *"},
                 {"direction": "in", "name": "blockSize", "type": "uint32_t"}]}])
+
+    def _matrix_header(self, closing="} arm_matrix_instance_f32;"):
+        _write(self.root, "Include/dsp/matrix_functions.h",
+               "typedef struct {\n  uint16_t numRows;\n  float32_t *pData;\n  float32_t lut[4];\n%s\n" % closing)
+        os.makedirs(os.path.join(self.root, "xml"), exist_ok=True)
+        _struct(self.root, "arm_matrix_instance_f32", "Include/dsp/matrix_functions.h",
+                [("numRows", "uint16_t", ""), ("pData", "float32_t *", ""), ("lut", "float32_t", "[ 4 ]")])
+
+    def test_struct_types_are_exported_with_their_fields(self):
+        self._matrix_header()
+        _struct(self.root, "arm_private_t", "Source/x.c", [("x", "int", "")])
+        document = self.build([_member("arm_add_f32", [("pSrcA", "const float32_t *"), ("pDst", "float32_t *"),
+                                                       ("blockSize", "uint32_t")], [("pSrcA", "in"), ("pDst", "out")])])
+        self.assertEqual(document["types"], [{
+            "name": "arm_matrix_instance_f32", "header": "Include/dsp/matrix_functions.h", "fields": [
+                {"name": "numRows", "type": "uint16_t"}, {"name": "pData", "type": "float32_t *"},
+                {"name": "lut", "type": "float32_t", "extent": "[4]"}]}])
+
+    def test_a_struct_the_header_does_not_typedef_is_refused(self):
+        self._matrix_header(closing="};")
+        with self.assertRaisesRegex(ec.ExportError, "struct arm_matrix_instance_f32 is not a typedef"):
+            self.build([])
+
+    def test_a_struct_without_fields_or_defined_twice_is_refused(self):
+        self._matrix_header()
+        _write(self.root, "Include/dsp/support_functions.h", "typedef struct {int a;} arm_matrix_instance_f32;\n"
+               "typedef struct {} arm_empty_t;\n")
+        _struct(self.root, "arm_matrix_instance_f32_copy", "Include/dsp/support_functions.h", [("a", "int", "")])
+        path = os.path.join(self.root, "xml", "structarm_matrix_instance_f32_copy.xml")
+        with open(path, encoding="utf-8") as handle:
+            text = handle.read().replace("arm_matrix_instance_f32_copy", "arm_matrix_instance_f32")
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write(text)
+        _struct(self.root, "arm_empty_t", "Include/dsp/support_functions.h", [])
+        with self.assertRaises(ec.ExportError) as caught:
+            self.build([])
+        self.assertIn("struct arm_matrix_instance_f32 is defined in", str(caught.exception))
+        self.assertIn("struct arm_empty_t has no fields", str(caught.exception))
 
     def test_inout_maps_to_in_out_and_agreeing_blocks_merge(self):
         params = [("pSrcA", "const float32_t *"), ("pDst", "float32_t *"), ("blockSize", "uint32_t")]
@@ -424,6 +470,9 @@ class CommittedExportTest(unittest.TestCase):
             document = json.load(handle)
         self.assertEqual((document["schema"], document["library"]), (ec.SCHEMA, ec.LIBRARY))
         names = [record["name"] for record in document["functions"]]
+        types = [record["name"] for record in document["types"]]
+        self.assertEqual(types, sorted(set(types)))
+        self.assertIn("arm_matrix_instance_f32", types)
         self.assertEqual(len(names), len(set(names)))
         for record in document["functions"]:
             for param in record["params"]:

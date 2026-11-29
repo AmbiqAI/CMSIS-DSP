@@ -318,6 +318,33 @@ first `blockSize % 4` elements again instead of the last ones, and the run
 must report `FAIL: arm_min_f32 length 5 extreme at 4: index 0, value wrong`
 followed by `FAIL: 1 of 20 kernels`.
 
+## Min/max ties and saturation
+
+`mve_min_max_ties.c` runs the MVE `arm_min`, `arm_max`, `arm_absmin` and
+`arm_absmax` kernels for Q7, Q15 and Q31 (12 kernels) on blocks with repeated
+extremes. They must return the value and the index of its first occurrence, as
+the scalar paths do, and `arm_absmin`/`arm_absmax` take the magnitude of
+`INT_MIN` as `INT_MAX`, as the scalar `__QSUB` does. Lengths are 1–40, 63–65, 127–129 and
+255–257, and for Q7, whose kernels split longer blocks, also 511–513 and
+767–769. Each length has three blocks of one repeated value (the type's minimum,
+0, maximum), three drawn from {min, min + 1, −1, 0, 1, max − 1, max} and one of
+only the minimum and the maximum: 4284 cases in all. `run_mve_min_max_ties.py`
+generates the blocks (fixed seed) and their expected results into
+`min_max_ties_cases.h` in the build directory, takes the dependency options and
+`--compiler`, `--linker`, `--opt` of the min/max index runner, and expects
+`PASS: 4284 MVE min/max tie cases`. A failing kernel is reported at its first
+failing case and the run continues with the next one.
+
+The negative control passes the unmodified kernels through `--source` (one or
+more of the twelve). The runner then requires a `FAIL:` line. With all twelve,
+every kernel fails: the min and max kernels updated each lane on equality
+(`vcmpleq`, `vcmpgeq`) and so kept each lane's last occurrence, the absmin
+kernels did the same and took the absolute value with `vabsq`, which leaves
+`INT_MIN` negative, and the max and absmax kernels with a per-lane index array
+read it uninitialised for a lane that never stored an index (the test fills
+the stack with a nonzero pattern before each call, so that read returns an
+index past the block). It must report `FAIL: 12 of 12 kernels`.
+
 ## GCC 15.0–15.2 `__QSUB`/`__QADD` workaround canary
 
 `gcc15_qsub_ifcvt_canary.c` is the reproducer of GCC PR rtl-optimization/122170: the ACLE `__qsub` builtin under a condition, compiled without the workaround in `Include/arm_math_types.h`. Arm GNU 15.2.1 stops on it with an internal compiler error in RTL pass `ce1` at `-O1` and above on any core with the DSP extension; Arm GNU 14.3.1, 15.3.1 and ATfE 22.1.0 compile it. `run_gcc15_qsub_ifcvt_canary.py --compiler <gcc or clang> --cmsis-core <CMSIS-Core directory> [--cpu cortex-m4]` finds whether the compiler is in the workaround's range from the marker `ARM_MATH_GCC15_QSUB_WORKAROUND` in the `-dM -E` output of `arm_math_types.h`, which the block defines for that range with CMSIS-Core 6 and 5.x alike. It compiles the canary at `-O1`, `-O2`, `-O3` and `-Os`, and requires the crash at every level exactly when the marker is defined. It then compiles the six Q31 sources that crashed (`arm_abs_q31.c`, `arm_atan2_q31.c`, `arm_absmax_q31.c`, `arm_absmin_q31.c`, `arm_absmax_no_idx_q31.c`, `arm_absmin_no_idx_q31.c`) and the three `FASTBUILD` aggregates that include them at the same levels with `-DARM_MATH_LOOPUNROLL`, with soft float and with hard float; on a core with MVE, hard float builds the Helium kernels, and a third configuration adds `ARM_MATH_AUTOVECTORIZE`. It expects `PASS: canary agrees with the workaround gate at 4 levels; 72 source compilations succeed` for Cortex-M4 and `108` for Cortex-M55. A compiler inside the gate that compiles the canary reports `narrow the gate`; one outside it that crashes reports `widen the gate`. Workflow `gcc15-qsub-ifcvt.yml` runs it for Cortex-M4 and Cortex-M55 under Arm GNU 14.3.1, 15.2.1, 15.3.1 and ATfE 22.1.0 on every pull request that changes `Include/` or `Source/`, against CMSIS_6 from its default branch.
