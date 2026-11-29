@@ -67,7 +67,7 @@ static void arm_small_blk_absmax_q7(
     uint8x16_t     indexVec;
     uint8x16_t     extremIdxVec;
     mve_pred16_t   p0;
-    uint8_t        extremIdxArr[16];
+    uint8_t        extremIdxArr[16] = {0};
 
     indexVec = vidupq_u8(0U, 1);
 

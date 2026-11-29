@@ -63,7 +63,7 @@ ARM_DSP_ATTRIBUTE void arm_absmax_q15(
     uint16x8_t      indexVec;
     uint16x8_t      extremIdxVec;
     mve_pred16_t    p0;
-    uint16_t        extremIdxArr[8];
+    uint16_t        extremIdxArr[8] = {0};
 
     indexVec = vidupq_u16(0U, 1);
 
