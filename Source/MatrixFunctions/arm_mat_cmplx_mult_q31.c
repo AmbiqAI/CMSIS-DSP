@@ -64,7 +64,7 @@
 /* clip_q63_to_q31(acc >> 31) without a branch: acc << 1 saturates exactly when acc >> 31 leaves the Q31 range. */
 __STATIC_FORCEINLINE q31_t arm_mat_cmplx_mult_q31_narrow(q63_t acc)
 {
-    return (q31_t) (sqshll(acc, 1) >> 32);
+    return (q31_t) asrl(sqshll(acc, 1), 32);
 }
 
 #include "arm_helium_utils.h"
