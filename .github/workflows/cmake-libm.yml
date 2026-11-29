@@ -1,0 +1,36 @@
+name: CMSISDSP exports libm
+
+on:
+  pull_request:
+    paths:
+      - 'Source/CMakeLists.txt'
+      - 'Source/configDsp.cmake'
+      - 'Testing/Regression/cmake_libm/**'
+      - 'Testing/Regression/test_cmake_libm.py'
+      - '.github/workflows/cmake-libm.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  ARM_GCC_URL: https://artifacts.tools.arm.com/arm-none-eabi-gcc/14.3.1/arm-gnu-toolchain-x86_64-arm-none-eabi.tar.xz
+  CMSIS_6_REF: 8753b993c7544f0329b2ccc61bfbc967fdb3b112
+
+jobs:
+  bare-metal:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ARM-software/CMSIS_6
+          ref: ${{ env.CMSIS_6_REF }}
+          path: cmsis6
+      - name: Install Arm GNU
+        run: |
+          mkdir -p "$RUNNER_TEMP/tc"
+          curl -sSfL "$ARM_GCC_URL" | tar -xJ -C "$RUNNER_TEMP/tc" --strip-components=1
+          echo "$RUNNER_TEMP/tc/bin" >> "$GITHUB_PATH"
+      - name: A consumer linking CMSISDSP alone links libm (Cortex-M55 and Cortex-M4)
+        run: python3 Testing/Regression/test_cmake_libm.py --cmsis-core cmsis6/CMSIS/Core

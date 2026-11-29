@@ -362,6 +362,12 @@ earlier source through `--mult-source`; it must report
 `FAIL: n=1 i=0 a=-2147483648 b=-2147483648 got 2147483646 expected 2147483647`. Workflow `mult-q31-exact.yml` runs
 it on pull requests that change the kernel or the headers it uses.
 
+## libm usage requirement
+
+`test_cmake_libm.py --cmsis-core <CMSIS/Core>` configures `cmake_libm/`, a bare-metal Arm GNU consumer that adds
+the repository with `add_subdirectory`, calls `arm_std_f64` and links `CMSISDSP` alone, for Cortex-M55 and
+Cortex-M4 with `FASTBUILD`. It expects `PASS: <cpu> consumer links CMSISDSP alone` for each. Run from a checkout
+before `CMSISDSP` exported `m`, the link fails with undefined references to `log` and `logf`.
 ## MVE Q31 product-truncation regression
 
 `mve_q31_product_truncation.c` checks the Helium `arm_dot_prod_q31` and `arm_power_q31` bit for bit against
