@@ -63,7 +63,7 @@ static void arm_small_blk_max_q7(
     uint8x16_t     indexVec;
     uint8x16_t     extremIdxVec;
     mve_pred16_t   p0;
-    uint8_t        extremIdxArr[16];
+    uint8_t        extremIdxArr[16] = {0};
 
     indexVec = vidupq_u8(0U, 1);
 
@@ -75,7 +75,7 @@ static void arm_small_blk_max_q7(
          * Get current max per lane and current index per lane
          * when a max is selected
          */
-        p0 = vcmpgeq_m(extremIdxVal, extremValVec, p);
+        p0 = vcmpgtq_m(extremIdxVal, extremValVec, p);
 
         extremValVec = vorrq_m(extremValVec, extremIdxVal, extremIdxVal, p0);
         /* store per-lane extrema indexes */
