@@ -22,8 +22,9 @@ env:
   # The Doxygen the export is pinned to (Testing/hct/export_contracts.py), as in ns-cmsis-nn.
   DOXYGEN_VERSION: "1.17.0"
   DOXYGEN_SHA256: "75419ef4f446fc1c24ef12514b574e66e898ee6f527c6ae2ad84f91a905823c2"
-  # The helia-core-tester commit whose reader checks the export and the profile (dev/kernel-contracts-dsp, E4).
-  HCT_REF: 1dcec0e3e3eb2ea0dbd1120c9dd5891531013644
+  # The helia-core-tester commit that reads the export, the profile and the pack: the dev/kernel-contracts-dsp
+  # merge of E13 (#549). Both workflows pin the same commit.
+  HCT_REF: b0ba97bad0edd152f871539e3aaa9cdc01738023
 
 jobs:
   contracts:
@@ -65,3 +66,15 @@ jobs:
       - name: Validate with helia-core-tester
         working-directory: .hct
         run: uv run --frozen -p 3.12 helia_core_tester contract validate --library "$GITHUB_WORKSPACE/Testing/hct"
+      - name: Check the pack's descriptors are what basic_math.py makes
+        working-directory: .hct
+        run: uv run --frozen -p 3.12 helia_core_tester pack check --library "$GITHUB_WORKSPACE/Testing/hct"
+      # pack check compares descriptors only; generating runs every case generator, checks the CaseSpec it
+      # returns against the contract and records its golden from the host reference.
+      - name: Generate every case with recorded goldens
+        working-directory: .hct
+        run: |
+          for suite in int float; do
+            uv run --frozen -p 3.12 helia_core_tester generate --library "$GITHUB_WORKSPACE/Testing/hct" \
+              --golden record --cpu cortex-m55 --suite "$suite" --float-precision f32 --seed 7
+          done
