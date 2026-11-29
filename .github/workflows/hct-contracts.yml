@@ -22,9 +22,9 @@ env:
   # The Doxygen the export is pinned to (Testing/hct/export_contracts.py), as in ns-cmsis-nn.
   DOXYGEN_VERSION: "1.17.0"
   DOXYGEN_SHA256: "75419ef4f446fc1c24ef12514b574e66e898ee6f527c6ae2ad84f91a905823c2"
-  # The helia-core-tester commit that reads the export, the profile and the pack (E10, feat/la-e10-element-types; moves to the
-  # dev/kernel-contracts-dsp merge once it lands).
-  HCT_REF: f63dde68addb324380935aadd50e7c492843320d
+  # The helia-core-tester commit that reads the export, the profile and the pack: the dev/kernel-contracts-dsp
+  # merge of E13 (#549). Both workflows pin the same commit.
+  HCT_REF: b0ba97bad0edd152f871539e3aaa9cdc01738023
 
 jobs:
   contracts:
