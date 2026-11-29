@@ -81,6 +81,10 @@ jobs:
           repository: ARM-software/Cortex_DFP
           ref: ${{ env.CORTEX_DFP_REF }}
           path: ci-deps/Cortex_DFP
+      # The FVP's embedded Python does not start with the runner image's /usr/bin/python3 first on PATH.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Install the Arm GNU toolchain
         run: |
           mkdir -p "$RUNNER_TEMP/arm-gcc"
