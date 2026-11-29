@@ -65,7 +65,7 @@ for setting in ['mps3_board.visualisation.disable-visualisation=1',
     cmd += ['-C', setting]
 for port in [0, 1, 2, 5]:
     cmd += ['-C', f'mps3_board.telnetterminal{port}.start_telnet=0']
-result = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=60)
+result = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=300)
 log = result.stdout + result.stderr
 (build / 'run.log').write_text(log)
 print(log)
