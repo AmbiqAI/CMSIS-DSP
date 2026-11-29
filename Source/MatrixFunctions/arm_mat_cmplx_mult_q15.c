@@ -485,7 +485,7 @@ ARM_DSP_ATTRIBUTE arm_status arm_mat_cmplx_mult_q15(
         arm_status status;                             /* Status of matrix multiplication */
 
 #if defined (ARM_MATH_DSP)
-        q31_t prod1, prod2;
+        q31_t prod1;
         q31_t pSourceA, pSourceB;
 #else
         q15_t a, b, c, d;
@@ -624,9 +624,9 @@ ARM_DSP_ATTRIBUTE arm_status arm_mat_cmplx_mult_q15(
 #else
           prod1 = __SMUSD(pSourceA, pSourceB);
 #endif
-          prod2 = __SMUADX(pSourceA, pSourceB);
           sumReal += (q63_t) prod1;
-          sumImag += (q63_t) prod2;
+          /* a*d + b*c reaches 2^31 when all four are -32768: accumulate it in 64 bits. */
+          sumImag = (q63_t) __SMLALDX(pSourceA, pSourceB, (uint64_t) sumImag);
 
           /* read real and imag values from pSrcA and pSrcB buffer */
           pSourceA = read_q15x2_ia (&pInA);
@@ -638,9 +638,9 @@ ARM_DSP_ATTRIBUTE arm_status arm_mat_cmplx_mult_q15(
 #else
           prod1 = __SMUSD(pSourceA, pSourceB);
 #endif
-          prod2 = __SMUADX(pSourceA, pSourceB);
           sumReal += (q63_t) prod1;
-          sumImag += (q63_t) prod2;
+          /* a*d + b*c reaches 2^31 when all four are -32768: accumulate it in 64 bits. */
+          sumImag = (q63_t) __SMLALDX(pSourceA, pSourceB, (uint64_t) sumImag);
 
 #else /* #if defined (ARM_MATH_DSP) */
 
@@ -697,9 +697,9 @@ ARM_DSP_ATTRIBUTE arm_status arm_mat_cmplx_mult_q15(
 #else
           prod1 = __SMUSD(pSourceA, pSourceB);
 #endif
-          prod2 = __SMUADX(pSourceA, pSourceB);
           sumReal += (q63_t) prod1;
-          sumImag += (q63_t) prod2;
+          /* a*d + b*c reaches 2^31 when all four are -32768: accumulate it in 64 bits. */
+          sumImag = (q63_t) __SMLALDX(pSourceA, pSourceB, (uint64_t) sumImag);
 
 #else /* #if defined (ARM_MATH_DSP) */
 
