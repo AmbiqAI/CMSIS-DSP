@@ -17,7 +17,8 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 SHARED = ['Include/**', 'PrivateInclude/**', 'Testing/Regression/corstone300_console.c',
           'Testing/Regression/regression_checks.h', 'Testing/cmake/target/corstone300_tests.ld',
-          'Testing/cmake/target/tests_sections.ld', 'Testing/Regression/fvp_ci_plan.py',
+          'Testing/cmake/target/tests_sections.ld', 'Testing/cmake/vcpkg-configuration.json',
+          'Testing/Regression/fvp_ci_plan.py',
           '.github/workflows/fvp-regressions.yml']
 GCC = ['gcc']
 BOTH = ['gcc', 'clang']

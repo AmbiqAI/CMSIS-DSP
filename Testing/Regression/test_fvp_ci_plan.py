@@ -73,6 +73,7 @@ class Plan(unittest.TestCase):
         every = [r['name'] for r in plan.RUNNERS]
         self.assertEqual(run_changed(['Include/arm_math.h']), every)
         self.assertEqual(run_changed(['.github/workflows/fvp-regressions.yml']), every)
+        self.assertEqual(run_changed(['Testing/cmake/vcpkg-configuration.json']), every)
         self.assertEqual(run(['--all']), every)
 
     def test_scope_is_required(self):
