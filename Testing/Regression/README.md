@@ -377,6 +377,12 @@ took the high half of the product before shifting, must report `FAIL: arm_mat_sc
 i=1 x=-32767 got 32766 expected 32767` in the Helium image, and the earlier complex multiply, whose 32-bit
 `__SMUADX` wraps when all four operands are −32768, must report `FAIL: arm_mat_cmplx_mult_q15 1x1x1 (all_min) i=1
 got -32768 expected 32767` in the DSP image.
+## libm usage requirement
+
+`test_cmake_libm.py --cmsis-core <CMSIS/Core>` configures `cmake_libm/`, a bare-metal Arm GNU consumer that adds
+the repository with `add_subdirectory`, calls `arm_std_f64` and links `CMSISDSP` alone, for Cortex-M55 and
+Cortex-M4 with `FASTBUILD`. It expects `PASS: <cpu> consumer links CMSISDSP alone` for each. Run from a checkout
+before `CMSISDSP` exported `m`, the link fails with undefined references to `log` and `logf`.
 ## MVE Q31 product-truncation regression
 
 `mve_q31_product_truncation.c` checks the Helium `arm_dot_prod_q31` and `arm_power_q31` bit for bit against
