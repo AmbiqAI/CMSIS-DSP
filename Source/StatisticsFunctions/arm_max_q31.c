@@ -63,7 +63,7 @@ ARM_DSP_ATTRIBUTE void arm_max_q31(
     uint32x4_t      indexVec;
     uint32x4_t      extremIdxVec;
     mve_pred16_t    p0;
-    uint32_t        extremIdxArr[4];
+    uint32_t        extremIdxArr[4] = {0};
 
     indexVec = vidupq_u32(0U, 1);
 
@@ -75,7 +75,7 @@ ARM_DSP_ATTRIBUTE void arm_max_q31(
          * Get current max per lane and current index per lane
          * when a max is selected
          */
-        p0 = vcmpgeq_m(extremIdxVal, extremValVec, p);
+        p0 = vcmpgtq_m(extremIdxVal, extremValVec, p);
 
         extremValVec = vorrq_m(extremValVec, extremIdxVal, extremIdxVal, p0);
         /* store per-lane extrema indexes */
