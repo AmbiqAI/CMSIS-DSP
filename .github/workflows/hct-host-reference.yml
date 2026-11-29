@@ -16,9 +16,9 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # The helia-core-tester commit that reads the manifest: the dev/kernel-contracts-dsp
-  # merge of E13 (#549). Both workflows pin the same commit.
-  HCT_REF: b0ba97bad0edd152f871539e3aaa9cdc01738023
+  # The helia-core-tester commit that reads the manifest: E14 (AmbiqAI/helia-core-tester#550,
+  # feat/la-e14-instances); moves to its dev/kernel-contracts-dsp merge once it lands. Both workflows pin the same commit.
+  HCT_REF: 98087c304296191e23a6458ab7fbf3c0e0e05270
 
 jobs:
   host-reference:

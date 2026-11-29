@@ -80,7 +80,7 @@ static void arm_small_blk_min_q7(
          * Get current min per lane and current index per lane
          * when a min is selected
          */
-        p0 = vcmpleq(vecSrc, curExtremValVec);
+        p0 = vcmpltq(vecSrc, curExtremValVec);
         curExtremValVec = vpselq(vecSrc, curExtremValVec, p0);
         curExtremIdxVec = vpselq(indexVec, curExtremIdxVec, p0);
 

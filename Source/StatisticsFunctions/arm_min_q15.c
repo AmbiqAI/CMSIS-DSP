@@ -65,7 +65,7 @@ ARM_DSP_ATTRIBUTE void arm_min_q15(
     uint16x8_t      indexVec;
     uint16x8_t      extremIdxVec;
     mve_pred16_t    p0;
-    uint16_t        extremIdxArr[8];
+    uint16_t        extremIdxArr[8] = {0};
 
     indexVec = vidupq_u16(0U, 1);
 
@@ -77,7 +77,7 @@ ARM_DSP_ATTRIBUTE void arm_min_q15(
          * Get current min per lane and current index per lane
          * when a min is selected
          */
-        p0 = vcmpleq_m(extremIdxVal, extremValVec, p);
+        p0 = vcmpltq_m(extremIdxVal, extremValVec, p);
 
         extremValVec = vorrq_m(extremValVec, extremIdxVal, extremIdxVal, p0);
         /* store per-lane extrema indexes */

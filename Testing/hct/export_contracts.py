@@ -11,6 +11,10 @@ Where each part of a record comes from:
 - The functions, their header, line and `#if` guards come from a scan of the public headers
   (Include/dsp/*_functions.h and *_functions_f16.h). Doxygen does not keep those: with
   preprocessing on it records the definition in Source/, and it drops the conditions.
+- Struct types (the instances functions take) and their fields come from Doxygen's struct
+  compounds located in those headers. The fields are the Helium build's: a struct whose fields sit
+  under `#if` (the CFFT instances' MVE twiddle tables) lists the fields Doxygen's PREDEFINED
+  macros select, so such an instance is built by its init function, not field by field.
 - Return and parameter types come from Doxygen's XML over Include/dsp and Source/. Each
   parameter's direction is every @param[in|out] the header and the Source file give it: Doxygen's
   merged blocks and a direct scan of both files, since Doxygen keeps only one block when the two
@@ -357,6 +361,44 @@ def read_doxygen(xml_dir):
     return functions
 
 
+def read_doxygen_types(xml_dir, root):
+    """[{name, header, fields}] for each struct compound Doxygen located in a public header, by name."""
+    types, problems = {}, []
+    public = {os.path.relpath(path, root).replace(os.sep, "/")
+              for pattern in HEADER_PATTERNS for path in glob.glob(os.path.join(root, pattern))}
+    for path in sorted(glob.glob(os.path.join(xml_dir, "*.xml"))):
+        if os.path.basename(path) == "index.xml":
+            continue
+        for compound in ET.parse(path).getroot().iter("compounddef"):
+            if compound.get("kind") != "struct":
+                continue
+            location = compound.find("location")
+            header = location.get("file", "") if location is not None else ""
+            if header not in public:
+                continue
+            name = _text(compound.find("compoundname"))
+            fields = []
+            for member in compound.iter("memberdef"):
+                if member.get("kind") != "variable":
+                    continue
+                field = {"name": member.findtext("name") or "", "type": _text(member.find("type"))}
+                extent = "".join(_text(member.find("argsstring")).split())
+                if extent:
+                    field["extent"] = extent
+                fields.append(field)
+            if name in types:
+                problems.append("struct %s is defined in %s and %s" % (name, types[name]["header"], header))
+            elif not fields:
+                problems.append("%s: struct %s has no fields in Doxygen's output" % (header, name))
+            elif not re.search(r"\}\s*%s\s*;" % re.escape(name), _strip_comments(open(os.path.join(root, header),
+                                                                                       encoding="utf-8").read())):
+                problems.append("%s: struct %s is not a typedef the header closes with `} %s;`"
+                                % (header, name, name))
+            else:
+                types[name] = {"name": name, "header": header, "fields": fields}
+    return [types[name] for name in sorted(types)], problems
+
+
 def load_overrides(path=OVERRIDES):
     if not os.path.exists(path):
         return {}
@@ -455,6 +497,8 @@ def build(root, xml_dir, overrides):
                     exported.append(record)
                 records.append({"name": name, "header": relpath, "line": line, "guards": guards,
                                 "returns": returns, "params": exported})
+    types, type_problems = read_doxygen_types(xml_dir, root)
+    problems.extend(type_problems)
     stale = sorted(set(overrides) - used)
     if stale:
         problems.append("contract_overrides.json names parameters the export does not have: %s" % ", ".join(stale))
@@ -465,7 +509,7 @@ def build(root, xml_dir, overrides):
         if record["name"] in seen:
             raise ExportError("%s is declared in two public headers" % record["name"])
         seen.add(record["name"])
-    return {"schema": SCHEMA, "library": LIBRARY, "functions": records}
+    return {"schema": SCHEMA, "library": LIBRARY, "functions": records, "types": types}
 
 
 def render(document):

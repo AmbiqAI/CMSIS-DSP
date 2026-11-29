@@ -80,12 +80,12 @@ ARM_DSP_ATTRIBUTE void arm_absmin_q31(
     {
         vecSrc = vldrwq_s32(pSrcVec);  
         pSrcVec += 4;
-        vecSrc = vabsq(vecSrc);
+        vecSrc = vqabsq(vecSrc);
         /*
          * Get current min per lane and current index per lane
          * when a min is selected
          */
-        p0 = vcmpleq(vecSrc, curExtremValVec);
+        p0 = vcmpltq(vecSrc, curExtremValVec);
         curExtremValVec = vpselq(vecSrc, curExtremValVec, p0);
         curExtremIdxVec = vpselq(indexVec, curExtremIdxVec, p0);
 
@@ -104,14 +104,14 @@ ARM_DSP_ATTRIBUTE void arm_absmin_q31(
     {
         vecSrc = vldrwq_s32(pSrcVec);  
         pSrcVec += 4;
-        vecSrc = vabsq(vecSrc);
+        vecSrc = vqabsq(vecSrc);
 
         p0 = vctp32q(blkCnt);
         /*
          * Get current min per lane and current index per lane
          * when a min is selected
          */
-        p0 = vcmpleq_m(vecSrc, curExtremValVec, p0);
+        p0 = vcmpltq_m(vecSrc, curExtremValVec, p0);
         curExtremValVec = vpselq(vecSrc, curExtremValVec, p0);
         curExtremIdxVec = vpselq(indexVec, curExtremIdxVec, p0);
     }
