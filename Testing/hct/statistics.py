@@ -9,6 +9,9 @@ The min, max, absmin and absmax kernels also give the index of the result, which
 the "edges" values draw from seven numbers, so most blocks repeat their extreme and the index is checked
 on ties.
 
+arm_rms_q31 sums exact 2.62 squares with a single guard bit; its documentation requires the input to be
+scaled down by log2(blockSize) bits, so its values are shifted right by that much.
+
 Not covered yet: float16, as its goldens are recorded on x86-64 only, and the kernels that return their
 result as a value (entropy, Kullback-Leibler and logsumexp), which hct's pack cases do not take.
 """
@@ -30,11 +33,22 @@ REDUCE = ("power", "mean", "var", "rms", "std", "accumulate", "min_no_idx", "max
 INDEXED = ("min", "max", "absmin", "absmax")
 
 
+# Entries whose documentation requires the input scaled down by log2(blockSize) bits.
+SCALED_BY_LOG2_N = ("arm_rms_q31",)
+
+
+def headroom(values, terms):
+    """`values` shifted right by ceil(log2(terms)) bits: the scaling a documented accumulator bound asks for."""
+    return values >> max(0, int(np.ceil(np.log2(terms)))) if terms > 1 else values
+
+
 def reduce(case):
     n = bm._n(case)
     element, _ = bm._dtype(case, "pSrc")
-    return CaseSpec(arrays={"pSrc": bm._values(case, element, n)}, output="pResult", output_count=1,
-                    scalars={"blockSize": n})
+    values = bm._values(case, element, n)
+    if case.entry in SCALED_BY_LOG2_N:
+        values = headroom(values, n)
+    return CaseSpec(arrays={"pSrc": values}, output="pResult", output_count=1, scalars={"blockSize": n})
 
 
 def indexed(case):
