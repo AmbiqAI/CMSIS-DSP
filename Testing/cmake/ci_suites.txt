@@ -3,3 +3,9 @@
 # group joins here in the PR that enables it.
 BasicTestsF32
 BasicTestsQ31
+# E18: Matrix Unary
+UnaryTestsF64
+UnaryTestsF32
+UnaryTestsQ31
+UnaryTestsQ15
+UnaryTestsQ7
