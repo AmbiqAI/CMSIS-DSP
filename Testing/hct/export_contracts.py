@@ -84,7 +84,8 @@ _PARAM_DOC = re.compile(r"[@\\]param\s*\[\s*(in|out|in\s*,\s*out|inout)\s*\]\s*\
 _ENUM_KEYWORD = re.compile(r"\benum\b")
 _TYPEDEF_ENUM = re.compile(r"\btypedef\s+enum\s*(?:\w+\s*)?\{([^{}]*)\}\s*(\w+)\s*;")
 _ENUMERATOR = re.compile(r"\s*([A-Za-z_]\w*)\s*(?:=\s*(.*?))?\s*")
-_INTEGER_LITERAL = re.compile(r"([+-]?)\s*(0[xX][0-9A-Fa-f]+|0[0-7]*|[1-9][0-9]*)[uUlL]*")
+_INTEGER_LITERAL = re.compile(r"([+-]?)\s*(0[xX][0-9A-Fa-f]+|0[0-7]*|[1-9][0-9]*)"
+                              r"(?:[uU](?:ll|LL|[lL])?|(?:ll|LL|[lL])[uU]?)?")
 INT32_MIN, INT32_MAX = -2 ** 31, 2 ** 31 - 1
 _MODIFIED = re.compile(r"\bmodified\b", re.I)
 SOURCE_PATTERNS = ("Source/**/*.c",)

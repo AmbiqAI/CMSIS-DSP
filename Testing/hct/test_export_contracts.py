@@ -203,6 +203,11 @@ class EnumTest(unittest.TestCase):
     def test_a_value_that_is_not_an_integer_literal_or_int32_is_refused(self):
         with self.assertRaisesRegex(ec.ExportError, r"ARM_B = 'ARM_A \+ 1' is not an integer literal"):
             self.scan("typedef enum { ARM_A = 1, ARM_B = ARM_A + 1 } arm_e;\n")
+        for literal in ("1UU", "1lL", "1uLu", "1lll", "1f", "08"):
+            with self.assertRaisesRegex(ec.ExportError, "is not an integer literal"):
+                self.scan("typedef enum { ARM_A = %s } arm_e;\n" % literal)
+        found = self.scan("typedef enum { ARM_A = 1u, ARM_B = 2UL, ARM_C = 3llu, ARM_D = 0x4LLU } arm_e;\n")
+        self.assertEqual([e["value"] for e in found[0]["enumerators"]], [1, 2, 3, 4])
         with self.assertRaisesRegex(ec.ExportError, "2147483648 does not fit a 32-bit int"):
             self.scan("typedef enum { ARM_A = 0x80000000 } arm_e;\n")
         with self.assertRaisesRegex(ec.ExportError, "-2147483649 does not fit"):
@@ -556,9 +561,9 @@ class CommittedExportTest(unittest.TestCase):
         self.assertIn("arm_matrix_instance_f32", types)
         enums = {record["name"]: record for record in document["enums"]}
         self.assertEqual(list(enums), sorted(enums))
-        for name in ("arm_math_target_arch", "arm_dtw_window", "arm_spline_type", "arm_sort_alg", "arm_sort_dir",
-                     "arm_status"):
-            self.assertIn(name, enums)
+        self.assertEqual(set(enums), {"arm_dtw_window", "arm_math_datatype", "arm_math_target_arch",
+                                      "arm_ml_kernel_type", "arm_sort_alg", "arm_sort_dir", "arm_spline_type",
+                                      "arm_status"})
         self.assertEqual(enums["arm_math_datatype"]["enumerators"][:2],
                          [{"name": "ARM_MATH_F16", "value": 16}, {"name": "ARM_MATH_F32", "value": 32}])
         self.assertEqual(len(names), len(set(names)))
