@@ -72,7 +72,7 @@ ARM_DSP_ATTRIBUTE void arm_power_q31(
      * With x = xh * 2^14 + xl (xl in [0, 2^14)):
      * (x * x) >> 14 = x * xh + xh * xl + ((xl * xl) >> 14), all exact.
      */
-    blkCnt = (blockSize + 3U) >> 2;
+    blkCnt = (blockSize >> 2U) + ((blockSize & 3U) != 0U);
     while (blkCnt > 0U)
     {
         mve_pred16_t p0 = vctp32q(blockSize);

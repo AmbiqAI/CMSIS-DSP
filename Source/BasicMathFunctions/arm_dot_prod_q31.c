@@ -77,7 +77,7 @@ ARM_DSP_ATTRIBUTE void arm_dot_prod_q31(
      * With a = ah * 2^14 + al and b = bh * 2^14 + bl (al, bl in [0, 2^14)):
      * (a * b) >> 14 = a * bh + ah * bl + ((al * bl) >> 14), all exact.
      */
-    blkCnt = (blockSize + 3U) >> 2;
+    blkCnt = (blockSize >> 2U) + ((blockSize & 3U) != 0U);
     while (blkCnt > 0U)
     {
         mve_pred16_t p0 = vctp32q(blockSize);
