@@ -8,7 +8,10 @@ scalar build.
 
 The q31 products and arm_mat_mult_fast_q15 accumulate with too few guard bits for full-range inputs;
 their documentation asks for an input scaled down by log2(numColsA) bits, so A's values are shifted right
-by that much (by log2(2 * numColsA) for the complex product, whose every term adds two products). The q31
+by that much (by log2(2 * numColsA) for the complex product, whose every term adds two products).
+arm_mat_vec_mult_q31 documents no scaling, but its scalar path sums full-range Q31 products in a signed
+64-bit accumulator, which overflows (undefined behaviour) past two terms; its vector is shifted the same
+way, so the sum always fits. The q31
 scale shifts by shift + 1, which must not be negative, so its negative shift is -1.
 
 Not covered yet: float16, as its goldens are recorded on x86-64 only, and the decompositions and solvers
@@ -41,6 +44,8 @@ SHAPES = ((1, 1, 1), (2, 2, 2), (3, 3, 3), (4, 4, 4), (2, 3, 5), (5, 7, 3), (8, 
 # Entries whose documentation asks for an input scaled down by log2 of the terms each output sums.
 SCALED = {"arm_mat_mult_q31", "arm_mat_mult_opt_q31", "arm_mat_mult_fast_q31", "arm_mat_mult_fast_q15",
           "arm_mat_cmplx_mult_q31"}
+# Entries whose vector is scaled down by log2(numCols) bits so that the 64-bit sum cannot overflow.
+VECTOR_SCALED = {"arm_mat_vec_mult_q31"}
 # Scratch each kernel is given, as a multiple of the transposed B (inner x cols elements).
 SCRATCH = {"arm_mat_mult_q7": ("pState", 1), "arm_mat_mult_q15": ("pState", 1),
            "arm_mat_mult_fast_q15": ("pState", 1), "arm_mat_mult_opt_q31": ("pState", 1),
@@ -79,7 +84,10 @@ def generate(case):
     rows, inner, cols = _shape(case)
     lanes = 2 if op.startswith("cmplx") else 1
     if op == "vec_mult":
-        return CaseSpec(arrays={"pVec": _values(case, suffix, inner)}, outputs={"pDst": rows}, scalars={},
+        vector = _values(case, suffix, inner)
+        if case.entry in VECTOR_SCALED:
+            vector = _headroom(vector, inner)
+        return CaseSpec(arrays={"pVec": vector}, outputs={"pDst": rows}, scalars={},
                         instances={"pSrcMat": _matrix(suffix, rows, inner, _values(case, suffix, rows * inner))})
     instances, arrays, scalars = {}, {}, {}
     if op in ("mult", "mult_fast", "mult_opt", "cmplx_mult"):
