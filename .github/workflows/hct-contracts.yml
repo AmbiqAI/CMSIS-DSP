@@ -25,7 +25,7 @@ env:
   # The helia-core-tester commit that reads the export, the profile and the pack: E15 (AmbiqAI/helia-core-tester#554,
   # feat/la-e15-int-enum-scalars), which reads the export's enums; moves to its dev/kernel-contracts-dsp merge once
   # it lands. Both workflows pin the same commit.
-  HCT_REF: 5b6e579e70c4141b11dab0c809f975ab41487a97
+  HCT_REF: 65f52bfeeb60af898a42ed9ca92d5e7c256c0b01
 
 jobs:
   contracts:
