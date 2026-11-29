@@ -66,51 +66,38 @@ ARM_DSP_ATTRIBUTE void arm_dot_prod_q31(
     uint32_t blockSize,
     q63_t * result)
 {
-    uint32_t  blkCnt;           /* loop counters */
+    uint32_t  blkCnt;
     q31x4_t vecA;
     q31x4_t vecB;
     q63_t     sum = 0LL;
+    uint64_t  low = 0ULL;
 
-    /* Compute 4 outputs at a time */
-    blkCnt = blockSize >> 2;
+    /*
+     * Each product is truncated by 14 bits, as in the scalar variant.
+     * With a = ah * 2^14 + al and b = bh * 2^14 + bl (al, bl in [0, 2^14)):
+     * (a * b) >> 14 = a * bh + ah * bl + ((al * bl) >> 14), all exact.
+     */
+    blkCnt = (blockSize >> 2U) + ((blockSize & 3U) != 0U);
     while (blkCnt > 0U)
     {
-        /*
-         * C = A[0]* B[0] + A[1]* B[1] + A[2]* B[2] + .....+ A[blockSize-1]* B[blockSize-1]
-         * Calculate dot product and then store the result in a temporary buffer.
-         */
-        vecA = vld1q(pSrcA);
-        vecB = vld1q(pSrcB);
-        sum = vrmlaldavhaq(sum, vecA, vecB);
-        /*
-         * Decrement the blockSize loop counter
-         */
+        mve_pred16_t p0 = vctp32q(blockSize);
+        vecA = vld1q_z(pSrcA, p0);
+        vecB = vld1q_z(pSrcB, p0);
+
+        uint32x4_t vecAl = vandq(vreinterpretq_u32_s32(vecA), vdupq_n_u32(0x3FFFU));
+        uint32x4_t vecBl = vandq(vreinterpretq_u32_s32(vecB), vdupq_n_u32(0x3FFFU));
+
+        sum = vmlaldavaq(sum, vecA, vshrq(vecB, 14));
+        sum = vmlaldavaq(sum, vshrq(vecA, 14), vreinterpretq_s32_u32(vecBl));
+        low = vaddlvaq(low, vshrq(vmulq(vecAl, vecBl), 14));
+
+        blockSize -= 4U;
         blkCnt--;
-        /*
-         * advance vector source and destination pointers
-         */
         pSrcA += 4;
         pSrcB += 4;
     }
-    /*
-     * tail
-     */
-    blkCnt = blockSize & 3;
-    if (blkCnt > 0U)
-    {
-        mve_pred16_t p0 = vctp32q(blkCnt);
-        vecA = vld1q_z(pSrcA, p0);
-        vecB = vld1q_z(pSrcB, p0);
-        sum = vrmlaldavhaq_p(sum, vecA, vecB, p0);
-    }
 
-    /*
-     * vrmlaldavhaq provides extra intermediate accumulator headroom.
-     * limiting the need of intermediate scaling
-     * Scalar variant uses 2.48 accu format by right shifting accumulators by 14.
-     * 16.48 output conversion is performed outside the loop by scaling accu. by 6
-     */
-    *result = asrl(sum, (14 - 8));
+    *result = sum + (q63_t) low;
 }
 
 #else
