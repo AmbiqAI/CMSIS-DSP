@@ -375,6 +375,12 @@ lands one below a multiple of 2^15. It takes the options of the min/max runner (
 `--source`) and expects `PASS: 51 arm_mse_q31 cases bit-exact`. The negative control passes the earlier kernel
 through `--source`; it accumulated with `vrmlaldavhaq`, which rounds the running sum at bit 8, and must report
 `FAIL: 12 of 51 arm_mse_q31 cases`, the first being `FAIL: boundary_n1 n=1 got 83192243 expected 83192242`.
+## libm usage requirement
+
+`test_cmake_libm.py --cmsis-core <CMSIS/Core>` configures `cmake_libm/`, a bare-metal Arm GNU consumer that adds
+the repository with `add_subdirectory`, calls `arm_std_f64` and links `CMSISDSP` alone, for Cortex-M55 and
+Cortex-M4 with `FASTBUILD`. It expects `PASS: <cpu> consumer links CMSISDSP alone` for each. Run from a checkout
+before `CMSISDSP` exported `m`, the link fails with undefined references to `log` and `logf`.
 ## MVE Q31 product-truncation regression
 
 `mve_q31_product_truncation.c` checks the Helium `arm_dot_prod_q31` and `arm_power_q31` bit for bit against

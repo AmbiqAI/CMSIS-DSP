@@ -88,6 +88,13 @@ include(configDsp.cmake)
 
 configDsp(CMSISDSP)
 
+# Kernels call C library math functions (sqrt in the f64 statistics, for one), which GCC and Clang
+# toolchains keep in libm: a consumer that links CMSISDSP alone must get it. Arm Compiler and MSVC
+# have no separate libm.
+if (NOT WIN32 AND CMAKE_C_COMPILER_ID MATCHES "^(GNU|Clang|AppleClang)$")
+  target_link_libraries(CMSISDSP PUBLIC m)
+endif()
+
 if (CMSISDSP_INSTALL AND DEFINED CMSISCORE)
   message(FATAL_ERROR "CMSISDSP_INSTALL is only supported for host builds without CMSISCORE")
 endif()
