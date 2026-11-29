@@ -10,15 +10,14 @@ outputs must match the same kernel using the normal library table placement.
 This validates coefficient-boundary safety and placement-independent results,
 not an independent mathematical FFT reference or an end-to-end transform.
 
-Requirements: Arm GNU compiler, CMSIS-Core, Cortex_DFP, the Ethos-U
-core-platform Corstone-300 linker script, and the Linux Corstone-300 FVP.
+Requirements: Arm GNU compiler, CMSIS-Core, Cortex_DFP and the Linux
+Corstone-300 FVP (`--fvp-root` or `--fvp`, see `README.md`).
 From the repository root:
 
 ```sh
 python3 Testing/Regression/run_mve_rfft_table_guards.py \
   --cmsis-core /path/to/CMSIS_6/CMSIS/Core \
   --cortex-dfp /path/to/Cortex_DFP \
-  --platform-linker /path/to/ethos-u-core-platform/targets/corstone-300/platform.ld \
   --fvp-root /path/to/corstone300_download \
   --build-dir /tmp/cmsis-rfft-guards
 ```

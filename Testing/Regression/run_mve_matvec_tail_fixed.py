@@ -17,8 +17,12 @@ CONTROLS = {
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--cmsis-core', type=Path, required=True, help='CMSIS/Core directory')
 parser.add_argument('--cortex-dfp', type=Path, required=True)
-parser.add_argument('--platform-linker', type=Path, required=True)
-parser.add_argument('--fvp-root', type=Path, required=True, help='Corstone-300 model package root')
+parser.add_argument('--platform-linker', type=Path,
+                    default=Path(__file__).resolve().parents[2] / 'Testing/cmake/target/corstone300_tests.ld',
+                    help='Linker script (default: the Corstone-300 layout of Testing/cmake/target)')
+model = parser.add_mutually_exclusive_group(required=True)
+model.add_argument('--fvp-root', type=Path, help='Corstone-300 model package root')
+model.add_argument('--fvp', type=Path, help='FVP_Corstone_SSE-300_Ethos-U55 executable (instead of --fvp-root)')
 parser.add_argument('--compiler', default='arm-none-eabi-gcc')
 parser.add_argument('--build-dir', type=Path, required=True)
 parser.add_argument('--datatype', choices=['q7', 'q15', 'q31', 'all'], default='all',
@@ -49,14 +53,19 @@ for include in [repo / 'Include', repo / 'PrivateInclude', args.cmsis_core / 'In
     cmd += ['-I' + str(include.resolve())]
 cmd += [str(here / 'mve_matvec_tail_fixed.c'), str(here / 'corstone300_console.c'),
         *[str(s.resolve()) for s in sources], str(device / 'Source/startup_ARMCM55.c'),
-        str(device / 'Source/system_ARMCM55.c'), '-T' + str(args.platform_linker.resolve()),
+        str(device / 'Source/system_ARMCM55.c'),
+        '-L' + str(args.platform_linker.resolve().parent), '-T' + str(args.platform_linker.resolve()),
         '--specs=nosys.specs', '-Wl,--gc-sections', '-lm', '-o', str(elf)]
 subprocess.run(cmd, check=True)
-fvp = args.fvp_root.resolve()
 env = os.environ.copy()
-env['LD_LIBRARY_PATH'] = ':'.join([str(fvp / x) for x in
-    ['python/lib', 'fmtplib', 'models/Linux64_GCC-9.3']] + [env.get('LD_LIBRARY_PATH', '')])
-cmd = [str(fvp / 'models/Linux64_GCC-9.3/FVP_Corstone_SSE-300_Ethos-U55'), '-a', str(elf)]
+if args.fvp_root:
+    fvp = args.fvp_root.resolve()
+    env['LD_LIBRARY_PATH'] = ':'.join([str(fvp / x) for x in
+        ['python/lib', 'fmtplib', 'models/Linux64_GCC-9.3']] + [env.get('LD_LIBRARY_PATH', '')])
+    model_exe = fvp / 'models/Linux64_GCC-9.3/FVP_Corstone_SSE-300_Ethos-U55'
+else:
+    model_exe = args.fvp.resolve()
+cmd = [str(model_exe), '-a', str(elf)]
 for setting in ['mps3_board.visualisation.disable-visualisation=1',
                 'mps3_board.uart0.out_file=-', 'mps3_board.uart0.unbuffered_output=1',
                 'mps3_board.uart0.shutdown_on_eot=1', 'mps3_board.uart0.shutdown_tag=EXITTHESIM']:
