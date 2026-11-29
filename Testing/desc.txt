@@ -191,6 +191,7 @@ group Root {
                 Test nb=2n   arm_power_f64:test_power_f64
                 Test nb=2n+1 arm_power_f64:test_power_f64
 
+                // Kept disabled: Source/ has no arm_rms_f64, arm_logsumexp_f64 or arm_logsumexp_dot_prod_f64.
                 disabled{Test nb=2    arm_rms_f64:test_rms_f64}
                 disabled{Test nb=2n   arm_rms_f64:test_rms_f64}
                 disabled{Test nb=2n+1 arm_rms_f64:test_rms_f64}

@@ -3,6 +3,12 @@
 # group joins here in the PR that enables it.
 BasicTestsF32
 BasicTestsQ31
+# E05: Statistics
+StatsTestsF64
+StatsTestsF32
+StatsTestsQ31
+StatsTestsQ15
+StatsTestsQ7
 # E18: Matrix Unary
 UnaryTestsF64
 UnaryTestsF32
