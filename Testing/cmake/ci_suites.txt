@@ -12,6 +12,17 @@ ComplexTestsF64
 ComplexTestsF32
 ComplexTestsQ31
 ComplexTestsQ15
+# E09: Interpolation
+InterpolationTestsF32
+InterpolationTestsQ31
+InterpolationTestsQ15
+InterpolationTestsQ7
+# E10: Quaternion
+QuaternionTestsF32
+# E12: Distance
+DistanceTestsF64
+DistanceTestsF32
+DistanceTestsU32
 # E19: Matrix Binary
 BinaryTestsF64
 BinaryTestsF32
@@ -30,9 +41,55 @@ StatsTestsF32
 StatsTestsQ31
 StatsTestsQ15
 StatsTestsQ7
+# E07: Support
+# SupportTestsF32 is left out: on targets its float_to_q15/q7 tests fail by 1 LSB (truncating kernel, rounded goldens).
+SupportTestsF64
+SupportTestsQ31
+SupportTestsQ15
+SupportTestsQ7
+SupportBarTestsF32
 # E18: Matrix Unary
 UnaryTestsF64
 UnaryTestsF32
 UnaryTestsQ31
 UnaryTestsQ15
 UnaryTestsQ7
+# E15: FIR
+FIRF64
+FIRF32
+FIRQ31
+FIRQ15
+FIRQ7
+# E13: Decimate and interpolate
+DECIMF64
+DECIMF32
+DECIMQ31
+DECIMQ15
+# E16: Biquad
+# BIQUADF32 is left out: on G at -O0 its MVE df1 test misses the 2e-4 relative bound (float32 look-ahead coefficients in the MVE init).
+BIQUADF64
+BIQUADQ31
+BIQUADQ15
+# E14: Filtering misc (conv, correlate, levinson and others)
+MISCF64
+MISCF32
+MISCQ31
+MISCQ15
+MISCQ7
+# E21: Transform complex
+TransformCF64
+TransformCF32
+TransformCQ31
+TransformCQ15
+# E22: Transform real
+TransformRF64
+TransformRF32
+TransformRQ31
+TransformRQ15
+# E23: MFCC
+MFCCF32
+MFCCQ31
+MFCCQ15
+# E25: Window
+WindowTestsF32
+WindowTestsF64

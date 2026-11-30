@@ -30,7 +30,7 @@ host_reference:
 pack:
   api: "1.2"
   descriptors: descriptors
-  modules: [basic_math, statistics, matrix, complex_math]
+  modules: [basic_math, statistics, matrix, complex_math, fast_math]
 # The FVP tests link CMSISDSP from Source/ through the root CMakeLists.txt. Helium on cortex-m55; float16
 # is left out where GCC has no MVE to lower it with (cortex-m55-dsp is the M55 with MVE turned off).
 build:

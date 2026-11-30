@@ -28,9 +28,11 @@ FIXED = ['default']  # the runner has no --opt and builds at -O3
 S = 'Source/'
 BM, CT, CM = S + 'BasicMathFunctions/', S + 'CommonTables/', S + 'ComplexMathFunctions/'
 FI, MA, ST = S + 'FilteringFunctions/', S + 'MatrixFunctions/', S + 'StatisticsFunctions/'
-SU, TR = S + 'SupportFunctions/', S + 'TransformFunctions/'
+SU, TR, FM = S + 'SupportFunctions/', S + 'TransformFunctions/', S + 'FastMathFunctions/'
 MIN_MAX = ['min', 'max', 'absmin', 'absmax']
 CFFT_TYPES = ['f32', 'q31', 'q15', 'f16']
+CMPLX_MAG_EXACT = ['mult_real_q31', 'mag_squared_q15', 'mag_squared_q31', 'mag_fast_q15']
+CMPLX_EXACT = ['arm_cmplx_mult_cmplx_q15.c', 'arm_cmplx_mult_cmplx_q31.c', 'arm_cmplx_dot_prod_q31.c']
 
 
 def mve_tail_loads(group, sources, control):
@@ -53,6 +55,11 @@ RUNNERS = [
      'opts': O2_O3, 'compilers': BOTH,
      'paths': [MA + f for f in ('arm_mat_scale_q15.c', 'arm_mat_cmplx_mult_q15.c', 'arm_mat_init_q15.c')],
      'control': ['--source', '@' + MA + 'arm_mat_scale_q15.c', '--source', '@' + MA + 'arm_mat_cmplx_mult_q15.c']},
+    {'name': 'cmplx_mag_mult_real_exact', 'script': 'run_cmplx_mag_mult_real_exact.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [CM + f'arm_cmplx_{k}.c' for k in CMPLX_MAG_EXACT] + [S + 'FastMathFunctions/arm_sqrt_q15.c',
+                                                               CT + 'arm_common_tables.c'],
+     'control': [a for k in CMPLX_MAG_EXACT for a in ('--source', '@' + CM + f'arm_cmplx_{k}.c')]},
     {'name': 'mve_min_max_ties', 'script': 'run_mve_min_max_ties.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH,
      'paths': [ST + f'arm_{op}_{t}.c' for t in ('q7', 'q15', 'q31') for op in MIN_MAX],
@@ -71,6 +78,14 @@ RUNNERS = [
                for i in ('', '_init')],
      'control': [a for k in ('fir', 'fir_decimate', 'fir_interpolate', 'biquad_cascade_df1')
                  for a in ('--source', '@' + FI + f'arm_{k}_q31.c')]},
+    {'name': 'mve_cmplx_q31_q15_exact', 'script': 'run_mve_cmplx_q31_q15_exact.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [CM + f for f in CMPLX_EXACT],
+     'control': [a for f in CMPLX_EXACT for a in ('--source', '@' + CM + f)]},
+    {'name': 'mve_cmplx_mag_q31_exact', 'script': 'run_mve_cmplx_mag_q31_exact.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [CM + 'arm_cmplx_mag_q31.c', FM + 'arm_sqrt_q31.c', CT + 'arm_common_tables.c'],
+     'control': ['--source', '@' + CM + 'arm_cmplx_mag_q31.c']},
     # The upstream arm_cfft_q31.c passes this guard test with Arm GNU 14.3.1 (it fails only under 15.2.1).
     {'name': 'mve_cfft_q31_guard', 'script': 'run_mve_cfft_q31_guard.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH,

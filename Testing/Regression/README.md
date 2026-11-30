@@ -404,6 +404,24 @@ lands one below a multiple of 2^15. It takes the options of the min/max runner (
 `--source`) and expects `PASS: 51 arm_mse_q31 cases bit-exact`. The negative control passes the earlier kernel
 through `--source`; it accumulated with `vrmlaldavhaq`, which rounds the running sum at bit 8, and must report
 `FAIL: 12 of 51 arm_mse_q31 cases`, the first being `FAIL: boundary_n1 n=1 got 83192243 expected 83192242`.
+## MVE Q31 complex-magnitude regression
+
+`mve_cmplx_mag_q31_exact.c` checks the Helium `arm_cmplx_mag_q31` bit for bit against the scalar path: per element
+s = ((re·re) >> 33) + ((im·im) >> 33) and the result `arm_sqrt_q31(s)`. `run_mve_cmplx_mag_q31_exact.py` computes
+the expected values from that formula in Python integers, `arm_sqrt_q31` step by step (normalisation, start value
+from `sqrt_initial_lut_q31`, three Newton-Raphson steps, each product wrapped to 32 bits as the C casts wrap). Its 32
+cases are: 1745 elements whose s is every value 0–1023, every power of two up to 2^30 and the values either side
+of it, and each start-value table boundary at every normalisation shift, with (re, im) solved for that s; random
+full-range and small inputs at n = 0–9, 16, 17 and 255; 64 elements whose (re·re) >> 32 and (im·im) >> 32 are both
+odd; all pairs of 17 edge values; and blocks of `INT32_MIN`, `INT32_MAX` and zero. The image then checks
+`--random-blocks` (default 16384) blocks of 255 pseudo-random elements, each component shifted right by a random
+amount so that s covers every exponent, against the same formula with the library's `arm_sqrt_q31`. Every output
+block is followed by a canary. It takes the options of the min/max runner (`--compiler`, `--linker`, `--opt`,
+`--source`) and expects `PASS: 32 arm_cmplx_mag_q31 cases and 4177920 random elements bit-exact`. The negative
+control passes the earlier kernel through `--source`; it added the high halves before halving them and took the
+table-based `FAST_VSQRT_Q31`, and must report `FAIL: 21 of 32 arm_cmplx_mag_q31 cases (738 elements), 758747 of
+4177920 random elements`, the first being `FAIL: sqrt_targets n=1745 i=50 re=185364 im=628600 got 327679 expected
+327680`.
 ## Q15 matrix scale and complex-multiply regression
 
 `mat_q15_scale_cmplx_exact.c` checks `arm_mat_scale_q15` and `arm_mat_cmplx_mult_q15` bit for bit against their
@@ -453,3 +471,40 @@ It takes the options of the min/max runner (`--compiler`, `--linker`, `--opt`, `
 passes the earlier kernels through `--source` and builds only the Helium image; they accumulated with
 `vrmlaldavh`, which keeps the top 56 bits of the sum rounded at bit 8, and must report a `FAIL:` line for each of
 the four kernels, the first being `FAIL: arm_fir_q31 a=1 b=0 n=34 output 6 got 1 expected 0`.
+## ComplexMath bit-exact regression (complex-by-real multiply, squared and fast magnitude)
+
+`cmplx_mag_mult_real_exact.c` checks `arm_cmplx_mult_real_q31`, `arm_cmplx_mag_squared_q15`,
+`arm_cmplx_mag_squared_q31` and `arm_cmplx_mag_fast_q15` bit for bit against their plain C results.
+`run_cmplx_mag_mult_real_exact.py` computes the expected outputs in Python integers: sat32((c·r) >> 31),
+(re² + im²) >> 17, (re² >> 33) + (im² >> 33), and `arm_sqrt_q15` of the Q15 squared magnitude, emulated with the
+16-bit truncation of each of its assignments. Five input sets (edges, every input at its minimum, alternating full
+scale, random values with an edge every fourth element, small random values) run at lengths 0–17, 31–33 and
+255–257, so every Helium block and scalar tail is reached; the edge set starts with (−32768, −32768) and with 1 and
+`INT32_MIN` times −1. Two sweeps run every Q15 real part through the Q15 kernels with the imaginary part equal to
+it and zero; 2·re² reaches every square-root input from 0 to 16384. A canary after each output catches a write
+past it. The runner builds four images and runs them on the Corstone-300 model: Helium (`-mcpu=cortex-m55`), the
+DSP-extension path with and without `ARM_MATH_LOOPUNROLL` (`-mcpu=cortex-m55+nomve`), and the kernels compiled
+for Cortex-M4 (`-mcpu=cortex-m4 -mfpu=fpv4-sp-d16`, `ARM_MATH_LOOPUNROLL`) and linked with the `+nomve` start-up.
+Each must report `PASS: 484 ComplexMath exact cases (<image>)`. It takes the options of the min/max runner
+(`--compiler`, `--linker`, `--opt`, `--source`). The negative control passes the four earlier kernels through
+`--source` and succeeds only when every image reports `FAIL:` and none prints a `PASS:` line. With the upstream
+kernels each image reports `FAIL: arm_cmplx_mult_real_q31 edges n=1 i=0 got -2 expected -1` (the DSP path, and
+the Helium tail, cleared the product's LSB), `FAIL: arm_cmplx_mag_squared_q15 edges n=1 i=0 got -16384 expected
+16384` and `FAIL: arm_cmplx_mag_fast_q15 edges n=1 i=0 got 0 expected 23172` (`__SMUAD` wrapped 2·(−32768)² to
+`INT32_MIN`); the Helium image also reports `FAIL: arm_cmplx_mag_squared_q31 all_min n=4 i=0 got 1073741823
+expected 1073741824` (`vmulhq`, a saturating add and a final shift instead of truncating each square).
+
+## MVE complex Q15/Q31 multiply and Q31 dot-product regression
+
+`mve_cmplx_q31_q15_exact.c` checks the Helium `arm_cmplx_mult_cmplx_q15`, `arm_cmplx_mult_cmplx_q31` and
+`arm_cmplx_dot_prod_q31` bit for bit against their scalar paths. `run_mve_cmplx_q31_q15_exact.py` computes the
+expected values in Python integers: `((a·c) >> 17) − ((b·d) >> 17)` and `((a·d) >> 17) + ((b·c) >> 17)` for Q15
+(3.13), the same with 33 for Q31 (3.29), and the 64-bit sums of `(x·y) >> 14` (16.48) for the dot product. Each
+kernel gets 58 cases: full-range random, an edge-value set (the extremes, ±1, ±2, values around 2^13 and 2^14) and small
+random values at n = 0, 1, 2, 3, 4, 5, 7, 8, 9, 15, 16, 17, 33 and 255, plus inputs whose real or imaginary part is
+±0.5 at n = 1, 3, 4, 5. The multiplications must also leave the 16 outputs after the last one untouched. It takes
+the options of the min/max runner (`--compiler`, `--linker`, `--opt`, `--source`) and expects
+`PASS: 174 complex q15/q31 cases bit-exact`. The negative control passes the earlier kernels through `--source`;
+their `vqdmlsdh`/`vqdmladhx` saturate the doubled sum before the shift by 2, and their `vrmlsldavh`/`vrmlaldavhx`
+round the dot-product sum at bit 8. It must report `FAIL: 144 of 174 complex q15/q31 cases`, including
+`FAIL: arm_cmplx_mult_cmplx_q31 extreme_re_pos_n1 n=1 element 0 got 536870911 expected 1073741824`.

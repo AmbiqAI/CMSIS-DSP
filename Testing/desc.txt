@@ -692,6 +692,7 @@ group Root {
               Output  OUT_F64_ID : Output
              
               Functions {
+                // Kept disabled: Source/ has no arm_weighted_average_f64, and the test body is commented out.
                 disabled{test_weighted_average_f64 nb=3:test_weighted_average_f64}
                 disabled{test_weighted_average_f64 nb=4n:test_weighted_average_f64}
                 disabled{test_weighted_average_f64 nb=4n+1:test_weighted_average_f64}
@@ -702,6 +703,8 @@ group Root {
                 test_fill_f64 nb=2n:test_fill_f64
                 test_fill_f64 nb=2n+1:test_fill_f64
                 
+                // Kept disabled: Source/ has no arm_sort_f64, arm_sort_init_f64, arm_merge_sort_f64 or
+                // arm_merge_sort_init_f64, and the test bodies are commented out.
                 disabled{test_bitonic_sort_f64 nb=16 outofoplace:test_bitonic_sort_out_f64   }
                 disabled{test_bitonic_sort_f64 nb=32 outofplace:test_bitonic_sort_out_f64}
                 disabled{test_bitonic_sort_f64 nb=32 inplace:test_bitonic_sort_in_f64}
@@ -2183,6 +2186,9 @@ group Root {
               Output  TMPB_F64_ID : TmpB
 
               Functions {
+                 // Kept disabled: Source/ has no arm_braycurtis_distance_f64, arm_canberra_distance_f64,
+                 // arm_correlation_distance_f64, arm_jensenshannon_distance_f64 or arm_minkowski_distance_f64, and their
+                 // test bodies are commented out.
                  disabled{arm_braycurtis_distance_f64:test_braycurtis_distance_f64}
                  disabled{arm_canberra_distance_f64:test_canberra_distance_f64}
                  arm_chebyshev_distance_f64:test_chebyshev_distance_f64
@@ -2537,6 +2543,8 @@ group Root {
                   arm_correlate_f64 nba=13 nbb=3:test_correlate_f64
                   arm_correlate_f64 nba=13 nbb=8:test_correlate_f64
                   arm_correlate_f64 nba=13 nbb=11:test_correlate_f64
+                  // Kept disabled: Source/ has no arm_conv_f64, arm_levinson_durbin_f64 or arm_conv_partial_f64, and
+                  // their test bodies are commented out.
                   disabled{arm_conv_f64 nba=4 nbb=1:test_conv_f64}
                   disabled{arm_conv_f64 nba=4 nbb=2:test_conv_f64}
                   disabled{arm_conv_f64 nba=4 nbb=3:test_conv_f64}
@@ -4442,15 +4450,16 @@ group Root {
                  rfft_noisy_256_f32:test_rfft_f32
                  rfft_noisy_512_f32:test_rfft_f32
                  rfft_noisy_1024_f32:test_rfft_f32
-                 disabled{rfft_noisy_2048_f32:test_rfft_f32}
-                 disabled{rfft_noisy_4096_f32:test_rfft_f32}
+                 rfft_noisy_2048_f32:test_rfft_f32
+                 rfft_noisy_4096_f32:test_rfft_f32
                  rfft_step_32_f32:test_rfft_f32
                  rfft_step_64_f32:test_rfft_f32
                  rfft_step_128_f32:test_rfft_f32
                  rfft_step_256_f32:test_rfft_f32
                  rfft_step_512_f32:test_rfft_f32
                  rfft_step_1024_f32:test_rfft_f32
-                 disabled{rfft_step_2048_f32:test_rfft_f32}
+                 rfft_step_2048_f32:test_rfft_f32
+                 // Kept disabled: one output misses the 5e-5 absolute error bound (8e-5 on the host scalar path).
                  disabled{rfft_step_4096_f32:test_rfft_f32}
                  rifft_noisy_32_f32:test_rfft_f32
                  rifft_noisy_64_f32:test_rfft_f32
@@ -4458,8 +4467,8 @@ group Root {
                  rifft_noisy_256_f32:test_rfft_f32
                  rifft_noisy_512_f32:test_rfft_f32
                  rifft_noisy_1024_f32:test_rfft_f32
-                 disabled{rifft_noisy_2048_f32:test_rfft_f32}
-                 disabled{rifft_noisy_4096_f32:test_rfft_f32}
+                 rifft_noisy_2048_f32:test_rfft_f32
+                 rifft_noisy_4096_f32:test_rfft_f32
                  rifft_step_32_f32:test_rfft_f32
                  rifft_step_64_f32:test_rfft_f32
                  rifft_step_128_f32:test_rfft_f32
@@ -4808,6 +4817,8 @@ group Root {
                  cifft_noisy_64_q15:test_cifft_q15
                  cifft_noisy_128_q15:test_cifft_q15
                  cifft_noisy_256_q15:test_cifft_q15
+                 // Kept disabled: the q15 inverse CFFT from 512 points falls below the 30 dB SNR threshold (9-25 dB on
+                 // the host scalar path).
                  disabled {cifft_noisy_512_q15:test_cifft_q15}
                  disabled {cifft_noisy_1024_q15:test_cifft_q15}
                  disabled {cifft_noisy_2048_q15:test_cifft_q15}
@@ -4921,6 +4932,8 @@ group Root {
                  rifft_noisy_32_q15:test_rfft_q15
                  rifft_noisy_64_q15:test_rfft_q15
                  rifft_noisy_128_q15:test_rfft_q15
+                 // Kept disabled: from 256 points the q15 inverse RFFT fails on the host scalar path, below the 25 dB SNR
+                 // threshold (-3 to 23 dB) or, for step 256, over the 1250 absolute bound (3072).
                  disabled{rifft_noisy_256_q15:test_rfft_q15}
                  disabled{rifft_noisy_512_q15:test_rfft_q15}
                  disabled{rifft_noisy_1024_q15:test_rfft_q15}
