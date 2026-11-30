@@ -88,6 +88,7 @@ add_executable(test main.cpp
     Source/Tests/InterpolationTestsQ7.cpp
     Source/Tests/InterpolationTestsQ15.cpp
     Source/Tests/InterpolationTestsQ31.cpp
+    Source/Tests/MatInit.cpp
     Source/Tests/mfccdata.c
     Source/Tests/MFCCF32.cpp
     Source/Tests/MFCCQ15.cpp
@@ -156,6 +157,7 @@ if (NOT DISABLEFLOAT16)
            Source/Tests/FastMathF16.cpp
            Source/Tests/FIRF16.cpp
            Source/Tests/InterpolationTestsF16.cpp
+           Source/Tests/MatInitF16.cpp
            Source/Tests/mfccdata_f16.c
            Source/Tests/MFCCF16.cpp
            Source/Tests/MISCF16.cpp
