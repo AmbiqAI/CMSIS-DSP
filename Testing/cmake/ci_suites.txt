@@ -54,3 +54,9 @@ UnaryTestsF32
 UnaryTestsQ31
 UnaryTestsQ15
 UnaryTestsQ7
+# E15: FIR
+FIRF64
+FIRF32
+FIRQ31
+FIRQ15
+FIRQ7

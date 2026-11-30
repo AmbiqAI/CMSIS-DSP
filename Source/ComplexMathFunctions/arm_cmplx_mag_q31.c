@@ -54,13 +54,44 @@
 #if defined(ARM_MATH_MVEI) && !defined(ARM_MATH_AUTOVECTORIZE)
 
 #include "arm_helium_utils.h"
+#include "arm_common_tables.h"
+
+/* (q31_t)(((q63_t)a * b) >> k), 0 < k < 32: bits k..k+31 of the 64-bit product. */
+#define MUL_SHR_Q31(a, b, k) \
+    vsriq_n_s32(vshlq_n_s32(vmulhq_s32((a), (b)), 32 - (k)), vmulq_s32((a), (b)), (k))
+
+/* One Newton-Raphson step of arm_sqrt_q31. number > 0, so vqdmulhq neither
+   saturates nor differs from ((q63_t)number * t) >> 31. */
+__STATIC_FORCEINLINE q31x4_t arm_cmplx_mag_q31_nr(q31x4_t number, q31x4_t var1)
+{
+    q31x4_t temp = MUL_SHR_Q31(var1, var1, 28);
+    temp = vqdmulhq_s32(number, temp);
+    temp = vsubq_s32(vdupq_n_s32(0x30000000), temp);
+    return MUL_SHR_Q31(var1, temp, 29);
+}
+
+/* arm_sqrt_q31 on four lanes, bit for bit. */
+__STATIC_FORCEINLINE q31x4_t arm_cmplx_mag_q31_sqrt(q31x4_t in)
+{
+    mve_pred16_t positive = vcmpgtq_n_s32(in, 0);
+    q31x4_t signBits = vclsq_s32(in);
+    q31x4_t number = vshlq_s32(in, vbicq_n_s32(signBits, 1));
+    q31x4_t index = vsubq_n_s32(vshrq_n_s32(number, 26), 8);
+    q31x4_t var1 = vldrwq_gather_shifted_offset_z_s32(sqrt_initial_lut_q31, vreinterpretq_u32_s32(index), positive);
+
+    var1 = arm_cmplx_mag_q31_nr(number, var1);
+    var1 = arm_cmplx_mag_q31_nr(number, var1);
+    var1 = arm_cmplx_mag_q31_nr(number, var1);
+    var1 = MUL_SHR_Q31(number, var1, 28);
+    var1 = vshlq_s32(var1, vnegq_s32(vshrq_n_s32(signBits, 1)));
+    return vpselq_s32(var1, vdupq_n_s32(0), positive);
+}
 
 ARM_DSP_ATTRIBUTE void arm_cmplx_mag_q31(
   const q31_t * pSrc,
         q31_t * pDst,
         uint32_t numSamples)
 {
-    int32_t blockSize = numSamples;  /* loop counters */
     uint32_t  blkCnt;           /* loop counters */
 
     q31x4x2_t vecSrc;
@@ -70,30 +101,19 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mag_q31(
     q31_t acc0, acc1;                              /* Accumulators */
 
     /* Compute 4 complex samples at a time */
-    blkCnt = blockSize >> 2;
+    blkCnt = numSamples >> 2;
     while (blkCnt > 0U)
     {
         vecSrc = vld2q(pSrc);
 
-        sum = vqaddq(vmulhq(vecSrc.val[0], vecSrc.val[0]),
-                     vmulhq(vecSrc.val[1], vecSrc.val[1]));
+        /* (real * real) >> 33 + (imag * imag) >> 33, as the scalar path */
+        sum = vaddq(vshrq(vmulhq(vecSrc.val[0], vecSrc.val[0]), 1),
+                    vshrq(vmulhq(vecSrc.val[1], vecSrc.val[1]), 1));
 
-        sum = vshrq(sum, 1);
-
-        /*
-
-        This function is using a table. There are compilations flags to avoid
-        including this table (and in this case, arm_cmplx_maq_q31 must not
-        be built and linked.)
-
-        */
-        sum = FAST_VSQRT_Q31(sum);
+        sum = arm_cmplx_mag_q31_sqrt(sum);
 
         vst1q(pDst, sum);
 
-        /*
-         * Decrement the blockSize loop counter
-         */
         blkCnt--;
         pSrc += 8;
         pDst += 4;
@@ -102,7 +122,7 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mag_q31(
     /*
      * tail
      */
-    blkCnt = blockSize & 3;
+    blkCnt = numSamples & 3;
     while (blkCnt > 0U)
     {
       /* C[0] = sqrt(A[0] * A[0] + A[1] * A[1]) */
@@ -119,6 +139,8 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mag_q31(
       blkCnt--;
     }
 }
+
+#undef MUL_SHR_Q31
 
 #else
 ARM_DSP_ATTRIBUTE void arm_cmplx_mag_q31(

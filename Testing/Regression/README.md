@@ -404,6 +404,24 @@ lands one below a multiple of 2^15. It takes the options of the min/max runner (
 `--source`) and expects `PASS: 51 arm_mse_q31 cases bit-exact`. The negative control passes the earlier kernel
 through `--source`; it accumulated with `vrmlaldavhaq`, which rounds the running sum at bit 8, and must report
 `FAIL: 12 of 51 arm_mse_q31 cases`, the first being `FAIL: boundary_n1 n=1 got 83192243 expected 83192242`.
+## MVE Q31 complex-magnitude regression
+
+`mve_cmplx_mag_q31_exact.c` checks the Helium `arm_cmplx_mag_q31` bit for bit against the scalar path: per element
+s = ((re·re) >> 33) + ((im·im) >> 33) and the result `arm_sqrt_q31(s)`. `run_mve_cmplx_mag_q31_exact.py` computes
+the expected values from that formula in Python integers, `arm_sqrt_q31` step by step (normalisation, start value
+from `sqrt_initial_lut_q31`, three Newton-Raphson steps, each product wrapped to 32 bits as the C casts wrap). Its 32
+cases are: 1745 elements whose s is every value 0–1023, every power of two up to 2^30 and the values either side
+of it, and each start-value table boundary at every normalisation shift, with (re, im) solved for that s; random
+full-range and small inputs at n = 0–9, 16, 17 and 255; 64 elements whose (re·re) >> 32 and (im·im) >> 32 are both
+odd; all pairs of 17 edge values; and blocks of `INT32_MIN`, `INT32_MAX` and zero. The image then checks
+`--random-blocks` (default 16384) blocks of 255 pseudo-random elements, each component shifted right by a random
+amount so that s covers every exponent, against the same formula with the library's `arm_sqrt_q31`. Every output
+block is followed by a canary. It takes the options of the min/max runner (`--compiler`, `--linker`, `--opt`,
+`--source`) and expects `PASS: 32 arm_cmplx_mag_q31 cases and 4177920 random elements bit-exact`. The negative
+control passes the earlier kernel through `--source`; it added the high halves before halving them and took the
+table-based `FAST_VSQRT_Q31`, and must report `FAIL: 21 of 32 arm_cmplx_mag_q31 cases (738 elements), 758747 of
+4177920 random elements`, the first being `FAIL: sqrt_targets n=1745 i=50 re=185364 im=628600 got 327679 expected
+327680`.
 ## Q15 matrix scale and complex-multiply regression
 
 `mat_q15_scale_cmplx_exact.c` checks `arm_mat_scale_q15` and `arm_mat_cmplx_mult_q15` bit for bit against their
