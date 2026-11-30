@@ -2543,6 +2543,8 @@ group Root {
                   arm_correlate_f64 nba=13 nbb=3:test_correlate_f64
                   arm_correlate_f64 nba=13 nbb=8:test_correlate_f64
                   arm_correlate_f64 nba=13 nbb=11:test_correlate_f64
+                  // Kept disabled: Source/ has no arm_conv_f64, arm_levinson_durbin_f64 or arm_conv_partial_f64, and
+                  // their test bodies are commented out.
                   disabled{arm_conv_f64 nba=4 nbb=1:test_conv_f64}
                   disabled{arm_conv_f64 nba=4 nbb=2:test_conv_f64}
                   disabled{arm_conv_f64 nba=4 nbb=3:test_conv_f64}
@@ -3452,6 +3454,34 @@ group Root {
              }
            }
 
+           // Ambiq: the Helium q31 filters against their scalar paths, bit for bit (AMBIQ_PATCHES.md #109).
+           group EXACT {
+             class = EXACT
+             folder = EXACT
+
+             suite Filter exact Q31 {
+                class = FilterExactQ31
+                folder = FilterExactQ31
+
+                Pattern INPUTS_Q31_ID : Inputs1_q31.txt
+                Pattern COEFS_Q31_ID : Coefs1_q31.txt
+                Pattern FIRCONFIGS_U32_ID : FirConfigs1_u32.txt
+                Pattern FIRREFS_Q31_ID : FirRefs1_q31.txt
+                Pattern INTERPCONFIGS_U32_ID : InterpConfigs1_u32.txt
+                Pattern INTERPREFS_Q31_ID : InterpRefs1_q31.txt
+                Pattern BIQUADCONFIGS_U32_ID : BiquadConfigs1_u32.txt
+                Pattern BIQUADREFS_Q31_ID : BiquadRefs1_q31.txt
+
+                Output  OUT_Q31_ID : Output
+
+                Functions {
+                  arm_fir_q31:test_fir_q31
+                  arm_fir_interpolate_q31:test_fir_interpolate_q31
+                  arm_biquad_cascade_df1_q31:test_biquad_cascade_df1_q31
+                }
+             }
+           }
+
         }
 
         group Matrix Tests {
@@ -3896,6 +3926,19 @@ group Root {
 
              }
            }
+
+           suite Mat Init {
+              class = MatInit
+              folder = MatInit
+
+              Functions {
+                 arm_mat_init_f64:test_mat_init_f64
+                 arm_mat_init_f32:test_mat_init_f32
+                 arm_mat_init_q31:test_mat_init_q31
+                 arm_mat_init_q15:test_mat_init_q15
+                 arm_mat_init_q7:test_mat_init_q7
+              }
+            }
 
         }
 
@@ -4448,15 +4491,16 @@ group Root {
                  rfft_noisy_256_f32:test_rfft_f32
                  rfft_noisy_512_f32:test_rfft_f32
                  rfft_noisy_1024_f32:test_rfft_f32
-                 disabled{rfft_noisy_2048_f32:test_rfft_f32}
-                 disabled{rfft_noisy_4096_f32:test_rfft_f32}
+                 rfft_noisy_2048_f32:test_rfft_f32
+                 rfft_noisy_4096_f32:test_rfft_f32
                  rfft_step_32_f32:test_rfft_f32
                  rfft_step_64_f32:test_rfft_f32
                  rfft_step_128_f32:test_rfft_f32
                  rfft_step_256_f32:test_rfft_f32
                  rfft_step_512_f32:test_rfft_f32
                  rfft_step_1024_f32:test_rfft_f32
-                 disabled{rfft_step_2048_f32:test_rfft_f32}
+                 rfft_step_2048_f32:test_rfft_f32
+                 // Kept disabled: one output misses the 5e-5 absolute error bound (8e-5 on the host scalar path).
                  disabled{rfft_step_4096_f32:test_rfft_f32}
                  rifft_noisy_32_f32:test_rfft_f32
                  rifft_noisy_64_f32:test_rfft_f32
@@ -4464,8 +4508,8 @@ group Root {
                  rifft_noisy_256_f32:test_rfft_f32
                  rifft_noisy_512_f32:test_rfft_f32
                  rifft_noisy_1024_f32:test_rfft_f32
-                 disabled{rifft_noisy_2048_f32:test_rfft_f32}
-                 disabled{rifft_noisy_4096_f32:test_rfft_f32}
+                 rifft_noisy_2048_f32:test_rfft_f32
+                 rifft_noisy_4096_f32:test_rfft_f32
                  rifft_step_32_f32:test_rfft_f32
                  rifft_step_64_f32:test_rfft_f32
                  rifft_step_128_f32:test_rfft_f32
@@ -4814,6 +4858,8 @@ group Root {
                  cifft_noisy_64_q15:test_cifft_q15
                  cifft_noisy_128_q15:test_cifft_q15
                  cifft_noisy_256_q15:test_cifft_q15
+                 // Kept disabled: the q15 inverse CFFT from 512 points falls below the 30 dB SNR threshold (9-25 dB on
+                 // the host scalar path).
                  disabled {cifft_noisy_512_q15:test_cifft_q15}
                  disabled {cifft_noisy_1024_q15:test_cifft_q15}
                  disabled {cifft_noisy_2048_q15:test_cifft_q15}
@@ -4927,6 +4973,8 @@ group Root {
                  rifft_noisy_32_q15:test_rfft_q15
                  rifft_noisy_64_q15:test_rfft_q15
                  rifft_noisy_128_q15:test_rfft_q15
+                 // Kept disabled: from 256 points the q15 inverse RFFT fails on the host scalar path, below the 25 dB SNR
+                 // threshold (-3 to 23 dB) or, for step 256, over the 1250 absolute bound (3072).
                  disabled{rifft_noisy_256_q15:test_rfft_q15}
                  disabled{rifft_noisy_512_q15:test_rfft_q15}
                  disabled{rifft_noisy_1024_q15:test_rfft_q15}
@@ -4942,6 +4990,43 @@ group Root {
                  disabled{rifft_step_4096_q15:test_rfft_q15}
               }
 
+            }
+
+           suite Transform Buffer Sizes {
+              class = TransformBufferSizes
+              folder = TransformBufferSizes
+
+              Functions {
+                 arm_cfft_tmp_buffer_size:test_cfft_tmp_buffer_size_table
+                 arm_cfft_output_buffer_size:test_cfft_output_buffer_size_table
+                 arm_cifft_output_buffer_size:test_cifft_output_buffer_size_table
+                 arm_rfft_tmp_buffer_size:test_rfft_tmp_buffer_size_table
+                 arm_rfft_output_buffer_size:test_rfft_output_buffer_size_table
+                 arm_rifft_input_buffer_size:test_rifft_input_buffer_size_table
+                 arm_mfcc_tmp_buffer_size:test_mfcc_tmp_buffer_size_table
+                 cfft_output_f64:test_cfft_output_f64
+                 cfft_output_f32:test_cfft_output_f32
+                 cfft_output_q31:test_cfft_output_q31
+                 cfft_output_q15:test_cfft_output_q15
+                 cifft_output_f64:test_cifft_output_f64
+                 cifft_output_f32:test_cifft_output_f32
+                 cifft_output_q31:test_cifft_output_q31
+                 cifft_output_q15:test_cifft_output_q15
+                 rfft_output_f64:test_rfft_output_f64
+                 rfft_output_f32:test_rfft_output_f32
+                 rfft_output_q31:test_rfft_output_q31
+                 rfft_output_q15:test_rfft_output_q15
+                 rifft_input_f64:test_rifft_input_f64
+                 rifft_input_f32:test_rifft_input_f32
+                 rifft_input_q31:test_rifft_input_q31
+                 rifft_input_q15:test_rifft_input_q15
+                 mfcc_tmp_f32:test_mfcc_tmp_f32
+                 // Kept disabled: with a mel filter on bin N/2, arm_mfcc_f32 (RFFT based) reads pTmp[N] and
+                 // pTmp[N+1], past the N elements arm_mfcc_tmp_buffer_size gives (arm_cmplx_mag_f32 over fftLen bins).
+                 disabled{mfcc_tmp_nyquist_f32:test_mfcc_tmp_nyquist_f32}
+                 mfcc_tmp_q31:test_mfcc_tmp_q31
+                 mfcc_tmp_q15:test_mfcc_tmp_q15
+              }
             }
         }
 

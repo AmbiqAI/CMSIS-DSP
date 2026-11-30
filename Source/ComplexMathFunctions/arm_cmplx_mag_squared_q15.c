@@ -62,18 +62,22 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mag_squared_q15(
   q31_t in;
   q31_t acc0;                                    /* Accumulators */
   q15x8x2_t vecSrc;
-  q15x8_t vReal, vImag;
+  q31x4_t sumEven, sumOdd;
   q15x8_t vMagSq;
 
   
   blkCnt = blockSize >> 3;
   while (blkCnt > 0U)
   {
+    /* (re^2 + im^2) >> 17 in full precision: the halving add cannot
+       overflow at 2 * 2^30 */
     vecSrc = vld2q(pSrc);
-    vReal = vmulhq(vecSrc.val[0], vecSrc.val[0]);
-    vImag = vmulhq(vecSrc.val[1], vecSrc.val[1]);
-    vMagSq = vqaddq(vReal, vImag);
-    vMagSq = vshrq(vMagSq, 1);
+    sumEven = vhaddq(vmullbq_int(vecSrc.val[0], vecSrc.val[0]),
+                     vmullbq_int(vecSrc.val[1], vecSrc.val[1]));
+    sumOdd = vhaddq(vmulltq_int(vecSrc.val[0], vecSrc.val[0]),
+                    vmulltq_int(vecSrc.val[1], vecSrc.val[1]));
+    vMagSq = vshrnbq(vecSrc.val[0], sumEven, 16);
+    vMagSq = vshrntq(vMagSq, sumOdd, 16);
 
     vst1q(pDst, vMagSq);
 
@@ -98,7 +102,7 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mag_squared_q15(
     acc0 = __SMUAD(in, in);
 
     /* store result in 3.13 format in destination buffer. */
-    *pDst++ = (q15_t) (acc0 >> 17);
+    *pDst++ = (q15_t) ((uint32_t) acc0 >> 17);
 
 
     /* Decrement loop counter */
@@ -136,19 +140,19 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mag_squared_q15(
     in = read_q15x2_ia (&pSrc);
     acc0 = __SMUAD(in, in);
     /* store result in 3.13 format in destination buffer. */
-    *pDst++ = (q15_t) (acc0 >> 17);
+    *pDst++ = (q15_t) ((uint32_t) acc0 >> 17);
 
     in = read_q15x2_ia (&pSrc);
     acc0 = __SMUAD(in, in);
-    *pDst++ = (q15_t) (acc0 >> 17);
+    *pDst++ = (q15_t) ((uint32_t) acc0 >> 17);
 
     in = read_q15x2_ia (&pSrc);
     acc0 = __SMUAD(in, in);
-    *pDst++ = (q15_t) (acc0 >> 17);
+    *pDst++ = (q15_t) ((uint32_t) acc0 >> 17);
 
     in = read_q15x2_ia (&pSrc);
     acc0 = __SMUAD(in, in);
-    *pDst++ = (q15_t) (acc0 >> 17);
+    *pDst++ = (q15_t) ((uint32_t) acc0 >> 17);
 #else
     real = *pSrc++;
     imag = *pSrc++;
@@ -196,10 +200,12 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mag_squared_q15(
 
 #if defined (ARM_MATH_DSP)
     in = read_q15x2_ia (&pSrc);
+    /* the sum reaches 2^31 at (-32768, -32768), which __SMUAD wraps to
+       INT32_MIN: shift it unsigned */
     acc0 = __SMUAD(in, in);
 
     /* store result in 3.13 format in destination buffer. */
-    *pDst++ = (q15_t) (acc0 >> 17);
+    *pDst++ = (q15_t) ((uint32_t) acc0 >> 17);
 #else
     real = *pSrc++;
     imag = *pSrc++;

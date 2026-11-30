@@ -49,13 +49,12 @@
   @param[in]     blockSize  number of samples to process
 
   @par           Scaling and Overflow Behavior
-                   The scalar implementation uses an internal 64-bit accumulator.
+                   The implementation uses an internal 64-bit accumulator.
                    The accumulator has a 2.62 format and maintains full precision of the intermediate multiplication results but provides only a single guard bit.
                    Thus, if the accumulator result overflows it wraps around rather than clip.
                    In order to avoid overflows completely the input signal must be scaled down by log2(numTaps) bits.
                    The result is in 1.31 format.
-                   The Helium implementation may avoid some intermediate overflows, but the same scaling constraints
-                   as for the scalar implementation should be followed.
+                   The Helium implementation accumulates the same exact 64-bit sum and gives the same result.
 
  @remark
                    Refer to \ref arm_fir_fast_q31() for a faster but less precise implementation of this filter.
@@ -74,9 +73,9 @@
             acc[j] = 0;                                                    \
             for (int i = 0; i < nbVecTaps; i++) {                          \
                 vecIn0 = vld1q(pSmp + 4 * i);                  \
-                acc[j] = vrmlaldavhaq(acc[j], vecIn0, vecCoeffs[i]);       \
+                acc[j] = vmlaldavaq(acc[j], vecIn0, vecCoeffs[i]);       \
             }                                                              \
-            *pOutput++ = (q31_t)asrl(acc[j], 23);                          \
+            *pOutput++ = (q31_t)asrl(acc[j], 31);                          \
         }
 
 
@@ -88,7 +87,7 @@
             acc[j] = 0;                                                    \
             for (int i = 0; i < nbVecTaps; i++) {                          \
                 vecIn0 = vld1q(pSmp + 4 * i);                  \
-                acc[j] = vrmlaldavhaq(acc[j], vecIn0, vecCoeffs[i]);       \
+                acc[j] = vmlaldavaq(acc[j], vecIn0, vecCoeffs[i]);       \
             }                                                              \
             *arm_fir_partial_accu_ptr++ = acc[j];                          \
         }
@@ -103,9 +102,9 @@
                                                                            \
             for (int i = 0; i < nbVecTaps; i++) {                          \
                 vecIn0 = vld1q(pSmp + 4 * i);                  \
-                acc[j] = vrmlaldavhaq(acc[j], vecIn0, vecCoeffs[i]);       \
+                acc[j] = vmlaldavaq(acc[j], vecIn0, vecCoeffs[i]);       \
             }                                                              \
-            *pOutput++ = (q31_t)asrl(acc[j], 23);                          \
+            *pOutput++ = (q31_t)asrl(acc[j], 31);                          \
         }
 
                       
@@ -255,21 +254,21 @@ static void arm_fir_q31_1_4_mve(const arm_fir_instance_q31 * S,
         pTempSrc += 4;
 
         vecIn0 = vld1q(pSamplesTmp);
-        acc0 = vrmlaldavhq(vecIn0, vecCoeffs);
+        acc0 = vmlaldavq(vecIn0, vecCoeffs);
 
         vecIn0 = vld1q(&pSamplesTmp[1]);
-        acc1 = vrmlaldavhq(vecIn0, vecCoeffs);
+        acc1 = vmlaldavq(vecIn0, vecCoeffs);
 
         vecIn0 = vld1q(&pSamplesTmp[2]);
-        acc2 = vrmlaldavhq(vecIn0, vecCoeffs);
+        acc2 = vmlaldavq(vecIn0, vecCoeffs);
 
         vecIn0 = vld1q(&pSamplesTmp[3]);
-        acc3 = vrmlaldavhq(vecIn0, vecCoeffs);
+        acc3 = vmlaldavq(vecIn0, vecCoeffs);
 
-        acc0 = asrl(acc0, 23);
-        acc1 = asrl(acc1, 23);
-        acc2 = asrl(acc2, 23);
-        acc3 = asrl(acc3, 23);
+        acc0 = asrl(acc0, 31);
+        acc1 = asrl(acc1, 31);
+        acc2 = asrl(acc2, 31);
+        acc3 = asrl(acc3, 31);
 
         *pOutput++ = (q31_t) acc0;
         *pOutput++ = (q31_t) acc1;
@@ -296,17 +295,17 @@ static void arm_fir_q31_1_4_mve(const arm_fir_instance_q31 * S,
             pTempSrc += 4;
 
             vecIn0 = vld1q(pSamples);
-            acc0 = vrmlaldavhq(vecIn0, vecCoeffs);
+            acc0 = vmlaldavq(vecIn0, vecCoeffs);
 
             vecIn0 = vld1q(&pSamples[1]);
-            acc1 = vrmlaldavhq(vecIn0, vecCoeffs);
+            acc1 = vmlaldavq(vecIn0, vecCoeffs);
 
             vecIn0 = vld1q(&pSamples[2]);
-            acc2 = vrmlaldavhq(vecIn0, vecCoeffs);
+            acc2 = vmlaldavq(vecIn0, vecCoeffs);
 
-            acc0 = asrl(acc0, 23);
-            acc1 = asrl(acc1, 23);
-            acc2 = asrl(acc2, 23);
+            acc0 = asrl(acc0, 31);
+            acc1 = asrl(acc1, 31);
+            acc2 = asrl(acc2, 31);
 
             *pOutput++ = (q31_t) acc0;
             *pOutput++ = (q31_t) acc1;
@@ -324,13 +323,13 @@ static void arm_fir_q31_1_4_mve(const arm_fir_instance_q31 * S,
             pTempSrc += 4;
 
             vecIn0 = vld1q(pSamples);
-            acc0 = vrmlaldavhq(vecIn0, vecCoeffs);
+            acc0 = vmlaldavq(vecIn0, vecCoeffs);
 
             vecIn0 = vld1q(&pSamples[1]);
-            acc1 = vrmlaldavhq(vecIn0, vecCoeffs);
+            acc1 = vmlaldavq(vecIn0, vecCoeffs);
 
-            acc0 = asrl(acc0, 23);
-            acc1 = asrl(acc1, 23);
+            acc0 = asrl(acc0, 31);
+            acc1 = asrl(acc1, 31);
 
             *pOutput++ = (q31_t) acc0;
             *pOutput++ = (q31_t) acc1;
@@ -347,9 +346,9 @@ static void arm_fir_q31_1_4_mve(const arm_fir_instance_q31 * S,
             pTempSrc += 4;
 
             vecIn0 = vld1q(pSamples);
-            acc0 = vrmlaldavhq(vecIn0, vecCoeffs);
+            acc0 = vmlaldavq(vecIn0, vecCoeffs);
 
-            acc0 = asrl(acc0, 23);
+            acc0 = asrl(acc0, 31);
 
             *pOutput++ = (q31_t) acc0;
         }
@@ -506,75 +505,75 @@ static void arm_fir_q31_29_32_mve(const arm_fir_instance_q31 * S,
         pSmp = &pSamples[0];
 
         vecIn0 = vld1q(pSmp);
-        acc0 = vrmlaldavhq(vecIn0, vecCoeffs0);
+        acc0 = vmlaldavq(vecIn0, vecCoeffs0);
         vecIn0 = vld1q(pSmp + 4 * 1);
-        acc0 = vrmlaldavhaq(acc0, vecIn0, vecCoeffs1);
+        acc0 = vmlaldavaq(acc0, vecIn0, vecCoeffs1);
         vecIn0 = vld1q(pSmp + 4 * 2);
-        acc0 = vrmlaldavhaq(acc0, vecIn0, vecCoeffs2);
+        acc0 = vmlaldavaq(acc0, vecIn0, vecCoeffs2);
         vecIn0 = vld1q(pSmp + 4 * 3);
-        acc0 = vrmlaldavhaq(acc0, vecIn0, vecCoeffs3);
+        acc0 = vmlaldavaq(acc0, vecIn0, vecCoeffs3);
         vecIn0 = vld1q(pSmp + 4 * 4);
-        acc0 = vrmlaldavhaq(acc0, vecIn0, vecCoeffs4);
+        acc0 = vmlaldavaq(acc0, vecIn0, vecCoeffs4);
         vecIn0 = vld1q(pSmp + 4 * 5);
-        acc0 = vrmlaldavhaq(acc0, vecIn0, vecCoeffs5);
+        acc0 = vmlaldavaq(acc0, vecIn0, vecCoeffs5);
         vecIn0 = vld1q(pSmp + 4 * 6);
-        acc0 = vrmlaldavhaq(acc0, vecIn0, vecCoeffs6);
+        acc0 = vmlaldavaq(acc0, vecIn0, vecCoeffs6);
 
         *arm_fir_partial_accu_ptr++ = acc0;
 
         pSmp = &pSamples[1];
 
         vecIn0 = vld1q(pSmp);
-        acc1 = vrmlaldavhq(vecIn0, vecCoeffs0);
+        acc1 = vmlaldavq(vecIn0, vecCoeffs0);
         vecIn0 = vld1q(pSmp + 4 * 1);
-        acc1 = vrmlaldavhaq(acc1, vecIn0, vecCoeffs1);
+        acc1 = vmlaldavaq(acc1, vecIn0, vecCoeffs1);
         vecIn0 = vld1q(pSmp + 4 * 2);
-        acc1 = vrmlaldavhaq(acc1, vecIn0, vecCoeffs2);
+        acc1 = vmlaldavaq(acc1, vecIn0, vecCoeffs2);
         vecIn0 = vld1q(pSmp + 4 * 3);
-        acc1 = vrmlaldavhaq(acc1, vecIn0, vecCoeffs3);
+        acc1 = vmlaldavaq(acc1, vecIn0, vecCoeffs3);
         vecIn0 = vld1q(pSmp + 4 * 4);
-        acc1 = vrmlaldavhaq(acc1, vecIn0, vecCoeffs4);
+        acc1 = vmlaldavaq(acc1, vecIn0, vecCoeffs4);
         vecIn0 = vld1q(pSmp + 4 * 5);
-        acc1 = vrmlaldavhaq(acc1, vecIn0, vecCoeffs5);
+        acc1 = vmlaldavaq(acc1, vecIn0, vecCoeffs5);
         vecIn0 = vld1q(pSmp + 4 * 6);
-        acc1 = vrmlaldavhaq(acc1, vecIn0, vecCoeffs6);
+        acc1 = vmlaldavaq(acc1, vecIn0, vecCoeffs6);
 
         *arm_fir_partial_accu_ptr++ = acc1;
 
         pSmp = &pSamples[2];
 
         vecIn0 = vld1q(pSmp);
-        acc2 = vrmlaldavhq(vecIn0, vecCoeffs0);
+        acc2 = vmlaldavq(vecIn0, vecCoeffs0);
         vecIn0 = vld1q(pSmp + 4 * 1);
-        acc2 = vrmlaldavhaq(acc2, vecIn0, vecCoeffs1);
+        acc2 = vmlaldavaq(acc2, vecIn0, vecCoeffs1);
         vecIn0 = vld1q(pSmp + 4 * 2);
-        acc2 = vrmlaldavhaq(acc2, vecIn0, vecCoeffs2);
+        acc2 = vmlaldavaq(acc2, vecIn0, vecCoeffs2);
         vecIn0 = vld1q(pSmp + 4 * 3);
-        acc2 = vrmlaldavhaq(acc2, vecIn0, vecCoeffs3);
+        acc2 = vmlaldavaq(acc2, vecIn0, vecCoeffs3);
         vecIn0 = vld1q(pSmp + 4 * 4);
-        acc2 = vrmlaldavhaq(acc2, vecIn0, vecCoeffs4);
+        acc2 = vmlaldavaq(acc2, vecIn0, vecCoeffs4);
         vecIn0 = vld1q(pSmp + 4 * 5);
-        acc2 = vrmlaldavhaq(acc2, vecIn0, vecCoeffs5);
+        acc2 = vmlaldavaq(acc2, vecIn0, vecCoeffs5);
         vecIn0 = vld1q(pSmp + 4 * 6);
-        acc2 = vrmlaldavhaq(acc2, vecIn0, vecCoeffs6);
+        acc2 = vmlaldavaq(acc2, vecIn0, vecCoeffs6);
         *arm_fir_partial_accu_ptr++ = acc2;
 
         pSmp = &pSamples[3];
 
         vecIn0 = vld1q(pSmp);
-        acc3 = vrmlaldavhq(vecIn0, vecCoeffs0);
+        acc3 = vmlaldavq(vecIn0, vecCoeffs0);
         vecIn0 = vld1q(pSmp + 4 * 1);
-        acc3 = vrmlaldavhaq(acc3, vecIn0, vecCoeffs1);
+        acc3 = vmlaldavaq(acc3, vecIn0, vecCoeffs1);
         vecIn0 = vld1q(pSmp + 4 * 2);
-        acc3 = vrmlaldavhaq(acc3, vecIn0, vecCoeffs2);
+        acc3 = vmlaldavaq(acc3, vecIn0, vecCoeffs2);
         vecIn0 = vld1q(pSmp + 4 * 3);
-        acc3 = vrmlaldavhaq(acc3, vecIn0, vecCoeffs3);
+        acc3 = vmlaldavaq(acc3, vecIn0, vecCoeffs3);
         vecIn0 = vld1q(pSmp + 4 * 4);
-        acc3 = vrmlaldavhaq(acc3, vecIn0, vecCoeffs4);
+        acc3 = vmlaldavaq(acc3, vecIn0, vecCoeffs4);
         vecIn0 = vld1q(pSmp + 4 * 5);
-        acc3 = vrmlaldavhaq(acc3, vecIn0, vecCoeffs5);
+        acc3 = vmlaldavaq(acc3, vecIn0, vecCoeffs5);
         vecIn0 = vld1q(pSmp + 4 * 6);
-        acc3 = vrmlaldavhaq(acc3, vecIn0, vecCoeffs6);
+        acc3 = vmlaldavaq(acc3, vecIn0, vecCoeffs6);
 
         *arm_fir_partial_accu_ptr++ = acc3;
 
@@ -607,21 +606,21 @@ static void arm_fir_q31_29_32_mve(const arm_fir_instance_q31 * S,
 
 
         vecIn0 = vld1q(&pSamples[0]);
-        acc0 = vrmlaldavhaq(acc0, vecIn0, vecCoeffs0);
+        acc0 = vmlaldavaq(acc0, vecIn0, vecCoeffs0);
 
         vecIn0 = vld1q(&pSamples[1]);
-        acc1 = vrmlaldavhaq(acc1, vecIn0, vecCoeffs0);
+        acc1 = vmlaldavaq(acc1, vecIn0, vecCoeffs0);
 
         vecIn0 = vld1q(&pSamples[2]);
-        acc2 = vrmlaldavhaq(acc2, vecIn0, vecCoeffs0);
+        acc2 = vmlaldavaq(acc2, vecIn0, vecCoeffs0);
 
         vecIn0 = vld1q(&pSamples[3]);
-        acc3 = vrmlaldavhaq(acc3, vecIn0, vecCoeffs0);
+        acc3 = vmlaldavaq(acc3, vecIn0, vecCoeffs0);
 
-        *pOutput++ = asrl(acc0, 23);
-        *pOutput++ = asrl(acc1, 23);
-        *pOutput++ = asrl(acc2, 23);
-        *pOutput++ = asrl(acc3, 23);
+        *pOutput++ = asrl(acc0, 31);
+        *pOutput++ = asrl(acc1, 31);
+        *pOutput++ = asrl(acc2, 31);
+        *pOutput++ = asrl(acc3, 31);
 
         pSamples += 4;
         /*
@@ -710,7 +709,7 @@ ARM_DSP_ATTRIBUTE void arm_fir_q31(
         arm_fir_q31_25_28_mve(S, pSrc, pDst, blockSize);
         return;
     }
-    else if ((numTaps <= 32)  && (blockSize >= 32))
+    else if ((numTaps <= 32) && (blockSize >= 32) && ((blockSize & 3U) == 0U))
     {
         arm_fir_q31_29_32_mve(S, pSrc, pDst, blockSize);
         return;
@@ -751,16 +750,16 @@ ARM_DSP_ATTRIBUTE void arm_fir_q31(
             vecCoeffs = *(q31x4_t *) pCoeffsTmp;
 
             vecIn0 = vld1q(pSamplesTmp);
-            acc0 = vrmlaldavhaq(acc0, vecIn0, vecCoeffs);
+            acc0 = vmlaldavaq(acc0, vecIn0, vecCoeffs);
 
             vecIn0 = vld1q(&pSamplesTmp[1]);
-            acc1 = vrmlaldavhaq(acc1, vecIn0, vecCoeffs);
+            acc1 = vmlaldavaq(acc1, vecIn0, vecCoeffs);
 
             vecIn0 = vld1q(&pSamplesTmp[2]);
-            acc2 = vrmlaldavhaq(acc2, vecIn0, vecCoeffs);
+            acc2 = vmlaldavaq(acc2, vecIn0, vecCoeffs);
 
             vecIn0 = vld1q(&pSamplesTmp[3]);
-            acc3 = vrmlaldavhaq(acc3, vecIn0, vecCoeffs);
+            acc3 = vmlaldavaq(acc3, vecIn0, vecCoeffs);
 
             pSamplesTmp += 4;
             pCoeffsTmp += 4;
@@ -770,11 +769,11 @@ ARM_DSP_ATTRIBUTE void arm_fir_q31(
             i--;
         }
 
-        /* .54-> .31 conversion and store accumulators */
-        acc0 = asrl(acc0, 23);
-        acc1 = asrl(acc1, 23);
-        acc2 = asrl(acc2, 23);
-        acc3 = asrl(acc3, 23);
+        /* .62 -> .31 conversion and store accumulators */
+        acc0 = asrl(acc0, 31);
+        acc1 = asrl(acc1, 31);
+        acc2 = asrl(acc2, 31);
+        acc3 = asrl(acc3, 31);
 
         *pOutput++ = (q31_t) acc0;
         *pOutput++ = (q31_t) acc1;
@@ -814,22 +813,22 @@ ARM_DSP_ATTRIBUTE void arm_fir_q31(
                 vecCoeffs = *(q31x4_t *) pCoeffsTmp;
 
                 vecIn0 = vld1q(pSamplesTmp);
-                acc0 = vrmlaldavhaq(acc0, vecIn0, vecCoeffs);
+                acc0 = vmlaldavaq(acc0, vecIn0, vecCoeffs);
 
                 vecIn0 = vld1q(&pSamplesTmp[1]);
-                acc1 = vrmlaldavhaq(acc1, vecIn0, vecCoeffs);
+                acc1 = vmlaldavaq(acc1, vecIn0, vecCoeffs);
 
                 vecIn0 = vld1q(&pSamplesTmp[2]);
-                acc2 = vrmlaldavhaq(acc2, vecIn0, vecCoeffs);
+                acc2 = vmlaldavaq(acc2, vecIn0, vecCoeffs);
 
                 pSamplesTmp += 4;
                 pCoeffsTmp += 4;
                 i--;
             }
 
-            acc0 = asrl(acc0, 23);
-            acc1 = asrl(acc1, 23);
-            acc2 = asrl(acc2, 23);
+            acc0 = asrl(acc0, 31);
+            acc1 = asrl(acc1, 31);
+            acc2 = asrl(acc2, 31);
 
             *pOutput++ = (q31_t) acc0;
             *pOutput++ = (q31_t) acc1;
@@ -858,18 +857,18 @@ ARM_DSP_ATTRIBUTE void arm_fir_q31(
                 vecCoeffs = *(q31x4_t *) pCoeffsTmp;
 
                 vecIn0 = vld1q(pSamplesTmp);
-                acc0 = vrmlaldavhaq(acc0, vecIn0, vecCoeffs);
+                acc0 = vmlaldavaq(acc0, vecIn0, vecCoeffs);
 
                 vecIn0 = vld1q(&pSamplesTmp[1]);
-                acc1 = vrmlaldavhaq(acc1, vecIn0, vecCoeffs);
+                acc1 = vmlaldavaq(acc1, vecIn0, vecCoeffs);
 
                 pSamplesTmp += 4;
                 pCoeffsTmp += 4;
                 i--;
             }
 
-            acc0 = asrl(acc0, 23);
-            acc1 = asrl(acc1, 23);
+            acc0 = asrl(acc0, 31);
+            acc1 = asrl(acc1, 31);
 
             *pOutput++ = (q31_t) acc0;
             *pOutput++ = (q31_t) acc1;
@@ -896,14 +895,14 @@ ARM_DSP_ATTRIBUTE void arm_fir_q31(
                 vecCoeffs = *(q31x4_t *) pCoeffsTmp;
 
                 vecIn0 = vld1q(pSamplesTmp);
-                acc0 = vrmlaldavhaq(acc0, vecIn0, vecCoeffs);
+                acc0 = vmlaldavaq(acc0, vecIn0, vecCoeffs);
 
                 pSamplesTmp += 4;
                 pCoeffsTmp += 4;
                 i--;
             }
 
-            acc0 = asrl(acc0, 23);
+            acc0 = asrl(acc0, 31);
 
             *pOutput++ = (q31_t) acc0;
         }

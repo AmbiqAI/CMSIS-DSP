@@ -31,6 +31,7 @@ FI, MA, ST = S + 'FilteringFunctions/', S + 'MatrixFunctions/', S + 'StatisticsF
 SU, TR, FM = S + 'SupportFunctions/', S + 'TransformFunctions/', S + 'FastMathFunctions/'
 MIN_MAX = ['min', 'max', 'absmin', 'absmax']
 CFFT_TYPES = ['f32', 'q31', 'q15', 'f16']
+CMPLX_MAG_EXACT = ['mult_real_q31', 'mag_squared_q15', 'mag_squared_q31', 'mag_fast_q15']
 CMPLX_EXACT = ['arm_cmplx_mult_cmplx_q15.c', 'arm_cmplx_mult_cmplx_q31.c', 'arm_cmplx_dot_prod_q31.c']
 FAST_MATH = ['arm_vlog_q15.c', 'arm_vlog_q31.c', 'arm_vlog_f32.c', 'arm_vexp_f32.c', 'arm_atan2_f32.c']
 
@@ -55,6 +56,11 @@ RUNNERS = [
      'opts': O2_O3, 'compilers': BOTH,
      'paths': [MA + f for f in ('arm_mat_scale_q15.c', 'arm_mat_cmplx_mult_q15.c', 'arm_mat_init_q15.c')],
      'control': ['--source', '@' + MA + 'arm_mat_scale_q15.c', '--source', '@' + MA + 'arm_mat_cmplx_mult_q15.c']},
+    {'name': 'cmplx_mag_mult_real_exact', 'script': 'run_cmplx_mag_mult_real_exact.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [CM + f'arm_cmplx_{k}.c' for k in CMPLX_MAG_EXACT] + [S + 'FastMathFunctions/arm_sqrt_q15.c',
+                                                               CT + 'arm_common_tables.c'],
+     'control': [a for k in CMPLX_MAG_EXACT for a in ('--source', '@' + CM + f'arm_cmplx_{k}.c')]},
     {'name': 'mve_min_max_ties', 'script': 'run_mve_min_max_ties.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH,
      'paths': [ST + f'arm_{op}_{t}.c' for t in ('q7', 'q15', 'q31') for op in MIN_MAX],
@@ -67,6 +73,12 @@ RUNNERS = [
     {'name': 'mve_mse_q31_exact', 'script': 'run_mve_mse_q31_exact.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH, 'paths': [ST + 'arm_mse_q31.c'],
      'control': ['--source', '@' + ST + 'arm_mse_q31.c']},
+    {'name': 'mve_q31_filter_exact', 'script': 'run_mve_q31_filter_exact.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [FI + f'arm_{k}{i}_q31.c' for k in ('fir', 'fir_decimate', 'fir_interpolate', 'biquad_cascade_df1')
+               for i in ('', '_init')],
+     'control': [a for k in ('fir', 'fir_decimate', 'fir_interpolate', 'biquad_cascade_df1')
+                 for a in ('--source', '@' + FI + f'arm_{k}_q31.c')]},
     {'name': 'mve_cmplx_q31_q15_exact', 'script': 'run_mve_cmplx_q31_q15_exact.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH,
      'paths': [CM + f for f in CMPLX_EXACT],

@@ -454,6 +454,46 @@ first vector. It takes the options of the min/max runner (`--compiler`, `--linke
 expects `PASS: 56 MVE Q31 product-truncation cases`. The negative control passes the earlier kernels through
 `--source`; they accumulated with `vrmlaldavhaq`, which rounds the running sum at bit 8, and must report
 `FAIL: arm_dot_prod_q31 n=2 got 0 expected -1` and `FAIL: arm_power_q31 n=2 got 1220703 expected 1220702`.
+## MVE Q31 filter exactness regression
+
+`mve_q31_filter_exact.c` checks the Helium `arm_fir_q31`, `arm_fir_decimate_q31`, `arm_fir_interpolate_q31` and
+`arm_biquad_cascade_df1_q31` bit for bit against their scalar paths: each 2.62 product is added exactly into a
+64-bit accumulator that wraps, the sum is shifted right by 31 (by 31 − `postShift` for the biquad) and the
+`(q31_t)` cast keeps its low 32 bits. `run_mve_q31_filter_exact.py` computes the expected outputs in Python
+integers for two input pools, full-range random values with the extremes, and values such as 1, −1 and
+0x7FFFFF80 whose sums sit next to a carry into bit 31, where rounding the running sum at bit 8 shows. The 1828
+cases cover every specialised FIR path (1–40 taps, block sizes 1–8 and 31–35), decimation factors 1–5,
+interpolation factors 1–7 with phase lengths 1–9, and 1–3 biquad stages with `postShift` 0, 1 and 3 at block
+sizes 2–9, 17 and 33; each makes two calls on one instance, so the carried state is checked, and guard words
+around the output must stay untouched. It builds and runs two images, Helium (`-mcpu=cortex-m55`) and scalar
+(`-mcpu=cortex-m55+nomve`), which must report `PASS: 1828 Q31 filter exactness cases (helium)` and `(scalar)`.
+It takes the options of the min/max runner (`--compiler`, `--linker`, `--opt`, `--source`). The negative control
+passes the earlier kernels through `--source` and builds only the Helium image; they accumulated with
+`vrmlaldavh`, which keeps the top 56 bits of the sum rounded at bit 8. The runner accepts the control only when
+every replaced kernel reports its own `FAIL: <kernel> <n> of <m> cases` line and nothing reports `PASS:`; the first
+failure printed is `FAIL: arm_fir_q31 a=1 b=0 n=34 output 6 got 1 expected 0`.
+## ComplexMath bit-exact regression (complex-by-real multiply, squared and fast magnitude)
+
+`cmplx_mag_mult_real_exact.c` checks `arm_cmplx_mult_real_q31`, `arm_cmplx_mag_squared_q15`,
+`arm_cmplx_mag_squared_q31` and `arm_cmplx_mag_fast_q15` bit for bit against their plain C results.
+`run_cmplx_mag_mult_real_exact.py` computes the expected outputs in Python integers: sat32((c·r) >> 31),
+(re² + im²) >> 17, (re² >> 33) + (im² >> 33), and `arm_sqrt_q15` of the Q15 squared magnitude, emulated with the
+16-bit truncation of each of its assignments. Five input sets (edges, every input at its minimum, alternating full
+scale, random values with an edge every fourth element, small random values) run at lengths 0–17, 31–33 and
+255–257, so every Helium block and scalar tail is reached; the edge set starts with (−32768, −32768) and with 1 and
+`INT32_MIN` times −1. Two sweeps run every Q15 real part through the Q15 kernels with the imaginary part equal to
+it and zero; 2·re² reaches every square-root input from 0 to 16384. A canary after each output catches a write
+past it. The runner builds four images and runs them on the Corstone-300 model: Helium (`-mcpu=cortex-m55`), the
+DSP-extension path with and without `ARM_MATH_LOOPUNROLL` (`-mcpu=cortex-m55+nomve`), and the kernels compiled
+for Cortex-M4 (`-mcpu=cortex-m4 -mfpu=fpv4-sp-d16`, `ARM_MATH_LOOPUNROLL`) and linked with the `+nomve` start-up.
+Each must report `PASS: 484 ComplexMath exact cases (<image>)`. It takes the options of the min/max runner
+(`--compiler`, `--linker`, `--opt`, `--source`). The negative control passes the four earlier kernels through
+`--source` and succeeds only when every image reports `FAIL:` and none prints a `PASS:` line. With the upstream
+kernels each image reports `FAIL: arm_cmplx_mult_real_q31 edges n=1 i=0 got -2 expected -1` (the DSP path, and
+the Helium tail, cleared the product's LSB), `FAIL: arm_cmplx_mag_squared_q15 edges n=1 i=0 got -16384 expected
+16384` and `FAIL: arm_cmplx_mag_fast_q15 edges n=1 i=0 got 0 expected 23172` (`__SMUAD` wrapped 2·(−32768)² to
+`INT32_MIN`); the Helium image also reports `FAIL: arm_cmplx_mag_squared_q31 all_min n=4 i=0 got 1073741823
+expected 1073741824` (`vmulhq`, a saturating add and a final shift instead of truncating each square).
 
 ## MVE complex Q15/Q31 multiply and Q31 dot-product regression
 

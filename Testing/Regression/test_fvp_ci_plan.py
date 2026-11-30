@@ -70,6 +70,15 @@ class Plan(unittest.TestCase):
         self.assertEqual(run_changed(['Source/FastMathFunctions/arm_vlog_q31.c']), ['mve_fast_math_exact'])
         self.assertEqual(run_changed(['Source/FastMathFunctions/arm_atan2_f32.c']), ['mve_fast_math_exact'])
         self.assertEqual(run_changed(['Testing/Regression/run_mve_matvec_tail.py']), ['mve_matvec_tail'])
+        self.assertEqual(run_changed(['Source/FilteringFunctions/arm_fir_interpolate_q31.c']), ['mve_q31_filter_exact'])
+        self.assertEqual(run_changed(['Source/FilteringFunctions/arm_fir_decimate_q31.c']),
+                         ['mve_q31_filter_exact', 'mve_fir_decimate_fixed_state'])
+        self.assertEqual(run_changed(['Source/FilteringFunctions/arm_fir_q31.c']), ['mve_q31_filter_exact'])
+        self.assertEqual(run_changed(['Source/FilteringFunctions/arm_biquad_cascade_df1_q31.c']),
+                         ['mve_q31_filter_exact'])
+        self.assertEqual(run_changed(['Source/FilteringFunctions/arm_fir_init_q31.c']), ['mve_q31_filter_exact'])
+        self.assertEqual(run_changed(['Source/FilteringFunctions/arm_biquad_cascade_df1_init_q31.c']),
+                         ['mve_q31_filter_exact'])
         self.assertEqual(run_changed(['Testing/Regression/mve_tail_loads_f16.c']), ['mve_tail_loads_f16'])
 
     def test_unrelated_change_selects_nothing(self):

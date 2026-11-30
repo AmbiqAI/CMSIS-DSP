@@ -79,7 +79,7 @@ ARM_DSP_ATTRIBUTE void arm_biquad_cascade_df1_q31(
     q31_t           out, out1;
 
 
-    shift = (postShift + 1 + 8);
+    shift = postShift + 1;
 
     do {
         /*
@@ -120,14 +120,14 @@ ARM_DSP_ATTRIBUTE void arm_biquad_cascade_df1_q31(
         stateVec[2] = pState[3];
         stateVec[3] = pState[2];
 
-        acc = vrmlaldavhq(b0Coeffs, inVec0);
-        acc = vrmlaldavhaq(acc, a0Coeffs, stateVec);
+        acc = vmlaldavq(b0Coeffs, inVec0);
+        acc = vmlaldavaq(acc, a0Coeffs, stateVec);
         acc = lsll(acc, shift);
         out = (q31_t) ((acc >> 32) & 0xffffffff);
 
         stateVec[2] = out;
-        acc = vrmlaldavhq(b1Coeffs, inVec0);
-        acc = vrmlaldavhaq(acc, a1Coeffs, stateVec);
+        acc = vmlaldavq(b1Coeffs, inVec0);
+        acc = vmlaldavaq(acc, a1Coeffs, stateVec);
 
         acc = lsll(acc, shift);
         out1 = (q31_t) ((acc >> 32) & 0xffffffff);
@@ -156,13 +156,13 @@ ARM_DSP_ATTRIBUTE void arm_biquad_cascade_df1_q31(
              *                    x
              * b0Coeffs   { b2  b1  b0  0  }
              */
-            acc = vrmlaldavhq(b0Coeffs, inVec0);
+            acc = vmlaldavq(b0Coeffs, inVec0);
             /*
              * out         { 0   0   yn2 yn1 }
              *                    x
              * a0Coeffs    { 0   0   a2  a1  }
              */
-            acc = vrmlaldavhaq(acc, a0Coeffs, stateVec);
+            acc = vmlaldavaq(acc, a0Coeffs, stateVec);
             acc = lsll(acc, shift);
             out = (q31_t) ((acc >> 32) & 0xffffffff);
 
@@ -173,13 +173,13 @@ ARM_DSP_ATTRIBUTE void arm_biquad_cascade_df1_q31(
              *                    x
              * b0Coeffs   {  0  b2  b1  b0 }
              */
-            acc = vrmlaldavhq(b1Coeffs, inVec0);
+            acc = vmlaldavq(b1Coeffs, inVec0);
             /*
              * out         { 0   0   y0  yn1 }
              *                    x
              * a0Coeffs    { 0   0   a1  a2  }
              */
-            acc = vrmlaldavhaq(acc, a1Coeffs, stateVec);
+            acc = vmlaldavaq(acc, a1Coeffs, stateVec);
             acc = lsll(acc, shift);
             out1 = (q31_t) ((acc >> 32) & 0xffffffff);
 
@@ -192,15 +192,15 @@ ARM_DSP_ATTRIBUTE void arm_biquad_cascade_df1_q31(
             *pOut++ = out;
             *pOut++ = out1;
 
-            acc = vrmlaldavhq(b0Coeffs, inVec0);
-            acc = vrmlaldavhaq(acc, a0Coeffs, stateVec);
+            acc = vmlaldavq(b0Coeffs, inVec0);
+            acc = vmlaldavaq(acc, a0Coeffs, stateVec);
             acc = lsll(acc, shift);
             out = (q31_t) ((acc >> 32) & 0xffffffff);
 
             stateVec[2] = out;
 
-            acc = vrmlaldavhq(b1Coeffs, inVec0);
-            acc = vrmlaldavhaq(acc, a1Coeffs, stateVec);
+            acc = vmlaldavq(b1Coeffs, inVec0);
+            acc = vmlaldavaq(acc, a1Coeffs, stateVec);
             acc = lsll(acc, shift);
             out1 = (q31_t) ((acc >> 32) & 0xffffffff);
 
@@ -228,15 +228,15 @@ ARM_DSP_ATTRIBUTE void arm_biquad_cascade_df1_q31(
         } else if (loopRemainder == 1) {
             stateVec[3] = out1;
 
-            acc = vrmlaldavhq(b0Coeffs, inVec0);
-            acc = vrmlaldavhaq(acc, a0Coeffs, stateVec);
+            acc = vmlaldavq(b0Coeffs, inVec0);
+            acc = vmlaldavaq(acc, a0Coeffs, stateVec);
             acc = lsll(acc, shift);
             out = (q31_t) ((acc >> 32) & 0xffffffff);
 
             stateVec[2] = out;
 
-            acc = vrmlaldavhq(b1Coeffs, inVec0);
-            acc = vrmlaldavhaq(acc, a1Coeffs, stateVec);
+            acc = vmlaldavq(b1Coeffs, inVec0);
+            acc = vmlaldavaq(acc, a1Coeffs, stateVec);
             acc = lsll(acc, shift);
             out1 = (q31_t) ((acc >> 32) & 0xffffffff);
 
@@ -248,8 +248,8 @@ ARM_DSP_ATTRIBUTE void arm_biquad_cascade_df1_q31(
             *pOut++ = out;
             *pOut++ = out1;
 
-            acc = vrmlaldavhq(b0Coeffs, inVec0);
-            acc = vrmlaldavhaq(acc, a0Coeffs, stateVec);
+            acc = vmlaldavq(b0Coeffs, inVec0);
+            acc = vmlaldavaq(acc, a0Coeffs, stateVec);
             acc = lsll(acc, shift);
             out = (q31_t) ((acc >> 32) & 0xffffffff);
 
@@ -265,15 +265,15 @@ ARM_DSP_ATTRIBUTE void arm_biquad_cascade_df1_q31(
         } else if (loopRemainder == 0) {
             stateVec[3] = out1;
 
-            acc = vrmlaldavhq(b0Coeffs, inVec0);
-            acc = vrmlaldavhaq(acc, a0Coeffs, stateVec);
+            acc = vmlaldavq(b0Coeffs, inVec0);
+            acc = vmlaldavaq(acc, a0Coeffs, stateVec);
             acc = lsll(acc, shift);
             out = (q31_t) ((acc >> 32) & 0xffffffff);
 
             stateVec[2] = out;
 
-            acc = vrmlaldavhq(b1Coeffs, inVec0);
-            acc = vrmlaldavhaq(acc, a1Coeffs, stateVec);
+            acc = vmlaldavq(b1Coeffs, inVec0);
+            acc = vmlaldavaq(acc, a1Coeffs, stateVec);
             acc = lsll(acc, shift);
             out1 = (q31_t) ((acc >> 32) & 0xffffffff);
 
@@ -290,8 +290,8 @@ ARM_DSP_ATTRIBUTE void arm_biquad_cascade_df1_q31(
         } else {
             stateVec[3] = out1;
 
-            acc = vrmlaldavhq(b0Coeffs, inVec0);
-            acc = vrmlaldavhaq(acc, a0Coeffs, stateVec);
+            acc = vmlaldavq(b0Coeffs, inVec0);
+            acc = vmlaldavaq(acc, a0Coeffs, stateVec);
             acc = lsll(acc, shift);
             out = (q31_t) ((acc >> 32) & 0xffffffff);
 
