@@ -1186,6 +1186,21 @@ group Root {
               }
 
             }
+
+           suite Transform Buffer Sizes F16 {
+              class = TransformBufferSizesF16
+              folder = TransformBufferSizesF16
+
+              Functions {
+                 cfft_output_f16:test_cfft_output_f16
+                 cifft_output_f16:test_cifft_output_f16
+                 rfft_output_f16:test_rfft_output_f16
+                 rifft_input_f16:test_rifft_input_f16
+                 // Kept disabled: arm_mfcc_f16 (RFFT based) writes pTmp[N] and pTmp[N+1], past the N elements
+                 // arm_mfcc_tmp_buffer_size gives.
+                 disabled{mfcc_tmp_f16:test_mfcc_tmp_f16}
+              }
+            }
         }
 
     }

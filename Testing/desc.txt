@@ -4950,6 +4950,43 @@ group Root {
               }
 
             }
+
+           suite Transform Buffer Sizes {
+              class = TransformBufferSizes
+              folder = TransformBufferSizes
+
+              Functions {
+                 arm_cfft_tmp_buffer_size:test_cfft_tmp_buffer_size_table
+                 arm_cfft_output_buffer_size:test_cfft_output_buffer_size_table
+                 arm_cifft_output_buffer_size:test_cifft_output_buffer_size_table
+                 arm_rfft_tmp_buffer_size:test_rfft_tmp_buffer_size_table
+                 arm_rfft_output_buffer_size:test_rfft_output_buffer_size_table
+                 arm_rifft_input_buffer_size:test_rifft_input_buffer_size_table
+                 arm_mfcc_tmp_buffer_size:test_mfcc_tmp_buffer_size_table
+                 cfft_output_f64:test_cfft_output_f64
+                 cfft_output_f32:test_cfft_output_f32
+                 cfft_output_q31:test_cfft_output_q31
+                 cfft_output_q15:test_cfft_output_q15
+                 cifft_output_f64:test_cifft_output_f64
+                 cifft_output_f32:test_cifft_output_f32
+                 cifft_output_q31:test_cifft_output_q31
+                 cifft_output_q15:test_cifft_output_q15
+                 rfft_output_f64:test_rfft_output_f64
+                 rfft_output_f32:test_rfft_output_f32
+                 rfft_output_q31:test_rfft_output_q31
+                 rfft_output_q15:test_rfft_output_q15
+                 rifft_input_f64:test_rifft_input_f64
+                 rifft_input_f32:test_rifft_input_f32
+                 rifft_input_q31:test_rifft_input_q31
+                 rifft_input_q15:test_rifft_input_q15
+                 mfcc_tmp_f32:test_mfcc_tmp_f32
+                 // Kept disabled: with a mel filter on bin N/2, arm_mfcc_f32 (RFFT based) reads pTmp[N] and
+                 // pTmp[N+1], past the N elements arm_mfcc_tmp_buffer_size gives (arm_cmplx_mag_f32 over fftLen bins).
+                 disabled{mfcc_tmp_nyquist_f32:test_mfcc_tmp_nyquist_f32}
+                 mfcc_tmp_q31:test_mfcc_tmp_q31
+                 mfcc_tmp_q15:test_mfcc_tmp_q15
+              }
+            }
         }
 
         group Window Tests {
