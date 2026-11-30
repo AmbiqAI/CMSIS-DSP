@@ -86,3 +86,7 @@ TransformRF64
 TransformRF32
 TransformRQ31
 TransformRQ15
+# E23: MFCC
+MFCCF32
+MFCCQ31
+MFCCQ15
