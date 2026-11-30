@@ -1,0 +1,3023 @@
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n0_dups
+entry: arm_sort_f32
+params:
+  n: 0
+  values: dups
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n1_dups
+entry: arm_sort_f32
+params:
+  n: 1
+  values: dups
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n2_dups
+entry: arm_sort_f32
+params:
+  n: 2
+  values: dups
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n4_dups
+entry: arm_sort_f32
+params:
+  n: 4
+  values: dups
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n8_dups
+entry: arm_sort_f32
+params:
+  n: 8
+  values: dups
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n16_dups
+entry: arm_sort_f32
+params:
+  n: 16
+  values: dups
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n32_dups
+entry: arm_sort_f32
+params:
+  n: 32
+  values: dups
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n64_dups
+entry: arm_sort_f32
+params:
+  n: 64
+  values: dups
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n256_dups
+entry: arm_sort_f32
+params:
+  n: 256
+  values: dups
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n0_wide
+entry: arm_sort_f32
+params:
+  n: 0
+  values: wide
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n1_wide
+entry: arm_sort_f32
+params:
+  n: 1
+  values: wide
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n2_wide
+entry: arm_sort_f32
+params:
+  n: 2
+  values: wide
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n4_wide
+entry: arm_sort_f32
+params:
+  n: 4
+  values: wide
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n8_wide
+entry: arm_sort_f32
+params:
+  n: 8
+  values: wide
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n16_wide
+entry: arm_sort_f32
+params:
+  n: 16
+  values: wide
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n32_wide
+entry: arm_sort_f32
+params:
+  n: 32
+  values: wide
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n64_wide
+entry: arm_sort_f32
+params:
+  n: 64
+  values: wide
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n256_wide
+entry: arm_sort_f32
+params:
+  n: 256
+  values: wide
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n0_ascending
+entry: arm_sort_f32
+params:
+  n: 0
+  values: ascending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n1_ascending
+entry: arm_sort_f32
+params:
+  n: 1
+  values: ascending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n2_ascending
+entry: arm_sort_f32
+params:
+  n: 2
+  values: ascending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n4_ascending
+entry: arm_sort_f32
+params:
+  n: 4
+  values: ascending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n8_ascending
+entry: arm_sort_f32
+params:
+  n: 8
+  values: ascending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n16_ascending
+entry: arm_sort_f32
+params:
+  n: 16
+  values: ascending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n32_ascending
+entry: arm_sort_f32
+params:
+  n: 32
+  values: ascending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n64_ascending
+entry: arm_sort_f32
+params:
+  n: 64
+  values: ascending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n256_ascending
+entry: arm_sort_f32
+params:
+  n: 256
+  values: ascending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n0_descending
+entry: arm_sort_f32
+params:
+  n: 0
+  values: descending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n1_descending
+entry: arm_sort_f32
+params:
+  n: 1
+  values: descending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n2_descending
+entry: arm_sort_f32
+params:
+  n: 2
+  values: descending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n4_descending
+entry: arm_sort_f32
+params:
+  n: 4
+  values: descending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n8_descending
+entry: arm_sort_f32
+params:
+  n: 8
+  values: descending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n16_descending
+entry: arm_sort_f32
+params:
+  n: 16
+  values: descending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n32_descending
+entry: arm_sort_f32
+params:
+  n: 32
+  values: descending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n64_descending
+entry: arm_sort_f32
+params:
+  n: 64
+  values: descending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_ascending_n256_descending
+entry: arm_sort_f32
+params:
+  n: 256
+  values: descending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n0_dups
+entry: arm_sort_f32
+params:
+  n: 0
+  values: dups
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n1_dups
+entry: arm_sort_f32
+params:
+  n: 1
+  values: dups
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n2_dups
+entry: arm_sort_f32
+params:
+  n: 2
+  values: dups
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n4_dups
+entry: arm_sort_f32
+params:
+  n: 4
+  values: dups
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n8_dups
+entry: arm_sort_f32
+params:
+  n: 8
+  values: dups
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n16_dups
+entry: arm_sort_f32
+params:
+  n: 16
+  values: dups
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n32_dups
+entry: arm_sort_f32
+params:
+  n: 32
+  values: dups
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n64_dups
+entry: arm_sort_f32
+params:
+  n: 64
+  values: dups
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n256_dups
+entry: arm_sort_f32
+params:
+  n: 256
+  values: dups
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n0_wide
+entry: arm_sort_f32
+params:
+  n: 0
+  values: wide
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n1_wide
+entry: arm_sort_f32
+params:
+  n: 1
+  values: wide
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n2_wide
+entry: arm_sort_f32
+params:
+  n: 2
+  values: wide
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n4_wide
+entry: arm_sort_f32
+params:
+  n: 4
+  values: wide
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n8_wide
+entry: arm_sort_f32
+params:
+  n: 8
+  values: wide
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n16_wide
+entry: arm_sort_f32
+params:
+  n: 16
+  values: wide
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n32_wide
+entry: arm_sort_f32
+params:
+  n: 32
+  values: wide
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n64_wide
+entry: arm_sort_f32
+params:
+  n: 64
+  values: wide
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n256_wide
+entry: arm_sort_f32
+params:
+  n: 256
+  values: wide
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n0_ascending
+entry: arm_sort_f32
+params:
+  n: 0
+  values: ascending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n1_ascending
+entry: arm_sort_f32
+params:
+  n: 1
+  values: ascending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n2_ascending
+entry: arm_sort_f32
+params:
+  n: 2
+  values: ascending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n4_ascending
+entry: arm_sort_f32
+params:
+  n: 4
+  values: ascending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n8_ascending
+entry: arm_sort_f32
+params:
+  n: 8
+  values: ascending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n16_ascending
+entry: arm_sort_f32
+params:
+  n: 16
+  values: ascending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n32_ascending
+entry: arm_sort_f32
+params:
+  n: 32
+  values: ascending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n64_ascending
+entry: arm_sort_f32
+params:
+  n: 64
+  values: ascending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n256_ascending
+entry: arm_sort_f32
+params:
+  n: 256
+  values: ascending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n0_descending
+entry: arm_sort_f32
+params:
+  n: 0
+  values: descending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n1_descending
+entry: arm_sort_f32
+params:
+  n: 1
+  values: descending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n2_descending
+entry: arm_sort_f32
+params:
+  n: 2
+  values: descending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n4_descending
+entry: arm_sort_f32
+params:
+  n: 4
+  values: descending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n8_descending
+entry: arm_sort_f32
+params:
+  n: 8
+  values: descending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n16_descending
+entry: arm_sort_f32
+params:
+  n: 16
+  values: descending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n32_descending
+entry: arm_sort_f32
+params:
+  n: 32
+  values: descending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n64_descending
+entry: arm_sort_f32
+params:
+  n: 64
+  values: descending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bitonic_descending_n256_descending
+entry: arm_sort_f32
+params:
+  n: 256
+  values: descending
+  alg: ARM_SORT_BITONIC
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_ascending_n1_dups
+entry: arm_sort_f32
+params:
+  n: 1
+  values: dups
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_ascending_n3_dups
+entry: arm_sort_f32
+params:
+  n: 3
+  values: dups
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_ascending_n4_dups
+entry: arm_sort_f32
+params:
+  n: 4
+  values: dups
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_ascending_n5_dups
+entry: arm_sort_f32
+params:
+  n: 5
+  values: dups
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_ascending_n19_dups
+entry: arm_sort_f32
+params:
+  n: 19
+  values: dups
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_ascending_n255_dups
+entry: arm_sort_f32
+params:
+  n: 255
+  values: dups
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_ascending_n1_wide
+entry: arm_sort_f32
+params:
+  n: 1
+  values: wide
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_ascending_n3_wide
+entry: arm_sort_f32
+params:
+  n: 3
+  values: wide
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_ascending_n4_wide
+entry: arm_sort_f32
+params:
+  n: 4
+  values: wide
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_ascending_n5_wide
+entry: arm_sort_f32
+params:
+  n: 5
+  values: wide
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_ascending_n19_wide
+entry: arm_sort_f32
+params:
+  n: 19
+  values: wide
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_ascending_n255_wide
+entry: arm_sort_f32
+params:
+  n: 255
+  values: wide
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_ascending_n1_ascending
+entry: arm_sort_f32
+params:
+  n: 1
+  values: ascending
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_ascending_n3_ascending
+entry: arm_sort_f32
+params:
+  n: 3
+  values: ascending
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_ascending_n4_ascending
+entry: arm_sort_f32
+params:
+  n: 4
+  values: ascending
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_ascending_n5_ascending
+entry: arm_sort_f32
+params:
+  n: 5
+  values: ascending
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_ascending_n19_ascending
+entry: arm_sort_f32
+params:
+  n: 19
+  values: ascending
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_ascending_n255_ascending
+entry: arm_sort_f32
+params:
+  n: 255
+  values: ascending
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_ascending_n1_descending
+entry: arm_sort_f32
+params:
+  n: 1
+  values: descending
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_ascending_n3_descending
+entry: arm_sort_f32
+params:
+  n: 3
+  values: descending
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_ascending_n4_descending
+entry: arm_sort_f32
+params:
+  n: 4
+  values: descending
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_ascending_n5_descending
+entry: arm_sort_f32
+params:
+  n: 5
+  values: descending
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_ascending_n19_descending
+entry: arm_sort_f32
+params:
+  n: 19
+  values: descending
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_ascending_n255_descending
+entry: arm_sort_f32
+params:
+  n: 255
+  values: descending
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_descending_n1_dups
+entry: arm_sort_f32
+params:
+  n: 1
+  values: dups
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_descending_n3_dups
+entry: arm_sort_f32
+params:
+  n: 3
+  values: dups
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_descending_n4_dups
+entry: arm_sort_f32
+params:
+  n: 4
+  values: dups
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_descending_n5_dups
+entry: arm_sort_f32
+params:
+  n: 5
+  values: dups
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_descending_n19_dups
+entry: arm_sort_f32
+params:
+  n: 19
+  values: dups
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_descending_n255_dups
+entry: arm_sort_f32
+params:
+  n: 255
+  values: dups
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_descending_n1_wide
+entry: arm_sort_f32
+params:
+  n: 1
+  values: wide
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_descending_n3_wide
+entry: arm_sort_f32
+params:
+  n: 3
+  values: wide
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_descending_n4_wide
+entry: arm_sort_f32
+params:
+  n: 4
+  values: wide
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_descending_n5_wide
+entry: arm_sort_f32
+params:
+  n: 5
+  values: wide
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_descending_n19_wide
+entry: arm_sort_f32
+params:
+  n: 19
+  values: wide
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_descending_n255_wide
+entry: arm_sort_f32
+params:
+  n: 255
+  values: wide
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_descending_n1_ascending
+entry: arm_sort_f32
+params:
+  n: 1
+  values: ascending
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_descending_n3_ascending
+entry: arm_sort_f32
+params:
+  n: 3
+  values: ascending
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_descending_n4_ascending
+entry: arm_sort_f32
+params:
+  n: 4
+  values: ascending
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_descending_n5_ascending
+entry: arm_sort_f32
+params:
+  n: 5
+  values: ascending
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_descending_n19_ascending
+entry: arm_sort_f32
+params:
+  n: 19
+  values: ascending
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_descending_n255_ascending
+entry: arm_sort_f32
+params:
+  n: 255
+  values: ascending
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_descending_n1_descending
+entry: arm_sort_f32
+params:
+  n: 1
+  values: descending
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_descending_n3_descending
+entry: arm_sort_f32
+params:
+  n: 3
+  values: descending
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_descending_n4_descending
+entry: arm_sort_f32
+params:
+  n: 4
+  values: descending
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_descending_n5_descending
+entry: arm_sort_f32
+params:
+  n: 5
+  values: descending
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_descending_n19_descending
+entry: arm_sort_f32
+params:
+  n: 19
+  values: descending
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_bubble_descending_n255_descending
+entry: arm_sort_f32
+params:
+  n: 255
+  values: descending
+  alg: ARM_SORT_BUBBLE
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_ascending_n0_dups
+entry: arm_sort_f32
+params:
+  n: 0
+  values: dups
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_ascending_n1_dups
+entry: arm_sort_f32
+params:
+  n: 1
+  values: dups
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_ascending_n3_dups
+entry: arm_sort_f32
+params:
+  n: 3
+  values: dups
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_ascending_n4_dups
+entry: arm_sort_f32
+params:
+  n: 4
+  values: dups
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_ascending_n5_dups
+entry: arm_sort_f32
+params:
+  n: 5
+  values: dups
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_ascending_n19_dups
+entry: arm_sort_f32
+params:
+  n: 19
+  values: dups
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_ascending_n255_dups
+entry: arm_sort_f32
+params:
+  n: 255
+  values: dups
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_ascending_n0_wide
+entry: arm_sort_f32
+params:
+  n: 0
+  values: wide
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_ascending_n1_wide
+entry: arm_sort_f32
+params:
+  n: 1
+  values: wide
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_ascending_n3_wide
+entry: arm_sort_f32
+params:
+  n: 3
+  values: wide
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_ascending_n4_wide
+entry: arm_sort_f32
+params:
+  n: 4
+  values: wide
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_ascending_n5_wide
+entry: arm_sort_f32
+params:
+  n: 5
+  values: wide
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_ascending_n19_wide
+entry: arm_sort_f32
+params:
+  n: 19
+  values: wide
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_ascending_n255_wide
+entry: arm_sort_f32
+params:
+  n: 255
+  values: wide
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_ascending_n0_ascending
+entry: arm_sort_f32
+params:
+  n: 0
+  values: ascending
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_ascending_n1_ascending
+entry: arm_sort_f32
+params:
+  n: 1
+  values: ascending
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_ascending_n3_ascending
+entry: arm_sort_f32
+params:
+  n: 3
+  values: ascending
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_ascending_n4_ascending
+entry: arm_sort_f32
+params:
+  n: 4
+  values: ascending
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_ascending_n5_ascending
+entry: arm_sort_f32
+params:
+  n: 5
+  values: ascending
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_ascending_n19_ascending
+entry: arm_sort_f32
+params:
+  n: 19
+  values: ascending
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_ascending_n255_ascending
+entry: arm_sort_f32
+params:
+  n: 255
+  values: ascending
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_ascending_n0_descending
+entry: arm_sort_f32
+params:
+  n: 0
+  values: descending
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_ascending_n1_descending
+entry: arm_sort_f32
+params:
+  n: 1
+  values: descending
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_ascending_n3_descending
+entry: arm_sort_f32
+params:
+  n: 3
+  values: descending
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_ascending_n4_descending
+entry: arm_sort_f32
+params:
+  n: 4
+  values: descending
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_ascending_n5_descending
+entry: arm_sort_f32
+params:
+  n: 5
+  values: descending
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_ascending_n19_descending
+entry: arm_sort_f32
+params:
+  n: 19
+  values: descending
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_ascending_n255_descending
+entry: arm_sort_f32
+params:
+  n: 255
+  values: descending
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_descending_n0_dups
+entry: arm_sort_f32
+params:
+  n: 0
+  values: dups
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_descending_n1_dups
+entry: arm_sort_f32
+params:
+  n: 1
+  values: dups
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_descending_n3_dups
+entry: arm_sort_f32
+params:
+  n: 3
+  values: dups
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_descending_n4_dups
+entry: arm_sort_f32
+params:
+  n: 4
+  values: dups
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_descending_n5_dups
+entry: arm_sort_f32
+params:
+  n: 5
+  values: dups
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_descending_n19_dups
+entry: arm_sort_f32
+params:
+  n: 19
+  values: dups
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_descending_n255_dups
+entry: arm_sort_f32
+params:
+  n: 255
+  values: dups
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_descending_n0_wide
+entry: arm_sort_f32
+params:
+  n: 0
+  values: wide
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_descending_n1_wide
+entry: arm_sort_f32
+params:
+  n: 1
+  values: wide
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_descending_n3_wide
+entry: arm_sort_f32
+params:
+  n: 3
+  values: wide
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_descending_n4_wide
+entry: arm_sort_f32
+params:
+  n: 4
+  values: wide
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_descending_n5_wide
+entry: arm_sort_f32
+params:
+  n: 5
+  values: wide
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_descending_n19_wide
+entry: arm_sort_f32
+params:
+  n: 19
+  values: wide
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_descending_n255_wide
+entry: arm_sort_f32
+params:
+  n: 255
+  values: wide
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_descending_n0_ascending
+entry: arm_sort_f32
+params:
+  n: 0
+  values: ascending
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_descending_n1_ascending
+entry: arm_sort_f32
+params:
+  n: 1
+  values: ascending
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_descending_n3_ascending
+entry: arm_sort_f32
+params:
+  n: 3
+  values: ascending
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_descending_n4_ascending
+entry: arm_sort_f32
+params:
+  n: 4
+  values: ascending
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_descending_n5_ascending
+entry: arm_sort_f32
+params:
+  n: 5
+  values: ascending
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_descending_n19_ascending
+entry: arm_sort_f32
+params:
+  n: 19
+  values: ascending
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_descending_n255_ascending
+entry: arm_sort_f32
+params:
+  n: 255
+  values: ascending
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_descending_n0_descending
+entry: arm_sort_f32
+params:
+  n: 0
+  values: descending
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_descending_n1_descending
+entry: arm_sort_f32
+params:
+  n: 1
+  values: descending
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_descending_n3_descending
+entry: arm_sort_f32
+params:
+  n: 3
+  values: descending
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_descending_n4_descending
+entry: arm_sort_f32
+params:
+  n: 4
+  values: descending
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_descending_n5_descending
+entry: arm_sort_f32
+params:
+  n: 5
+  values: descending
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_descending_n19_descending
+entry: arm_sort_f32
+params:
+  n: 19
+  values: descending
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_heap_descending_n255_descending
+entry: arm_sort_f32
+params:
+  n: 255
+  values: descending
+  alg: ARM_SORT_HEAP
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_ascending_n0_dups
+entry: arm_sort_f32
+params:
+  n: 0
+  values: dups
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_ascending_n1_dups
+entry: arm_sort_f32
+params:
+  n: 1
+  values: dups
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_ascending_n3_dups
+entry: arm_sort_f32
+params:
+  n: 3
+  values: dups
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_ascending_n4_dups
+entry: arm_sort_f32
+params:
+  n: 4
+  values: dups
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_ascending_n5_dups
+entry: arm_sort_f32
+params:
+  n: 5
+  values: dups
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_ascending_n19_dups
+entry: arm_sort_f32
+params:
+  n: 19
+  values: dups
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_ascending_n255_dups
+entry: arm_sort_f32
+params:
+  n: 255
+  values: dups
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_ascending_n0_wide
+entry: arm_sort_f32
+params:
+  n: 0
+  values: wide
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_ascending_n1_wide
+entry: arm_sort_f32
+params:
+  n: 1
+  values: wide
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_ascending_n3_wide
+entry: arm_sort_f32
+params:
+  n: 3
+  values: wide
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_ascending_n4_wide
+entry: arm_sort_f32
+params:
+  n: 4
+  values: wide
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_ascending_n5_wide
+entry: arm_sort_f32
+params:
+  n: 5
+  values: wide
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_ascending_n19_wide
+entry: arm_sort_f32
+params:
+  n: 19
+  values: wide
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_ascending_n255_wide
+entry: arm_sort_f32
+params:
+  n: 255
+  values: wide
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_ascending_n0_ascending
+entry: arm_sort_f32
+params:
+  n: 0
+  values: ascending
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_ascending_n1_ascending
+entry: arm_sort_f32
+params:
+  n: 1
+  values: ascending
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_ascending_n3_ascending
+entry: arm_sort_f32
+params:
+  n: 3
+  values: ascending
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_ascending_n4_ascending
+entry: arm_sort_f32
+params:
+  n: 4
+  values: ascending
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_ascending_n5_ascending
+entry: arm_sort_f32
+params:
+  n: 5
+  values: ascending
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_ascending_n19_ascending
+entry: arm_sort_f32
+params:
+  n: 19
+  values: ascending
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_ascending_n255_ascending
+entry: arm_sort_f32
+params:
+  n: 255
+  values: ascending
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_ascending_n0_descending
+entry: arm_sort_f32
+params:
+  n: 0
+  values: descending
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_ascending_n1_descending
+entry: arm_sort_f32
+params:
+  n: 1
+  values: descending
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_ascending_n3_descending
+entry: arm_sort_f32
+params:
+  n: 3
+  values: descending
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_ascending_n4_descending
+entry: arm_sort_f32
+params:
+  n: 4
+  values: descending
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_ascending_n5_descending
+entry: arm_sort_f32
+params:
+  n: 5
+  values: descending
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_ascending_n19_descending
+entry: arm_sort_f32
+params:
+  n: 19
+  values: descending
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_ascending_n255_descending
+entry: arm_sort_f32
+params:
+  n: 255
+  values: descending
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_descending_n0_dups
+entry: arm_sort_f32
+params:
+  n: 0
+  values: dups
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_descending_n1_dups
+entry: arm_sort_f32
+params:
+  n: 1
+  values: dups
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_descending_n3_dups
+entry: arm_sort_f32
+params:
+  n: 3
+  values: dups
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_descending_n4_dups
+entry: arm_sort_f32
+params:
+  n: 4
+  values: dups
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_descending_n5_dups
+entry: arm_sort_f32
+params:
+  n: 5
+  values: dups
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_descending_n19_dups
+entry: arm_sort_f32
+params:
+  n: 19
+  values: dups
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_descending_n255_dups
+entry: arm_sort_f32
+params:
+  n: 255
+  values: dups
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_descending_n0_wide
+entry: arm_sort_f32
+params:
+  n: 0
+  values: wide
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_descending_n1_wide
+entry: arm_sort_f32
+params:
+  n: 1
+  values: wide
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_descending_n3_wide
+entry: arm_sort_f32
+params:
+  n: 3
+  values: wide
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_descending_n4_wide
+entry: arm_sort_f32
+params:
+  n: 4
+  values: wide
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_descending_n5_wide
+entry: arm_sort_f32
+params:
+  n: 5
+  values: wide
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_descending_n19_wide
+entry: arm_sort_f32
+params:
+  n: 19
+  values: wide
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_descending_n255_wide
+entry: arm_sort_f32
+params:
+  n: 255
+  values: wide
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_descending_n0_ascending
+entry: arm_sort_f32
+params:
+  n: 0
+  values: ascending
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_descending_n1_ascending
+entry: arm_sort_f32
+params:
+  n: 1
+  values: ascending
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_descending_n3_ascending
+entry: arm_sort_f32
+params:
+  n: 3
+  values: ascending
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_descending_n4_ascending
+entry: arm_sort_f32
+params:
+  n: 4
+  values: ascending
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_descending_n5_ascending
+entry: arm_sort_f32
+params:
+  n: 5
+  values: ascending
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_descending_n19_ascending
+entry: arm_sort_f32
+params:
+  n: 19
+  values: ascending
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_descending_n255_ascending
+entry: arm_sort_f32
+params:
+  n: 255
+  values: ascending
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_descending_n0_descending
+entry: arm_sort_f32
+params:
+  n: 0
+  values: descending
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_descending_n1_descending
+entry: arm_sort_f32
+params:
+  n: 1
+  values: descending
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_descending_n3_descending
+entry: arm_sort_f32
+params:
+  n: 3
+  values: descending
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_descending_n4_descending
+entry: arm_sort_f32
+params:
+  n: 4
+  values: descending
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_descending_n5_descending
+entry: arm_sort_f32
+params:
+  n: 5
+  values: descending
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_descending_n19_descending
+entry: arm_sort_f32
+params:
+  n: 19
+  values: descending
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_insertion_descending_n255_descending
+entry: arm_sort_f32
+params:
+  n: 255
+  values: descending
+  alg: ARM_SORT_INSERTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_ascending_n0_dups
+entry: arm_sort_f32
+params:
+  n: 0
+  values: dups
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_ascending_n1_dups
+entry: arm_sort_f32
+params:
+  n: 1
+  values: dups
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_ascending_n3_dups
+entry: arm_sort_f32
+params:
+  n: 3
+  values: dups
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_ascending_n4_dups
+entry: arm_sort_f32
+params:
+  n: 4
+  values: dups
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_ascending_n5_dups
+entry: arm_sort_f32
+params:
+  n: 5
+  values: dups
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_ascending_n19_dups
+entry: arm_sort_f32
+params:
+  n: 19
+  values: dups
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_ascending_n255_dups
+entry: arm_sort_f32
+params:
+  n: 255
+  values: dups
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_ascending_n0_wide
+entry: arm_sort_f32
+params:
+  n: 0
+  values: wide
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_ascending_n1_wide
+entry: arm_sort_f32
+params:
+  n: 1
+  values: wide
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_ascending_n3_wide
+entry: arm_sort_f32
+params:
+  n: 3
+  values: wide
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_ascending_n4_wide
+entry: arm_sort_f32
+params:
+  n: 4
+  values: wide
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_ascending_n5_wide
+entry: arm_sort_f32
+params:
+  n: 5
+  values: wide
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_ascending_n19_wide
+entry: arm_sort_f32
+params:
+  n: 19
+  values: wide
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_ascending_n255_wide
+entry: arm_sort_f32
+params:
+  n: 255
+  values: wide
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_ascending_n0_ascending
+entry: arm_sort_f32
+params:
+  n: 0
+  values: ascending
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_ascending_n1_ascending
+entry: arm_sort_f32
+params:
+  n: 1
+  values: ascending
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_ascending_n3_ascending
+entry: arm_sort_f32
+params:
+  n: 3
+  values: ascending
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_ascending_n4_ascending
+entry: arm_sort_f32
+params:
+  n: 4
+  values: ascending
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_ascending_n5_ascending
+entry: arm_sort_f32
+params:
+  n: 5
+  values: ascending
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_ascending_n19_ascending
+entry: arm_sort_f32
+params:
+  n: 19
+  values: ascending
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_ascending_n255_ascending
+entry: arm_sort_f32
+params:
+  n: 255
+  values: ascending
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_ascending_n0_descending
+entry: arm_sort_f32
+params:
+  n: 0
+  values: descending
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_ascending_n1_descending
+entry: arm_sort_f32
+params:
+  n: 1
+  values: descending
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_ascending_n3_descending
+entry: arm_sort_f32
+params:
+  n: 3
+  values: descending
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_ascending_n4_descending
+entry: arm_sort_f32
+params:
+  n: 4
+  values: descending
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_ascending_n5_descending
+entry: arm_sort_f32
+params:
+  n: 5
+  values: descending
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_ascending_n19_descending
+entry: arm_sort_f32
+params:
+  n: 19
+  values: descending
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_ascending_n255_descending
+entry: arm_sort_f32
+params:
+  n: 255
+  values: descending
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_descending_n0_dups
+entry: arm_sort_f32
+params:
+  n: 0
+  values: dups
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_descending_n1_dups
+entry: arm_sort_f32
+params:
+  n: 1
+  values: dups
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_descending_n3_dups
+entry: arm_sort_f32
+params:
+  n: 3
+  values: dups
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_descending_n4_dups
+entry: arm_sort_f32
+params:
+  n: 4
+  values: dups
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_descending_n5_dups
+entry: arm_sort_f32
+params:
+  n: 5
+  values: dups
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_descending_n19_dups
+entry: arm_sort_f32
+params:
+  n: 19
+  values: dups
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_descending_n255_dups
+entry: arm_sort_f32
+params:
+  n: 255
+  values: dups
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_descending_n0_wide
+entry: arm_sort_f32
+params:
+  n: 0
+  values: wide
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_descending_n1_wide
+entry: arm_sort_f32
+params:
+  n: 1
+  values: wide
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_descending_n3_wide
+entry: arm_sort_f32
+params:
+  n: 3
+  values: wide
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_descending_n4_wide
+entry: arm_sort_f32
+params:
+  n: 4
+  values: wide
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_descending_n5_wide
+entry: arm_sort_f32
+params:
+  n: 5
+  values: wide
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_descending_n19_wide
+entry: arm_sort_f32
+params:
+  n: 19
+  values: wide
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_descending_n255_wide
+entry: arm_sort_f32
+params:
+  n: 255
+  values: wide
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_descending_n0_ascending
+entry: arm_sort_f32
+params:
+  n: 0
+  values: ascending
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_descending_n1_ascending
+entry: arm_sort_f32
+params:
+  n: 1
+  values: ascending
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_descending_n3_ascending
+entry: arm_sort_f32
+params:
+  n: 3
+  values: ascending
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_descending_n4_ascending
+entry: arm_sort_f32
+params:
+  n: 4
+  values: ascending
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_descending_n5_ascending
+entry: arm_sort_f32
+params:
+  n: 5
+  values: ascending
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_descending_n19_ascending
+entry: arm_sort_f32
+params:
+  n: 19
+  values: ascending
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_descending_n255_ascending
+entry: arm_sort_f32
+params:
+  n: 255
+  values: ascending
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_descending_n0_descending
+entry: arm_sort_f32
+params:
+  n: 0
+  values: descending
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_descending_n1_descending
+entry: arm_sort_f32
+params:
+  n: 1
+  values: descending
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_descending_n3_descending
+entry: arm_sort_f32
+params:
+  n: 3
+  values: descending
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_descending_n4_descending
+entry: arm_sort_f32
+params:
+  n: 4
+  values: descending
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_descending_n5_descending
+entry: arm_sort_f32
+params:
+  n: 5
+  values: descending
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_descending_n19_descending
+entry: arm_sort_f32
+params:
+  n: 19
+  values: descending
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_quick_descending_n255_descending
+entry: arm_sort_f32
+params:
+  n: 255
+  values: descending
+  alg: ARM_SORT_QUICK
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_ascending_n1_dups
+entry: arm_sort_f32
+params:
+  n: 1
+  values: dups
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_ascending_n3_dups
+entry: arm_sort_f32
+params:
+  n: 3
+  values: dups
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_ascending_n4_dups
+entry: arm_sort_f32
+params:
+  n: 4
+  values: dups
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_ascending_n5_dups
+entry: arm_sort_f32
+params:
+  n: 5
+  values: dups
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_ascending_n19_dups
+entry: arm_sort_f32
+params:
+  n: 19
+  values: dups
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_ascending_n255_dups
+entry: arm_sort_f32
+params:
+  n: 255
+  values: dups
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_ascending_n1_wide
+entry: arm_sort_f32
+params:
+  n: 1
+  values: wide
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_ascending_n3_wide
+entry: arm_sort_f32
+params:
+  n: 3
+  values: wide
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_ascending_n4_wide
+entry: arm_sort_f32
+params:
+  n: 4
+  values: wide
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_ascending_n5_wide
+entry: arm_sort_f32
+params:
+  n: 5
+  values: wide
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_ascending_n19_wide
+entry: arm_sort_f32
+params:
+  n: 19
+  values: wide
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_ascending_n255_wide
+entry: arm_sort_f32
+params:
+  n: 255
+  values: wide
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_ascending_n1_ascending
+entry: arm_sort_f32
+params:
+  n: 1
+  values: ascending
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_ascending_n3_ascending
+entry: arm_sort_f32
+params:
+  n: 3
+  values: ascending
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_ascending_n4_ascending
+entry: arm_sort_f32
+params:
+  n: 4
+  values: ascending
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_ascending_n5_ascending
+entry: arm_sort_f32
+params:
+  n: 5
+  values: ascending
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_ascending_n19_ascending
+entry: arm_sort_f32
+params:
+  n: 19
+  values: ascending
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_ascending_n255_ascending
+entry: arm_sort_f32
+params:
+  n: 255
+  values: ascending
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_ascending_n1_descending
+entry: arm_sort_f32
+params:
+  n: 1
+  values: descending
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_ascending_n3_descending
+entry: arm_sort_f32
+params:
+  n: 3
+  values: descending
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_ascending_n4_descending
+entry: arm_sort_f32
+params:
+  n: 4
+  values: descending
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_ascending_n5_descending
+entry: arm_sort_f32
+params:
+  n: 5
+  values: descending
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_ascending_n19_descending
+entry: arm_sort_f32
+params:
+  n: 19
+  values: descending
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_ascending_n255_descending
+entry: arm_sort_f32
+params:
+  n: 255
+  values: descending
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_ASCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_descending_n1_dups
+entry: arm_sort_f32
+params:
+  n: 1
+  values: dups
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_descending_n3_dups
+entry: arm_sort_f32
+params:
+  n: 3
+  values: dups
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_descending_n4_dups
+entry: arm_sort_f32
+params:
+  n: 4
+  values: dups
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_descending_n5_dups
+entry: arm_sort_f32
+params:
+  n: 5
+  values: dups
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_descending_n19_dups
+entry: arm_sort_f32
+params:
+  n: 19
+  values: dups
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_descending_n255_dups
+entry: arm_sort_f32
+params:
+  n: 255
+  values: dups
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_descending_n1_wide
+entry: arm_sort_f32
+params:
+  n: 1
+  values: wide
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_descending_n3_wide
+entry: arm_sort_f32
+params:
+  n: 3
+  values: wide
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_descending_n4_wide
+entry: arm_sort_f32
+params:
+  n: 4
+  values: wide
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_descending_n5_wide
+entry: arm_sort_f32
+params:
+  n: 5
+  values: wide
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_descending_n19_wide
+entry: arm_sort_f32
+params:
+  n: 19
+  values: wide
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_descending_n255_wide
+entry: arm_sort_f32
+params:
+  n: 255
+  values: wide
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_descending_n1_ascending
+entry: arm_sort_f32
+params:
+  n: 1
+  values: ascending
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_descending_n3_ascending
+entry: arm_sort_f32
+params:
+  n: 3
+  values: ascending
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_descending_n4_ascending
+entry: arm_sort_f32
+params:
+  n: 4
+  values: ascending
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_descending_n5_ascending
+entry: arm_sort_f32
+params:
+  n: 5
+  values: ascending
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_descending_n19_ascending
+entry: arm_sort_f32
+params:
+  n: 19
+  values: ascending
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_descending_n255_ascending
+entry: arm_sort_f32
+params:
+  n: 255
+  values: ascending
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_descending_n1_descending
+entry: arm_sort_f32
+params:
+  n: 1
+  values: descending
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_descending_n3_descending
+entry: arm_sort_f32
+params:
+  n: 3
+  values: descending
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_descending_n4_descending
+entry: arm_sort_f32
+params:
+  n: 4
+  values: descending
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_descending_n5_descending
+entry: arm_sort_f32
+params:
+  n: 5
+  values: descending
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_descending_n19_descending
+entry: arm_sort_f32
+params:
+  n: 19
+  values: descending
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_DESCENDING
+---
+schema: hct/descriptor/1
+name: support_sort_f32_selection_descending_n255_descending
+entry: arm_sort_f32
+params:
+  n: 255
+  values: descending
+  alg: ARM_SORT_SELECTION
+  dir: ARM_SORT_DESCENDING
