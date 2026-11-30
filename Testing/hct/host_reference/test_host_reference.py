@@ -23,8 +23,9 @@ MANIFEST = "cmsis_dsp_host_reference.json"
 GENERATOR = ["-G", "Ninja"] if shutil.which("ninja") else []
 REFUSAL = "CMSIS-DSP host reference:"
 X86 = platform.machine().lower() in ("x86_64", "amd64", "i386", "i686")
-# a*b + c fused, as the Cortex-M targets' VFMA does; x86 needs -mfma for it.
-FP_OPTIONS = ["-O2", "-fno-fast-math", "-ffp-contract=fast", *(["-mfma"] if X86 else [])]
+# a*b + c fused, as the Cortex-M targets' VFMA does, in scalar code as theirs; x86 needs -mfma for it.
+FP_OPTIONS = ["-O2", "-fno-fast-math", "-ffp-contract=fast", "-fno-tree-vectorize", "-fno-tree-slp-vectorize",
+              *(["-mfma"] if X86 else [])]
 OFF_OPTIONS = ["HELIUM", "HELIUMEXPERIMENTAL", "MVEF", "MVEI", "MVEFLOAT16", "NEON", "NEONEXPERIMENTAL",
                "AUTOVECTORIZE", "LOOPUNROLL", "DISABLEFLOAT16", "ARMAC5", "FASTBUILD", "ROUNDING", "MATRIXCHECK"]
 # The option pinning float16 evaluation, and what 2048 + (1055/1024)(994/1024) = 2049 + 94 * 2^-20 gives with it,

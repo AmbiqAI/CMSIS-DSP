@@ -1,5 +1,6 @@
 /* Calls a few families of the host reference, compiled and linked only from what its manifest says.
    Exits 0 when every result is the exact expected value. */
+#include <math.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -71,6 +72,27 @@ static void matrix(void)
     arm_mat_init_f32(&c, 2, 2, c_data);
     expect(arm_mat_mult_f32(&a, &b, &c) == ARM_MATH_SUCCESS, "arm_mat_mult_f32 status");
     expect(memcmp(c_data, product, sizeof c_data) == 0, "arm_mat_mult_f32");
+
+    /* A 1x3 by 3x1 complex product, every multiply-add fused in source order as on the targets. A vectorized
+       build paired them as one fused and one rounded product, and missed the real part by 0.0625. */
+    float32_t x_data[6] = {-21.085138321f, -265.506317139f, -39.420627594f, 216.988510132f, -983.17956543f,
+                           614.381591797f};
+    float32_t y_data[6] = {-679.41125488f, 243.38092041f, 509.467803955f, 699.698791504f, 464.595245361f,
+                           -835.859069824f};
+    float32_t z_data[2];
+    float32_t re = 0.0f, im = 0.0f;
+    for (int k = 0; k < 3; k++) {
+        re = fmaf(x_data[2 * k], y_data[2 * k], re);
+        im = fmaf(x_data[2 * k + 1], y_data[2 * k], im);
+        re = fmaf(-x_data[2 * k + 1], y_data[2 * k + 1], re);
+        im = fmaf(x_data[2 * k], y_data[2 * k + 1], im);
+    }
+    arm_matrix_instance_f32 x, y, z;
+    arm_mat_init_f32(&x, 1, 3, x_data);
+    arm_mat_init_f32(&y, 3, 1, y_data);
+    arm_mat_init_f32(&z, 1, 1, z_data);
+    expect(arm_mat_cmplx_mult_f32(&x, &y, &z) == ARM_MATH_SUCCESS, "arm_mat_cmplx_mult_f32 status");
+    expect(z_data[0] == re && z_data[1] == im, "arm_mat_cmplx_mult_f32 fuses each product in source order");
 }
 
 static void filtering(void)

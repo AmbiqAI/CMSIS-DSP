@@ -10,14 +10,16 @@
 #
 # a*b + c is fused into one rounding, as the Cortex-M targets do: Arm GNU contracts it into VFMA there (GCC's
 # default in GNU C, and -Ofast), and with products near 1e6 an unfused golden misses by more than the float
-# tolerance. Nothing else may change IEEE results: no reassociation, no fast math.
+# tolerance. Nothing else may change IEEE results: no reassociation, no fast math. No vectorization either: the
+# targets run these kernels as scalar code, and x86 GCC's SLP vectorizer pairs a complex product's two fused
+# multiply-adds as one fused and one rounded product (vfmadd231ps, vmulps, vaddsubps).
 cmake_minimum_required(VERSION 3.23)
 project(cmsis_dsp_host_reference LANGUAGES C)
 
 get_filename_component(DSP_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
 set(HOST_REFERENCE_SCHEMA "hct/host-reference/1")
 set(HOST_REFERENCE_MANIFEST "${CMAKE_CURRENT_BINARY_DIR}/cmsis_dsp_host_reference.json")
-set(HOST_REFERENCE_OPTIONS -O2 -fno-fast-math -ffp-contract=fast)
+set(HOST_REFERENCE_OPTIONS -O2 -fno-fast-math -ffp-contract=fast -fno-tree-vectorize -fno-tree-slp-vectorize)
 # The macros that select a code path other than the plain C one, the Cortex-M features that imply them, and
 # the two that change results or status codes (ROUNDING, MATRIXCHECK), which the manifest cannot carry. A
 # host's own __ARM_NEON selects nothing: every Neon path is behind ARM_MATH_NEON.
