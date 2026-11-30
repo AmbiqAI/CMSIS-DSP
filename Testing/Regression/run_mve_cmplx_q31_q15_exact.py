@@ -95,7 +95,8 @@ def kernel_tables(prefix, ctype, bits, all_cases, expected_of):
 def header():
     q15 = cases(Q15_MIN, Q15_MAX, [0x100, 0x4000, 0x7FFE, 181, 23170], 15)
     q31 = cases(Q31_MIN, Q31_MAX, [0x3FFF, 0x4000, 0x4001, 0x40000000, 0x7FFFFFFE, 1518500250], 31)
-    dot_cases = cases(Q31_MIN, Q31_MAX, [0x3FFF, 0x4000, 0x4001, 0x7FFF, 0x8000, 0x40000000], 14)
+    dot_cases = cases(Q31_MIN, Q31_MAX,
+                      [0x1FFF, 0x2000, 0x2001, 0x3FFF, 0x4000, 0x4001, 0x6000, 0x7FFF, 0x8000, 0x40000000], 14)
     max_n = max(len(x) // 2 for _, x, _ in q15 + q31)
     text = ('typedef struct {\n    const char *name;\n    uint32_t offset;\n    uint32_t n;\n} cmplx_case_t;\n'
             f'#define CMPLX_MAX_N {max_n}U\n')

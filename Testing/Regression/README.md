@@ -443,11 +443,11 @@ expects `PASS: 56 MVE Q31 product-truncation cases`. The negative control passes
 `arm_cmplx_dot_prod_q31` bit for bit against their scalar paths. `run_mve_cmplx_q31_q15_exact.py` computes the
 expected values in Python integers: `((a·c) >> 17) − ((b·d) >> 17)` and `((a·d) >> 17) + ((b·c) >> 17)` for Q15
 (3.13), the same with 33 for Q31 (3.29), and the 64-bit sums of `(x·y) >> 14` (16.48) for the dot product. Each
-kernel gets 58 cases: full-range random, an edge-value set (the extremes, ±1, ±2, values around 2^14) and small
+kernel gets 58 cases: full-range random, an edge-value set (the extremes, ±1, ±2, values around 2^13 and 2^14) and small
 random values at n = 0, 1, 2, 3, 4, 5, 7, 8, 9, 15, 16, 17, 33 and 255, plus inputs whose real or imaginary part is
 ±0.5 at n = 1, 3, 4, 5. The multiplications must also leave the 16 outputs after the last one untouched. It takes
 the options of the min/max runner (`--compiler`, `--linker`, `--opt`, `--source`) and expects
 `PASS: 174 complex q15/q31 cases bit-exact`. The negative control passes the earlier kernels through `--source`;
 their `vqdmlsdh`/`vqdmladhx` saturate the doubled sum before the shift by 2, and their `vrmlsldavh`/`vrmlaldavhx`
-round the dot-product sum at bit 8. It must report `FAIL: 145 of 174 complex q15/q31 cases`, including
+round the dot-product sum at bit 8. It must report `FAIL: 144 of 174 complex q15/q31 cases`, including
 `FAIL: arm_cmplx_mult_cmplx_q31 extreme_re_pos_n1 n=1 element 0 got 536870911 expected 1073741824`.
