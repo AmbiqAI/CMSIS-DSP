@@ -28,7 +28,7 @@ FIXED = ['default']  # the runner has no --opt and builds at -O3
 S = 'Source/'
 BM, CT, CM = S + 'BasicMathFunctions/', S + 'CommonTables/', S + 'ComplexMathFunctions/'
 FI, MA, ST = S + 'FilteringFunctions/', S + 'MatrixFunctions/', S + 'StatisticsFunctions/'
-SU, TR = S + 'SupportFunctions/', S + 'TransformFunctions/'
+SU, TR, FM = S + 'SupportFunctions/', S + 'TransformFunctions/', S + 'FastMathFunctions/'
 MIN_MAX = ['min', 'max', 'absmin', 'absmax']
 CFFT_TYPES = ['f32', 'q31', 'q15', 'f16']
 
@@ -65,6 +65,10 @@ RUNNERS = [
     {'name': 'mve_mse_q31_exact', 'script': 'run_mve_mse_q31_exact.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH, 'paths': [ST + 'arm_mse_q31.c'],
      'control': ['--source', '@' + ST + 'arm_mse_q31.c']},
+    {'name': 'mve_cmplx_mag_q31_exact', 'script': 'run_mve_cmplx_mag_q31_exact.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [CM + 'arm_cmplx_mag_q31.c', FM + 'arm_sqrt_q31.c', CT + 'arm_common_tables.c'],
+     'control': ['--source', '@' + CM + 'arm_cmplx_mag_q31.c']},
     # The upstream arm_cfft_q31.c passes this guard test with Arm GNU 14.3.1 (it fails only under 15.2.1).
     {'name': 'mve_cfft_q31_guard', 'script': 'run_mve_cfft_q31_guard.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH,
