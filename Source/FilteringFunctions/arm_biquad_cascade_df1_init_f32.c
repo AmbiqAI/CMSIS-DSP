@@ -99,10 +99,26 @@ ARM_DSP_ATTRIBUTE void arm_biquad_cascade_df1_init_f32(
 
 #if defined(ARM_MATH_MVEF) && !defined(ARM_MATH_AUTOVECTORIZE)
 
+/* volatile rounds every product and sum to double in program order, so neither
+   FMA contraction nor -ffast-math reassociation can change the coefficients. */
+static float64_t mul_f64(float64_t x, float64_t y)
+{
+    volatile float64_t r = x * y;
+    return r;
+}
+
+static float64_t add_f64(float64_t x, float64_t y)
+{
+    volatile float64_t r = x + y;
+    return r;
+}
+
 static void generateCoefsFastBiquadF32(float32_t b0, float32_t b1, float32_t b2, float32_t a1, float32_t a2,
                                 arm_biquad_mod_coef_f32 * newCoef)
 {
-    float32_t coeffs[4][8] = {
+    const float64_t a1d = (float64_t) a1;
+    const float64_t a2d = (float64_t) a2;
+    float64_t coeffs[4][8] = {
         {0, 0, 0, b0, b1, b2, a1, a2},
         {0, 0, b0, b1, b2, 0, a2, 0},
         {0, b0, b1, b2, 0, 0, 0, 0},
@@ -111,9 +127,9 @@ static void generateCoefsFastBiquadF32(float32_t b0, float32_t b1, float32_t b2,
 
     for (int i = 0; i < 8; i++)
     {
-        coeffs[1][i] += a1 * coeffs[0][i];
-        coeffs[2][i] += a1 * coeffs[1][i] + a2 * coeffs[0][i];
-        coeffs[3][i] += a1 * coeffs[2][i] + a2 * coeffs[1][i];
+        coeffs[1][i] = add_f64(coeffs[1][i], mul_f64(a1d, coeffs[0][i]));
+        coeffs[2][i] = add_f64(coeffs[2][i], add_f64(mul_f64(a1d, coeffs[1][i]), mul_f64(a2d, coeffs[0][i])));
+        coeffs[3][i] = add_f64(coeffs[3][i], add_f64(mul_f64(a1d, coeffs[2][i]), mul_f64(a2d, coeffs[1][i])));
 
         /*
          * transpose
