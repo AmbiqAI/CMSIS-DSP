@@ -2186,6 +2186,9 @@ group Root {
               Output  TMPB_F64_ID : TmpB
 
               Functions {
+                 // Kept disabled: Source/ has no arm_braycurtis_distance_f64, arm_canberra_distance_f64,
+                 // arm_correlation_distance_f64, arm_jensenshannon_distance_f64 or arm_minkowski_distance_f64, and their
+                 // test bodies are commented out.
                  disabled{arm_braycurtis_distance_f64:test_braycurtis_distance_f64}
                  disabled{arm_canberra_distance_f64:test_canberra_distance_f64}
                  arm_chebyshev_distance_f64:test_chebyshev_distance_f64
