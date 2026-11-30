@@ -141,6 +141,12 @@ ARM_DSP_ATTRIBUTE arm_status arm_atan2_f32(float32_t y,float32_t x,float32_t *re
     }
     if (x < 0.0f)
     {
+        /* pi with the sign of y, the result for a zero y, from the bits:
+           -fno-signed-zeros lets the compiler drop signbit(y) */
+        union { float32_t f; uint32_t u; } v;
+        v.f = y;
+        v.u = (v.u & 0x80000000U) | 0x40490FDBU;
+        *result = v.f;
         if (y > 0.0f)
         {
            *result=arm_atan_f32(y/x) + PI;
@@ -148,17 +154,6 @@ ARM_DSP_ATTRIBUTE arm_status arm_atan2_f32(float32_t y,float32_t x,float32_t *re
         else if (y < 0.0f)
         {
            *result=arm_atan_f32(y/x) - PI;
-        }
-        else
-        {
-            if (signbit(y))
-            {
-               *result= -PI;
-            }
-            else
-            {
-               *result= PI;
-            }
         }
         return(ARM_MATH_SUCCESS);
     }
