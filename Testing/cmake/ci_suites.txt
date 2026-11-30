@@ -81,5 +81,10 @@ TransformCF64
 TransformCF32
 TransformCQ31
 TransformCQ15
+# E22: Transform real
+TransformRF64
+TransformRF32
+TransformRQ31
+TransformRQ15
 # G19: Transform buffer sizes (the F16 suite joins with the other f16 suites)
 TransformBufferSizes
