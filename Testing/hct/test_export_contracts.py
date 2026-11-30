@@ -171,6 +171,74 @@ class ScanTest(unittest.TestCase):
         self.assertEqual(found, {})
 
 
+class EnumTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = self.tmp.name
+
+    def scan(self, text, relpath="Include/dsp/support_functions.h"):
+        return ec.scan_enums(_write(self.root, relpath, text), relpath)
+
+    def test_a_typedef_enum_is_exported_in_order_with_its_values(self):
+        found = self.scan("#ifndef S_H\n#define S_H\ntypedef enum\n{\n  ARM_SORT_DESCENDING = 0, /**< down */\n"
+                          "  ARM_SORT_ASCENDING = 0x1\n  /*ARM_SORT_SIDEWAYS = 2,*/\n} arm_sort_dir;\n"
+                          "typedef enum arm_tag { ARM_NEG = -7, ARM_OCT = 010, ARM_BIG = 2147483647, } arm_e;\n#endif\n")
+        self.assertEqual(found, [
+            {"name": "arm_sort_dir", "header": "Include/dsp/support_functions.h", "enumerators": [
+                {"name": "ARM_SORT_DESCENDING", "value": 0}, {"name": "ARM_SORT_ASCENDING", "value": 1}]},
+            {"name": "arm_e", "header": "Include/dsp/support_functions.h", "enumerators": [
+                {"name": "ARM_NEG", "value": -7}, {"name": "ARM_OCT", "value": 8},
+                {"name": "ARM_BIG", "value": 2147483647}]}])
+
+    def test_an_enum_the_build_does_not_compile_is_left_out(self):
+        self.assertEqual(self.scan("#if defined(ARM_MATH_NEON)\ntypedef enum { ARM_N = 1 } arm_neon_e;\n#endif\n"), [])
+
+    def test_an_enumerator_without_a_value_is_refused(self):
+        with self.assertRaisesRegex(ec.ExportError, r"arm_sort_dir.ARM_SORT_ASCENDING has no value"):
+            self.scan("typedef enum { ARM_SORT_DESCENDING = 0, ARM_SORT_ASCENDING } arm_sort_dir;\n")
+        with self.assertRaisesRegex(ec.ExportError, "has no value"):
+            self.scan("typedef enum { ARM_A = } arm_e;\n")
+
+    def test_a_value_that_is_not_an_integer_literal_or_int32_is_refused(self):
+        with self.assertRaisesRegex(ec.ExportError, r"ARM_B = 'ARM_A \+ 1' is not an integer literal"):
+            self.scan("typedef enum { ARM_A = 1, ARM_B = ARM_A + 1 } arm_e;\n")
+        for literal in ("1UU", "1lL", "1uLu", "1lll", "1f", "08"):
+            with self.assertRaisesRegex(ec.ExportError, "is not an integer literal"):
+                self.scan("typedef enum { ARM_A = %s } arm_e;\n" % literal)
+        found = self.scan("typedef enum { ARM_A = 1u, ARM_B = 2UL, ARM_C = 3llu, ARM_D = 0x4LLU } arm_e;\n")
+        self.assertEqual([e["value"] for e in found[0]["enumerators"]], [1, 2, 3, 4])
+        with self.assertRaisesRegex(ec.ExportError, "2147483648 does not fit a 32-bit int"):
+            self.scan("typedef enum { ARM_A = 0x80000000 } arm_e;\n")
+        with self.assertRaisesRegex(ec.ExportError, "-2147483649 does not fit"):
+            self.scan("typedef enum { ARM_A = -2147483649 } arm_e;\n")
+
+    def test_a_name_used_twice_is_refused(self):
+        with self.assertRaisesRegex(ec.ExportError, r"arm_e.ARM_A is named twice"):
+            self.scan("typedef enum { ARM_A = 0, ARM_A = 1 } arm_e;\n", "Other/x.h")
+        _write(self.root, "Include/arm_math_types.h", "typedef enum { ARM_A = 0 } arm_e;\n")
+        _write(self.root, "Include/dsp/a.h", "typedef enum { ARM_B = 0 } arm_e;\n")
+        _write(self.root, "Include/dsp/b.h", "typedef enum { ARM_C = 0, ARM_A = 1 } arm_f;\n")
+        enums, problems = ec.read_enums(self.root)
+        self.assertEqual([record["name"] for record in enums], ["arm_e"])
+        self.assertEqual(problems, ["enum arm_e is defined in Include/arm_math_types.h and Include/dsp/a.h",
+                                    "Include/dsp/b.h: enum arm_f: ARM_A already named in enum arm_e"])
+
+    def test_an_enum_that_is_not_a_closed_typedef_is_refused(self):
+        for text in ("enum arm_e { ARM_A = 0 };\n", "typedef enum { ARM_A = 0 } arm_e, *arm_e_ptr;\n",
+                     "void arm_f(enum arm_e e);\n"):
+            with self.assertRaisesRegex(ec.ExportError, "not a `typedef enum"):
+                self.scan(text)
+        with self.assertRaisesRegex(ec.ExportError, "enum arm_e has no enumerators"):
+            self.scan("typedef enum { } arm_e;\n")
+        with self.assertRaisesRegex(ec.ExportError, "cannot read enumerator '1 = 2'"):
+            self.scan("typedef enum { 1 = 2 } arm_e;\n")
+
+    def test_an_unreadable_header_is_refused(self):
+        with self.assertRaisesRegex(ec.ExportError, "cannot read"):
+            ec.scan_enums(os.path.join(self.root, "missing.h"), "missing.h")
+
+
 class BuildTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -232,6 +300,24 @@ class BuildTest(unittest.TestCase):
             self.build([])
         self.assertIn("struct arm_matrix_instance_f32 is defined in", str(caught.exception))
         self.assertIn("struct arm_empty_t has no fields", str(caught.exception))
+
+    def test_enum_types_are_exported_and_their_problems_reported(self):
+        _write(self.root, "Include/arm_math_types.h", "typedef enum { ARM_MATH_SUCCESS = 0, ARM_MATH_ARGUMENT_ERROR = -1 }"
+               " arm_status;\n")
+        add = _member("arm_add_f32", [("pSrcA", "const float32_t *"), ("pDst", "float32_t *"),
+                                      ("blockSize", "uint32_t")], [("pSrcA", "in"), ("pDst", "out")])
+        document = self.build([add])
+        self.assertEqual(document["enums"], [{"name": "arm_status", "header": "Include/arm_math_types.h", "enumerators": [
+            {"name": "ARM_MATH_SUCCESS", "value": 0}, {"name": "ARM_MATH_ARGUMENT_ERROR", "value": -1}]}])
+        _write(self.root, "Include/dsp/support_functions.h", "typedef enum { ARM_A } arm_a_t;\n")
+        with self.assertRaisesRegex(ec.ExportError, "arm_a_t.ARM_A has no value"):
+            self.build([add])
+
+    def test_a_name_that_is_a_struct_and_an_enum_is_refused(self):
+        self._matrix_header()
+        _write(self.root, "Include/arm_math_types.h", "typedef enum { ARM_A = 0 } arm_matrix_instance_f32;\n")
+        with self.assertRaisesRegex(ec.ExportError, "arm_matrix_instance_f32 is both a struct and an enum"):
+            self.build([])
 
     def test_inout_maps_to_in_out_and_agreeing_blocks_merge(self):
         params = [("pSrcA", "const float32_t *"), ("pDst", "float32_t *"), ("blockSize", "uint32_t")]
@@ -473,6 +559,13 @@ class CommittedExportTest(unittest.TestCase):
         types = [record["name"] for record in document["types"]]
         self.assertEqual(types, sorted(set(types)))
         self.assertIn("arm_matrix_instance_f32", types)
+        enums = {record["name"]: record for record in document["enums"]}
+        self.assertEqual(list(enums), sorted(enums))
+        self.assertEqual(set(enums), {"arm_dtw_window", "arm_math_datatype", "arm_math_target_arch",
+                                      "arm_ml_kernel_type", "arm_sort_alg", "arm_sort_dir", "arm_spline_type",
+                                      "arm_status"})
+        self.assertEqual(enums["arm_math_datatype"]["enumerators"][:2],
+                         [{"name": "ARM_MATH_F16", "value": 16}, {"name": "ARM_MATH_F32", "value": 32}])
         self.assertEqual(len(names), len(set(names)))
         for record in document["functions"]:
             for param in record["params"]:
