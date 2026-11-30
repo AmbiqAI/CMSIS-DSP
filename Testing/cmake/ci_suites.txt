@@ -86,5 +86,9 @@ TransformRF64
 TransformRF32
 TransformRQ31
 TransformRQ15
+# E23: MFCC
+MFCCF32
+MFCCQ31
+MFCCQ15
 # G19: Transform buffer sizes (the F16 suite joins with the other f16 suites)
 TransformBufferSizes
