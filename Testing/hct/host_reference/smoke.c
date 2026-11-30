@@ -7,7 +7,7 @@
 #include "arm_math_f16.h"
 
 #ifndef HOST_REFERENCE_F16_PRODUCT_SUM
-#error "define HOST_REFERENCE_F16_PRODUCT_SUM as the manifest's float16_type gives it (2048 or 2050)"
+#error "define HOST_REFERENCE_F16_PRODUCT_SUM as the manifest's float16_type gives it (2050 or 2048)"
 #endif
 
 static int failures;
@@ -42,13 +42,21 @@ static void basic_math(void)
     arm_add_f16(ha, hb, hout, 2);
     expect((float)hout[0] == 2.0f && (float)hout[1] == 0.0f, "arm_add_f16");
 
-    /* 2048 + (1 + 2^-10)(1 - 2^-11): the product rounds to 1 in half, so the evaluation the manifest's
-       float16_type pins decides between 2048 and 2050. */
-    const float16_t da[2] = {(float16_t)2048.0f, (float16_t)1.0009765625f};
-    const float16_t db[2] = {(float16_t)1.0f, (float16_t)0.99951171875f};
+    /* 2048 + (1055/1024)(994/1024) = 2049 + 94 * 2^-20: rounded to half once (fused) it is 2050; rounded to
+       float first it is 2049, a tie, and then 2048. The evaluation the manifest's float16_type pins decides. */
+    const float16_t da[2] = {(float16_t)2048.0f, (float16_t)1.0302734375f};
+    const float16_t db[2] = {(float16_t)1.0f, (float16_t)0.970703125f};
     float16_t dot;
     arm_dot_prod_f16(da, db, 2, &dot);
     expect((float)dot == (float)HOST_REFERENCE_F16_PRODUCT_SUM, "arm_dot_prod_f16 evaluation");
+
+    /* -(1 + 2^-22) + (1 + 2^-23)^2 is 2^-46 when the product and the sum are rounded once, as the Cortex-M
+       targets' VFMA does, and 0 when the product is rounded first. */
+    const float32_t fa[2] = {1.0f, 0x1.000002p0f};
+    const float32_t fb[2] = {-0x1.000004p0f, 0x1.000002p0f};
+    float32_t fdot;
+    arm_dot_prod_f32(fa, fb, 2, &fdot);
+    expect(fdot == 0x1p-46f, "arm_dot_prod_f32 fuses a*b + c");
 }
 
 static void matrix(void)
