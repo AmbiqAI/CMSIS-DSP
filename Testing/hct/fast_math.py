@@ -10,13 +10,14 @@ their own ("edges"), and seeded draws over the documented domain are the rest ("
 
 - sin and cos map the whole Q15/Q31 range onto [0, 2*pi): negative values wrap, so "full" draws from all of it.
 - sqrt's documented input range is [0, 1); "full" draws from [0, max]. A negative input returns
-  ARM_MATH_ARGUMENT_ERROR and sets the output to 0, but hct requires a call that returns an error to leave its
-  output untouched, so the negative inputs are left out until it can compare both.
-- atan2 returns ARM_MATH_NANINF for (0, 0) and writes nothing; every other pair succeeds, signed zeros
-  included for f32.
+  ARM_MATH_ARGUMENT_ERROR and sets the output to 0, so its edge cases compare the output under that status
+  (status_outputs: compared). NaN and -inf would take the same path, but hct takes finite scalars only.
+- atan2 returns ARM_MATH_NANINF for (0, 0) and writes nothing; every other finite pair succeeds, signed zeros
+  included for f32. A NaN operand of atan2_f32 takes the same error path, but hct takes finite scalars only.
 - divide returns the quotient normalised to [-1, 1) and the left shift that undoes it, so an |n| > |d| pair
-  is the overflow case. Dividing by zero returns ARM_MATH_NANINF and a saturated quotient, but hct checks
-  a status on single-output entries only, so the zero denominators are left out until it can.
+  is the overflow case. Dividing by zero returns ARM_MATH_NANINF with shift 0 and the quotient saturated to
+  the sign of the numerator (0 / 0 gives the positive one); those cases compare both outputs under that status.
+  Draws never divide by zero.
 - vlog_q15 and vlog_q31 return q4.11 and q5.26; "full" takes the whole range, so zero and the negatives are
   in it. The float vlog edges hold zero, -0, negatives and the extremes; the vexp edges overflow and
   underflow.
@@ -32,7 +33,7 @@ from helia_core_tester.pack import CaseSpec, PackError
 
 from . import basic_math as bm
 
-HCT_PACK_API = "1.1"
+HCT_PACK_API = "1.4"
 
 FAMILY = "FastMathFunctions"
 PREFIX = "fastmath"
@@ -51,6 +52,9 @@ OPERANDS = {"sin": ("x",), "cos": ("x",), "sqrt": ("in",), "atan2": ("y", "x"),
 VECTOR = ("vlog", "vexp")
 DRAWS = 8
 SUCCESS = "ARM_MATH_SUCCESS"
+# Error statuses under which the call still writes its outputs: a negative sqrt input, a zero divisor.
+SQRT_NEGATIVE = "ARM_MATH_ARGUMENT_ERROR"
+DIVIDE_BY_ZERO = "ARM_MATH_NANINF"
 
 
 def _op(entry):
@@ -106,9 +110,6 @@ def scalar(case):
     if op in ("sin", "cos"):
         return CaseSpec(arrays={}, output="return", output_count=1, scalars=values)
     if op == "divide":
-        if values["denominator"] == 0:
-            raise PackError(f"{case.name}: a zero denominator returns ARM_MATH_NANINF, which a two-output case "
-                            "cannot check")
         return CaseSpec(arrays={}, outputs={"quotient": 1, "shift": 1}, scalars=values)
     output = {"sqrt": "pOut", "atan2": "result"}[op]
     return CaseSpec(arrays={}, output=output, output_count=1, scalars=values)
@@ -161,12 +162,17 @@ def _tag(value):
     return ("m" if value < 0 else "p") + str(abs(value))
 
 
-def _doc(entry, tag, params, status=SUCCESS):
+def _doc(entry, tag, params, status=SUCCESS, written=None):
+    """`written` is "compared" for an error status whose call still writes its outputs."""
     op, suffix = _op(entry)
     doc = {"schema": "hct/descriptor/1", "name": f"{PREFIX}_{op}_{suffix}_{tag}", "entry": entry,
            "params": params}
     if status != SUCCESS:
         doc["expected_status"] = status
+    if written is not None:
+        if status == SUCCESS:
+            raise PackError(f"{doc['name']}: status_outputs applies to an error status only")
+        doc["status_outputs"] = written
     return doc
 
 
@@ -206,10 +212,13 @@ def _sqrt(entry, suffix):
     if suffix in bm.FLOATS:
         info = np.finfo(np.float32)
         values = [0.0, -0.0, 1.0, 0.25, float(info.tiny), float(info.tiny) / 4, float(info.max)]
+        negatives = [-1.0, -0.25, -float(info.tiny), -float(info.tiny) / 4, -float(info.max)]
     else:
         turn = _limits(suffix)[1] + 1
         values = [v for v in _fixed_edges(suffix) if v >= 0] + [2, turn // 4, turn // 2]
+        negatives = [v for v in _fixed_edges(suffix) if v < 0] + [-(turn // 2)]
     docs = [_doc(entry, f"edge_{_tag(v)}", {"in": v}) for v in values]
+    docs += [_doc(entry, f"edge_{_tag(v)}", {"in": v}, SQRT_NEGATIVE, "compared") for v in negatives]
     return docs + _draws(entry, _draw_kinds(suffix))
 
 
@@ -235,6 +244,8 @@ def _divide(entry, suffix):
     pairs = [(n, d) for n in (low, -1, 0, 1, quarter, high) for d in (low, -1, 1, half, high)]
     pairs += [(half, quarter), (-half, quarter), (high, high - 1), (low + 1, high)]
     docs = [_doc(entry, f"n_{_tag(n)}_d_{_tag(d)}", {"numerator": n, "denominator": d}) for n, d in pairs]
+    docs += [_doc(entry, f"n_{_tag(n)}_d_p0", {"numerator": n, "denominator": 0}, DIVIDE_BY_ZERO, "compared")
+             for n in (low, low + 1, -1, 0, 1, high)]
     return docs + _draws(entry, _draw_kinds(suffix))
 
 

@@ -237,6 +237,60 @@ params:
   denominator: 32767
 ---
 schema: hct/descriptor/1
+name: fastmath_divide_q15_n_m32768_d_p0
+entry: arm_divide_q15
+params:
+  numerator: -32768
+  denominator: 0
+expected_status: ARM_MATH_NANINF
+status_outputs: compared
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_m32767_d_p0
+entry: arm_divide_q15
+params:
+  numerator: -32767
+  denominator: 0
+expected_status: ARM_MATH_NANINF
+status_outputs: compared
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_m1_d_p0
+entry: arm_divide_q15
+params:
+  numerator: -1
+  denominator: 0
+expected_status: ARM_MATH_NANINF
+status_outputs: compared
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_p0_d_p0
+entry: arm_divide_q15
+params:
+  numerator: 0
+  denominator: 0
+expected_status: ARM_MATH_NANINF
+status_outputs: compared
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_p1_d_p0
+entry: arm_divide_q15
+params:
+  numerator: 1
+  denominator: 0
+expected_status: ARM_MATH_NANINF
+status_outputs: compared
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_p32767_d_p0
+entry: arm_divide_q15
+params:
+  numerator: 32767
+  denominator: 0
+expected_status: ARM_MATH_NANINF
+status_outputs: compared
+---
+schema: hct/descriptor/1
 name: fastmath_divide_q15_full0
 entry: arm_divide_q15
 params:
@@ -529,6 +583,60 @@ entry: arm_divide_q31
 params:
   numerator: -2147483647
   denominator: 2147483647
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_m2147483648_d_p0
+entry: arm_divide_q31
+params:
+  numerator: -2147483648
+  denominator: 0
+expected_status: ARM_MATH_NANINF
+status_outputs: compared
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_m2147483647_d_p0
+entry: arm_divide_q31
+params:
+  numerator: -2147483647
+  denominator: 0
+expected_status: ARM_MATH_NANINF
+status_outputs: compared
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_m1_d_p0
+entry: arm_divide_q31
+params:
+  numerator: -1
+  denominator: 0
+expected_status: ARM_MATH_NANINF
+status_outputs: compared
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_p0_d_p0
+entry: arm_divide_q31
+params:
+  numerator: 0
+  denominator: 0
+expected_status: ARM_MATH_NANINF
+status_outputs: compared
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_p1_d_p0
+entry: arm_divide_q31
+params:
+  numerator: 1
+  denominator: 0
+expected_status: ARM_MATH_NANINF
+status_outputs: compared
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_p2147483647_d_p0
+entry: arm_divide_q31
+params:
+  numerator: 2147483647
+  denominator: 0
+expected_status: ARM_MATH_NANINF
+status_outputs: compared
 ---
 schema: hct/descriptor/1
 name: fastmath_divide_q31_full0
