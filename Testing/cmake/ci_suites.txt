@@ -12,6 +12,11 @@ ComplexTestsF64
 ComplexTestsF32
 ComplexTestsQ31
 ComplexTestsQ15
+# E09: Interpolation
+InterpolationTestsF32
+InterpolationTestsQ31
+InterpolationTestsQ15
+InterpolationTestsQ7
 # E19: Matrix Binary
 BinaryTestsF64
 BinaryTestsF32
