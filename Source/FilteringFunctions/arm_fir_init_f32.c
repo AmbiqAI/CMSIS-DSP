@@ -72,6 +72,9 @@
                  The vector kernel evaluates 4a taps (numTaps rounded up to a multiple
                  of four, matching the coefficient array), so the state buffer has size
                  <code> 4a + 2 * blockSize - 1 </code> and this function clears all of it.
+                 The temporary data comes first, so where the state starts depends on blockSize.
+                 With Helium, every call to <code>arm_fir_f32()</code> on an instance must therefore
+                 pass the <code>blockSize</code> given here.
 
  */
 
