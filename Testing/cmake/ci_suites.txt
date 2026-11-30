@@ -70,3 +70,9 @@ DECIMQ15
 BIQUADF64
 BIQUADQ31
 BIQUADQ15
+# E14: Filtering misc (conv, correlate, levinson and others)
+MISCF64
+MISCF32
+MISCQ31
+MISCQ15
+MISCQ7
