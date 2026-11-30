@@ -48,13 +48,12 @@
   @param[in]     blockSize  number of input samples to process
 
   @par           Scaling and Overflow Behavior
-                   The scalar implementation uses an internal 64-bit accumulator.
+                   The implementation uses an internal 64-bit accumulator.
                    The accumulator has a 2.62 format and maintains full precision of the intermediate multiplication results but provides only a single guard bit.
                    Thus, if the accumulator result overflows it wraps around rather than clip.
                    In order to avoid overflows completely the input signal must be scaled down by log2(numTaps) bits (where log2 is read as log to the base 2).
                    The result is in 1.31 format.
-                   The Helium implementation may avoid some intermediate overflows, but the same scaling constraints
-                   as for the scalar implementation should be followed.
+                   The Helium implementation accumulates the same exact 64-bit sum and gives the same result.
 
  @remark
                    Refer to \ref arm_fir_decimate_fast_q31() for a faster but less precise implementation of this function.
@@ -153,10 +152,10 @@ ARM_DSP_ATTRIBUTE void arm_fir_decimate_q31(
             px2 += 4;
             px3 += 4;
 
-            acc0v = vrmlaldavhaq(acc0v, x0v, c0v);
-            acc1v = vrmlaldavhaq(acc1v, x1v, c0v);
-            acc2v = vrmlaldavhaq(acc2v, x2v, c0v);
-            acc3v = vrmlaldavhaq(acc3v, x3v, c0v);
+            acc0v = vmlaldavaq(acc0v, x0v, c0v);
+            acc1v = vmlaldavaq(acc1v, x1v, c0v);
+            acc2v = vmlaldavaq(acc2v, x2v, c0v);
+            acc3v = vmlaldavaq(acc3v, x3v, c0v);
             /*
              * Decrement the loop counter
              */
@@ -189,16 +188,16 @@ ARM_DSP_ATTRIBUTE void arm_fir_decimate_q31(
             px2 += 4;
             px3 += 4;
 
-            acc0v = vrmlaldavhaq(acc0v, x0v, c0v);
-            acc1v = vrmlaldavhaq(acc1v, x1v, c0v);
-            acc2v = vrmlaldavhaq(acc2v, x2v, c0v);
-            acc3v = vrmlaldavhaq(acc3v, x3v, c0v);
+            acc0v = vmlaldavaq(acc0v, x0v, c0v);
+            acc1v = vmlaldavaq(acc1v, x1v, c0v);
+            acc2v = vmlaldavaq(acc2v, x2v, c0v);
+            acc3v = vmlaldavaq(acc3v, x3v, c0v);
         }
 
-        acc0v = asrl(acc0v, 31 - 8);
-        acc1v = asrl(acc1v, 31 - 8);
-        acc2v = asrl(acc2v, 31 - 8);
-        acc3v = asrl(acc3v, 31 - 8);
+        acc0v = asrl(acc0v, 31);
+        acc1v = asrl(acc1v, 31);
+        acc2v = asrl(acc2v, 31);
+        acc3v = asrl(acc3v, 31);
         /*
          * store in the destination buffer.
          */
@@ -255,7 +254,7 @@ ARM_DSP_ATTRIBUTE void arm_fir_decimate_q31(
             x0v = vldrwq_s32(px);
             pb += 4;
             px += 4;
-            acc0v = vrmlaldavhaq(acc0v, x0v, c0v);
+            acc0v = vmlaldavaq(acc0v, x0v, c0v);
             /*
              * Decrement the loop counter
              */
@@ -267,9 +266,9 @@ ARM_DSP_ATTRIBUTE void arm_fir_decimate_q31(
             mve_pred16_t p0 = vctp32q(tapCnt);
             c0v = vldrwq_z_s32(pb, p0);
             x0v = vldrwq_z_s32(px, p0);
-            acc0v = vrmlaldavhaq_p(acc0v, x0v, c0v, p0);
+            acc0v = vmlaldavaq_p(acc0v, x0v, c0v, p0);
         }
-        acc0v = asrl(acc0v, 31 - 8);
+        acc0v = asrl(acc0v, 31);
 
         /*
          * Advance the state pointer by the decimation factor
