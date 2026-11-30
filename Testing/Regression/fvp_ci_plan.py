@@ -31,6 +31,7 @@ FI, MA, ST = S + 'FilteringFunctions/', S + 'MatrixFunctions/', S + 'StatisticsF
 SU, TR = S + 'SupportFunctions/', S + 'TransformFunctions/'
 MIN_MAX = ['min', 'max', 'absmin', 'absmax']
 CFFT_TYPES = ['f32', 'q31', 'q15', 'f16']
+CMPLX_EXACT = ['arm_cmplx_mult_cmplx_q15.c', 'arm_cmplx_mult_cmplx_q31.c', 'arm_cmplx_dot_prod_q31.c']
 
 
 def mve_tail_loads(group, sources, control):
@@ -65,6 +66,10 @@ RUNNERS = [
     {'name': 'mve_mse_q31_exact', 'script': 'run_mve_mse_q31_exact.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH, 'paths': [ST + 'arm_mse_q31.c'],
      'control': ['--source', '@' + ST + 'arm_mse_q31.c']},
+    {'name': 'mve_cmplx_q31_q15_exact', 'script': 'run_mve_cmplx_q31_q15_exact.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [CM + f for f in CMPLX_EXACT],
+     'control': [a for f in CMPLX_EXACT for a in ('--source', '@' + CM + f)]},
     # The upstream arm_cfft_q31.c passes this guard test with Arm GNU 14.3.1 (it fails only under 15.2.1).
     {'name': 'mve_cfft_q31_guard', 'script': 'run_mve_cfft_q31_guard.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH,

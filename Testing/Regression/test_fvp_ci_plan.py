@@ -63,6 +63,8 @@ class Plan(unittest.TestCase):
     def test_kernel_change_selects_only_its_runners(self):
         self.assertEqual(run_changed(['Source/StatisticsFunctions/arm_mse_q31.c']),
                          ['mve_mse_q31_exact', 'mve_tail_loads_fixed'])
+        self.assertEqual(run_changed(['Source/ComplexMathFunctions/arm_cmplx_dot_prod_q31.c']),
+                         ['mve_cmplx_q31_q15_exact'])
         self.assertEqual(run_changed(['Testing/Regression/run_mve_matvec_tail.py']), ['mve_matvec_tail'])
         self.assertEqual(run_changed(['Testing/Regression/mve_tail_loads_f16.c']), ['mve_tail_loads_f16'])
 
