@@ -19,6 +19,10 @@ InterpolationTestsQ15
 InterpolationTestsQ7
 # E10: Quaternion
 QuaternionTestsF32
+# E12: Distance
+DistanceTestsF64
+DistanceTestsF32
+DistanceTestsU32
 # E19: Matrix Binary
 BinaryTestsF64
 BinaryTestsF32
