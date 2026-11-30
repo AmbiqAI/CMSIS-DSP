@@ -5,6 +5,10 @@
 
 /* The float16 transforms of Transform Buffer Sizes, run with guarded buffers (TransformBufferGuard.h). */
 
+#if defined(ARM_MATH_NEON) || defined(ARM_MATH_NEON_FLOAT16)
+#error "TransformBufferSizesF16 has no Neon path: the Neon transforms take separate temporary buffers"
+#endif
+
 using namespace TransformBufferGuard;
 
 #define ARCH ARM_MATH_DEFAULT_TARGET_ARCH

@@ -10,6 +10,10 @@
  function returns (TransformBufferGuard.h).
 */
 
+#if defined(ARM_MATH_NEON)
+#error "TransformBufferSizes has no Neon path: the Neon transforms take separate temporary buffers"
+#endif
+
 using namespace TransformBufferGuard;
 
 #define ARCH ARM_MATH_DEFAULT_TARGET_ARCH
@@ -40,6 +44,7 @@ const arm_math_target_arch kArchs[4] = {ARM_MATH_SCALAR_ARCH, ARM_MATH_DSP_EXTEN
                                         ARM_MATH_HELIUM_ARCH, ARM_MATH_NEON_ARCH};
 const arm_math_datatype kTypes[5] = {ARM_MATH_F64, ARM_MATH_F32, ARM_MATH_F16, ARM_MATH_Q31, ARM_MATH_Q15};
 const uint32_t kTableLengths[] = {16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192};
+const uint32_t kBufIds[] = {0, 1, 2, 3, 4, 0xFFFFFFFFU};
 
 /* Rows F64, F32, F16, Q31, Q15; columns scalar, DSP extensions, Helium, Neon. */
 typedef Len Table[5][4];
@@ -90,7 +95,7 @@ template <typename F> void checkTmpTable(const char *name, const Table &t, F f)
     for (int d = 0; d < 5; d++)
         for (int a = 0; a < 4; a++)
             for (uint32_t n : kTableLengths)
-                for (uint32_t id = 0; id < 4; id++)
+                for (uint32_t id : kBufIds)
                     ok &= same(name, a, d, n, (int)id, f(kArchs[a], kTypes[d], n, id),
                                id == 1 ? expected(t[d][a], n) : 0);
     ASSERT_TRUE(ok);
@@ -163,7 +168,7 @@ uint32_t mfccLen[kNbMel];
             for (int d = 0; d < 5; d++)
                 for (int a = 0; a < 4; a++)
                     for (uint32_t n : kTableLengths)
-                        for (uint32_t id = 0; id < 4; id++)
+                        for (uint32_t id : kBufIds)
                         {
                             int32_t want = 0;
                             if (id == 1)
