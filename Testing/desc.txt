@@ -2543,6 +2543,8 @@ group Root {
                   arm_correlate_f64 nba=13 nbb=3:test_correlate_f64
                   arm_correlate_f64 nba=13 nbb=8:test_correlate_f64
                   arm_correlate_f64 nba=13 nbb=11:test_correlate_f64
+                  // Kept disabled: Source/ has no arm_conv_f64, arm_levinson_durbin_f64 or arm_conv_partial_f64, and
+                  // their test bodies are commented out.
                   disabled{arm_conv_f64 nba=4 nbb=1:test_conv_f64}
                   disabled{arm_conv_f64 nba=4 nbb=2:test_conv_f64}
                   disabled{arm_conv_f64 nba=4 nbb=3:test_conv_f64}
