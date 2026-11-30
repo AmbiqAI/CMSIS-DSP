@@ -1692,6 +1692,8 @@ group Root {
               Output  OUT_STATE_F64_ID : State
 
               Functions {
+                // Kept disabled: Source/ has no arm_cmplx_conj_f64, arm_cmplx_dot_prod_f64 or
+                // arm_cmplx_mult_real_f64, and their test bodies are commented out.
                 disabled{Test nb=2    arm_cmplx_conj_f64:test_cmplx_conj_f64}
                 disabled{Test nb=2n   arm_cmplx_conj_f64:test_cmplx_conj_f64}
                 disabled{Test nb=2n+1 arm_cmplx_conj_f64:test_cmplx_conj_f64}
