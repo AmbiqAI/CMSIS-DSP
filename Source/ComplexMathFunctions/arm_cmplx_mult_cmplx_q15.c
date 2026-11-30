@@ -55,19 +55,11 @@
 
 /*
  * As in the scalar path, each product is truncated by 17 bits before the sum:
- * vmulhq gives (x * y) >> 16 exactly and the shift by 1 completes it. With
- * A = (a, b) and B = (c, d), A * (c, c) = (ac, bc) and A * (d, d) = (ad, bd);
- * vcaddq_rot90 of the two gives (ac - bd, bc + ad).
+ * vmulhq gives (x * y) >> 16 exactly and the shift by 1 completes it.
+ * The main loop works on deinterleaved real and imaginary parts. The tail
+ * keeps them interleaved: with A = (a, b) and B = (c, d), A * (c, c) = (ac, bc)
+ * and A * (d, d) = (ad, bd), and vcaddq_rot90 of the two gives (ac - bd, bc + ad).
  */
-__STATIC_FORCEINLINE q15x8_t arm_cmplx_mult_cmplx_q15_vec(q15x8_t vecA, q15x8_t vecB)
-{
-    int32x4_t vecB32 = vreinterpretq_s32_s16(vecB);
-    q15x8_t   vecAC = vshrq(vmulhq(vecA, vreinterpretq_s16_s32(vsliq(vecB32, vecB32, 16))), 1);
-    q15x8_t   vecAD = vshrq(vmulhq(vecA, vreinterpretq_s16_s32(vsriq(vecB32, vecB32, 16))), 1);
-
-    return vcaddq_rot90(vecAC, vecAD);
-}
-
 ARM_DSP_ATTRIBUTE void arm_cmplx_mult_cmplx_q15(
   const q15_t * pSrcA,
   const q15_t * pSrcB,
@@ -75,22 +67,41 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mult_cmplx_q15(
         uint32_t numSamples)
 {
     uint32_t        blkCnt;
+    q15x8x2_t       vecA, vecB, vecDst;
 
-    blkCnt = numSamples >> 2U;
+    blkCnt = numSamples >> 3U;
     while (blkCnt > 0U)
     {
-        vst1q(pDst, arm_cmplx_mult_cmplx_q15_vec(vld1q(pSrcA), vld1q(pSrcB)));
+        vecA = vld2q(pSrcA);
+        vecB = vld2q(pSrcB);
+        vecDst.val[0] = vsubq(vshrq(vmulhq(vecA.val[0], vecB.val[0]), 1),
+                              vshrq(vmulhq(vecA.val[1], vecB.val[1]), 1));
+        vecDst.val[1] = vaddq(vshrq(vmulhq(vecA.val[0], vecB.val[1]), 1),
+                              vshrq(vmulhq(vecA.val[1], vecB.val[0]), 1));
+        vst2q(pDst, vecDst);
 
+        blkCnt--;
+        pSrcA += 16;
+        pSrcB += 16;
+        pDst += 16;
+    }
+
+    numSamples &= 7U;
+    blkCnt = (numSamples + 3U) >> 2U;
+    while (blkCnt > 0U)
+    {
+        mve_pred16_t p = vctp32q(numSamples);
+        q15x8_t   vecA1 = vld1q_z(pSrcA, p);
+        int32x4_t vecB32 = vreinterpretq_s32_s16(vld1q_z(pSrcB, p));
+        q15x8_t   vecAC = vshrq(vmulhq(vecA1, vreinterpretq_s16_s32(vsliq(vecB32, vecB32, 16))), 1);
+        q15x8_t   vecAD = vshrq(vmulhq(vecA1, vreinterpretq_s16_s32(vsriq(vecB32, vecB32, 16))), 1);
+        vst1q_p(pDst, vcaddq_rot90(vecAC, vecAD), p);
+
+        numSamples -= 4U;
         blkCnt--;
         pSrcA += 8;
         pSrcB += 8;
         pDst += 8;
-    }
-
-    if ((numSamples & 3U) != 0U)
-    {
-        mve_pred16_t p = vctp32q(numSamples & 3U);
-        vst1q_p(pDst, arm_cmplx_mult_cmplx_q15_vec(vld1q_z(pSrcA, p), vld1q_z(pSrcB, p)), p);
     }
 }
 

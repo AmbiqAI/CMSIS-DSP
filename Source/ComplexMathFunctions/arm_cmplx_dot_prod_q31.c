@@ -61,9 +61,9 @@
 
 /*
  * Each product is truncated by 14 bits, as in the scalar variant. With
- * y = yh * 2^14 + yl (yl in [0, 2^14)), (x * y) >> 14 = x * yh + ((x * yl) >> 14),
- * and vqdmulhq(x, yl << 17) gives (x * yl) >> 14 exactly: 2 * x * (yl << 17)
- * stays below 2^63 in magnitude, so it never saturates.
+ * yh = vrshrq(y, 14) and y = yh * 2^14 + yl (yl in [-2^13, 2^13)),
+ * (x * y) >> 14 = x * yh + ((x * yl) >> 14). y << 18 is yl * 2^18 as a signed
+ * 32-bit value, so vmulhq(x, y << 18) gives (x * yl) >> 14 exactly.
  */
 __STATIC_FORCEINLINE void arm_cmplx_dot_prod_q31_acc(
     q31x4_t vecA,
@@ -71,12 +71,12 @@ __STATIC_FORCEINLINE void arm_cmplx_dot_prod_q31_acc(
     q63_t * accReal,
     q63_t * accImag)
 {
-    q31x4_t vecBl = vreinterpretq_s32_u32(vshrq(vshlq_n(vreinterpretq_u32_s32(vecB), 18), 1));
-    q31x4_t vecBh = vshrq(vecB, 14);
+    q31x4_t vecBh = vrshrq(vecB, 14);
+    q31x4_t vecBl = vshlq_n(vecB, 18);
 
     *accReal = vmlsldavaq(*accReal, vecA, vecBh);
-    *accReal = vmlsldavaq(*accReal, vqdmulhq(vecA, vecBl), vdupq_n_s32(1));
-    *accImag = vaddlvaq(*accImag, vqdmulhq(vecA, vrev64q(vecBl)));
+    *accReal = vmlsldavaq(*accReal, vmulhq(vecA, vecBl), vdupq_n_s32(1));
+    *accImag = vaddlvaq(*accImag, vmulhq(vecA, vrev64q(vecBl)));
     *accImag = vmlaldavaxq(*accImag, vecA, vecBh);
 }
 
