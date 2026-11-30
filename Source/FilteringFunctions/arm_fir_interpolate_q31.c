@@ -48,14 +48,13 @@
   @param[in]     blockSize  number of input samples to process
 
   @par           Scaling and Overflow Behavior
-                   The scalar implementation uses an internal 64-bit accumulator.
+                   The implementation uses an internal 64-bit accumulator.
                    The accumulator has a 2.62 format and maintains full precision of the intermediate multiplication results but provides only a single guard bit.
                    Thus, if the accumulator result overflows it wraps around rather than clip.
                    In order to avoid overflows completely the input signal must be scaled down by <code>1/(numTaps/L)</code>.
                    since <code>numTaps/L</code> additions occur per output sample.
                    The result is in 1.31 format.
-                   The Helium implementation may avoid some intermediate overflows, but the same scaling constraints
-                   as for the scalar implementation should be followed.
+                   The Helium implementation accumulates the same exact 64-bit sum and gives the same result.
  */
 
 #if defined(ARM_MATH_MVEI) && !defined(ARM_MATH_AUTOVECTORIZE)
@@ -127,16 +126,16 @@ ARM_DSP_ATTRIBUTE void arm_fir_interpolate_q31(
                     vecState = vldrwq_s32(ptr1);
 
                     vecCoef = vldrwq_gather_shifted_offset_s32(ptr2, vec_strides3);
-                    acc0 = vrmlaldavhaq(acc0, vecState, vecCoef);
+                    acc0 = vmlaldavaq(acc0, vecState, vecCoef);
 
                     vecCoef = vldrwq_gather_shifted_offset_s32(ptr2, vec_strides2);
-                    acc1 = vrmlaldavhaq(acc1, vecState, vecCoef);
+                    acc1 = vmlaldavaq(acc1, vecState, vecCoef);
 
                     vecCoef = vldrwq_gather_shifted_offset_s32(ptr2, vec_strides1);
-                    acc2 = vrmlaldavhaq(acc2, vecState, vecCoef);
+                    acc2 = vmlaldavaq(acc2, vecState, vecCoef);
 
                     vecCoef = vldrwq_gather_shifted_offset_s32(ptr2, vec_strides0);
-                    acc3 = vrmlaldavhaq(acc3, vecState, vecCoef);
+                    acc3 = vmlaldavaq(acc3, vecState, vecCoef);
 
                     ptr1 += 4;
                     ptr2 = ptr2 + S->L * 4;
@@ -150,22 +149,22 @@ ARM_DSP_ATTRIBUTE void arm_fir_interpolate_q31(
                     vecState = vldrwq_z_s32(ptr1, p0);
 
                     vecCoef = vldrwq_gather_shifted_offset_z_s32(ptr2, vec_strides3, p0);
-                    acc0 = vrmlaldavhaq(acc0, vecState, vecCoef);
+                    acc0 = vmlaldavaq(acc0, vecState, vecCoef);
 
                     vecCoef = vldrwq_gather_shifted_offset_z_s32(ptr2, vec_strides2, p0);
-                    acc1 = vrmlaldavhaq(acc1, vecState, vecCoef);
+                    acc1 = vmlaldavaq(acc1, vecState, vecCoef);
 
                     vecCoef = vldrwq_gather_shifted_offset_z_s32(ptr2, vec_strides1, p0);
-                    acc2 = vrmlaldavhaq(acc2, vecState, vecCoef);
+                    acc2 = vmlaldavaq(acc2, vecState, vecCoef);
 
                     vecCoef = vldrwq_gather_shifted_offset_z_s32(ptr2, vec_strides0, p0);
-                    acc3 = vrmlaldavhaq(acc3, vecState, vecCoef);
+                    acc3 = vmlaldavaq(acc3, vecState, vecCoef);
                 }
 
-                acc0 = asrl(acc0, 31 - 8);
-                acc1 = asrl(acc1, 31 - 8);
-                acc2 = asrl(acc2, 31 - 8);
-                acc3 = asrl(acc3, 31 - 8);
+                acc0 = asrl(acc0, 31);
+                acc1 = asrl(acc1, 31);
+                acc2 = asrl(acc2, 31);
+                acc3 = asrl(acc3, 31);
 
                 *pDst++ = (q31_t) acc0;
                 *pDst++ = (q31_t) acc1;
@@ -190,13 +189,13 @@ ARM_DSP_ATTRIBUTE void arm_fir_interpolate_q31(
                     vecState = vldrwq_s32(ptr1);
 
                     vecCoef = vldrwq_gather_shifted_offset_s32(ptr2, vec_strides2);
-                    acc0 = vrmlaldavhaq(acc0, vecState, vecCoef);
+                    acc0 = vmlaldavaq(acc0, vecState, vecCoef);
 
                     vecCoef = vldrwq_gather_shifted_offset_s32(ptr2, vec_strides1);
-                    acc1 = vrmlaldavhaq(acc1, vecState, vecCoef);
+                    acc1 = vmlaldavaq(acc1, vecState, vecCoef);
 
                     vecCoef = vldrwq_gather_shifted_offset_s32(ptr2, vec_strides0);
-                    acc2 = vrmlaldavhaq(acc2, vecState, vecCoef);
+                    acc2 = vmlaldavaq(acc2, vecState, vecCoef);
 
                     ptr1 += 4;
                     ptr2 = ptr2 + S->L * 4;
@@ -210,18 +209,18 @@ ARM_DSP_ATTRIBUTE void arm_fir_interpolate_q31(
                     vecState = vldrwq_z_s32(ptr1, p0);
 
                     vecCoef = vldrwq_gather_shifted_offset_z_s32(ptr2, vec_strides2, p0);
-                    acc0 = vrmlaldavhaq(acc0, vecState, vecCoef);
+                    acc0 = vmlaldavaq(acc0, vecState, vecCoef);
 
                     vecCoef = vldrwq_gather_shifted_offset_z_s32(ptr2, vec_strides1, p0);
-                    acc1 = vrmlaldavhaq(acc1, vecState, vecCoef);
+                    acc1 = vmlaldavaq(acc1, vecState, vecCoef);
 
                     vecCoef = vldrwq_gather_shifted_offset_z_s32(ptr2, vec_strides0, p0);
-                    acc2 = vrmlaldavhaq(acc2, vecState, vecCoef);
+                    acc2 = vmlaldavaq(acc2, vecState, vecCoef);
                 }
 
-                acc0 = asrl(acc0, 31 - 8);
-                acc1 = asrl(acc1, 31 - 8);
-                acc2 = asrl(acc2, 31 - 8);
+                acc0 = asrl(acc0, 31);
+                acc1 = asrl(acc1, 31);
+                acc2 = asrl(acc2, 31);
 
                 *pDst++ = (q31_t) acc0;
                 *pDst++ = (q31_t) acc1;
@@ -244,10 +243,10 @@ ARM_DSP_ATTRIBUTE void arm_fir_interpolate_q31(
                     vecState = vldrwq_s32(ptr1);
 
                     vecCoef = vldrwq_gather_shifted_offset_s32(ptr2, vec_strides1);
-                    acc0 = vrmlaldavhaq(acc0, vecState, vecCoef);
+                    acc0 = vmlaldavaq(acc0, vecState, vecCoef);
 
                     vecCoef = vldrwq_gather_shifted_offset_s32(ptr2, vec_strides0);
-                    acc1 = vrmlaldavhaq(acc1, vecState, vecCoef);
+                    acc1 = vmlaldavaq(acc1, vecState, vecCoef);
 
                     ptr1 += 4;
                     ptr2 = ptr2 + S->L * 4;
@@ -261,14 +260,14 @@ ARM_DSP_ATTRIBUTE void arm_fir_interpolate_q31(
                     vecState = vldrwq_z_s32(ptr1, p0);
 
                     vecCoef = vldrwq_gather_shifted_offset_z_s32(ptr2, vec_strides1, p0);
-                    acc0 = vrmlaldavhaq(acc0, vecState, vecCoef);
+                    acc0 = vmlaldavaq(acc0, vecState, vecCoef);
 
                     vecCoef = vldrwq_gather_shifted_offset_z_s32(ptr2, vec_strides0, p0);
-                    acc1 = vrmlaldavhaq(acc1, vecState, vecCoef);
+                    acc1 = vmlaldavaq(acc1, vecState, vecCoef);
                 }
 
-                acc0 = asrl(acc0, 31 - 8);
-                acc1 = asrl(acc1, 31 - 8);
+                acc0 = asrl(acc0, 31);
+                acc1 = asrl(acc1, 31);
 
                 *pDst++ = (q31_t) acc0;
                 *pDst++ = (q31_t) acc1;
@@ -289,7 +288,7 @@ ARM_DSP_ATTRIBUTE void arm_fir_interpolate_q31(
                     vecState = vldrwq_s32(ptr1);
                     vecCoef = vldrwq_gather_shifted_offset_s32(ptr2, vec_strides0);
 
-                    acc0 = vrmlaldavhaq(acc0, vecState, vecCoef);
+                    acc0 = vmlaldavaq(acc0, vecState, vecCoef);
 
                     ptr1 += 4;
                     ptr2 = ptr2 + S->L * 4;
@@ -302,10 +301,10 @@ ARM_DSP_ATTRIBUTE void arm_fir_interpolate_q31(
 
                     vecState = vldrwq_z_s32(ptr1, p0);
                     vecCoef = vldrwq_gather_shifted_offset_z_s32(ptr2, vec_strides0, p0);
-                    acc0 = vrmlaldavhaq(acc0, vecState, vecCoef);
+                    acc0 = vmlaldavaq(acc0, vecState, vecCoef);
                 }
 
-                acc0 = asrl(acc0, 31 - 8);
+                acc0 = asrl(acc0, 31);
                 *pDst++ = (q31_t) acc0;
                 /*
                  * Decrement the loop counter
