@@ -1,0 +1,5519 @@
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_unit_x_first_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 0.0
+  Y: 0.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_unit_x_between0_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 0.5
+  Y: 0.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_unit_x_quarter0_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 0.25
+  Y: 0.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_unit_x_last_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 1.0
+  Y: 0.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_unit_x_between_last_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 0.5
+  Y: 0.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_unit_x_below_last_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 0.9990234375
+  Y: 0.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_unit_x_above_last_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 1.0009765625
+  Y: 0.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_unit_x_below_first_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: -0.0009765625
+  Y: 0.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_unit_x_between0_y_first
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 0.5
+  Y: 0.0
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_unit_x_between0_y_quarter0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 0.5
+  Y: 0.25
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_unit_x_between0_y_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 0.5
+  Y: 1.0
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_unit_x_between0_y_between_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 0.5
+  Y: 0.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_unit_x_between0_y_below_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 0.5
+  Y: 0.9990234375
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_unit_x_between0_y_above_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 0.5
+  Y: 1.0009765625
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_unit_x_between0_y_below_first
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 0.5
+  Y: -0.0009765625
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_unit_x_first_y_first
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 0.0
+  Y: 0.0
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_unit_x_last_y_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 1.0
+  Y: 1.0
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_unit_x_between_last_y_between_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 0.5
+  Y: 0.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_unit_x_below_last_y_below_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 0.9990234375
+  Y: 0.9990234375
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_wide_x_first_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 0.0
+  Y: 0.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_wide_x_between0_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 0.5
+  Y: 0.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_wide_x_quarter0_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 0.25
+  Y: 0.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_wide_x_last_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 1.0
+  Y: 0.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_wide_x_between_last_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 0.5
+  Y: 0.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_wide_x_below_last_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 0.9990234375
+  Y: 0.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_wide_x_above_last_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 1.0009765625
+  Y: 0.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_wide_x_below_first_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: -0.0009765625
+  Y: 0.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_wide_x_between0_y_first
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 0.5
+  Y: 0.0
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_wide_x_between0_y_quarter0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 0.5
+  Y: 0.25
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_wide_x_between0_y_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 0.5
+  Y: 1.0
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_wide_x_between0_y_between_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 0.5
+  Y: 0.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_wide_x_between0_y_below_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 0.5
+  Y: 0.9990234375
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_wide_x_between0_y_above_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 0.5
+  Y: 1.0009765625
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_wide_x_between0_y_below_first
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 0.5
+  Y: -0.0009765625
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_wide_x_first_y_first
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 0.0
+  Y: 0.0
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_wide_x_last_y_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 1.0
+  Y: 1.0
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_wide_x_between_last_y_between_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 0.5
+  Y: 0.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_2x2_wide_x_below_last_y_below_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 2
+  cols: 2
+  X: 0.9990234375
+  Y: 0.9990234375
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_unit_x_first_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 0.0
+  Y: 0.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_unit_x_between0_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 0.5
+  Y: 0.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_unit_x_quarter0_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 0.25
+  Y: 0.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_unit_x_last_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 4.0
+  Y: 0.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_unit_x_between_last_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 3.5
+  Y: 0.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_unit_x_below_last_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 3.9990234375
+  Y: 0.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_unit_x_above_last_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 4.0009765625
+  Y: 0.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_unit_x_below_first_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: -0.0009765625
+  Y: 0.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_unit_x_node1_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 1.0
+  Y: 0.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_unit_x_mid_node_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 2.0
+  Y: 0.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_unit_x_last_inner_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 3.0
+  Y: 0.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_unit_x_between0_y_first
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 0.5
+  Y: 0.0
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_unit_x_between0_y_quarter0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 0.5
+  Y: 0.25
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_unit_x_between0_y_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 0.5
+  Y: 2.0
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_unit_x_between0_y_between_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 0.5
+  Y: 1.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_unit_x_between0_y_below_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 0.5
+  Y: 1.9990234375
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_unit_x_between0_y_above_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 0.5
+  Y: 2.0009765625
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_unit_x_between0_y_below_first
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 0.5
+  Y: -0.0009765625
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_unit_x_between0_y_node1
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 0.5
+  Y: 1.0
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_unit_x_between0_y_mid_node
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 0.5
+  Y: 1.0
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_unit_x_between0_y_last_inner
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 0.5
+  Y: 1.0
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_unit_x_first_y_first
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 0.0
+  Y: 0.0
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_unit_x_last_y_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 4.0
+  Y: 2.0
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_unit_x_between_last_y_between_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 3.5
+  Y: 1.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_unit_x_below_last_y_below_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 3.9990234375
+  Y: 1.9990234375
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_wide_x_first_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 0.0
+  Y: 0.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_wide_x_between0_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 0.5
+  Y: 0.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_wide_x_quarter0_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 0.25
+  Y: 0.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_wide_x_last_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 4.0
+  Y: 0.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_wide_x_between_last_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 3.5
+  Y: 0.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_wide_x_below_last_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 3.9990234375
+  Y: 0.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_wide_x_above_last_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 4.0009765625
+  Y: 0.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_wide_x_below_first_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: -0.0009765625
+  Y: 0.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_wide_x_node1_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 1.0
+  Y: 0.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_wide_x_mid_node_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 2.0
+  Y: 0.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_wide_x_last_inner_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 3.0
+  Y: 0.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_wide_x_between0_y_first
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 0.5
+  Y: 0.0
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_wide_x_between0_y_quarter0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 0.5
+  Y: 0.25
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_wide_x_between0_y_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 0.5
+  Y: 2.0
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_wide_x_between0_y_between_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 0.5
+  Y: 1.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_wide_x_between0_y_below_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 0.5
+  Y: 1.9990234375
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_wide_x_between0_y_above_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 0.5
+  Y: 2.0009765625
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_wide_x_between0_y_below_first
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 0.5
+  Y: -0.0009765625
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_wide_x_between0_y_node1
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 0.5
+  Y: 1.0
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_wide_x_between0_y_mid_node
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 0.5
+  Y: 1.0
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_wide_x_between0_y_last_inner
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 0.5
+  Y: 1.0
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_wide_x_first_y_first
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 0.0
+  Y: 0.0
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_wide_x_last_y_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 4.0
+  Y: 2.0
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_wide_x_between_last_y_between_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 3.5
+  Y: 1.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_3x5_wide_x_below_last_y_below_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 3
+  cols: 5
+  X: 3.9990234375
+  Y: 1.9990234375
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_unit_x_first_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 0.0
+  Y: 0.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_unit_x_between0_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 0.5
+  Y: 0.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_unit_x_quarter0_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 0.25
+  Y: 0.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_unit_x_last_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 3.0
+  Y: 0.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_unit_x_between_last_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 2.5
+  Y: 0.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_unit_x_below_last_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 2.9990234375
+  Y: 0.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_unit_x_above_last_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 3.0009765625
+  Y: 0.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_unit_x_below_first_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: -0.0009765625
+  Y: 0.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_unit_x_node1_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 1.0
+  Y: 0.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_unit_x_mid_node_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 2.0
+  Y: 0.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_unit_x_last_inner_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 2.0
+  Y: 0.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_unit_x_between0_y_first
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 0.5
+  Y: 0.0
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_unit_x_between0_y_quarter0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 0.5
+  Y: 0.25
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_unit_x_between0_y_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 0.5
+  Y: 5.0
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_unit_x_between0_y_between_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 0.5
+  Y: 4.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_unit_x_between0_y_below_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 0.5
+  Y: 4.9990234375
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_unit_x_between0_y_above_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 0.5
+  Y: 5.0009765625
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_unit_x_between0_y_below_first
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 0.5
+  Y: -0.0009765625
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_unit_x_between0_y_node1
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 0.5
+  Y: 1.0
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_unit_x_between0_y_mid_node
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 0.5
+  Y: 3.0
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_unit_x_between0_y_last_inner
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 0.5
+  Y: 4.0
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_unit_x_first_y_first
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 0.0
+  Y: 0.0
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_unit_x_last_y_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 3.0
+  Y: 5.0
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_unit_x_between_last_y_between_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 2.5
+  Y: 4.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_unit_x_below_last_y_below_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 2.9990234375
+  Y: 4.9990234375
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_wide_x_first_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 0.0
+  Y: 0.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_wide_x_between0_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 0.5
+  Y: 0.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_wide_x_quarter0_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 0.25
+  Y: 0.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_wide_x_last_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 3.0
+  Y: 0.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_wide_x_between_last_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 2.5
+  Y: 0.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_wide_x_below_last_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 2.9990234375
+  Y: 0.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_wide_x_above_last_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 3.0009765625
+  Y: 0.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_wide_x_below_first_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: -0.0009765625
+  Y: 0.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_wide_x_node1_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 1.0
+  Y: 0.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_wide_x_mid_node_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 2.0
+  Y: 0.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_wide_x_last_inner_y_between0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 2.0
+  Y: 0.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_wide_x_between0_y_first
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 0.5
+  Y: 0.0
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_wide_x_between0_y_quarter0
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 0.5
+  Y: 0.25
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_wide_x_between0_y_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 0.5
+  Y: 5.0
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_wide_x_between0_y_between_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 0.5
+  Y: 4.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_wide_x_between0_y_below_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 0.5
+  Y: 4.9990234375
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_wide_x_between0_y_above_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 0.5
+  Y: 5.0009765625
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_wide_x_between0_y_below_first
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 0.5
+  Y: -0.0009765625
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_wide_x_between0_y_node1
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 0.5
+  Y: 1.0
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_wide_x_between0_y_mid_node
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 0.5
+  Y: 3.0
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_wide_x_between0_y_last_inner
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 0.5
+  Y: 4.0
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_wide_x_first_y_first
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 0.0
+  Y: 0.0
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_wide_x_last_y_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 3.0
+  Y: 5.0
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_wide_x_between_last_y_between_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 2.5
+  Y: 4.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_f32_6x4_wide_x_below_last_y_below_last
+entry: arm_bilinear_interp_f32
+params:
+  rows: 6
+  cols: 4
+  X: 2.9990234375
+  Y: 4.9990234375
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_full_x_first_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 0
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_full_x_between0_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_full_x_last_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 1048576
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_full_x_between_last_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_full_x_below_last_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 1048575
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_full_x_above_last_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 1048577
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_full_x_past_end_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 2097152
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_full_x_below_first_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: -1
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_full_x_between0_y_first
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_full_x_between0_y_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 1048576
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_full_x_between0_y_between_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_full_x_between0_y_below_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 1048575
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_full_x_between0_y_above_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 1048577
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_full_x_between0_y_past_end
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 2097152
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_full_x_between0_y_below_first
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: -1
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_full_x_first_y_first
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 0
+  Y: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_full_x_last_y_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 1048576
+  Y: 1048576
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_full_x_between_last_y_between_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_full_x_below_last_y_below_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 1048575
+  Y: 1048575
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_edges_x_first_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 0
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_edges_x_between0_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_edges_x_last_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 1048576
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_edges_x_between_last_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_edges_x_below_last_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 1048575
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_edges_x_above_last_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 1048577
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_edges_x_past_end_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 2097152
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_edges_x_below_first_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: -1
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_edges_x_between0_y_first
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_edges_x_between0_y_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 1048576
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_edges_x_between0_y_between_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_edges_x_between0_y_below_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 1048575
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_edges_x_between0_y_above_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 1048577
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_edges_x_between0_y_past_end
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 2097152
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_edges_x_between0_y_below_first
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: -1
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_edges_x_first_y_first
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 0
+  Y: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_edges_x_last_y_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 1048576
+  Y: 1048576
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_edges_x_between_last_y_between_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_2x2_edges_x_below_last_y_below_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 2
+  cols: 2
+  X: 1048575
+  Y: 1048575
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_full_x_first_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 0
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_full_x_between0_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_full_x_last_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 4194304
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_full_x_between_last_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 3670016
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_full_x_below_last_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 4194303
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_full_x_above_last_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 4194305
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_full_x_past_end_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 5242880
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_full_x_below_first_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: -1
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_full_x_node1_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 1048576
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_full_x_mid_node_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 2097152
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_full_x_last_inner_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 3145728
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_full_x_between0_y_first
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_full_x_between0_y_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 2097152
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_full_x_between0_y_between_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 1572864
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_full_x_between0_y_below_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 2097151
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_full_x_between0_y_above_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 2097153
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_full_x_between0_y_past_end
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 3145728
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_full_x_between0_y_below_first
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: -1
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_full_x_between0_y_node1
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 1048576
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_full_x_between0_y_mid_node
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 1048576
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_full_x_between0_y_last_inner
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 1048576
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_full_x_first_y_first
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 0
+  Y: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_full_x_last_y_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 4194304
+  Y: 2097152
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_full_x_between_last_y_between_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 3670016
+  Y: 1572864
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_full_x_below_last_y_below_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 4194303
+  Y: 2097151
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_edges_x_first_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 0
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_edges_x_between0_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_edges_x_last_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 4194304
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_edges_x_between_last_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 3670016
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_edges_x_below_last_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 4194303
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_edges_x_above_last_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 4194305
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_edges_x_past_end_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 5242880
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_edges_x_below_first_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: -1
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_edges_x_node1_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 1048576
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_edges_x_mid_node_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 2097152
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_edges_x_last_inner_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 3145728
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_edges_x_between0_y_first
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_edges_x_between0_y_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 2097152
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_edges_x_between0_y_between_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 1572864
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_edges_x_between0_y_below_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 2097151
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_edges_x_between0_y_above_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 2097153
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_edges_x_between0_y_past_end
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 3145728
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_edges_x_between0_y_below_first
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: -1
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_edges_x_between0_y_node1
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 1048576
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_edges_x_between0_y_mid_node
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 1048576
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_edges_x_between0_y_last_inner
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 1048576
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_edges_x_first_y_first
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 0
+  Y: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_edges_x_last_y_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 4194304
+  Y: 2097152
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_edges_x_between_last_y_between_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 3670016
+  Y: 1572864
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_3x5_edges_x_below_last_y_below_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 3
+  cols: 5
+  X: 4194303
+  Y: 2097151
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_full_x_first_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 0
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_full_x_between0_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_full_x_last_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 3145728
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_full_x_between_last_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 2621440
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_full_x_below_last_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 3145727
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_full_x_above_last_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 3145729
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_full_x_past_end_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 4194304
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_full_x_below_first_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: -1
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_full_x_node1_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 1048576
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_full_x_mid_node_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 2097152
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_full_x_last_inner_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 2097152
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_full_x_between0_y_first
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_full_x_between0_y_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 5242880
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_full_x_between0_y_between_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 4718592
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_full_x_between0_y_below_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 5242879
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_full_x_between0_y_above_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 5242881
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_full_x_between0_y_past_end
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 6291456
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_full_x_between0_y_below_first
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: -1
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_full_x_between0_y_node1
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 1048576
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_full_x_between0_y_mid_node
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 3145728
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_full_x_between0_y_last_inner
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 4194304
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_full_x_first_y_first
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 0
+  Y: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_full_x_last_y_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 3145728
+  Y: 5242880
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_full_x_between_last_y_between_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 2621440
+  Y: 4718592
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_full_x_below_last_y_below_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 3145727
+  Y: 5242879
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_edges_x_first_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 0
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_edges_x_between0_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_edges_x_last_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 3145728
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_edges_x_between_last_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 2621440
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_edges_x_below_last_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 3145727
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_edges_x_above_last_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 3145729
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_edges_x_past_end_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 4194304
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_edges_x_below_first_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: -1
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_edges_x_node1_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 1048576
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_edges_x_mid_node_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 2097152
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_edges_x_last_inner_y_between0
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 2097152
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_edges_x_between0_y_first
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_edges_x_between0_y_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 5242880
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_edges_x_between0_y_between_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 4718592
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_edges_x_between0_y_below_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 5242879
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_edges_x_between0_y_above_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 5242881
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_edges_x_between0_y_past_end
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 6291456
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_edges_x_between0_y_below_first
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: -1
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_edges_x_between0_y_node1
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 1048576
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_edges_x_between0_y_mid_node
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 3145728
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_edges_x_between0_y_last_inner
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 4194304
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_edges_x_first_y_first
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 0
+  Y: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_edges_x_last_y_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 3145728
+  Y: 5242880
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_edges_x_between_last_y_between_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 2621440
+  Y: 4718592
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q31_6x4_edges_x_below_last_y_below_last
+entry: arm_bilinear_interp_q31
+params:
+  rows: 6
+  cols: 4
+  X: 3145727
+  Y: 5242879
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_full_x_first_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 0
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_full_x_between0_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_full_x_last_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 1048576
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_full_x_between_last_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_full_x_below_last_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 1048575
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_full_x_above_last_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 1048577
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_full_x_past_end_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 2097152
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_full_x_below_first_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: -1
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_full_x_between0_y_first
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_full_x_between0_y_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 1048576
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_full_x_between0_y_between_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_full_x_between0_y_below_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 1048575
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_full_x_between0_y_above_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 1048577
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_full_x_between0_y_past_end
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 2097152
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_full_x_between0_y_below_first
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: -1
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_full_x_first_y_first
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 0
+  Y: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_full_x_last_y_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 1048576
+  Y: 1048576
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_full_x_between_last_y_between_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_full_x_below_last_y_below_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 1048575
+  Y: 1048575
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_edges_x_first_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 0
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_edges_x_between0_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_edges_x_last_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 1048576
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_edges_x_between_last_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_edges_x_below_last_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 1048575
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_edges_x_above_last_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 1048577
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_edges_x_past_end_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 2097152
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_edges_x_below_first_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: -1
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_edges_x_between0_y_first
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_edges_x_between0_y_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 1048576
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_edges_x_between0_y_between_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_edges_x_between0_y_below_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 1048575
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_edges_x_between0_y_above_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 1048577
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_edges_x_between0_y_past_end
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 2097152
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_edges_x_between0_y_below_first
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: -1
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_edges_x_first_y_first
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 0
+  Y: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_edges_x_last_y_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 1048576
+  Y: 1048576
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_edges_x_between_last_y_between_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_2x2_edges_x_below_last_y_below_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 2
+  cols: 2
+  X: 1048575
+  Y: 1048575
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_full_x_first_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 0
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_full_x_between0_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_full_x_last_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 4194304
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_full_x_between_last_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 3670016
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_full_x_below_last_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 4194303
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_full_x_above_last_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 4194305
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_full_x_past_end_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 5242880
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_full_x_below_first_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: -1
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_full_x_node1_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 1048576
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_full_x_mid_node_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 2097152
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_full_x_last_inner_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 3145728
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_full_x_between0_y_first
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_full_x_between0_y_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 2097152
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_full_x_between0_y_between_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 1572864
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_full_x_between0_y_below_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 2097151
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_full_x_between0_y_above_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 2097153
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_full_x_between0_y_past_end
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 3145728
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_full_x_between0_y_below_first
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: -1
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_full_x_between0_y_node1
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 1048576
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_full_x_between0_y_mid_node
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 1048576
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_full_x_between0_y_last_inner
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 1048576
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_full_x_first_y_first
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 0
+  Y: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_full_x_last_y_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 4194304
+  Y: 2097152
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_full_x_between_last_y_between_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 3670016
+  Y: 1572864
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_full_x_below_last_y_below_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 4194303
+  Y: 2097151
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_edges_x_first_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 0
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_edges_x_between0_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_edges_x_last_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 4194304
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_edges_x_between_last_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 3670016
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_edges_x_below_last_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 4194303
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_edges_x_above_last_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 4194305
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_edges_x_past_end_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 5242880
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_edges_x_below_first_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: -1
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_edges_x_node1_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 1048576
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_edges_x_mid_node_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 2097152
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_edges_x_last_inner_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 3145728
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_edges_x_between0_y_first
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_edges_x_between0_y_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 2097152
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_edges_x_between0_y_between_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 1572864
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_edges_x_between0_y_below_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 2097151
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_edges_x_between0_y_above_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 2097153
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_edges_x_between0_y_past_end
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 3145728
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_edges_x_between0_y_below_first
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: -1
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_edges_x_between0_y_node1
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 1048576
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_edges_x_between0_y_mid_node
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 1048576
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_edges_x_between0_y_last_inner
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 1048576
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_edges_x_first_y_first
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 0
+  Y: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_edges_x_last_y_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 4194304
+  Y: 2097152
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_edges_x_between_last_y_between_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 3670016
+  Y: 1572864
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_3x5_edges_x_below_last_y_below_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 3
+  cols: 5
+  X: 4194303
+  Y: 2097151
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_full_x_first_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 0
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_full_x_between0_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_full_x_last_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 3145728
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_full_x_between_last_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 2621440
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_full_x_below_last_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 3145727
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_full_x_above_last_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 3145729
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_full_x_past_end_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 4194304
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_full_x_below_first_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: -1
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_full_x_node1_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 1048576
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_full_x_mid_node_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 2097152
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_full_x_last_inner_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 2097152
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_full_x_between0_y_first
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_full_x_between0_y_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 5242880
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_full_x_between0_y_between_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 4718592
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_full_x_between0_y_below_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 5242879
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_full_x_between0_y_above_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 5242881
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_full_x_between0_y_past_end
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 6291456
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_full_x_between0_y_below_first
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: -1
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_full_x_between0_y_node1
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 1048576
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_full_x_between0_y_mid_node
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 3145728
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_full_x_between0_y_last_inner
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 4194304
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_full_x_first_y_first
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 0
+  Y: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_full_x_last_y_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 3145728
+  Y: 5242880
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_full_x_between_last_y_between_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 2621440
+  Y: 4718592
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_full_x_below_last_y_below_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 3145727
+  Y: 5242879
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_edges_x_first_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 0
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_edges_x_between0_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_edges_x_last_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 3145728
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_edges_x_between_last_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 2621440
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_edges_x_below_last_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 3145727
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_edges_x_above_last_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 3145729
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_edges_x_past_end_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 4194304
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_edges_x_below_first_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: -1
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_edges_x_node1_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 1048576
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_edges_x_mid_node_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 2097152
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_edges_x_last_inner_y_between0
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 2097152
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_edges_x_between0_y_first
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_edges_x_between0_y_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 5242880
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_edges_x_between0_y_between_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 4718592
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_edges_x_between0_y_below_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 5242879
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_edges_x_between0_y_above_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 5242881
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_edges_x_between0_y_past_end
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 6291456
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_edges_x_between0_y_below_first
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: -1
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_edges_x_between0_y_node1
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 1048576
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_edges_x_between0_y_mid_node
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 3145728
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_edges_x_between0_y_last_inner
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 4194304
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_edges_x_first_y_first
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 0
+  Y: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_edges_x_last_y_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 3145728
+  Y: 5242880
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_edges_x_between_last_y_between_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 2621440
+  Y: 4718592
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q15_6x4_edges_x_below_last_y_below_last
+entry: arm_bilinear_interp_q15
+params:
+  rows: 6
+  cols: 4
+  X: 3145727
+  Y: 5242879
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_full_x_first_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 0
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_full_x_between0_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_full_x_last_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 1048576
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_full_x_between_last_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_full_x_below_last_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 1048575
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_full_x_above_last_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 1048577
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_full_x_past_end_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 2097152
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_full_x_below_first_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: -1
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_full_x_between0_y_first
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_full_x_between0_y_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 1048576
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_full_x_between0_y_between_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_full_x_between0_y_below_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 1048575
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_full_x_between0_y_above_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 1048577
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_full_x_between0_y_past_end
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 2097152
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_full_x_between0_y_below_first
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: -1
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_full_x_first_y_first
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 0
+  Y: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_full_x_last_y_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 1048576
+  Y: 1048576
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_full_x_between_last_y_between_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_full_x_below_last_y_below_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 1048575
+  Y: 1048575
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_edges_x_first_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 0
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_edges_x_between0_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_edges_x_last_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 1048576
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_edges_x_between_last_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_edges_x_below_last_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 1048575
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_edges_x_above_last_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 1048577
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_edges_x_past_end_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 2097152
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_edges_x_below_first_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: -1
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_edges_x_between0_y_first
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_edges_x_between0_y_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 1048576
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_edges_x_between0_y_between_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_edges_x_between0_y_below_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 1048575
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_edges_x_between0_y_above_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 1048577
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_edges_x_between0_y_past_end
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 2097152
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_edges_x_between0_y_below_first
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: -1
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_edges_x_first_y_first
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 0
+  Y: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_edges_x_last_y_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 1048576
+  Y: 1048576
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_edges_x_between_last_y_between_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 524288
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_2x2_edges_x_below_last_y_below_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 2
+  cols: 2
+  X: 1048575
+  Y: 1048575
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_full_x_first_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 0
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_full_x_between0_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_full_x_last_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 4194304
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_full_x_between_last_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 3670016
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_full_x_below_last_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 4194303
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_full_x_above_last_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 4194305
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_full_x_past_end_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 5242880
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_full_x_below_first_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: -1
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_full_x_node1_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 1048576
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_full_x_mid_node_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 2097152
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_full_x_last_inner_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 3145728
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_full_x_between0_y_first
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_full_x_between0_y_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 2097152
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_full_x_between0_y_between_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 1572864
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_full_x_between0_y_below_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 2097151
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_full_x_between0_y_above_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 2097153
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_full_x_between0_y_past_end
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 3145728
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_full_x_between0_y_below_first
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: -1
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_full_x_between0_y_node1
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 1048576
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_full_x_between0_y_mid_node
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 1048576
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_full_x_between0_y_last_inner
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 1048576
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_full_x_first_y_first
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 0
+  Y: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_full_x_last_y_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 4194304
+  Y: 2097152
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_full_x_between_last_y_between_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 3670016
+  Y: 1572864
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_full_x_below_last_y_below_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 4194303
+  Y: 2097151
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_edges_x_first_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 0
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_edges_x_between0_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_edges_x_last_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 4194304
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_edges_x_between_last_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 3670016
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_edges_x_below_last_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 4194303
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_edges_x_above_last_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 4194305
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_edges_x_past_end_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 5242880
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_edges_x_below_first_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: -1
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_edges_x_node1_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 1048576
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_edges_x_mid_node_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 2097152
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_edges_x_last_inner_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 3145728
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_edges_x_between0_y_first
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_edges_x_between0_y_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 2097152
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_edges_x_between0_y_between_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 1572864
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_edges_x_between0_y_below_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 2097151
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_edges_x_between0_y_above_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 2097153
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_edges_x_between0_y_past_end
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 3145728
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_edges_x_between0_y_below_first
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: -1
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_edges_x_between0_y_node1
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 1048576
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_edges_x_between0_y_mid_node
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 1048576
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_edges_x_between0_y_last_inner
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 524288
+  Y: 1048576
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_edges_x_first_y_first
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 0
+  Y: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_edges_x_last_y_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 4194304
+  Y: 2097152
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_edges_x_between_last_y_between_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 3670016
+  Y: 1572864
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_3x5_edges_x_below_last_y_below_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 3
+  cols: 5
+  X: 4194303
+  Y: 2097151
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_full_x_first_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 0
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_full_x_between0_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_full_x_last_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 3145728
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_full_x_between_last_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 2621440
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_full_x_below_last_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 3145727
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_full_x_above_last_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 3145729
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_full_x_past_end_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 4194304
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_full_x_below_first_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: -1
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_full_x_node1_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 1048576
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_full_x_mid_node_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 2097152
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_full_x_last_inner_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 2097152
+  Y: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_full_x_between0_y_first
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_full_x_between0_y_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 5242880
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_full_x_between0_y_between_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 4718592
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_full_x_between0_y_below_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 5242879
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_full_x_between0_y_above_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 5242881
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_full_x_between0_y_past_end
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 6291456
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_full_x_between0_y_below_first
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: -1
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_full_x_between0_y_node1
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 1048576
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_full_x_between0_y_mid_node
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 3145728
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_full_x_between0_y_last_inner
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 4194304
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_full_x_first_y_first
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 0
+  Y: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_full_x_last_y_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 3145728
+  Y: 5242880
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_full_x_between_last_y_between_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 2621440
+  Y: 4718592
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_full_x_below_last_y_below_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 3145727
+  Y: 5242879
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_edges_x_first_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 0
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_edges_x_between0_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_edges_x_last_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 3145728
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_edges_x_between_last_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 2621440
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_edges_x_below_last_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 3145727
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_edges_x_above_last_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 3145729
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_edges_x_past_end_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 4194304
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_edges_x_below_first_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: -1
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_edges_x_node1_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 1048576
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_edges_x_mid_node_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 2097152
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_edges_x_last_inner_y_between0
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 2097152
+  Y: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_edges_x_between0_y_first
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_edges_x_between0_y_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 5242880
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_edges_x_between0_y_between_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 4718592
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_edges_x_between0_y_below_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 5242879
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_edges_x_between0_y_above_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 5242881
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_edges_x_between0_y_past_end
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 6291456
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_edges_x_between0_y_below_first
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: -1
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_edges_x_between0_y_node1
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 1048576
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_edges_x_between0_y_mid_node
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 3145728
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_edges_x_between0_y_last_inner
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 524288
+  Y: 4194304
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_edges_x_first_y_first
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 0
+  Y: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_edges_x_last_y_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 3145728
+  Y: 5242880
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_edges_x_between_last_y_between_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 2621440
+  Y: 4718592
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_bilinear_interp_q7_6x4_edges_x_below_last_y_below_last
+entry: arm_bilinear_interp_q7
+params:
+  rows: 6
+  cols: 4
+  X: 3145727
+  Y: 5242879
+  values: edges
