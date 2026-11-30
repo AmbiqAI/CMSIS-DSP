@@ -76,3 +76,8 @@ MISCF32
 MISCQ31
 MISCQ15
 MISCQ7
+# E21: Transform complex
+TransformCF64
+TransformCF32
+TransformCQ31
+TransformCQ15
