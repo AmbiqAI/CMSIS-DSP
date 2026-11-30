@@ -59,6 +59,27 @@
 
 #if defined(ARM_MATH_MVEI) && !defined(ARM_MATH_AUTOVECTORIZE)
 
+/*
+ * Each product is truncated by 14 bits, as in the scalar variant. With
+ * yh = vrshrq(y, 14) and y = yh * 2^14 + yl (yl in [-2^13, 2^13)),
+ * (x * y) >> 14 = x * yh + ((x * yl) >> 14). y << 18 is yl * 2^18 as a signed
+ * 32-bit value, so vmulhq(x, y << 18) gives (x * yl) >> 14 exactly.
+ */
+__STATIC_FORCEINLINE void arm_cmplx_dot_prod_q31_acc(
+    q31x4_t vecA,
+    q31x4_t vecB,
+    q63_t * accReal,
+    q63_t * accImag)
+{
+    q31x4_t vecBh = vrshrq(vecB, 14);
+    q31x4_t vecBl = vshlq_n(vecB, 18);
+
+    *accReal = vmlsldavaq(*accReal, vecA, vecBh);
+    *accReal = vmlsldavaq(*accReal, vmulhq(vecA, vecBl), vdupq_n_s32(1));
+    *accImag = vaddlvaq(*accImag, vmulhq(vecA, vrev64q(vecBl)));
+    *accImag = vmlaldavaxq(*accImag, vecA, vecBh);
+}
+
 ARM_DSP_ATTRIBUTE void arm_cmplx_dot_prod_q31(
   const q31_t * pSrcA,
   const q31_t * pSrcB,
@@ -66,99 +87,28 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_dot_prod_q31(
         q63_t * realResult,
         q63_t * imagResult)
 {
-    int32_t         blkCnt;
+    uint32_t        blkCnt;
     q63_t           accReal = 0LL;
     q63_t           accImag = 0LL;
-    q31x4_t         vecSrcA, vecSrcB;
-    q31x4_t         vecSrcC, vecSrcD;
 
-    blkCnt = numSamples >> 2;
-    blkCnt -= 1;
-    if (blkCnt > 0) {
-        /* should give more freedom to generate stall free code */
-        vecSrcA = vld1q(pSrcA);
-        vecSrcB = vld1q(pSrcB);
+    blkCnt = numSamples >> 1U;
+    while (blkCnt > 0U)
+    {
+        arm_cmplx_dot_prod_q31_acc(vld1q(pSrcA), vld1q(pSrcB), &accReal, &accImag);
+
+        blkCnt--;
         pSrcA += 4;
         pSrcB += 4;
-
-        while (blkCnt > 0) {
-
-            accReal = vrmlsldavhaq(accReal, vecSrcA, vecSrcB);
-            vecSrcC = vld1q(pSrcA);
-            pSrcA += 4;
-
-            accImag = vrmlaldavhaxq(accImag, vecSrcA, vecSrcB);
-            vecSrcD = vld1q(pSrcB);
-            pSrcB += 4;
-
-            accReal = vrmlsldavhaq(accReal, vecSrcC, vecSrcD);
-            vecSrcA = vld1q(pSrcA);
-            pSrcA += 4;
-
-            accImag = vrmlaldavhaxq(accImag, vecSrcC, vecSrcD);
-            vecSrcB = vld1q(pSrcB);
-            pSrcB += 4;
-            /*
-             * Decrement the blockSize loop counter
-             */
-            blkCnt--;
-        }
-
-        /* process last elements out of the loop avoid the armclang breaking the SW pipeline */
-        accReal = vrmlsldavhaq(accReal, vecSrcA, vecSrcB);
-        vecSrcC = vld1q(pSrcA);
-
-        accImag = vrmlaldavhaxq(accImag, vecSrcA, vecSrcB);
-        vecSrcD = vld1q(pSrcB);
-
-        accReal = vrmlsldavhaq(accReal, vecSrcC, vecSrcD);
-        vecSrcA = vld1q(pSrcA);
-
-        accImag = vrmlaldavhaxq(accImag, vecSrcC, vecSrcD);
-        vecSrcB = vld1q(pSrcB);
-
-        /*
-         * tail
-         */
-        blkCnt = CMPLX_DIM * (numSamples & 3);
-        do {
-            mve_pred16_t    p = vctp32q(blkCnt);
-
-            pSrcA += 4;
-            pSrcB += 4;
-
-            vecSrcA = vldrwq_z_s32(pSrcA, p);
-            vecSrcB = vldrwq_z_s32(pSrcB, p);
-
-            accReal = vrmlsldavhaq_p(accReal, vecSrcA, vecSrcB, p);
-            accImag = vrmlaldavhaxq_p(accImag, vecSrcA, vecSrcB, p);
-
-            blkCnt -= 4;
-        }
-        while ((int32_t) blkCnt > 0);
-    } else {
-        blkCnt = numSamples * CMPLX_DIM;
-        while (blkCnt > 0) {
-            mve_pred16_t    p = vctp32q(blkCnt);
-
-            vecSrcA = vldrwq_z_s32(pSrcA, p);
-            vecSrcB = vldrwq_z_s32(pSrcB, p);
-
-            accReal = vrmlsldavhaq_p(accReal, vecSrcA, vecSrcB, p);
-            accImag = vrmlaldavhaxq_p(accImag, vecSrcA, vecSrcB, p);
-
-            /*
-             * Decrement the blkCnt loop counter
-             * Advance vector source and destination pointers
-             */
-            pSrcA += 4;
-            pSrcB += 4;
-            blkCnt -= 4;
-        }
     }
-    *realResult = asrl(accReal, (14 - 8));
-    *imagResult = asrl(accImag, (14 - 8));
 
+    if ((numSamples & 1U) != 0U)
+    {
+        mve_pred16_t p = vctp64q(1U);
+        arm_cmplx_dot_prod_q31_acc(vld1q_z(pSrcA, p), vld1q_z(pSrcB, p), &accReal, &accImag);
+    }
+
+    *realResult = accReal;
+    *imagResult = accImag;
 }
 
 #else

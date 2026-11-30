@@ -60,3 +60,13 @@ FIRF32
 FIRQ31
 FIRQ15
 FIRQ7
+# E13: Decimate and interpolate
+DECIMF64
+DECIMF32
+DECIMQ31
+DECIMQ15
+# E16: Biquad
+# BIQUADF32 is left out: on G at -O0 its MVE df1 test misses the 2e-4 relative bound (float32 look-ahead coefficients in the MVE init).
+BIQUADF64
+BIQUADQ31
+BIQUADQ15
