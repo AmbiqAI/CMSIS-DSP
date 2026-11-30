@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ambiq Micro, Inc.
+# SPDX-License-Identifier: Apache-2.0
+"""Unit tests for fvp_ci_plan.py: python3 -m unittest Testing/Regression/test_fvp_ci_plan.py"""
+import contextlib
+import fnmatch
+import io
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fvp_ci_plan as plan  # noqa: E402
+
+TRACKED = subprocess.run(['git', 'ls-files'], cwd=plan.REPO, capture_output=True, text=True,
+                         check=True).stdout.splitlines()
+
+
+def run(argv):
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        assert plan.main(argv) == 0
+    return [e['name'] for e in json.loads(out.getvalue())['include']]
+
+
+def run_changed(paths):
+    with tempfile.NamedTemporaryFile('w', suffix='.txt', delete=False) as f:
+        f.write('\n'.join(paths) + '\n')
+    try:
+        return run(['--changed', f.name])
+    finally:
+        Path(f.name).unlink()
+
+
+class Plan(unittest.TestCase):
+    def test_every_fvp_runner_is_planned(self):
+        fvp = {p.name for p in plan.HERE.glob('run_*.py') if '--fvp-root' in p.read_text()}
+        self.assertEqual(fvp, {r['script'] for r in plan.RUNNERS})
+
+    def test_names_unique(self):
+        names = [r['name'] for r in plan.RUNNERS]
+        self.assertEqual(len(names), len(set(names)))
+
+    def test_every_pattern_matches_a_tracked_file(self):
+        for r in plan.RUNNERS:
+            for p in r['paths'] + plan.SHARED:
+                with self.subTest(runner=r['name'], pattern=p):
+                    self.assertTrue(any(fnmatch.fnmatchcase(f, p) for f in TRACKED))
+            for f in plan.own_files(r)[:1]:
+                self.assertIn(f, TRACKED)
+
+    def test_control_paths_exist_and_builds_are_valid(self):
+        for r in plan.RUNNERS:
+            self.assertTrue(set(r['opts']) <= {'O2', 'O3', 'default'} and r['opts'], r['name'])
+            self.assertTrue(set(r['compilers']) <= {'gcc', 'clang'} and 'gcc' in r['compilers'], r['name'])
+            for a in r['control'] or []:
+                if a.startswith('@'):
+                    self.assertTrue((plan.REPO / a[1:]).exists(), (r['name'], a))
+
+    def test_kernel_change_selects_only_its_runners(self):
+        self.assertEqual(run_changed(['Source/StatisticsFunctions/arm_mse_q31.c']),
+                         ['mve_mse_q31_exact', 'mve_tail_loads_fixed'])
+        self.assertEqual(run_changed(['Testing/Regression/run_mve_matvec_tail.py']), ['mve_matvec_tail'])
+        self.assertEqual(run_changed(['Testing/Regression/mve_tail_loads_f16.c']), ['mve_tail_loads_f16'])
+
+    def test_unrelated_change_selects_nothing(self):
+        self.assertEqual(run_changed(['README.md', 'Source/SVMFunctions/arm_svm_linear_predict_f32.c']), [])
+        self.assertEqual(run_changed([]), [])
+
+    def test_shared_change_selects_everything(self):
+        every = [r['name'] for r in plan.RUNNERS]
+        self.assertEqual(run_changed(['Include/arm_math.h']), every)
+        self.assertEqual(run_changed(['.github/workflows/fvp-regressions.yml']), every)
+        self.assertEqual(run_changed(['Testing/cmake/vcpkg-configuration.json']), every)
+        self.assertEqual(run(['--all']), every)
+
+    def test_scope_is_required(self):
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            plan.main([])
+
+
+if __name__ == '__main__':
+    unittest.main()

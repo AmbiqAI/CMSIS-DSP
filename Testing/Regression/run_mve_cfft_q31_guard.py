@@ -23,8 +23,12 @@ CONTROLS = {
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--cmsis-core', type=Path, required=True, help='CMSIS/Core directory')
 parser.add_argument('--cortex-dfp', type=Path, required=True)
-parser.add_argument('--platform-linker', type=Path, required=True)
-parser.add_argument('--fvp-root', type=Path, required=True, help='Corstone-300 model package root')
+parser.add_argument('--platform-linker', type=Path,
+                    default=Path(__file__).resolve().parents[2] / 'Testing/cmake/target/corstone300_tests.ld',
+                    help='Linker script (default: the Corstone-300 layout of Testing/cmake/target)')
+model = parser.add_mutually_exclusive_group(required=True)
+model.add_argument('--fvp-root', type=Path, help='Corstone-300 model package root')
+model.add_argument('--fvp', type=Path, help='FVP_Corstone_SSE-300_Ethos-U55 executable (instead of --fvp-root)')
 parser.add_argument('--compiler', default='arm-none-eabi-gcc',
                     help='arm-none-eabi-gcc, or an ATfE clang (compiles with --target=arm-none-eabihf)')
 parser.add_argument('--linker',
@@ -70,14 +74,19 @@ elf = build / 'mve_cfft_q31_guard.elf'
 link = [linker, '-mcpu=cortex-m55', '-mthumb', '-mfloat-abi=hard', *objects,
         str(device / 'Source/startup_ARMCM55.c'), str(device / 'Source/system_ARMCM55.c'),
         '-DARMCM55', '-I' + str(args.cmsis_core.resolve() / 'Include'),
-        '-I' + str(device / 'Include'), '-T' + str(args.platform_linker.resolve()),
+        '-I' + str(device / 'Include'),
+        '-L' + str(args.platform_linker.resolve().parent), '-T' + str(args.platform_linker.resolve()),
         '--specs=nosys.specs', '-Wl,--gc-sections', '-lm', '-o', str(elf)]
 subprocess.run(link, check=True)
-fvp = args.fvp_root.resolve()
 env = os.environ.copy()
-env['LD_LIBRARY_PATH'] = ':'.join([str(fvp / x) for x in
-    ['python/lib', 'fmtplib', 'models/Linux64_GCC-9.3']] + [env.get('LD_LIBRARY_PATH', '')])
-cmd = [str(fvp / 'models/Linux64_GCC-9.3/FVP_Corstone_SSE-300_Ethos-U55'), '-a', str(elf)]
+if args.fvp_root:
+    fvp = args.fvp_root.resolve()
+    env['LD_LIBRARY_PATH'] = ':'.join([str(fvp / x) for x in
+        ['python/lib', 'fmtplib', 'models/Linux64_GCC-9.3']] + [env.get('LD_LIBRARY_PATH', '')])
+    model_exe = fvp / 'models/Linux64_GCC-9.3/FVP_Corstone_SSE-300_Ethos-U55'
+else:
+    model_exe = args.fvp.resolve()
+cmd = [str(model_exe), '-a', str(elf)]
 for setting in ['mps3_board.visualisation.disable-visualisation=1',
                 'mps3_board.uart0.out_file=-', 'mps3_board.uart0.unbuffered_output=1',
                 'mps3_board.uart0.shutdown_on_eot=1', 'mps3_board.uart0.shutdown_tag=EXITTHESIM']:
@@ -89,10 +98,12 @@ log = result.stdout + result.stderr
 (build / 'run.log').write_text(log)
 print(log)
 # The UART shutdown path returns zero even when the test reports failure.
-if args.control:
+if args.control or args.source:
     if 'FAIL:' not in log or 'PASS: 14 MVE CFFT Q31 guard cases' in log:
-        print(f'control {args.control} did not fail as expected')
+        print(f'control {args.control} did not fail as expected' if args.control
+              else 'negative control did not fail as expected')
         raise SystemExit(1)
-    print(f'control {args.control} failed as expected')
+    print(f'control {args.control} failed as expected' if args.control
+          else 'negative control failed as expected')
 elif result.returncode or 'FAIL:' in log or 'PASS: 14 MVE CFFT Q31 guard cases' not in log:
     raise SystemExit(1)

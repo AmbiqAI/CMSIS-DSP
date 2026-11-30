@@ -89,8 +89,12 @@ def header(build):
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--cmsis-core', type=Path, required=True, help='CMSIS/Core directory')
 parser.add_argument('--cortex-dfp', type=Path, required=True)
-parser.add_argument('--platform-linker', type=Path, required=True)
-parser.add_argument('--fvp-root', type=Path, required=True, help='Corstone-300 model package root')
+parser.add_argument('--platform-linker', type=Path,
+                    default=Path(__file__).resolve().parents[2] / 'Testing/cmake/target/corstone300_tests.ld',
+                    help='Linker script (default: the Corstone-300 layout of Testing/cmake/target)')
+model = parser.add_mutually_exclusive_group(required=True)
+model.add_argument('--fvp-root', type=Path, help='Corstone-300 model package root')
+model.add_argument('--fvp', type=Path, help='FVP_Corstone_SSE-300_Ethos-U55 executable (instead of --fvp-root)')
 parser.add_argument('--compiler', default='arm-none-eabi-gcc',
                     help='arm-none-eabi-gcc, or an ATfE clang (compiles with --target=arm-none-eabihf)')
 parser.add_argument('--linker', default='arm-none-eabi-gcc', help='Arm GNU driver used to link')
@@ -109,11 +113,16 @@ if unknown:
 sources = [replacements.get(Path(s).name, repo / 'Source' / s) for s in KERNELS]
 sources += [here / 'mat_q15_scale_cmplx_exact.c', here / 'corstone300_console.c']
 is_clang = 'clang' in Path(args.compiler).name
-fvp = args.fvp_root.resolve()
 env = os.environ.copy()
-env['LD_LIBRARY_PATH'] = ':'.join([str(fvp / x) for x in
-    ['python/lib', 'fmtplib', 'models/Linux64_GCC-9.3']] + [env.get('LD_LIBRARY_PATH', '')])
+if args.fvp_root:
+    fvp = args.fvp_root.resolve()
+    env['LD_LIBRARY_PATH'] = ':'.join([str(fvp / x) for x in
+        ['python/lib', 'fmtplib', 'models/Linux64_GCC-9.3']] + [env.get('LD_LIBRARY_PATH', '')])
+    model_exe = fvp / 'models/Linux64_GCC-9.3/FVP_Corstone_SSE-300_Ethos-U55'
+else:
+    model_exe = args.fvp.resolve()
 failed = False
+control_failed = False
 for build_name, cpu in BUILDS:
     build = args.build_dir.resolve() / build_name
     build.mkdir(parents=True, exist_ok=True)
@@ -134,9 +143,10 @@ for build_name, cpu in BUILDS:
     subprocess.run([args.linker, f'-mcpu={cpu}', '-mthumb', '-mfloat-abi=hard', *objects,
                     str(device / 'Source/startup_ARMCM55.c'), str(device / 'Source/system_ARMCM55.c'),
                     '-DARMCM55', '-I' + str(args.cmsis_core.resolve() / 'Include'),
-                    '-I' + str(device / 'Include'), '-T' + str(args.platform_linker.resolve()),
+                    '-I' + str(device / 'Include'),
+                    '-L' + str(args.platform_linker.resolve().parent), '-T' + str(args.platform_linker.resolve()),
                     '--specs=nosys.specs', '-Wl,--gc-sections', '-lm', '-o', str(elf)], check=True)
-    cmd = [str(fvp / 'models/Linux64_GCC-9.3/FVP_Corstone_SSE-300_Ethos-U55'), '-a', str(elf)]
+    cmd = [str(model_exe), '-a', str(elf)]
     for setting in ['mps3_board.visualisation.disable-visualisation=1',
                     'mps3_board.uart0.out_file=-', 'mps3_board.uart0.unbuffered_output=1',
                     'mps3_board.uart0.shutdown_on_eot=1', 'mps3_board.uart0.shutdown_tag=EXITTHESIM']:
@@ -151,4 +161,13 @@ for build_name, cpu in BUILDS:
     # The UART shutdown path returns zero even when the test reports failure.
     if result.returncode or 'FAIL:' in log or expected not in log:
         failed = True
+    if 'FAIL:' in log and expected not in log:
+        control_failed = True
+if args.source:
+    # A negative control succeeds when the image that runs the replaced kernel's faulty path fails.
+    if not control_failed:
+        print('negative control did not fail as expected')
+        raise SystemExit(1)
+    print('negative control failed as expected')
+    raise SystemExit(0)
 raise SystemExit(1 if failed else 0)

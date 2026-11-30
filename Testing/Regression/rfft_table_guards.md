@@ -10,15 +10,14 @@ outputs must match the same kernel using the normal library table placement.
 This validates coefficient-boundary safety and placement-independent results,
 not an independent mathematical FFT reference or an end-to-end transform.
 
-Requirements: Arm GNU compiler, CMSIS-Core, Cortex_DFP, the Ethos-U
-core-platform Corstone-300 linker script, and the Linux Corstone-300 FVP.
+Requirements: Arm GNU compiler, CMSIS-Core, Cortex_DFP and the Linux
+Corstone-300 FVP (`--fvp-root` or `--fvp`, see `README.md`).
 From the repository root:
 
 ```sh
 python3 Testing/Regression/run_mve_rfft_table_guards.py \
   --cmsis-core /path/to/CMSIS_6/CMSIS/Core \
   --cortex-dfp /path/to/Cortex_DFP \
-  --platform-linker /path/to/ethos-u-core-platform/targets/corstone-300/platform.ld \
   --fvp-root /path/to/corstone300_download \
   --build-dir /tmp/cmsis-rfft-guards
 ```
@@ -27,7 +26,8 @@ Expect `PASS: 36 MVE RFFT table-guard cases`. For the negative control,
 save upstream's unpatched `arm_common_tables.c` and `arm_common_tables.h`
 outside the checkout. Supply `--tables-source /path/to/arm_common_tables.c`
 and `--tables-include /path/to/header-directory`. Expect
-`FAIL: Q15 length=32 table=A guard access` and a nonzero runner exit.
+`FAIL: Q15 length=32 table=A guard access`; the runner then exits 0, and 1
+if the run does not fail.
 
 The runner checks output markers, since UART shutdown alone returns zero even
 for a failure. It downloads no dependencies. The common console adapter is

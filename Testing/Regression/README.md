@@ -11,18 +11,32 @@ vector-buffer documentation allows three words of readable padding; this test
 qualifies the stronger boundary behavior of the proposed predicated loads.
 It does not change padding requirements for other functions or measure speed.
 
-Requirements: Arm GNU compiler, CMSIS-Core headers, Cortex_DFP, the Ethos-U
-core-platform Corstone-300 `platform.ld`, and the Linux Corstone-300 FVP package.
-No dependencies are downloaded by the runner. From the repository root:
+Requirements: Arm GNU compiler, CMSIS-Core headers, Cortex_DFP and the Linux
+Corstone-300 FVP. No dependencies are downloaded by the runner. From the
+repository root:
 
 ```sh
 python3 Testing/Regression/run_mve_matvec_tail.py \
   --cmsis-core /path/to/CMSIS_6/CMSIS/Core \
   --cortex-dfp /path/to/Cortex_DFP \
-  --platform-linker /path/to/ethos-u-core-platform/targets/corstone-300/platform.ld \
   --fvp-root /path/to/corstone300_download \
   --build-dir /tmp/cmsis-matvec-regression
 ```
+
+Every Corstone-300 runner here takes the same dependency options. `--fvp-root`
+names the model package (with `models/Linux64_GCC-9.3/`); `--fvp` names the
+`FVP_Corstone_SSE-300_Ethos-U55` executable instead, as installed by
+`Testing/cmake/vcpkg-configuration.json`. `--platform-linker` defaults to
+`Testing/cmake/target/corstone300_tests.ld`, the layout of the CMake target
+builds; the Ethos-U core-platform `targets/corstone-300/platform.ld` still works.
+
+A runner given an upstream kernel (`--source`, or its `--matrix-source`,
+`--fir-source`, `--decimate-source` or `--tables-source`) is a negative
+control: it exits 0 only when the run reports a `FAIL:` line and not the
+`PASS:` line, and 1 otherwise. `.github/workflows/fvp-regressions.yml` runs
+each runner that a pull request touches at `-O2` and `-O3` with Arm GNU
+14.3.1 and, where the runner takes `--linker`, ATfE 20.1.0, then its negative
+control against the upstream base; `fvp_ci_plan.py` holds the mapping.
 
 For the negative control, save the unpatched `arm_mat_vec_mult_f32.c` outside
 the checkout and pass its absolute path through `--matrix-source`. It must
