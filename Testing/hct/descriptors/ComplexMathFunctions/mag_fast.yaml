@@ -1,0 +1,139 @@
+schema: hct/descriptor/1
+name: cmplx_mag_fast_q15_n0_full
+entry: arm_cmplx_mag_fast_q15
+params:
+  n: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: cmplx_mag_fast_q15_n1_full
+entry: arm_cmplx_mag_fast_q15
+params:
+  n: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: cmplx_mag_fast_q15_n3_full
+entry: arm_cmplx_mag_fast_q15
+params:
+  n: 3
+  values: full
+---
+schema: hct/descriptor/1
+name: cmplx_mag_fast_q15_n4_full
+entry: arm_cmplx_mag_fast_q15
+params:
+  n: 4
+  values: full
+---
+schema: hct/descriptor/1
+name: cmplx_mag_fast_q15_n5_full
+entry: arm_cmplx_mag_fast_q15
+params:
+  n: 5
+  values: full
+---
+schema: hct/descriptor/1
+name: cmplx_mag_fast_q15_n7_full
+entry: arm_cmplx_mag_fast_q15
+params:
+  n: 7
+  values: full
+---
+schema: hct/descriptor/1
+name: cmplx_mag_fast_q15_n8_full
+entry: arm_cmplx_mag_fast_q15
+params:
+  n: 8
+  values: full
+---
+schema: hct/descriptor/1
+name: cmplx_mag_fast_q15_n9_full
+entry: arm_cmplx_mag_fast_q15
+params:
+  n: 9
+  values: full
+---
+schema: hct/descriptor/1
+name: cmplx_mag_fast_q15_n35_full
+entry: arm_cmplx_mag_fast_q15
+params:
+  n: 35
+  values: full
+---
+schema: hct/descriptor/1
+name: cmplx_mag_fast_q15_n255_full
+entry: arm_cmplx_mag_fast_q15
+params:
+  n: 255
+  values: full
+---
+schema: hct/descriptor/1
+name: cmplx_mag_fast_q15_n0_edges
+entry: arm_cmplx_mag_fast_q15
+params:
+  n: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: cmplx_mag_fast_q15_n1_edges
+entry: arm_cmplx_mag_fast_q15
+params:
+  n: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: cmplx_mag_fast_q15_n3_edges
+entry: arm_cmplx_mag_fast_q15
+params:
+  n: 3
+  values: edges
+---
+schema: hct/descriptor/1
+name: cmplx_mag_fast_q15_n4_edges
+entry: arm_cmplx_mag_fast_q15
+params:
+  n: 4
+  values: edges
+---
+schema: hct/descriptor/1
+name: cmplx_mag_fast_q15_n5_edges
+entry: arm_cmplx_mag_fast_q15
+params:
+  n: 5
+  values: edges
+---
+schema: hct/descriptor/1
+name: cmplx_mag_fast_q15_n7_edges
+entry: arm_cmplx_mag_fast_q15
+params:
+  n: 7
+  values: edges
+---
+schema: hct/descriptor/1
+name: cmplx_mag_fast_q15_n8_edges
+entry: arm_cmplx_mag_fast_q15
+params:
+  n: 8
+  values: edges
+---
+schema: hct/descriptor/1
+name: cmplx_mag_fast_q15_n9_edges
+entry: arm_cmplx_mag_fast_q15
+params:
+  n: 9
+  values: edges
+---
+schema: hct/descriptor/1
+name: cmplx_mag_fast_q15_n35_edges
+entry: arm_cmplx_mag_fast_q15
+params:
+  n: 35
+  values: edges
+---
+schema: hct/descriptor/1
+name: cmplx_mag_fast_q15_n255_edges
+entry: arm_cmplx_mag_fast_q15
+params:
+  n: 255
+  values: edges
