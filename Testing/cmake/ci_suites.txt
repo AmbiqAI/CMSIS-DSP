@@ -7,6 +7,11 @@ BasicTestsF32
 BasicTestsQ31
 BasicTestsQ15
 BasicTestsQ7
+# E03: Complex Math
+ComplexTestsF64
+ComplexTestsF32
+ComplexTestsQ31
+ComplexTestsQ15
 # E19: Matrix Binary
 BinaryTestsF64
 BinaryTestsF32
