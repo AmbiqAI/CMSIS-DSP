@@ -4816,6 +4816,8 @@ group Root {
                  cifft_noisy_64_q15:test_cifft_q15
                  cifft_noisy_128_q15:test_cifft_q15
                  cifft_noisy_256_q15:test_cifft_q15
+                 // Kept disabled: the q15 inverse CFFT from 512 points falls below the 30 dB SNR threshold (9-25 dB on
+                 // the host scalar path).
                  disabled {cifft_noisy_512_q15:test_cifft_q15}
                  disabled {cifft_noisy_1024_q15:test_cifft_q15}
                  disabled {cifft_noisy_2048_q15:test_cifft_q15}
