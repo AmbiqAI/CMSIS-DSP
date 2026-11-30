@@ -1924,6 +1924,8 @@ group Root {
               Output  OUT_F64_ID : Output
 
               Functions {
+                // Kept disabled: Source/ has no arm_cos_f64, arm_sin_f64 or arm_sqrt_f64, and their test bodies are
+                // commented out.
                 disabled{test_cos_f64:test_cos_f64}
                 disabled{test_sin_f64:test_sin_f64}
                 disabled{test_sqrt_f64:test_sqrt_f64}

@@ -18,6 +18,12 @@ BinaryTestsF32
 BinaryTestsQ31
 BinaryTestsQ15
 BinaryTestsQ7
+# E04: Fast Math
+FastMathF64
+FastMathF32
+FastMathQ31
+FastMathQ15
+FastMathQ63
 # E05: Statistics
 StatsTestsF64
 StatsTestsF32
