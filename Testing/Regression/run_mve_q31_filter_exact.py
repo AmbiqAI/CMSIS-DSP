@@ -15,6 +15,7 @@ checkout's file of the same name and must make the run fail.
 import argparse
 import os
 import random
+import re
 import subprocess
 from pathlib import Path
 
@@ -230,10 +231,14 @@ for image, cpu in builds:
     expected = f'PASS: {len(rows)} Q31 filter exactness cases ({image})'
     # The UART shutdown path returns zero even when the test reports failure.
     if args.source:
-        if 'FAIL:' not in log or 'PASS:' in log:
-            print('negative control did not fail as expected')
+        # Every replaced kernel must report its own failure; a FAIL line from another kernel is not enough.
+        replaced = sorted(Path(name).stem for name in replacements)
+        undetected = [k for k in replaced
+                      if not any(re.fullmatch(rf'FAIL: {k} \d+ of \d+ cases', line.strip()) for line in log.splitlines())]
+        if undetected or 'PASS:' in log:
+            print(f'negative control did not fail as expected; no failure reported for {undetected or "-"}')
             raise SystemExit(1)
-        print('negative control failed as expected')
+        print(f'negative control failed as expected for {", ".join(replaced)}')
     elif result.returncode or 'FAIL:' in log or expected not in log:
         failed = True
 raise SystemExit(1 if failed else 0)

@@ -469,8 +469,9 @@ around the output must stay untouched. It builds and runs two images, Helium (`-
 (`-mcpu=cortex-m55+nomve`), which must report `PASS: 1828 Q31 filter exactness cases (helium)` and `(scalar)`.
 It takes the options of the min/max runner (`--compiler`, `--linker`, `--opt`, `--source`). The negative control
 passes the earlier kernels through `--source` and builds only the Helium image; they accumulated with
-`vrmlaldavh`, which keeps the top 56 bits of the sum rounded at bit 8, and must report a `FAIL:` line for each of
-the four kernels, the first being `FAIL: arm_fir_q31 a=1 b=0 n=34 output 6 got 1 expected 0`.
+`vrmlaldavh`, which keeps the top 56 bits of the sum rounded at bit 8. The runner accepts the control only when
+every replaced kernel reports its own `FAIL: <kernel> <n> of <m> cases` line and nothing reports `PASS:`; the first
+failure printed is `FAIL: arm_fir_q31 a=1 b=0 n=34 output 6 got 1 expected 0`.
 ## ComplexMath bit-exact regression (complex-by-real multiply, squared and fast magnitude)
 
 `cmplx_mag_mult_real_exact.c` checks `arm_cmplx_mult_real_q31`, `arm_cmplx_mag_squared_q15`,
