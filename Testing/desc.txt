@@ -703,7 +703,8 @@ group Root {
                 test_fill_f64 nb=2n:test_fill_f64
                 test_fill_f64 nb=2n+1:test_fill_f64
                 
-                // Kept disabled: Source/ has no arm_sort_f64 or arm_sort_init_f64, and the test bodies are commented out.
+                // Kept disabled: Source/ has no arm_sort_f64, arm_sort_init_f64, arm_merge_sort_f64 or
+                // arm_merge_sort_init_f64, and the test bodies are commented out.
                 disabled{test_bitonic_sort_f64 nb=16 outofoplace:test_bitonic_sort_out_f64   }
                 disabled{test_bitonic_sort_f64 nb=32 outofplace:test_bitonic_sort_out_f64}
                 disabled{test_bitonic_sort_f64 nb=32 inplace:test_bitonic_sort_in_f64}
