@@ -1171,6 +1171,7 @@ group Root {
                 Test long    arm_scale_f64:test_scale_f64
                 Test long    arm_dot_prod_f64:test_dot_prod_f64
                 Test long    arm_abs_f64:test_abs_f64
+                // Kept disabled: Source/ has no arm_clip_f64, and the test body is commented out.
                 disabled{Test 1       arm_clip_f64:test_clip_f64}
                 disabled{Test 2       arm_clip_f64:test_clip_f64}
                 disabled{Test 3       arm_clip_f64:test_clip_f64}
