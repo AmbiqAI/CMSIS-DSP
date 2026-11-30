@@ -90,3 +90,6 @@ TransformRQ15
 MFCCF32
 MFCCQ31
 MFCCQ15
+# E25: Window
+WindowTestsF32
+WindowTestsF64
