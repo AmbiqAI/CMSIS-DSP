@@ -4450,15 +4450,16 @@ group Root {
                  rfft_noisy_256_f32:test_rfft_f32
                  rfft_noisy_512_f32:test_rfft_f32
                  rfft_noisy_1024_f32:test_rfft_f32
-                 disabled{rfft_noisy_2048_f32:test_rfft_f32}
-                 disabled{rfft_noisy_4096_f32:test_rfft_f32}
+                 rfft_noisy_2048_f32:test_rfft_f32
+                 rfft_noisy_4096_f32:test_rfft_f32
                  rfft_step_32_f32:test_rfft_f32
                  rfft_step_64_f32:test_rfft_f32
                  rfft_step_128_f32:test_rfft_f32
                  rfft_step_256_f32:test_rfft_f32
                  rfft_step_512_f32:test_rfft_f32
                  rfft_step_1024_f32:test_rfft_f32
-                 disabled{rfft_step_2048_f32:test_rfft_f32}
+                 rfft_step_2048_f32:test_rfft_f32
+                 // Kept disabled: one output misses the 5e-5 absolute error bound (8e-5 on the host scalar path).
                  disabled{rfft_step_4096_f32:test_rfft_f32}
                  rifft_noisy_32_f32:test_rfft_f32
                  rifft_noisy_64_f32:test_rfft_f32
@@ -4466,8 +4467,8 @@ group Root {
                  rifft_noisy_256_f32:test_rfft_f32
                  rifft_noisy_512_f32:test_rfft_f32
                  rifft_noisy_1024_f32:test_rfft_f32
-                 disabled{rifft_noisy_2048_f32:test_rfft_f32}
-                 disabled{rifft_noisy_4096_f32:test_rfft_f32}
+                 rifft_noisy_2048_f32:test_rfft_f32
+                 rifft_noisy_4096_f32:test_rfft_f32
                  rifft_step_32_f32:test_rfft_f32
                  rifft_step_64_f32:test_rfft_f32
                  rifft_step_128_f32:test_rfft_f32
@@ -4931,6 +4932,8 @@ group Root {
                  rifft_noisy_32_q15:test_rfft_q15
                  rifft_noisy_64_q15:test_rfft_q15
                  rifft_noisy_128_q15:test_rfft_q15
+                 // Kept disabled: from 256 points the q15 inverse RFFT fails on the host scalar path, below the 25 dB SNR
+                 // threshold (-3 to 23 dB) or, for step 256, over the 1250 absolute bound (3072).
                  disabled{rifft_noisy_256_q15:test_rfft_q15}
                  disabled{rifft_noisy_512_q15:test_rfft_q15}
                  disabled{rifft_noisy_1024_q15:test_rfft_q15}

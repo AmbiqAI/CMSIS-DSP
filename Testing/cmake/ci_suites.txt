@@ -81,3 +81,8 @@ TransformCF64
 TransformCF32
 TransformCQ31
 TransformCQ15
+# E22: Transform real
+TransformRF64
+TransformRF32
+TransformRQ31
+TransformRQ15
