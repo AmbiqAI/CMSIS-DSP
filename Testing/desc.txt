@@ -3899,6 +3899,19 @@ group Root {
              }
            }
 
+           suite Mat Init {
+              class = MatInit
+              folder = MatInit
+
+              Functions {
+                 arm_mat_init_f64:test_mat_init_f64
+                 arm_mat_init_f32:test_mat_init_f32
+                 arm_mat_init_q31:test_mat_init_q31
+                 arm_mat_init_q15:test_mat_init_q15
+                 arm_mat_init_q7:test_mat_init_q7
+              }
+            }
+
         }
 
         group Transform Tests {

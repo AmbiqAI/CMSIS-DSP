@@ -86,3 +86,5 @@ TransformRF64
 TransformRF32
 TransformRQ31
 TransformRQ15
+# G20: Matrix init (the F16 suite joins with the other f16 suites)
+MatInit

@@ -911,6 +911,15 @@ group Root {
              }
            }
 
+           suite Mat Init F16 {
+              class = MatInitF16
+              folder = MatInitF16
+
+              Functions {
+                 arm_mat_init_f16:test_mat_init_f16
+              }
+            }
+
         }
 
         group Transform Tests {
