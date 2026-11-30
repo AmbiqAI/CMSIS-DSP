@@ -65,6 +65,12 @@ RUNNERS = [
     {'name': 'mve_mse_q31_exact', 'script': 'run_mve_mse_q31_exact.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH, 'paths': [ST + 'arm_mse_q31.c'],
      'control': ['--source', '@' + ST + 'arm_mse_q31.c']},
+    {'name': 'mve_q31_filter_exact', 'script': 'run_mve_q31_filter_exact.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [FI + f'arm_{k}{i}_q31.c' for k in ('fir', 'fir_decimate', 'fir_interpolate', 'biquad_cascade_df1')
+               for i in ('', '_init')],
+     'control': [a for k in ('fir', 'fir_decimate', 'fir_interpolate', 'biquad_cascade_df1')
+                 for a in ('--source', '@' + FI + f'arm_{k}_q31.c')]},
     # The upstream arm_cfft_q31.c passes this guard test with Arm GNU 14.3.1 (it fails only under 15.2.1).
     {'name': 'mve_cfft_q31_guard', 'script': 'run_mve_cfft_q31_guard.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH,
