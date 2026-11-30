@@ -84,6 +84,7 @@ add_executable(test main.cpp
     Source/Tests/FIRQ7.cpp
     Source/Tests/FIRQ15.cpp
     Source/Tests/FIRQ31.cpp
+    Source/Tests/FilterExactQ31.cpp
     Source/Tests/InterpolationTestsF32.cpp
     Source/Tests/InterpolationTestsQ7.cpp
     Source/Tests/InterpolationTestsQ15.cpp

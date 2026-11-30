@@ -3454,6 +3454,34 @@ group Root {
              }
            }
 
+           // Ambiq: the Helium q31 filters against their scalar paths, bit for bit (AMBIQ_PATCHES.md #109).
+           group EXACT {
+             class = EXACT
+             folder = EXACT
+
+             suite Filter exact Q31 {
+                class = FilterExactQ31
+                folder = FilterExactQ31
+
+                Pattern INPUTS_Q31_ID : Inputs1_q31.txt
+                Pattern COEFS_Q31_ID : Coefs1_q31.txt
+                Pattern FIRCONFIGS_U32_ID : FirConfigs1_u32.txt
+                Pattern FIRREFS_Q31_ID : FirRefs1_q31.txt
+                Pattern INTERPCONFIGS_U32_ID : InterpConfigs1_u32.txt
+                Pattern INTERPREFS_Q31_ID : InterpRefs1_q31.txt
+                Pattern BIQUADCONFIGS_U32_ID : BiquadConfigs1_u32.txt
+                Pattern BIQUADREFS_Q31_ID : BiquadRefs1_q31.txt
+
+                Output  OUT_Q31_ID : Output
+
+                Functions {
+                  arm_fir_q31:test_fir_q31
+                  arm_fir_interpolate_q31:test_fir_interpolate_q31
+                  arm_biquad_cascade_df1_q31:test_biquad_cascade_df1_q31
+                }
+             }
+           }
+
         }
 
         group Matrix Tests {
