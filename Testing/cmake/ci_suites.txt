@@ -90,5 +90,10 @@ TransformRQ15
 MFCCF32
 MFCCQ31
 MFCCQ15
+# E25: Window
+WindowTestsF32
+WindowTestsF64
+# G19: Transform buffer sizes (the F16 suite joins with the other f16 suites)
+TransformBufferSizes
 # G20: Matrix init (the F16 suite joins with the other f16 suites)
 MatInit
