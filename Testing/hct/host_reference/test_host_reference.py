@@ -26,6 +26,8 @@ X86 = platform.machine().lower() in ("x86_64", "amd64", "i386", "i686")
 # a*b + c fused, as the Cortex-M targets' VFMA does, in scalar code as theirs; x86 needs -mfma for it.
 FP_OPTIONS = ["-O2", "-fno-fast-math", "-ffp-contract=fast", "-fno-tree-vectorize", "-fno-tree-slp-vectorize",
               *(["-mfma"] if X86 else [])]
+# GCC only: generic x86-64 tuning in GCC 13 and later leaves a loop-carried sum += a*b unfused.
+GCC_OPTIONS = ["--param=avoid-fma-max-bits=0"]
 OFF_OPTIONS = ["HELIUM", "HELIUMEXPERIMENTAL", "MVEF", "MVEI", "MVEFLOAT16", "NEON", "NEONEXPERIMENTAL",
                "AUTOVECTORIZE", "LOOPUNROLL", "DISABLEFLOAT16", "ARMAC5", "FASTBUILD", "ROUNDING", "MATRIXCHECK"]
 # The option pinning float16 evaluation, and what 2048 + (1055/1024)(994/1024) = 2049 + 94 * 2^-20 gives with it,
@@ -91,7 +93,8 @@ class HostReferenceBuildTest(unittest.TestCase):
         self.assertTrue(Path(manifest["archive"]).is_file())
         self.assertEqual([Path(d).resolve() for d in manifest["include_dirs"]],
                          [ROOT / "Include", ROOT / "dsppp" / "Include"])
-        self.assertEqual(manifest["library_compile_options"], FP_OPTIONS + [F16_OPTION])
+        gcc = GCC_OPTIONS if manifest["c_compiler"]["id"] == "GNU" else []
+        self.assertEqual(manifest["library_compile_options"], FP_OPTIONS + gcc + [F16_OPTION])
         self.assertEqual(manifest["link_libraries"], ["m"])
         self.assertTrue(Path(manifest["c_compiler"]["path"]).is_file())
         self.assertIn(manifest["c_compiler"]["id"], ("GNU", "Clang", "AppleClang"))
@@ -220,6 +223,17 @@ class HostReferenceRefusalTest(unittest.TestCase):
         # Appended past the build's own -ffp-contract=fast, so only the probe can see it.
         with tempfile.TemporaryDirectory() as tmp:
             self.refuses([f"-DCMAKE_C_COMPILER_LAUNCHER={launcher(tmp, '-ffp-contract=off')}"],
+                         "a*b + c is not fused into one rounding")
+
+    def test_a_gcc_build_that_avoids_fma_chains(self):
+        # What GCC 13+ does for generic x86-64: a loop-carried sum += a*b left unfused. The probe's dot product
+        # must see it; elsewhere the parameter changes nothing and the configure passes.
+        compiler = os.environ.get("CC", "cc")
+        version = run(compiler, "--version").stdout
+        if "Free Software Foundation" not in version or not X86:
+            self.skipTest("only GCC on x86 avoids FMA chains")
+        with tempfile.TemporaryDirectory() as tmp:
+            self.refuses([f"-DCMAKE_C_COMPILER_LAUNCHER={launcher(tmp, '--param=avoid-fma-max-bits=128')}"],
                          "a*b + c is not fused into one rounding")
 
     @unittest.skipUnless(X86, "only x86 needs -mfma to fuse")

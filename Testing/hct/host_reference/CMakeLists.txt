@@ -161,6 +161,11 @@ if(host_is_x86)
   unset(fma_option_accepted CACHE)
   list(APPEND HOST_REFERENCE_OPTIONS -mfma)
 endif()
+# GCC 13 and later, tuned for generic x86-64, leave a loop-carried sum += a*b unfused (avoid-fma-max-bits); the
+# targets fuse it. The parameter is GCC's own, so it is added for GCC only.
+if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
+  list(APPEND HOST_REFERENCE_OPTIONS --param=avoid-fma-max-bits=0)
+endif()
 
 # float16_t: the compiler's __fp16 where Arm's header defines it, else _Float16 (x86-64), else refuse.
 host_reference_probe(native_fp16 "" "
@@ -240,9 +245,26 @@ check_c_source_runs("
 int main(void) { volatile double x = 1.0, y = 1.1102230246251565e-16; double d = (x + y) - x; return d != 0.0; }"
                     evaluates_double)
 unset(fuses_float CACHE)
+# Both forms the kernels use: a product and a difference in two statements, and a loop-carried sum += a*b.
 check_c_source_runs("
-int main(void) { volatile float a = 0x1.000002p0f, c = 0x1.000004p0f; float p = a * a; float r = p - c; return r != 0x1p-46f; }"
-                    fuses_float)
+static float dot(const float *a, const float *b, unsigned n)
+{
+    float sum = 0.0f;
+    while (n > 0U) {
+        sum += (*a++) * (*b++);
+        n--;
+    }
+    return sum;
+}
+float (*volatile dot_fn)(const float *, const float *, unsigned) = dot;
+int main(void)
+{
+    static const float x[2] = {1.0f, 0x1.000002p0f}, y[2] = {-0x1.000004p0f, 0x1.000002p0f};
+    volatile float a = 0x1.000002p0f, c = 0x1.000004p0f;
+    float p = a * a;
+    float r = p - c;
+    return r != 0x1p-46f || dot_fn(x, y, 2U) != 0x1p-46f;
+}" fuses_float)
 check_c_source_runs("
 #include \"arm_math_types.h\"
 #include \"arm_math_types_f16.h\"
