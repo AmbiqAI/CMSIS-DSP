@@ -30,6 +30,13 @@ StatsTestsF32
 StatsTestsQ31
 StatsTestsQ15
 StatsTestsQ7
+# E07: Support
+SupportTestsF64
+SupportTestsF32
+SupportTestsQ31
+SupportTestsQ15
+SupportTestsQ7
+SupportBarTestsF32
 # E18: Matrix Unary
 UnaryTestsF64
 UnaryTestsF32

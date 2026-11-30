@@ -692,6 +692,7 @@ group Root {
               Output  OUT_F64_ID : Output
              
               Functions {
+                // Kept disabled: Source/ has no arm_weighted_average_f64, and the test body is commented out.
                 disabled{test_weighted_average_f64 nb=3:test_weighted_average_f64}
                 disabled{test_weighted_average_f64 nb=4n:test_weighted_average_f64}
                 disabled{test_weighted_average_f64 nb=4n+1:test_weighted_average_f64}
@@ -702,6 +703,7 @@ group Root {
                 test_fill_f64 nb=2n:test_fill_f64
                 test_fill_f64 nb=2n+1:test_fill_f64
                 
+                // Kept disabled: Source/ has no arm_sort_f64 or arm_sort_init_f64, and the test bodies are commented out.
                 disabled{test_bitonic_sort_f64 nb=16 outofoplace:test_bitonic_sort_out_f64   }
                 disabled{test_bitonic_sort_f64 nb=32 outofplace:test_bitonic_sort_out_f64}
                 disabled{test_bitonic_sort_f64 nb=32 inplace:test_bitonic_sort_in_f64}
