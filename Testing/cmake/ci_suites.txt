@@ -17,6 +17,8 @@ InterpolationTestsF32
 InterpolationTestsQ31
 InterpolationTestsQ15
 InterpolationTestsQ7
+# E10: Quaternion
+QuaternionTestsF32
 # E19: Matrix Binary
 BinaryTestsF64
 BinaryTestsF32
