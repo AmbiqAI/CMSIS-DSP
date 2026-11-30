@@ -53,119 +53,50 @@
  */
 
 #if defined(ARM_MATH_MVEI) && !defined(ARM_MATH_AUTOVECTORIZE)
+
+/*
+ * As in the scalar path, each product is truncated by 33 bits before the sum:
+ * vmulhq gives (x * y) >> 32 exactly and the shift by 1 completes it. With
+ * A = (a, b) and B = (c, d), P = A * B = (ac, bd) and Q = A * (d, c) = (ad, bc);
+ * vcaddq_rot90 of (ac, bc) and (ad, bd) gives (ac - bd, bc + ad).
+ */
+__STATIC_FORCEINLINE q31x4_t arm_cmplx_mult_cmplx_q31_vec(q31x4_t vecA, q31x4_t vecB)
+{
+    q31x4_t vecP = vshrq(vmulhq(vecA, vecB), 1);
+    q31x4_t vecQ = vshrq(vmulhq(vecA, vrev64q(vecB)), 1);
+
+    mve_pred16_t even = (mve_pred16_t) 0x0F0FU;
+
+    return vcaddq_rot90(vpselq(vecP, vecQ, even), vpselq(vecQ, vecP, even));
+}
+
 ARM_DSP_ATTRIBUTE void arm_cmplx_mult_cmplx_q31(
   const q31_t * pSrcA,
   const q31_t * pSrcB,
         q31_t * pDst,
         uint32_t numSamples)
 {
-    int32_t         blkCnt;
-    q31x4_t         vecSrcA, vecSrcB;
-    q31x4_t         vecSrcC, vecSrcD;
-    q31x4_t         vecDst;
+    uint32_t        blkCnt;
 
-    blkCnt = numSamples >> 2;
-    blkCnt -= 1;
-    if (blkCnt > 0) {
-        /* should give more freedom to generate stall free code */
-        vecSrcA = vld1q(pSrcA);
-        vecSrcB = vld1q(pSrcB);
+    /* The even/odd lane selection holds VPR, so the tail is predicated outside the loop. */
+    blkCnt = numSamples >> 1U;
+    while (blkCnt > 0U)
+    {
+        vst1q(pDst, arm_cmplx_mult_cmplx_q31_vec(vld1q(pSrcA), vld1q(pSrcB)));
+
+        blkCnt--;
         pSrcA += 4;
         pSrcB += 4;
-
-        while (blkCnt > 0) {
-
-            /* C[2 * i] = A[2 * i] * B[2 * i] - A[2 * i + 1] * B[2 * i + 1].  */
-            vecDst = vqdmlsdhq(vuninitializedq_s32(), vecSrcA, vecSrcB);
-            vecSrcC = vld1q(pSrcA);
-            pSrcA += 4;
-
-            /* C[2 * i + 1] = A[2 * i] * B[2 * i + 1] + A[2 * i + 1] * B[2 * i].  */
-            vecDst = vqdmladhxq(vecDst, vecSrcA, vecSrcB);
-            vecSrcD = vld1q(pSrcB);
-            pSrcB += 4;
-
-            vst1q(pDst, vshrq(vecDst, 2));
-            pDst += 4;
-
-            vecDst = vqdmlsdhq(vuninitializedq_s32(), vecSrcC, vecSrcD);
-            vecSrcA = vld1q(pSrcA);
-            pSrcA += 4;
-
-            vecDst = vqdmladhxq(vecDst, vecSrcC, vecSrcD);
-            vecSrcB = vld1q(pSrcB);
-            pSrcB += 4;
-
-            vst1q(pDst, vshrq(vecDst, 2));
-            pDst += 4;
-
-            /*
-             * Decrement the blockSize loop counter
-             */
-            blkCnt--;
-        }
-
-        /* process last elements out of the loop avoid the armclang breaking the SW pipeline */
-        vecDst = vqdmlsdhq(vuninitializedq_s32(), vecSrcA, vecSrcB);
-        vecSrcC = vld1q(pSrcA);
-
-        vecDst = vqdmladhxq(vecDst, vecSrcA, vecSrcB);
-        vecSrcD = vld1q(pSrcB);
-
-        vst1q(pDst, vshrq(vecDst, 2));
         pDst += 4;
+    }
 
-        vecDst = vqdmlsdhq(vuninitializedq_s32(), vecSrcC, vecSrcD);
-        vecDst = vqdmladhxq(vecDst, vecSrcC, vecSrcD);
-
-        vst1q(pDst, vshrq(vecDst, 2));
-        pDst += 4;
-
-        /*
-         * tail
-         */
-        blkCnt = CMPLX_DIM * (numSamples & 3);
-        do {
-            mve_pred16_t    p = vctp32q(blkCnt);
-
-            pSrcA += 4;
-            pSrcB += 4;
-
-            vecSrcA = vldrwq_z_s32(pSrcA, p);
-            vecSrcB = vldrwq_z_s32(pSrcB, p);
-
-            vecDst = vqdmlsdhq_m(vuninitializedq_s32(), vecSrcA, vecSrcB, p);
-            vecDst = vqdmladhxq_m(vecDst, vecSrcA, vecSrcB, p);
-
-            vecDst = vshrq_m(vuninitializedq_s32(), vecDst, 2, p);
-            vstrwq_p_s32(pDst, vecDst, p);
-            pDst += 4;
-
-            blkCnt -= 4;
-        }
-        while ((int32_t) blkCnt > 0);
-    } else {
-        blkCnt = numSamples * CMPLX_DIM;
-        while (blkCnt > 0) {
-            mve_pred16_t    p = vctp32q(blkCnt);
-
-            vecSrcA = vldrwq_z_s32(pSrcA, p);
-            vecSrcB = vldrwq_z_s32(pSrcB, p);
-
-            vecDst = vqdmlsdhq_m(vuninitializedq_s32(), vecSrcA, vecSrcB, p);
-            vecDst = vqdmladhxq_m(vecDst, vecSrcA, vecSrcB, p);
-
-            vecDst = vshrq_m(vuninitializedq_s32(), vecDst, 2, p);
-            vstrwq_p_s32(pDst, vecDst, p);
-
-            pDst += 4;
-            pSrcA += 4;
-            pSrcB += 4;
-
-            blkCnt -= 4;
-        }
+    if ((numSamples & 1U) != 0U)
+    {
+        mve_pred16_t p = vctp64q(1U);
+        vst1q_p(pDst, arm_cmplx_mult_cmplx_q31_vec(vld1q_z(pSrcA, p), vld1q_z(pSrcB, p)), p);
     }
 }
+
 #else
 ARM_DSP_ATTRIBUTE void arm_cmplx_mult_cmplx_q31(
   const q31_t * pSrcA,
