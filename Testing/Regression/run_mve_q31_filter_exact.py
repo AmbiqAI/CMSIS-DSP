@@ -40,10 +40,9 @@ DEC_OUTPUTS = (1, 2, 3, 4, 5, 7, 9)
 INT_FACTORS = (1, 2, 3, 4, 5, 7)
 INT_PHASES = (1, 2, 3, 4, 5, 8, 9)
 INT_SIZES = (1, 2, 3, 5, 8)
-# The Helium biquad needs blockSize >= 2: (blockSize - 2) >> 2 wraps at 1.
 BIQ_STAGES = (1, 2, 3)
 BIQ_SHIFTS = (0, 1, 3)
-BIQ_SIZES = (2, 3, 4, 5, 6, 7, 8, 9, 17, 33)
+BIQ_SIZES = (1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 33)
 BUILDS = (('helium', 'cortex-m55'), ('scalar', 'cortex-m55+nomve'))
 
 
