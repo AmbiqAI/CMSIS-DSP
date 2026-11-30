@@ -71,10 +71,10 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mag_squared_q31(
     while (blkCnt > 0U)
     {
         vecSrc = vld2q(pSrc);
-        vReal = vmulhq(vecSrc.val[0], vecSrc.val[0]);
-        vImag = vmulhq(vecSrc.val[1], vecSrc.val[1]);
-        vMagSq = vqaddq(vReal, vImag);
-        vMagSq = vshrq(vMagSq, 1);
+        /* each square truncated to 3.29 before the add, as in the tail */
+        vReal = vshrq(vmulhq(vecSrc.val[0], vecSrc.val[0]), 1);
+        vImag = vshrq(vmulhq(vecSrc.val[1], vecSrc.val[1]), 1);
+        vMagSq = vaddq(vReal, vImag);
 
         vst1q(pDst, vMagSq);
 

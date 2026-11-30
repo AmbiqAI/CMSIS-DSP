@@ -35,6 +35,21 @@
   @ingroup groupCmplxMath
  */
 
+/* sat((a * b) >> 31), the plain C result. With DSP, twice the high word
+   saturated, plus the low word's top bit: |a * b| <= 2^62, so only
+   INT32_MIN * INT32_MIN saturates, and it has a zero low word. */
+__STATIC_FORCEINLINE q31_t cmplx_mult_real_q31_one(q31_t a, q31_t b)
+{
+#if defined (ARM_MATH_DSP)
+  const q63_t prod = (q63_t) a * b;
+  const q31_t hi = (q31_t) (prod >> 32);
+
+  return __QADD(hi, hi) | (q31_t) ((uint32_t) prod >> 31);
+#else
+  return clip_q63_to_q31(((q63_t) a * b) >> 31);
+#endif
+}
+
 /**
   @addtogroup CmplxByRealMult
   @{
@@ -98,9 +113,8 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mult_real_q31(
       /* C[2 * i + 1] = A[2 * i + 1] * B[i]. */
   
       in = *pSrcReal++;
-      /* store saturated result in 1.31 format to destination buffer */
-      *pCmplxDst++ = (__SSAT((q31_t) (((q63_t) *pSrcCmplx++ * in) >> 32), 31) << 1);
-      *pCmplxDst++ = (__SSAT((q31_t) (((q63_t) *pSrcCmplx++ * in) >> 32), 31) << 1);
+      *pCmplxDst++ = cmplx_mult_real_q31_one(*pSrcCmplx++, in);
+      *pCmplxDst++ = cmplx_mult_real_q31_one(*pSrcCmplx++, in);
   
       /* Decrement loop counter */
       blkCnt--;
@@ -127,42 +141,20 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mult_real_q31(
     /* C[2 * i + 1] = A[2 * i + 1] * B[i]. */
 
     in = *pSrcReal++;
-#if defined (ARM_MATH_DSP)
-    /* store saturated result in 1.31 format to destination buffer */
-    *pCmplxDst++ = (__SSAT((q31_t) (((q63_t) *pSrcCmplx++ * in) >> 32), 31) << 1);
-    *pCmplxDst++ = (__SSAT((q31_t) (((q63_t) *pSrcCmplx++ * in) >> 32), 31) << 1);
-#else
-    /* store result in destination buffer. */
-    *pCmplxDst++ = (q31_t) clip_q63_to_q31(((q63_t) *pSrcCmplx++ * in) >> 31);
-    *pCmplxDst++ = (q31_t) clip_q63_to_q31(((q63_t) *pSrcCmplx++ * in) >> 31);
-#endif
+    *pCmplxDst++ = cmplx_mult_real_q31_one(*pSrcCmplx++, in);
+    *pCmplxDst++ = cmplx_mult_real_q31_one(*pSrcCmplx++, in);
 
     in = *pSrcReal++;
-#if defined (ARM_MATH_DSP)
-    *pCmplxDst++ = (__SSAT((q31_t) (((q63_t) *pSrcCmplx++ * in) >> 32), 31) << 1);
-    *pCmplxDst++ = (__SSAT((q31_t) (((q63_t) *pSrcCmplx++ * in) >> 32), 31) << 1);
-#else
-    *pCmplxDst++ = (q31_t) clip_q63_to_q31(((q63_t) *pSrcCmplx++ * in) >> 31);
-    *pCmplxDst++ = (q31_t) clip_q63_to_q31(((q63_t) *pSrcCmplx++ * in) >> 31);
-#endif
+    *pCmplxDst++ = cmplx_mult_real_q31_one(*pSrcCmplx++, in);
+    *pCmplxDst++ = cmplx_mult_real_q31_one(*pSrcCmplx++, in);
 
     in = *pSrcReal++;
-#if defined (ARM_MATH_DSP)
-    *pCmplxDst++ = (__SSAT((q31_t) (((q63_t) *pSrcCmplx++ * in) >> 32), 31) << 1);
-    *pCmplxDst++ = (__SSAT((q31_t) (((q63_t) *pSrcCmplx++ * in) >> 32), 31) << 1);
-#else
-    *pCmplxDst++ = (q31_t) clip_q63_to_q31(((q63_t) *pSrcCmplx++ * in) >> 31);
-    *pCmplxDst++ = (q31_t) clip_q63_to_q31(((q63_t) *pSrcCmplx++ * in) >> 31);
-#endif
+    *pCmplxDst++ = cmplx_mult_real_q31_one(*pSrcCmplx++, in);
+    *pCmplxDst++ = cmplx_mult_real_q31_one(*pSrcCmplx++, in);
 
     in = *pSrcReal++;
-#if defined (ARM_MATH_DSP)
-    *pCmplxDst++ = (__SSAT((q31_t) (((q63_t) *pSrcCmplx++ * in) >> 32), 31) << 1);
-    *pCmplxDst++ = (__SSAT((q31_t) (((q63_t) *pSrcCmplx++ * in) >> 32), 31) << 1);
-#else
-    *pCmplxDst++ = (q31_t) clip_q63_to_q31(((q63_t) *pSrcCmplx++ * in) >> 31);
-    *pCmplxDst++ = (q31_t) clip_q63_to_q31(((q63_t) *pSrcCmplx++ * in) >> 31);
-#endif
+    *pCmplxDst++ = cmplx_mult_real_q31_one(*pSrcCmplx++, in);
+    *pCmplxDst++ = cmplx_mult_real_q31_one(*pSrcCmplx++, in);
 
     /* Decrement loop counter */
     blkCnt--;
@@ -184,15 +176,8 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mult_real_q31(
     /* C[2 * i + 1] = A[2 * i + 1] * B[i]. */
 
     in = *pSrcReal++;
-#if defined (ARM_MATH_DSP)
-    /* store saturated result in 1.31 format to destination buffer */
-    *pCmplxDst++ = (__SSAT((q31_t) (((q63_t) *pSrcCmplx++ * in) >> 32), 31) << 1);
-    *pCmplxDst++ = (__SSAT((q31_t) (((q63_t) *pSrcCmplx++ * in) >> 32), 31) << 1);
-#else
-    /* store result in destination buffer. */
-    *pCmplxDst++ = (q31_t) clip_q63_to_q31(((q63_t) *pSrcCmplx++ * in) >> 31);
-    *pCmplxDst++ = (q31_t) clip_q63_to_q31(((q63_t) *pSrcCmplx++ * in) >> 31);
-#endif
+    *pCmplxDst++ = cmplx_mult_real_q31_one(*pSrcCmplx++, in);
+    *pCmplxDst++ = cmplx_mult_real_q31_one(*pSrcCmplx++, in);
 
     /* Decrement loop counter */
     blkCnt--;

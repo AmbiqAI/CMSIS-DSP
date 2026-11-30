@@ -55,6 +55,44 @@
 
 #include "arm_helium_utils.h"
 
+/* (a * b) >> sh per lane, truncated to 16 bits like a q15_t assignment;
+   every lane of dead, a vector no longer needed, is overwritten */
+#define CMPLX_MAG_FAST_MULSH_Q15(dead, a, b, sh)                            \
+    vshrntq(vshrnbq((dead), vmullbq_int((a), (b)), (sh)),                   \
+            vmulltq_int((a), (b)), (sh))
+
+/* arm_sqrt_q15 per lane: the same normalisation, seed and three Newton
+   steps with the same truncations. Lanes <= 0 load no seed (their index
+   is out of the table) and take 0, which every step keeps at 0. */
+__STATIC_INLINE q15x8_t cmplx_mag_fast_q15_vsqrt(q15x8_t in)
+{
+    const mve_pred16_t positive = vcmpgtq_n_s16(in, 0);
+    const q15x8_t signBits = vclsq(in);
+    const q15x8_t number = vshlq(in, vbicq_n_s16(signBits, 1));
+    const q15x8_t index = vsubq_n_s16(vshrq(number, 11), 0x2000 >> 11);
+    q15x8_t var1 = vldrhq_gather_shifted_offset_z_s16(sqrt_initial_lut_q15,
+                                                       (uint16x8_t) index, positive);
+    q15x8_t temp = index;
+
+    temp = CMPLX_MAG_FAST_MULSH_Q15(temp, var1, var1, 12);
+    temp = CMPLX_MAG_FAST_MULSH_Q15(temp, number, temp, 15);
+    temp = vsubq(vdupq_n_s16(0x3000), temp);
+    var1 = CMPLX_MAG_FAST_MULSH_Q15(var1, var1, temp, 13);
+
+    temp = CMPLX_MAG_FAST_MULSH_Q15(temp, var1, var1, 12);
+    temp = CMPLX_MAG_FAST_MULSH_Q15(temp, number, temp, 15);
+    temp = vsubq(vdupq_n_s16(0x3000), temp);
+    var1 = CMPLX_MAG_FAST_MULSH_Q15(var1, var1, temp, 13);
+
+    temp = CMPLX_MAG_FAST_MULSH_Q15(temp, var1, var1, 12);
+    temp = CMPLX_MAG_FAST_MULSH_Q15(temp, number, temp, 15);
+    temp = vsubq(vdupq_n_s16(0x3000), temp);
+    var1 = CMPLX_MAG_FAST_MULSH_Q15(var1, var1, temp, 13);
+
+    var1 = CMPLX_MAG_FAST_MULSH_Q15(var1, number, var1, 12);
+    return vshlq(var1, vnegq(vshrq(signBits, 1)));
+}
+
 ARM_DSP_ATTRIBUTE void arm_cmplx_mag_fast_q15(
   const q15_t * pSrc,
         q15_t * pDst,
@@ -64,21 +102,25 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mag_fast_q15(
     int32_t blockSize = numSamples;  /* loop counters */
     uint32_t  blkCnt;           /* loop counters */
     q15x8x2_t vecSrc;
-    q15x8_t sum;
+    q31x4_t sumEven, sumOdd;
+    q15x8_t sum = vdupq_n_s16(0);
     q31_t in;
     q31_t acc0;
 
     blkCnt = blockSize >> 3;
     while (blkCnt > 0U)
     {
+        /* (re^2 + im^2) >> 17 in full precision, as arm_cmplx_mag_squared_q15 */
         vecSrc = vld2q(pSrc);  
         pSrc += 16;
-        sum = vqaddq(vmulhq(vecSrc.val[0], vecSrc.val[0]),
-                     vmulhq(vecSrc.val[1], vecSrc.val[1]));
+        sumEven = vhaddq(vmullbq_int(vecSrc.val[0], vecSrc.val[0]),
+                         vmullbq_int(vecSrc.val[1], vecSrc.val[1]));
+        sumOdd = vhaddq(vmulltq_int(vecSrc.val[0], vecSrc.val[0]),
+                        vmulltq_int(vecSrc.val[1], vecSrc.val[1]));
+        sum = vshrnbq(sum, sumEven, 16);
+        sum = vshrntq(sum, sumOdd, 16);
 
-        sum = vshrq(sum, 1);
-
-        sum = FAST_VSQRT_Q15(sum);
+        sum = cmplx_mag_fast_q15_vsqrt(sum);
 
         vst1q(pDst, sum); 
         pDst += 8;
@@ -101,7 +143,7 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mag_fast_q15(
       acc0 = __SMUAD(in, in);
   
       /* store result in 2.14 format in destination buffer. */
-      arm_sqrt_q15((q15_t) (acc0 >> 17), pDst++);
+      arm_sqrt_q15((q15_t) ((uint32_t) acc0 >> 17), pDst++);
   
   
       /* Decrement loop counter */
@@ -138,19 +180,19 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mag_fast_q15(
     in = read_q15x2_ia (&pSrc);
     acc0 = __SMUAD(in, in);
     /* store result in 2.14 format in destination buffer. */
-    arm_sqrt_q15((q15_t) (acc0 >> 17), pDst++);
+    arm_sqrt_q15((q15_t) ((uint32_t) acc0 >> 17), pDst++);
 
     in = read_q15x2_ia (&pSrc);
     acc0 = __SMUAD(in, in);
-    arm_sqrt_q15((q15_t) (acc0 >> 17), pDst++);
+    arm_sqrt_q15((q15_t) ((uint32_t) acc0 >> 17), pDst++);
 
     in = read_q15x2_ia (&pSrc);
     acc0 = __SMUAD(in, in);
-    arm_sqrt_q15((q15_t) (acc0 >> 17), pDst++);
+    arm_sqrt_q15((q15_t) ((uint32_t) acc0 >> 17), pDst++);
 
     in = read_q15x2_ia (&pSrc);
     acc0 = __SMUAD(in, in);
-    arm_sqrt_q15((q15_t) (acc0 >> 17), pDst++);
+    arm_sqrt_q15((q15_t) ((uint32_t) acc0 >> 17), pDst++);
 #else
     real = *pSrc++;
     imag = *pSrc++;
@@ -199,10 +241,12 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mag_fast_q15(
 
 #if defined (ARM_MATH_DSP)
     in = read_q15x2_ia (&pSrc);
+    /* the sum reaches 2^31 at (-32768, -32768), which __SMUAD wraps to
+       INT32_MIN: shift it unsigned */
     acc0 = __SMUAD(in, in);
 
     /* store result in 2.14 format in destination buffer. */
-    arm_sqrt_q15((q15_t) (acc0 >> 17), pDst++);
+    arm_sqrt_q15((q15_t) ((uint32_t) acc0 >> 17), pDst++);
 #else
     real = *pSrc++;
     imag = *pSrc++;
