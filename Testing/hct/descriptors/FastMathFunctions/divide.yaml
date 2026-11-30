@@ -1,0 +1,587 @@
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_m32768_d_m32768
+entry: arm_divide_q15
+params:
+  numerator: -32768
+  denominator: -32768
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_m32768_d_m1
+entry: arm_divide_q15
+params:
+  numerator: -32768
+  denominator: -1
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_m32768_d_p1
+entry: arm_divide_q15
+params:
+  numerator: -32768
+  denominator: 1
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_m32768_d_p16384
+entry: arm_divide_q15
+params:
+  numerator: -32768
+  denominator: 16384
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_m32768_d_p32767
+entry: arm_divide_q15
+params:
+  numerator: -32768
+  denominator: 32767
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_m1_d_m32768
+entry: arm_divide_q15
+params:
+  numerator: -1
+  denominator: -32768
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_m1_d_m1
+entry: arm_divide_q15
+params:
+  numerator: -1
+  denominator: -1
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_m1_d_p1
+entry: arm_divide_q15
+params:
+  numerator: -1
+  denominator: 1
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_m1_d_p16384
+entry: arm_divide_q15
+params:
+  numerator: -1
+  denominator: 16384
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_m1_d_p32767
+entry: arm_divide_q15
+params:
+  numerator: -1
+  denominator: 32767
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_p0_d_m32768
+entry: arm_divide_q15
+params:
+  numerator: 0
+  denominator: -32768
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_p0_d_m1
+entry: arm_divide_q15
+params:
+  numerator: 0
+  denominator: -1
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_p0_d_p1
+entry: arm_divide_q15
+params:
+  numerator: 0
+  denominator: 1
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_p0_d_p16384
+entry: arm_divide_q15
+params:
+  numerator: 0
+  denominator: 16384
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_p0_d_p32767
+entry: arm_divide_q15
+params:
+  numerator: 0
+  denominator: 32767
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_p1_d_m32768
+entry: arm_divide_q15
+params:
+  numerator: 1
+  denominator: -32768
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_p1_d_m1
+entry: arm_divide_q15
+params:
+  numerator: 1
+  denominator: -1
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_p1_d_p1
+entry: arm_divide_q15
+params:
+  numerator: 1
+  denominator: 1
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_p1_d_p16384
+entry: arm_divide_q15
+params:
+  numerator: 1
+  denominator: 16384
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_p1_d_p32767
+entry: arm_divide_q15
+params:
+  numerator: 1
+  denominator: 32767
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_p8192_d_m32768
+entry: arm_divide_q15
+params:
+  numerator: 8192
+  denominator: -32768
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_p8192_d_m1
+entry: arm_divide_q15
+params:
+  numerator: 8192
+  denominator: -1
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_p8192_d_p1
+entry: arm_divide_q15
+params:
+  numerator: 8192
+  denominator: 1
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_p8192_d_p16384
+entry: arm_divide_q15
+params:
+  numerator: 8192
+  denominator: 16384
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_p8192_d_p32767
+entry: arm_divide_q15
+params:
+  numerator: 8192
+  denominator: 32767
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_p32767_d_m32768
+entry: arm_divide_q15
+params:
+  numerator: 32767
+  denominator: -32768
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_p32767_d_m1
+entry: arm_divide_q15
+params:
+  numerator: 32767
+  denominator: -1
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_p32767_d_p1
+entry: arm_divide_q15
+params:
+  numerator: 32767
+  denominator: 1
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_p32767_d_p16384
+entry: arm_divide_q15
+params:
+  numerator: 32767
+  denominator: 16384
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_p32767_d_p32767
+entry: arm_divide_q15
+params:
+  numerator: 32767
+  denominator: 32767
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_p16384_d_p8192
+entry: arm_divide_q15
+params:
+  numerator: 16384
+  denominator: 8192
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_m16384_d_p8192
+entry: arm_divide_q15
+params:
+  numerator: -16384
+  denominator: 8192
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_p32767_d_p32766
+entry: arm_divide_q15
+params:
+  numerator: 32767
+  denominator: 32766
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_n_m32767_d_p32767
+entry: arm_divide_q15
+params:
+  numerator: -32767
+  denominator: 32767
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_full0
+entry: arm_divide_q15
+params:
+  values: full
+  draw: 0
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_full1
+entry: arm_divide_q15
+params:
+  values: full
+  draw: 1
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_full2
+entry: arm_divide_q15
+params:
+  values: full
+  draw: 2
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_full3
+entry: arm_divide_q15
+params:
+  values: full
+  draw: 3
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_full4
+entry: arm_divide_q15
+params:
+  values: full
+  draw: 4
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_full5
+entry: arm_divide_q15
+params:
+  values: full
+  draw: 5
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_full6
+entry: arm_divide_q15
+params:
+  values: full
+  draw: 6
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q15_full7
+entry: arm_divide_q15
+params:
+  values: full
+  draw: 7
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_m2147483648_d_m2147483648
+entry: arm_divide_q31
+params:
+  numerator: -2147483648
+  denominator: -2147483648
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_m2147483648_d_m1
+entry: arm_divide_q31
+params:
+  numerator: -2147483648
+  denominator: -1
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_m2147483648_d_p1
+entry: arm_divide_q31
+params:
+  numerator: -2147483648
+  denominator: 1
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_m2147483648_d_p1073741824
+entry: arm_divide_q31
+params:
+  numerator: -2147483648
+  denominator: 1073741824
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_m2147483648_d_p2147483647
+entry: arm_divide_q31
+params:
+  numerator: -2147483648
+  denominator: 2147483647
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_m1_d_m2147483648
+entry: arm_divide_q31
+params:
+  numerator: -1
+  denominator: -2147483648
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_m1_d_m1
+entry: arm_divide_q31
+params:
+  numerator: -1
+  denominator: -1
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_m1_d_p1
+entry: arm_divide_q31
+params:
+  numerator: -1
+  denominator: 1
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_m1_d_p1073741824
+entry: arm_divide_q31
+params:
+  numerator: -1
+  denominator: 1073741824
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_m1_d_p2147483647
+entry: arm_divide_q31
+params:
+  numerator: -1
+  denominator: 2147483647
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_p0_d_m2147483648
+entry: arm_divide_q31
+params:
+  numerator: 0
+  denominator: -2147483648
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_p0_d_m1
+entry: arm_divide_q31
+params:
+  numerator: 0
+  denominator: -1
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_p0_d_p1
+entry: arm_divide_q31
+params:
+  numerator: 0
+  denominator: 1
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_p0_d_p1073741824
+entry: arm_divide_q31
+params:
+  numerator: 0
+  denominator: 1073741824
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_p0_d_p2147483647
+entry: arm_divide_q31
+params:
+  numerator: 0
+  denominator: 2147483647
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_p1_d_m2147483648
+entry: arm_divide_q31
+params:
+  numerator: 1
+  denominator: -2147483648
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_p1_d_m1
+entry: arm_divide_q31
+params:
+  numerator: 1
+  denominator: -1
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_p1_d_p1
+entry: arm_divide_q31
+params:
+  numerator: 1
+  denominator: 1
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_p1_d_p1073741824
+entry: arm_divide_q31
+params:
+  numerator: 1
+  denominator: 1073741824
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_p1_d_p2147483647
+entry: arm_divide_q31
+params:
+  numerator: 1
+  denominator: 2147483647
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_p536870912_d_m2147483648
+entry: arm_divide_q31
+params:
+  numerator: 536870912
+  denominator: -2147483648
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_p536870912_d_m1
+entry: arm_divide_q31
+params:
+  numerator: 536870912
+  denominator: -1
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_p536870912_d_p1
+entry: arm_divide_q31
+params:
+  numerator: 536870912
+  denominator: 1
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_p536870912_d_p1073741824
+entry: arm_divide_q31
+params:
+  numerator: 536870912
+  denominator: 1073741824
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_p536870912_d_p2147483647
+entry: arm_divide_q31
+params:
+  numerator: 536870912
+  denominator: 2147483647
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_p2147483647_d_m2147483648
+entry: arm_divide_q31
+params:
+  numerator: 2147483647
+  denominator: -2147483648
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_p2147483647_d_m1
+entry: arm_divide_q31
+params:
+  numerator: 2147483647
+  denominator: -1
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_p2147483647_d_p1
+entry: arm_divide_q31
+params:
+  numerator: 2147483647
+  denominator: 1
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_p2147483647_d_p1073741824
+entry: arm_divide_q31
+params:
+  numerator: 2147483647
+  denominator: 1073741824
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_p2147483647_d_p2147483647
+entry: arm_divide_q31
+params:
+  numerator: 2147483647
+  denominator: 2147483647
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_p1073741824_d_p536870912
+entry: arm_divide_q31
+params:
+  numerator: 1073741824
+  denominator: 536870912
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_m1073741824_d_p536870912
+entry: arm_divide_q31
+params:
+  numerator: -1073741824
+  denominator: 536870912
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_p2147483647_d_p2147483646
+entry: arm_divide_q31
+params:
+  numerator: 2147483647
+  denominator: 2147483646
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_n_m2147483647_d_p2147483647
+entry: arm_divide_q31
+params:
+  numerator: -2147483647
+  denominator: 2147483647
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_full0
+entry: arm_divide_q31
+params:
+  values: full
+  draw: 0
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_full1
+entry: arm_divide_q31
+params:
+  values: full
+  draw: 1
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_full2
+entry: arm_divide_q31
+params:
+  values: full
+  draw: 2
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_full3
+entry: arm_divide_q31
+params:
+  values: full
+  draw: 3
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_full4
+entry: arm_divide_q31
+params:
+  values: full
+  draw: 4
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_full5
+entry: arm_divide_q31
+params:
+  values: full
+  draw: 5
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_full6
+entry: arm_divide_q31
+params:
+  values: full
+  draw: 6
+---
+schema: hct/descriptor/1
+name: fastmath_divide_q31_full7
+entry: arm_divide_q31
+params:
+  values: full
+  draw: 7

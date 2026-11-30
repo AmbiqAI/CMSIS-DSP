@@ -1,0 +1,427 @@
+schema: hct/descriptor/1
+name: fastmath_cos_f32_edge_zero
+entry: arm_cos_f32
+params:
+  x: 0.0
+---
+schema: hct/descriptor/1
+name: fastmath_cos_f32_edge_mzero
+entry: arm_cos_f32
+params:
+  x: -0.0
+---
+schema: hct/descriptor/1
+name: fastmath_cos_f32_edge_p1p5708
+entry: arm_cos_f32
+params:
+  x: 1.5707963267948966
+---
+schema: hct/descriptor/1
+name: fastmath_cos_f32_edge_m1p5708
+entry: arm_cos_f32
+params:
+  x: -1.5707963267948966
+---
+schema: hct/descriptor/1
+name: fastmath_cos_f32_edge_p3p14159
+entry: arm_cos_f32
+params:
+  x: 3.141592653589793
+---
+schema: hct/descriptor/1
+name: fastmath_cos_f32_edge_m3p14159
+entry: arm_cos_f32
+params:
+  x: -3.141592653589793
+---
+schema: hct/descriptor/1
+name: fastmath_cos_f32_edge_p6p28319
+entry: arm_cos_f32
+params:
+  x: 6.283185307179586
+---
+schema: hct/descriptor/1
+name: fastmath_cos_f32_edge_m6p28319
+entry: arm_cos_f32
+params:
+  x: -6.283185307179586
+---
+schema: hct/descriptor/1
+name: fastmath_cos_f32_edge_p1000
+entry: arm_cos_f32
+params:
+  x: 1000.0
+---
+schema: hct/descriptor/1
+name: fastmath_cos_f32_edge_m1000
+entry: arm_cos_f32
+params:
+  x: -1000.0
+---
+schema: hct/descriptor/1
+name: fastmath_cos_f32_unit0
+entry: arm_cos_f32
+params:
+  values: unit
+  draw: 0
+---
+schema: hct/descriptor/1
+name: fastmath_cos_f32_unit1
+entry: arm_cos_f32
+params:
+  values: unit
+  draw: 1
+---
+schema: hct/descriptor/1
+name: fastmath_cos_f32_unit2
+entry: arm_cos_f32
+params:
+  values: unit
+  draw: 2
+---
+schema: hct/descriptor/1
+name: fastmath_cos_f32_unit3
+entry: arm_cos_f32
+params:
+  values: unit
+  draw: 3
+---
+schema: hct/descriptor/1
+name: fastmath_cos_f32_unit4
+entry: arm_cos_f32
+params:
+  values: unit
+  draw: 4
+---
+schema: hct/descriptor/1
+name: fastmath_cos_f32_unit5
+entry: arm_cos_f32
+params:
+  values: unit
+  draw: 5
+---
+schema: hct/descriptor/1
+name: fastmath_cos_f32_unit6
+entry: arm_cos_f32
+params:
+  values: unit
+  draw: 6
+---
+schema: hct/descriptor/1
+name: fastmath_cos_f32_unit7
+entry: arm_cos_f32
+params:
+  values: unit
+  draw: 7
+---
+schema: hct/descriptor/1
+name: fastmath_cos_f32_wide0
+entry: arm_cos_f32
+params:
+  values: wide
+  draw: 0
+---
+schema: hct/descriptor/1
+name: fastmath_cos_f32_wide1
+entry: arm_cos_f32
+params:
+  values: wide
+  draw: 1
+---
+schema: hct/descriptor/1
+name: fastmath_cos_f32_wide2
+entry: arm_cos_f32
+params:
+  values: wide
+  draw: 2
+---
+schema: hct/descriptor/1
+name: fastmath_cos_f32_wide3
+entry: arm_cos_f32
+params:
+  values: wide
+  draw: 3
+---
+schema: hct/descriptor/1
+name: fastmath_cos_f32_wide4
+entry: arm_cos_f32
+params:
+  values: wide
+  draw: 4
+---
+schema: hct/descriptor/1
+name: fastmath_cos_f32_wide5
+entry: arm_cos_f32
+params:
+  values: wide
+  draw: 5
+---
+schema: hct/descriptor/1
+name: fastmath_cos_f32_wide6
+entry: arm_cos_f32
+params:
+  values: wide
+  draw: 6
+---
+schema: hct/descriptor/1
+name: fastmath_cos_f32_wide7
+entry: arm_cos_f32
+params:
+  values: wide
+  draw: 7
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q31_edge_m2147483648
+entry: arm_cos_q31
+params:
+  x: -2147483648
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q31_edge_m2147483647
+entry: arm_cos_q31
+params:
+  x: -2147483647
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q31_edge_m1073741823
+entry: arm_cos_q31
+params:
+  x: -1073741823
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q31_edge_m536870912
+entry: arm_cos_q31
+params:
+  x: -536870912
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q31_edge_m1
+entry: arm_cos_q31
+params:
+  x: -1
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q31_edge_p0
+entry: arm_cos_q31
+params:
+  x: 0
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q31_edge_p1
+entry: arm_cos_q31
+params:
+  x: 1
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q31_edge_p536870912
+entry: arm_cos_q31
+params:
+  x: 536870912
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q31_edge_p1073741824
+entry: arm_cos_q31
+params:
+  x: 1073741824
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q31_edge_p1610612736
+entry: arm_cos_q31
+params:
+  x: 1610612736
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q31_edge_p2147483646
+entry: arm_cos_q31
+params:
+  x: 2147483646
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q31_edge_p2147483647
+entry: arm_cos_q31
+params:
+  x: 2147483647
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q31_full0
+entry: arm_cos_q31
+params:
+  values: full
+  draw: 0
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q31_full1
+entry: arm_cos_q31
+params:
+  values: full
+  draw: 1
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q31_full2
+entry: arm_cos_q31
+params:
+  values: full
+  draw: 2
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q31_full3
+entry: arm_cos_q31
+params:
+  values: full
+  draw: 3
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q31_full4
+entry: arm_cos_q31
+params:
+  values: full
+  draw: 4
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q31_full5
+entry: arm_cos_q31
+params:
+  values: full
+  draw: 5
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q31_full6
+entry: arm_cos_q31
+params:
+  values: full
+  draw: 6
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q31_full7
+entry: arm_cos_q31
+params:
+  values: full
+  draw: 7
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q15_edge_m32768
+entry: arm_cos_q15
+params:
+  x: -32768
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q15_edge_m32767
+entry: arm_cos_q15
+params:
+  x: -32767
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q15_edge_m16383
+entry: arm_cos_q15
+params:
+  x: -16383
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q15_edge_m8192
+entry: arm_cos_q15
+params:
+  x: -8192
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q15_edge_m1
+entry: arm_cos_q15
+params:
+  x: -1
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q15_edge_p0
+entry: arm_cos_q15
+params:
+  x: 0
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q15_edge_p1
+entry: arm_cos_q15
+params:
+  x: 1
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q15_edge_p8192
+entry: arm_cos_q15
+params:
+  x: 8192
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q15_edge_p16384
+entry: arm_cos_q15
+params:
+  x: 16384
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q15_edge_p24576
+entry: arm_cos_q15
+params:
+  x: 24576
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q15_edge_p32766
+entry: arm_cos_q15
+params:
+  x: 32766
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q15_edge_p32767
+entry: arm_cos_q15
+params:
+  x: 32767
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q15_full0
+entry: arm_cos_q15
+params:
+  values: full
+  draw: 0
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q15_full1
+entry: arm_cos_q15
+params:
+  values: full
+  draw: 1
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q15_full2
+entry: arm_cos_q15
+params:
+  values: full
+  draw: 2
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q15_full3
+entry: arm_cos_q15
+params:
+  values: full
+  draw: 3
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q15_full4
+entry: arm_cos_q15
+params:
+  values: full
+  draw: 4
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q15_full5
+entry: arm_cos_q15
+params:
+  values: full
+  draw: 5
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q15_full6
+entry: arm_cos_q15
+params:
+  values: full
+  draw: 6
+---
+schema: hct/descriptor/1
+name: fastmath_cos_q15_full7
+entry: arm_cos_q15
+params:
+  values: full
+  draw: 7
