@@ -63,7 +63,7 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mag_squared_q15(
   q31_t acc0;                                    /* Accumulators */
   q15x8x2_t vecSrc;
   q31x4_t sumEven, sumOdd;
-  q15x8_t vMagSq = vdupq_n_s16(0);
+  q15x8_t vMagSq;
 
   
   blkCnt = blockSize >> 3;
@@ -76,7 +76,7 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mag_squared_q15(
                      vmullbq_int(vecSrc.val[1], vecSrc.val[1]));
     sumOdd = vhaddq(vmulltq_int(vecSrc.val[0], vecSrc.val[0]),
                     vmulltq_int(vecSrc.val[1], vecSrc.val[1]));
-    vMagSq = vshrnbq(vMagSq, sumEven, 16);
+    vMagSq = vshrnbq(vecSrc.val[0], sumEven, 16);
     vMagSq = vshrntq(vMagSq, sumOdd, 16);
 
     vst1q(pDst, vMagSq);

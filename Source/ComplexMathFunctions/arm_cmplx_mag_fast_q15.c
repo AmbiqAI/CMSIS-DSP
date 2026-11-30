@@ -55,42 +55,43 @@
 
 #include "arm_helium_utils.h"
 
-/* (a * b) >> sh per lane, truncated to 16 bits like a q15_t assignment;
-   every lane of dead, a vector no longer needed, is overwritten */
-#define CMPLX_MAG_FAST_MULSH_Q15(dead, a, b, sh)                            \
-    vshrntq(vshrnbq((dead), vmullbq_int((a), (b)), (sh)),                   \
-            vmulltq_int((a), (b)), (sh))
+/* One Newton step of arm_sqrt_q15 per lane. For every input in [1, 32767],
+   var1 stays in [4090, 8192] and number in [8192, 32767], so each product
+   shift is one high-half multiply: var1 << 2 fits u16, (number * temp) >> 15
+   is VQDMULH without saturation, and 2 * (0x3000 - temp) fits u16. No value
+   wraps, as none of the scalar q15_t assignments do. */
+__STATIC_FORCEINLINE q15x8_t cmplx_mag_fast_q15_newton(q15x8_t var1, q15x8_t number,
+                                                       q15x8_t minus2)
+{
+    const uint16x8_t var1x4 = vreinterpretq_u16_s16(vshlq_n_s16(var1, 2));
+    const uint16x8_t square = vmulhq(var1x4, var1x4);
+    const q15x8_t temp = vqdmulhq(number, vreinterpretq_s16_u16(square));
+    const uint16x8_t twice = vreinterpretq_u16_s16(vmlasq(temp, minus2, 0x6000));
 
-/* arm_sqrt_q15 per lane: the same normalisation, seed and three Newton
-   steps with the same truncations. Lanes <= 0 load no seed (their index
-   is out of the table) and take 0, which every step keeps at 0. */
+    return vreinterpretq_s16_u16(vmulhq(var1x4, twice));
+}
+
+/* arm_sqrt_q15 per lane for inputs in [0, 32767]: the same normalisation,
+   seed, three Newton steps and truncations. An input of 0 normalises to
+   number 0, whose final product is 0 whatever the seed; the mask keeps its
+   table index (-4) in range. */
 __STATIC_INLINE q15x8_t cmplx_mag_fast_q15_vsqrt(q15x8_t in)
 {
-    const mve_pred16_t positive = vcmpgtq_n_s16(in, 0);
-    const q15x8_t signBits = vclsq(in);
-    const q15x8_t number = vshlq(in, vbicq_n_s16(signBits, 1));
-    const q15x8_t index = vsubq_n_s16(vshrq(number, 11), 0x2000 >> 11);
-    q15x8_t var1 = vldrhq_gather_shifted_offset_z_s16(sqrt_initial_lut_q15,
-                                                       (uint16x8_t) index, positive);
-    q15x8_t temp = index;
+    const q15x8_t minus2 = vdupq_n_s16(-2);
+    const q15x8_t halfShift = vshrq(vclsq(in), 1);
+    const q15x8_t number = vshlq(in, vaddq(halfShift, halfShift));
+    const q15x8_t index = vandq(vsubq_n_s16(vshrq(number, 11), 0x2000 >> 11),
+                                vdupq_n_s16(15));
+    q15x8_t var1 = vldrhq_gather_shifted_offset_s16(sqrt_initial_lut_q15, (uint16x8_t) index);
 
-    temp = CMPLX_MAG_FAST_MULSH_Q15(temp, var1, var1, 12);
-    temp = CMPLX_MAG_FAST_MULSH_Q15(temp, number, temp, 15);
-    temp = vsubq(vdupq_n_s16(0x3000), temp);
-    var1 = CMPLX_MAG_FAST_MULSH_Q15(var1, var1, temp, 13);
+    var1 = cmplx_mag_fast_q15_newton(var1, number, minus2);
+    var1 = cmplx_mag_fast_q15_newton(var1, number, minus2);
+    var1 = cmplx_mag_fast_q15_newton(var1, number, minus2);
 
-    temp = CMPLX_MAG_FAST_MULSH_Q15(temp, var1, var1, 12);
-    temp = CMPLX_MAG_FAST_MULSH_Q15(temp, number, temp, 15);
-    temp = vsubq(vdupq_n_s16(0x3000), temp);
-    var1 = CMPLX_MAG_FAST_MULSH_Q15(var1, var1, temp, 13);
-
-    temp = CMPLX_MAG_FAST_MULSH_Q15(temp, var1, var1, 12);
-    temp = CMPLX_MAG_FAST_MULSH_Q15(temp, number, temp, 15);
-    temp = vsubq(vdupq_n_s16(0x3000), temp);
-    var1 = CMPLX_MAG_FAST_MULSH_Q15(var1, var1, temp, 13);
-
-    var1 = CMPLX_MAG_FAST_MULSH_Q15(var1, number, var1, 12);
-    return vshlq(var1, vnegq(vshrq(signBits, 1)));
+    /* (number * var1) >> 12 reaches 32767, so take the full products */
+    var1 = vshrntq(vshrnbq(var1, vmullbq_int(number, var1), 12),
+                   vmulltq_int(number, var1), 12);
+    return vshlq(var1, vnegq(halfShift));
 }
 
 ARM_DSP_ATTRIBUTE void arm_cmplx_mag_fast_q15(
@@ -103,7 +104,7 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mag_fast_q15(
     uint32_t  blkCnt;           /* loop counters */
     q15x8x2_t vecSrc;
     q31x4_t sumEven, sumOdd;
-    q15x8_t sum = vdupq_n_s16(0);
+    q15x8_t sum;
     q31_t in;
     q31_t acc0;
 
@@ -117,7 +118,7 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mag_fast_q15(
                          vmullbq_int(vecSrc.val[1], vecSrc.val[1]));
         sumOdd = vhaddq(vmulltq_int(vecSrc.val[0], vecSrc.val[0]),
                         vmulltq_int(vecSrc.val[1], vecSrc.val[1]));
-        sum = vshrnbq(sum, sumEven, 16);
+        sum = vshrnbq(vecSrc.val[0], sumEven, 16);
         sum = vshrntq(sum, sumOdd, 16);
 
         sum = cmplx_mag_fast_q15_vsqrt(sum);
