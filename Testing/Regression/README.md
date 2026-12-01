@@ -577,6 +577,54 @@ state copy. The runner accepts the control only on the line
 and the kernel also reports `FAIL: arm_fir_q31 264 of 1440 cases give a wrong output or state` (the rounding
 `run_mve_q31_filter_exact.py` covers). `test_run_mve_fir_q31_state_bound.py` pins the case plan and the verdict.
 
+## Q15 biquad exactness and bounds regression
+
+`mve_biquad_q15_exact.c` checks `arm_biquad_cascade_df1_q15` bit for bit against its plain C path, and that it
+reads and writes only its `blockSize` input and output samples, its 6·`numStages` coefficients and its
+4·`numStages` state words. Each output is the exact sum of five 2.30 products, shifted right by 15 − `postShift`,
+truncating, and saturated to 16 bits. `run_mve_biquad_q15_exact.py` computes the expected outputs and final states
+in Python integers for three pools: full-range inputs and coefficients with the extremes (most outputs saturate),
+coefficients within ±4096 (few saturate, and half of the sums have the half LSB set that a rounding shift would
+carry), and edge values only (`INT16_MIN`, `INT16_MAX`, ±1, ±2, 0, ±0x4000). The 684 cases cover 1–3 stages,
+`postShift` 0, 1, 3 and 13 and block sizes 0–17 and 33: every remainder of four below, at and above 10, where the
+Helium kernel starts loading whole vectors. Half of the cases, and every blockSize 0 case, start from a nonzero
+state. Each case makes a call, a call with blockSize 0 that must leave the state and the output as they are, and a
+second call on one instance, and its final state is compared as well. Each case runs twice: with the input,
+output, state and coefficient buffers each ending at an MPU-inaccessible guard, and with each starting right after
+one; the bytes on the other side of every buffer are canaries. The MemManage handler opens the guard that faulted
+and resumes the call, so a kernel that leaves a buffer is reported per buffer and side and its values are still
+compared.
+
+The runner builds and runs three images, which must report `PASS: 684 Q15 biquad exactness cases (helium)`,
+`(dsp)` and `(plain C)`: Helium (`-mcpu=cortex-m55`, the `ARM_MATH_MVEI` path), DSP extension
+(`-mcpu=cortex-m55+nomve`, the `ARM_MATH_DSP` path) and plain C (`-mcpu=cortex-m55+nomve+nodsp`, neither macro).
+The image does not compile when its flags select another path than the one the runner names. It takes the options
+of the min/max runner (`--compiler`, `--linker`, `--opt`, `--source`). The negative control passes the upstream
+kernel through `--source` and builds only the Helium image. It runs 540 cases: it leaves out the 144 at block
+sizes 0–3 and every zero-length call, because the upstream Helium kernel computes its loop count as
+`(blockSize - 4) >> 2`, which wraps to about 2^30 there, so the image never finishes. The runner accepts the
+control only when the image reports `FAIL: arm_biquad_cascade_df1_q15 <n> of 540 cases (helium)` and a
+`FAIL: … accessed memory before the start of the input` line (the first vector is loaded from `pIn - 2`), and
+nothing reports `PASS:`. The upstream kernel fails all 540: every run also accesses memory past the end of the input,
+and from two stages on before the start and past the end of the output; its values are right (`guard 1080, canary 0,
+output 0, state 0`). `test_run_mve_biquad_q15_exact.py` pins the model, the case plan and the cases the control
+keeps.
+
+The same 684 cases run in Arm's test framework as the `FilterExactQ15` suite, which is in
+`Testing/cmake/ci_suites.txt`, so the coverage gate sees every line of the kernel on the host and target
+variants. `Testing/PatternGeneration/FilterExactQ15.py` writes its patterns from this runner's pools, cases and
+model, which it imports, and `test_run_mve_biquad_q15_exact.py` fails when the checked-in patterns are not what
+it writes. The suite compares the outputs and the final state, makes the zero-length call and checks canary words
+around every buffer; it cannot see a read outside a buffer, which stays with the MPU guards of this regression.
+
+Two things are outside this regression, because the paths differ there and the documentation does not settle
+which is right. Beyond `postShift` 13 the shifted sum can exceed 32 bits: the plain C and DSP-extension paths keep
+its low 32 bits before saturating, while the Helium path saturates the 64-bit sum (with b0 = b1 = b2 = −32768,
+a1 = a2 = 32767 and inputs of −32768, the second output at `postShift` 15 and the third at 14 are −32768 on the
+first two paths and 32767 on Helium). And the DSP-extension path multiplies the coefficient slot documented as 0
+by the neighbouring input sample, where the other two paths ignore it (b0 = 0x2000 with 0x1000 in the slot turns
+the inputs 0x4000, 0x2000 into 5120, 4096 instead of 4096, 2048).
+
 ## Float biquad DF1 state regression
 
 `mve_biquad_df1_float_state.c` checks the state that `arm_biquad_cascade_df1_f32` and `arm_biquad_cascade_df1_f16`

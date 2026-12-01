@@ -86,6 +86,11 @@ class Plan(unittest.TestCase):
         self.assertEqual(run_changed(['Testing/Regression/mve_q31_filter_exact.c']), ['mve_q31_filter_exact'])
         self.assertEqual(run_changed(['Source/FilteringFunctions/arm_biquad_cascade_df1_init_q31.c']),
                          ['mve_q31_filter_exact'])
+        self.assertEqual(run_changed(['Source/FilteringFunctions/arm_biquad_cascade_df1_q15.c']),
+                         ['mve_biquad_q15_exact'])
+        self.assertEqual(run_changed(['Source/FilteringFunctions/arm_biquad_cascade_df1_init_q15.c']),
+                         ['mve_biquad_q15_exact'])
+        self.assertEqual(run_changed(['Testing/Regression/mve_biquad_q15_exact.c']), ['mve_biquad_q15_exact'])
         self.assertEqual(run_changed(['Testing/Regression/mve_tail_loads_f16.c']), ['mve_tail_loads_f16'])
         for t in ('f32', 'f16'):
             for i in ('', '_init'):

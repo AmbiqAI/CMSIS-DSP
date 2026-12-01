@@ -74,6 +74,7 @@ project:
         - file: ../Source/Tests/FIRQ15.cpp
         - file: ../Source/Tests/FIRQ31.cpp
         - file: ../Source/Tests/FilterExactQ31.cpp
+        - file: ../Source/Tests/FilterExactQ15.cpp
         - file: ../Source/Tests/InterpolationTestsF16.cpp
         - file: ../Source/Tests/InterpolationTestsF32.cpp
         - file: ../Source/Tests/InterpolationTestsQ7.cpp
