@@ -283,6 +283,11 @@ extern "C"
    * samples of each call and writes no state past
    * <code>numTaps + 2 * blockSize - 1</code>.
    *
+   * @par Helium block size
+   * The MVE kernel keeps temporary data ahead of the filter state, so where
+   * the state starts depends on @p blockSize. Every call to arm_fir_f32() on
+   * this instance must pass the @p blockSize given here.
+   *
    * @par Portable allocation
    * Code that must build in both configurations should allocate
    * <code>4 * ((numTaps + 3) / 4) + 2 * blockSize - 1</code> state elements

@@ -135,6 +135,11 @@
                  - A is 8*ceil(blockSize/4) for q31
                  - A is 0 for other datatypes (q15 and q7)
 
+  @par
+                 For f32, f16 and q31 the temporary data comes first, so where the state starts depends on
+                 blockSize. With Helium, every call on an instance must pass the <code>blockSize</code> given to
+                 its init function.
+
   @par           Fixed-Point Behavior
                    Care must be taken when using the fixed-point versions of the FIR filter functions.
                    In particular, the overflow and saturation behavior of the accumulator used in each function must be considered.
