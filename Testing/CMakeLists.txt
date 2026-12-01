@@ -85,6 +85,9 @@ add_executable(test main.cpp
     Source/Tests/FIRQ15.cpp
     Source/Tests/FIRQ31.cpp
     Source/Tests/FilterExactQ31.cpp
+    Source/Tests/FilterExactQ15.cpp
+    Source/Tests/FirExactQ15.cpp
+    Source/Tests/FirExactQ7.cpp
     Source/Tests/InterpolationTestsF32.cpp
     Source/Tests/InterpolationTestsQ7.cpp
     Source/Tests/InterpolationTestsQ15.cpp
@@ -100,12 +103,14 @@ add_executable(test main.cpp
     Source/Tests/MISCQ15.cpp
     Source/Tests/MISCQ31.cpp
     Source/Tests/QuaternionTestsF32.cpp
+    Source/Tests/SortExactF32.cpp
     Source/Tests/StatsTestsF32.cpp
     Source/Tests/StatsTestsF64.cpp
     Source/Tests/StatsTestsQ7.cpp
     Source/Tests/StatsTestsQ15.cpp
     Source/Tests/StatsTestsQ31.cpp
     Source/Tests/SupportBarTestsF32.cpp
+    Source/Tests/SupportExactF32.cpp
     Source/Tests/SupportTestsF32.cpp
     Source/Tests/SupportTestsF64.cpp
     Source/Tests/SupportTestsQ7.cpp
@@ -165,6 +170,7 @@ if (NOT DISABLEFLOAT16)
            Source/Tests/MISCF16.cpp
            Source/Tests/StatsTestsF16.cpp
            Source/Tests/SupportBarTestsF16.cpp
+           Source/Tests/SupportExactF16.cpp
            Source/Tests/SupportTestsF16.cpp
            Source/Tests/SVMF16.cpp
            Source/Tests/TransformCF16.cpp

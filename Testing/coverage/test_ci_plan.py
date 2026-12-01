@@ -214,10 +214,11 @@ class Shipped(unittest.TestCase):
                     self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], [suite])
 
     def test_float16_log_and_exp_kernels_run_the_fast_math_suites(self):
-        for kernel in ("arm_vlog_f16.c", "arm_vexp_f16.c"):
+        # arm_mfcc_f16 takes the logarithm of its mel energies, so its suites run for arm_vlog_f16.c as well.
+        for kernel, more in (("arm_vlog_f16.c", ["MFCCF16", "TransformBufferSizesF16"]), ("arm_vexp_f16.c", [])):
             with self.subTest(kernel=kernel):
                 targets, _ = ci_plan.plan(self.inventory, self.enabled, [f"Source/FastMathFunctions/{kernel}"])
-                self.assertEqual(targets, ["FastMathF16", "FastMathClassF16"])
+                self.assertEqual(targets, ["FastMathF16", "FastMathClassF16"] + more)
         for path in ("Testing/Source/Tests/FastMathClassF16.cpp", "Testing/Include/Tests/FastMathClassF16.h",
                      "Testing/Patterns/DSP/FastMath/FastMathClassF16/LogRefs1_f16.txt"):
             with self.subTest(path=path):
@@ -227,6 +228,35 @@ class Shipped(unittest.TestCase):
         targets, _ = ci_plan.plan(self.inventory, self.enabled, ["Source/FilteringFunctions/arm_fir_f32.c"])
         self.assertTrue(targets)
         self.assertFalse(set(targets) & set(FILTERING_F16.values()))
+
+    def test_exact_filter_kernels_run_their_exact_suites(self):
+        root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        inventory = ci_plan.Inventory(root)
+        enabled = ci_plan.read_suites(os.path.join(root, "Testing", "cmake", "ci_suites.txt"), inventory)
+        for kernel, suite in (("arm_biquad_cascade_df1_q31.c", "FilterExactQ31"),
+                              ("arm_biquad_cascade_df1_q15.c", "FilterExactQ15")):
+            targets, _ = ci_plan.plan(inventory, enabled, ["Source/FilteringFunctions/" + kernel])
+            self.assertIn(suite, targets)
+    def test_float_to_q_kernels_run_their_exact_suite(self):
+        root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        inventory = ci_plan.Inventory(root)
+        enabled = ci_plan.read_suites(os.path.join(root, "Testing", "cmake", "ci_suites.txt"), inventory)
+        for kernel in ("q7", "q15", "q31"):
+            targets, _ = ci_plan.plan(inventory, enabled, [f"Source/SupportFunctions/arm_float_to_{kernel}.c"])
+            self.assertEqual(targets, ["SupportExactF32"])
+
+    def test_sort_and_spline_kernels_run_a_ci_suite(self):
+        root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        inventory = ci_plan.Inventory(root)
+        enabled = ci_plan.read_suites(os.path.join(root, "Testing", "cmake", "ci_suites.txt"), inventory)
+        for kernel, suite in (("SupportFunctions/arm_sort_f32.c", "SortExactF32"),
+                              ("SupportFunctions/arm_bitonic_sort_f32.c", "SortExactF32"),
+                              ("SupportFunctions/arm_bubble_sort_f32.c", "SortExactF32"),
+                              ("SupportFunctions/arm_selection_sort_f32.c", "SortExactF32"),
+                              ("SupportFunctions/arm_merge_sort_f32.c", "SortExactF32"),
+                              ("InterpolationFunctions/arm_spline_interp_f32.c", "InterpolationTestsF32")):
+            targets, _ = ci_plan.plan(inventory, enabled, ["Source/" + kernel])
+            self.assertEqual(targets, [suite], kernel)
 
 
 if __name__ == "__main__":

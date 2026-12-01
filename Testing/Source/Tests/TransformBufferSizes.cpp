@@ -361,6 +361,23 @@ q15_t mfccWindowQ15[kMfccMaxLen], mfccFilterQ15[kMfccMaxLen], mfccDctQ15[4];
         mfccTmpF32(true);
     }
 
+    void TransformBufferSizes::test_mfcc_nyquist_bin_f32()
+    {
+        /* A window of 0.5, an input of amplitude 0.25 and a mel weight of 0.5 on bin N/2 give N/16 there. */
+        const float32_t dct = 0.5f, weight = 0.5f;
+        for (uint32_t n : kRfftFastLengths)
+        {
+            arm_mfcc_instance_f32 S;
+            const uint32_t pos = n / 2, len = 1;
+            for (uint32_t i = 0; i < n; i++) mfccWindowF32[i] = 0.5f;
+            ASSERT_TRUE(arm_mfcc_init_f32(&S, n, 1, 1, &dct, &pos, &len, &weight, mfccWindowF32)
+                        == ARM_MATH_SUCCESS);
+            const int32_t size = arm_mfcc_tmp_buffer_size(ARCH, ARM_MATH_F32, n, 1, MFCC_USE_CFFT);
+            checkNyquistBin<float32_t>(arenaA, arenaB, n, size, 0.25f, 0.5 * log(n / 16.0 + 1.0e-6), 1.2e-3,
+                [&](float32_t *src, float32_t *dst, float32_t *tmp) { arm_mfcc_f32(&S, src, dst, tmp); });
+        }
+    }
+
     void TransformBufferSizes::test_mfcc_tmp_q31()
     {
         const q31_t dct[4] = {0x40000000, 0x20000000, -0x20000000, 0x40000000};
