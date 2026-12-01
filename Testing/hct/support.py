@@ -15,7 +15,7 @@ lane count of the element type as basic_math does.
   documentation names no empty input and an empty one divides zero by zero, so no size is 0.
 - sort: every arm_sort_alg in both directions, on inputs with duplicates (signed zeros among them), wide
   draws, and already ascending and descending ones. Bitonic sort is given power-of-two lengths only (until
-  #TBD it copied any other length unsorted). Bubble and selection sort compute blockSize - 1 in
+  #144 it copied any other length unsorted). Bubble and selection sort compute blockSize - 1 in
   uint32_t and read past the input when blockSize is 0, so they are not given 0.
 - merge_sort: both directions on the same inputs; its work buffer holds blockSize values, and pSrc, which
   the contract marks in,out, is compared too.
