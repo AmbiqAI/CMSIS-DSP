@@ -29,6 +29,53 @@ def as_f32(value):
     return struct.unpack('<f', struct.pack('<I', ssb.f32_bits(value)))[0]
 
 
+def upstream_bitonic(values, direction):
+    """What upstream's plain C arm_bitonic_sort_f32 gives: a length that is not a power of two is copied, and the
+    passes after the first comparison of a block always order upwards."""
+    v, n, size = list(values), len(values), 2
+    if n & (n - 1):
+        return v
+
+    def exchange(i, j, wanted):
+        if wanted == (v[i] > v[j]):
+            v[i], v[j] = v[j], v[i]
+
+    while size <= n:
+        for block in range(0, n, size):
+            for k in range(size // 2):
+                exchange(block + k, block + size - 1 - k, direction)
+            step = size // 4
+            while step:
+                for i in range(block, block + size):
+                    if (i - block) // step % 2 == 0:
+                        exchange(i, i + step, ssb.ASCENDING)
+                step //= 2
+        size *= 2
+    return v
+
+
+def network(n, direction):
+    """The comparators (i, j) of the bitonic sorting network of the next power of two from n, without those that
+    reach past n."""
+    def merge(lo, size):
+        if size < 2:
+            return []
+        half = size // 2
+        return [(lo + k, lo + k + half) for k in range(half)] + merge(lo, half) + merge(lo + half, half)
+
+    def sort(lo, size):
+        if size < 2:
+            return []
+        half = size // 2
+        return (sort(lo, half) + sort(lo + half, half) + [(lo + k, lo + size - 1 - k) for k in range(half)]
+                + merge(lo, half) + merge(lo + half, half))
+
+    size = 1
+    while size < n:
+        size *= 2
+    return [(i, j) for i, j in sort(0, size) if j < n]
+
+
 class Float32(unittest.TestCase):
     def test_bits(self):
         self.assertEqual(ssb.f32_bits(0), 0)
@@ -57,8 +104,11 @@ class SortPlan(unittest.TestCase):
         self.assertEqual(set(POOL[3 * ssb.SEGMENT:]), {F(-3, 2), F(0), F(9, 4)})
 
     def test_every_algorithm_runs_every_size_direction_and_placement(self):
-        self.assertEqual(len(SORTS), 392)
+        self.assertEqual(len(SORTS), 532)
         self.assertEqual(ssb.SORT_SIZES[:6], (0, 1, 2, 3, 4, 5))
+        # Every power of two that a block of the image and a buffer of the suite hold, and the sizes around them.
+        self.assertEqual([n for n in ssb.SORT_SIZES if n & (n - 1) == 0], [0, 1, 2, 4, 8, 16, 32, 64])
+        self.assertTrue({3, 5, 7, 9, 15, 17, 31, 33, 63} < set(ssb.SORT_SIZES))
         self.assertEqual(ssb.SORT_NAMES, ('bitonic', 'bubble', 'heap', 'insertion', 'quick', 'selection', 'merge'))
         seen = Counter((alg, n, direction, inplace) for alg, direction, inplace, n, *_ in SORTS)
         self.assertEqual(set(seen.values()), {1})
@@ -66,12 +116,17 @@ class SortPlan(unittest.TestCase):
                                      for direction in (0, 1) for inplace in (0, 1)})
 
     def test_algorithms_share_their_inputs(self):
-        per_alg = [[(d, i, n, xo) for alg, d, i, n, xo, _, _ in SORTS if alg == k] for k in range(7)]
+        per_alg = [[(d, i, n, xo, e) for alg, d, i, n, xo, e in SORTS if alg == k] for k in range(7)]
         self.assertTrue(all(rows == per_alg[0] for rows in per_alg))
-        self.assertEqual({xo // ssb.SEGMENT for _, _, _, _, xo, _, _ in SORTS}, {0, 1, 2, 3})
+
+    def test_each_direction_and_placement_meets_each_kind_of_input(self):
+        seen = Counter((direction, inplace, xo // ssb.SEGMENT) for alg, direction, inplace, n, xo, _ in SORTS
+                       if alg == ssb.BITONIC and n >= 4)
+        self.assertEqual(set(seen), {(d, i, segment) for d in (0, 1) for i in (0, 1) for segment in range(4)})
+        self.assertGreaterEqual(min(seen.values()), 3)
 
     def test_rows_stay_in_their_segment_and_in_the_image_types(self):
-        for alg, direction, inplace, n, xo, mode, expected in SORTS:
+        for alg, direction, inplace, n, xo, expected in SORTS:
             self.assertLessEqual(xo % ssb.SEGMENT + n, ssb.SEGMENT)
             self.assertLess(xo, 2**16)
             self.assertLess(n, 2**8)
@@ -79,27 +134,65 @@ class SortPlan(unittest.TestCase):
             self.assertEqual(len(expected), n)
 
     def test_expected_is_the_sorted_input(self):
-        for alg, direction, inplace, n, xo, mode, expected in SORTS:
+        for alg, direction, inplace, n, xo, expected in SORTS:
             values = POOL[xo:xo + n]
-            if mode == ssb.EXACT:
-                self.assertEqual(expected, sorted(values, reverse=direction == ssb.DESCENDING))
-            else:
-                self.assertEqual(expected, sorted(values))
+            self.assertEqual(expected, sorted(values, reverse=direction == ssb.DESCENDING))
             self.assertEqual(Counter(expected), Counter(values))
 
-    def test_only_the_bitonic_sort_has_permutation_cases(self):
-        for alg in range(1, 7):
-            self.assertTrue(all(ssb.sort_mode(alg, n, d) == ssb.EXACT for n in range(70) for d in (0, 1)))
-        exact = {(n, d) for n in range(70) for d in (0, 1) if ssb.sort_mode(ssb.BITONIC, n, d) == ssb.EXACT}
-        self.assertEqual(exact, {(0, 0), (1, 0), (2, 0)} | {(n, 1) for n in (0, 1, 2, 4, 8, 16, 32, 64)})
-        self.assertEqual(sum(row[5] == ssb.PERMUTATION for row in SORTS), 36)
+    def test_the_truncated_network_sorts(self):
+        # The network the kernel runs for n elements: by the 0-1 principle it sorts if it sorts every 0/1 input.
+        for n in range(13):
+            comparators = network(n, ssb.ASCENDING)
+            for word in range(2**n):
+                for direction in (ssb.ASCENDING, ssb.DESCENDING):
+                    v = [word >> i & 1 for i in range(n)]
+                    for i, j in comparators:
+                        if direction == (v[i] > v[j]):
+                            v[i], v[j] = v[j], v[i]
+                    self.assertEqual(v, sorted(v, reverse=direction == ssb.DESCENDING), (n, word, direction))
+        for row in SORTS[:len(SORTS) // 7]:
+            alg, direction, inplace, n, xo, expected = row
+            v = POOL[xo:xo + n]
+            for i, j in network(n, direction):
+                if direction == (v[i] > v[j]):
+                    v[i], v[j] = v[j], v[i]
+            self.assertEqual(v, expected, row[:5])
+
+    def test_rows_that_upstream_bitonic_sort_fails(self):
+        self.assertEqual(upstream_bitonic([3, 1, 2], ssb.ASCENDING), [3, 1, 2])
+        self.assertEqual(upstream_bitonic([4, 2, 3, 1], ssb.ASCENDING), [1, 2, 3, 4])
+        self.assertEqual(upstream_bitonic([2, 1], ssb.DESCENDING), [2, 1])
+        self.assertEqual(upstream_bitonic([1, 2, 3, 4], ssb.DESCENDING), [3, 4, 1, 2])
+        first, failed = {}, 0
+        for alg, direction, inplace, n, xo, expected in SORTS:
+            if alg == ssb.BITONIC and upstream_bitonic(POOL[xo:xo + n], direction) != expected:
+                failed += 1
+                first.setdefault(n, direction)
+        # Ascending fails first at each length that is not a power of two, descending at each power of two from
+        # 4: the two lines the negative control asks for come from blockSize 3 and 4.
+        self.assertEqual(first, {n: int(n & (n - 1) != 0) for n in ssb.SORT_SIZES if n > 2})
+        self.assertEqual(failed, 41)
+        # The two lines of Control below.
+        for line, n in ((Control.UNSORTED, 3), (Control.ASCENDING, 4)):
+            alg, direction, inplace, n, xo, expected = next(
+                row for row in SORTS if row[3] == n and upstream_bitonic(POOL[row[4]:row[4] + n], row[1]) != row[5])
+            got = upstream_bitonic(POOL[xo:xo + n], direction)
+            self.assertEqual((alg, inplace, got[0] != expected[0]), (ssb.BITONIC, 0, True))
+            self.assertEqual(line, f'FAIL: arm_bitonic_sort_f32 blockSize={n} dir={direction} out-of-place '
+                                   f'end-guarded: output 0 got 0x{ssb.f32_bits(got[0]):08x} expected '
+                                   f'0x{ssb.f32_bits(expected[0]):08x}')
+        self.assertTrue(all(upstream_bitonic(POOL[xo:xo + n], direction) != expected
+                            for alg, direction, inplace, n, xo, expected in SORTS
+                            if alg == ssb.BITONIC and direction == ssb.DESCENDING and n in (4, 8, 16, 32, 64)))
 
     def test_large_bitonic_input_is_a_permutation(self):
-        self.assertEqual(ssb.BITONIC_LARGE, (32768, 65536))
-        for n in ssb.BITONIC_LARGE:
+        self.assertEqual(ssb.BITONIC_LARGE, ((32768, 1), (65536, 1), (65536, 0), (1000, 1), (40000, 0)))
+        for n, direction in ssb.BITONIC_LARGE:
             values = ssb.bitonic_large_input(n)
             self.assertEqual(sorted(values), list(range(n)))
             self.assertNotEqual(values, sorted(values))
+            self.assertNotEqual(values, sorted(values, reverse=True))
+            self.assertLessEqual(n, 65536)  # LARGE_MAX of spline_sort_bounds.c and of the suite
         with self.assertRaises(ValueError):
             ssb.bitonic_large_input(3 * ssb.BITONIC_MULTIPLIER)  # shares a factor with the multiplier
         with self.assertRaises(ValueError):
@@ -214,14 +307,15 @@ class Header(unittest.TestCase):
         self.assertEqual(counts['SSB_INSTANCES'], len(INSTANCES))
         self.assertEqual(counts['SSB_SPLINES'], len(SPLINES))
         self.assertEqual(counts['SSB_LAYOUTS'], len(ssb.SPLINE_LAYOUTS))
-        self.assertEqual(counts['SSB_BITONIC_LARGE'], 2)
+        self.assertEqual(counts['SSB_BITONIC_LARGE'], 5)
+        self.assertIn('SSB_BITONIC_LARGE[5] = {{32768U, 1}, {65536U, 1}, {65536U, 0}, {1000U, 1}, {40000U, 0}};', text)
         words = re.search(r'SSB_BITS\[\d+\] = \{(.*?)\};', text, re.S).group(1)
         self.assertEqual(len(re.findall(r'0x[0-9A-F]{8}U', words)), counts['SSB_BITS'])
         self.assertIn('#define SSB_BITONIC_MULTIPLIER 40503U', text)
         # Every offset a row names lies inside the table.
         rows = re.search(r'SSB_SORTS\[\d+\] = \{(.*?)\};', text, re.S).group(1)
         for row in re.findall(r'\{([^{}]*)\}', rows):
-            alg, direction, inplace, mode, n, x, e = (int(v) for v in row.split(','))
+            alg, direction, inplace, n, x, e = (int(v) for v in row.split(','))
             self.assertLessEqual(max(x, e) + n, counts['SSB_BITS'])
         rows = re.search(r'SSB_SPLINES\[\d+\] = \{(.*?)\};', text, re.S).group(1)
         for row in re.findall(r'\{([^{}]*)\}', rows):
@@ -230,20 +324,24 @@ class Header(unittest.TestCase):
             self.assertLessEqual(max(q, e) + n, counts['SSB_BITS'])
 
     def test_pass_line(self):
-        self.assertEqual(ssb.pass_line('helium'), 'PASS: 784 spline and 786 sort bounds cases (helium)')
-        self.assertEqual(ssb.pass_line('scalar'), 'PASS: 784 spline and 786 sort bounds cases (scalar)')
+        self.assertEqual(ssb.pass_line('helium'), 'PASS: 784 spline and 1069 sort bounds cases (helium)')
+        self.assertEqual(ssb.pass_line('scalar'), 'PASS: 784 spline and 1069 sort bounds cases (scalar)')
 
 
 class Control(unittest.TestCase):
     SPLINE, BUBBLE, SELECTION, BITONIC = ssb.KERNELS
+    UNSORTED = ('FAIL: arm_bitonic_sort_f32 blockSize=3 dir=1 out-of-place end-guarded: output 0 got 0x40100000 '
+                'expected 0xbfc00000')
+    ASCENDING = ('FAIL: arm_bitonic_sort_f32 blockSize=4 dir=0 out-of-place end-guarded: output 0 got 0x421a8000 '
+                 'expected 0x42210000')
+    WRAPPED = 'FAIL: arm_bitonic_sort_f32 blockSize=32768 dir=1 in-place: did not return in 64 x 2^24 SysTick cycles'
     LINES = {
         SPLINE: 'FAIL: arm_spline_f32 n=2 direct inside blockSize=0 end-guarded: access 0 bytes past the end of xq',
         BUBBLE: 'FAIL: arm_bubble_sort_f32 blockSize=0 dir=1 out-of-place end-guarded: access 0 bytes past the end '
                 'of pDst',
         SELECTION: 'FAIL: arm_selection_sort_f32 blockSize=0 dir=1 out-of-place end-guarded: did not return in 1 x '
                    '2^24 SysTick cycles',
-        BITONIC: 'FAIL: arm_bitonic_sort_f32 blockSize=32768 dir=1 in-place: did not return in 64 x 2^24 SysTick '
-                 'cycles',
+        BITONIC: '\n'.join((UNSORTED, ASCENDING, WRAPPED)),
     }
 
     def test_kernels_are_the_changed_files(self):
@@ -284,6 +382,22 @@ class Control(unittest.TestCase):
             self.BITONIC, 'FAIL: arm_bitonic_sort_f32 blockSize=4 dir=1 in-place end-guarded: did not return in 1 '
                           'x 2^24 SysTick cycles\n'))
 
+    def test_the_bitonic_control_needs_each_of_its_three_failures(self):
+        self.assertEqual(len(ssb.CONTROL_FAILURE[self.BITONIC]), 3)
+        self.assertTrue(all(len(patterns) == 1 for kernel, patterns in ssb.CONTROL_FAILURE.items()
+                            if kernel != self.BITONIC))
+        lines = (self.UNSORTED, self.ASCENDING, self.WRAPPED)
+        for missing in range(3):
+            log = '\n'.join(line for i, line in enumerate(lines) if i != missing) + '\n'
+            self.assertIn('no line matches', ssb.control_verdict(self.BITONIC, log), missing)
+        # Only the 16-bit pass count, as in the checkout before the order was fixed, is not upstream's failure.
+        self.assertIn("blockSize=3 dir=1", ssb.control_verdict(self.BITONIC, self.WRAPPED + '\n'))
+        # An ascending sort that fails at 4 elements, or a descending one that fails first at 3, is another defect.
+        self.assertIn('no line matches', ssb.control_verdict(self.BITONIC, '\n'.join(
+            (self.UNSORTED, self.ASCENDING.replace('dir=0', 'dir=1'), self.WRAPPED))))
+        self.assertIn('no line matches', ssb.control_verdict(self.BITONIC, '\n'.join(
+            (self.UNSORTED.replace('dir=1', 'dir=0'), self.ASCENDING, self.WRAPPED))))
+
 
 class SuitePatterns(unittest.TestCase):
     def test_pattern_files_are_current(self):
@@ -292,17 +406,18 @@ class SuitePatterns(unittest.TestCase):
         for name, text in made.items():
             self.assertEqual(Path(suite.FOLDER, name).read_text(), text, name)
 
-    def test_shared_rows_serve_six_algorithms(self):
-        configs, refs = suite.tables(SORTS, 1)
-        self.assertEqual(len(configs), 5 * 56)
+    def test_shared_rows_serve_the_seven_kernels(self):
+        configs, refs = suite.tables(SORTS, ssb.BITONIC)
+        self.assertEqual(len(configs), 4 * 76)
         self.assertEqual(len(refs), 4 * sum(ssb.SORT_SIZES))
-        self.assertTrue(all(suite.tables(SORTS, alg) == (configs, refs) for alg in range(2, 7)))
-        self.assertTrue(all(mode == ssb.EXACT for mode in configs[4::5]))
-        bitonic_configs, bitonic_refs = suite.tables(SORTS, ssb.BITONIC)
-        self.assertEqual(bitonic_configs[4::5].count(ssb.PERMUTATION), 36)
-        self.assertEqual([c for i, c in enumerate(bitonic_configs) if i % 5 != 4],
-                         [c for i, c in enumerate(configs) if i % 5 != 4])
-        self.assertEqual(len(bitonic_refs), len(refs))
+        self.assertTrue(all(suite.tables(SORTS, alg) == (configs, refs) for alg in range(1, 7)))
+        self.assertLessEqual(max(configs[2::4]), 64)  # MAX_N of SortExactF32.cpp
+        self.assertEqual(set(configs[0::4]) | set(configs[1::4]), {0, 1})
+
+    def test_large_rows(self):
+        text = suite.patterns()['BitonicLarge1_u32.txt']
+        words = [int(word, 16) for word in re.findall(r'^0x[0-9A-F]{8}$', text, re.M)]
+        self.assertEqual(words, [40503, 32768, 1, 65536, 1, 65536, 0, 1000, 1, 40000, 0])
 
     def test_pattern_text(self):
         self.assertEqual(suite.pattern([F(1), F(-3, 2)], 'f32'), 'W\n2\n// 1.0\n0x3F800000\n// -1.5\n0xBFC00000\n')

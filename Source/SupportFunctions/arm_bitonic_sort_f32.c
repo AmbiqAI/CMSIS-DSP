@@ -33,58 +33,75 @@
 #include "arm_sorting.h"
 
 
-#if !defined(ARM_MATH_NEON)
-
-static void arm_bitonic_sort_core_f32(float32_t *pSrc, uint32_t n, uint8_t dir)
+/*
+ * One pass of the sorting network over the first n elements of a block of 2*run: pSrc[0..run) and pSrc[run..n)
+ * are each in order already. The network is the one of the whole block without the comparisons that reach
+ * past n: a missing element would compare as the last one of the order and stay where it is.
+ */
+static void arm_bitonic_sort_core_f32(float32_t *pSrc, uint32_t run, uint32_t n, uint8_t dir)
 {
-    uint32_t step;
-    uint32_t k, j;
+    uint32_t step, count, left;
+    uint32_t k;
     float32_t *leftPtr, *rightPtr;
     float32_t temp;
 
-    step = n>>1;
-    leftPtr = pSrc;
-    rightPtr = pSrc+n-1;
-
-    for(k=0; k<step; k++)
+    if(n > run)
     {
-	if(dir == (*leftPtr > *rightPtr))
-	{
-            // Swap
-	    temp=*leftPtr;
-	    *leftPtr=*rightPtr;
-	    *rightPtr=temp;
-	}
+        count = n - run;
+        leftPtr = pSrc + (run - count);
+        rightPtr = pSrc + (run + count - 1U);
 
-	leftPtr++;  // Move right
-	rightPtr--; // Move left
+        for(k=0; k<count; k++)
+        {
+            if(dir == (*leftPtr > *rightPtr))
+            {
+                // Swap
+                temp=*leftPtr;
+                *leftPtr=*rightPtr;
+                *rightPtr=temp;
+            }
+
+            leftPtr++;  // Move right
+            rightPtr--; // Move left
+        }
     }
 
     // Merge
-    for(step=(n>>2); step>0; step/=2)
+    for(step=(run>>1); step>0; step/=2)
     {
-	for(j=0; j<n; j=j+step*2)
-	{
-	    leftPtr  = pSrc+j;
-	    rightPtr = pSrc+j+step;
+        leftPtr = pSrc;
 
-	    for(k=0; k<step; k++)
-	    {
-		if(*leftPtr > *rightPtr)
-		{
-		    // Swap
-	    	    temp=*leftPtr;
-		    *leftPtr=*rightPtr;
-		    *rightPtr=temp;
-		}
+        for(left=n; left>step; left-=2U*step)
+        {
+            rightPtr = leftPtr+step;
+            count = left-step;
+            if(count > step)
+            {
+                count = step;
+            }
 
-		leftPtr++;
-		rightPtr++;
-	    }
-	}
+            for(k=0; k<count; k++)
+            {
+                if(dir == (*leftPtr > *rightPtr))
+                {
+                    // Swap
+                    temp=*leftPtr;
+                    *leftPtr=*rightPtr;
+                    *rightPtr=temp;
+                }
+
+                leftPtr++;
+                rightPtr++;
+            }
+
+            if(left-step < step)
+            {
+                break;
+            }
+            leftPtr = rightPtr;
+        }
     }
 }
-#endif
 
 #if defined(ARM_MATH_NEON)
 
@@ -918,41 +935,22 @@ const arm_sort_instance_f32 * S,
       float32_t * pDst, 
       uint32_t blockSize)
 {
-    uint32_t s, i;
+    uint32_t run = 1U, n, left;
     uint8_t dir = S->dir;
+    float32_t * pA;
 
-#if defined(ARM_MATH_NEON) 
-    (void)s;
-
-    float32_t * pOut;
-    uint16_t counter = blockSize>>5;
-
-    if( (blockSize & (blockSize-1)) == 0 ) // Powers of 2 only
+#if defined(ARM_MATH_NEON)
+    /* The vector network takes powers of two from 4 and merges up to 256 elements. */
+    if( (blockSize >= 4U) && ((blockSize & (blockSize-1U)) == 0U) )
     {
-        if(pSrc == pDst) // in-place
-            pOut = pSrc;
-        else
-    	    pOut = pDst;
-    
+        uint32_t i;
+        uint32_t counter = blockSize>>5;
+        float32_t * pOut = pDst;
+
         float32x4x2_t ab1, ab2;
         float32x4x2_t cd1, cd2;
 
-	if(blockSize == 1)
-		pOut = pSrc;
-	else if(blockSize == 2)
-	{
-            float32_t temp;
-            
-            if( dir==(pSrc[0]>pSrc[1]) )
-            {
-                temp = pSrc[1];
-                pOut[1] = pSrc[0];
-                pOut[0] = temp;
-            }
-	    else
-		pOut = pSrc;
-	}
-	else if(blockSize == 4)
+        if(blockSize == 4)
         {
     	    float32x4_t a = vld1q_f32(pSrc);
 
@@ -974,7 +972,7 @@ const arm_sort_instance_f32 * S,
             vst1q_f32(pOut,   ab.val[0]);
             vst1q_f32(pOut+4, ab.val[1]);
         }
-        else if(blockSize >=16)
+        else
         {
             // Order 16 bits long vectors
             for(i=0; i<blockSize; i=i+16)
@@ -1008,33 +1006,32 @@ const arm_sort_instance_f32 * S,
             counter = counter>>1;
             for(i=0; i<counter; i++)
                 arm_bitonic_merge_256_f32(pOut+256*i, dir);
-
-            // Etc...
         }
-    }
 
-#else
-
-    float32_t * pA;
-
-    if(pSrc != pDst) // out-of-place
-    {   
-        memcpy(pDst, pSrc, blockSize*sizeof(float32_t) );
-        pA = pDst;
+        run = (blockSize < 256U) ? blockSize : 256U;
     }
     else
-        pA = pSrc;
-
-
-    if( (blockSize & (blockSize-1)) == 0 ) // Powers of 2 only
-    {
-        for(s=2; s!=0U && s<=blockSize; s=s*2)
-        {
-    	    for(i=0; i<blockSize; i=i+s)
-    	        arm_bitonic_sort_core_f32(pA+i, s, dir);
-        }
-    }
 #endif
+    if(pSrc != pDst) // out-of-place
+    {
+        memcpy(pDst, pSrc, blockSize*sizeof(float32_t) );
+    }
+
+    /* Runs of 1, 2, 4... elements are merged, each block of two runs with the network of its full size; the
+       last block may be short. run stops at 0 if it wraps. */
+    for(; run!=0U && run<blockSize; run=run*2U)
+    {
+        pA = pDst;
+        left = blockSize;
+
+        do
+        {
+            n = ((left > run) && (left-run > run)) ? 2U*run : left;
+            arm_bitonic_sort_core_f32(pA, run, n, dir);
+            pA += n;
+            left -= n;
+        } while(left > 0U);
+    }
 }
 
 /**

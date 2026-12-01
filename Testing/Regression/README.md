@@ -845,15 +845,16 @@ on every target. Every buffer of a call (the queries, the output and the instanc
 sort's input, its output and the merge sort's working buffer) lies in a block of its own between two
 MPU-inaccessible guards, and each case runs twice: with the buffers ending at their upper guards, then starting
 at their lower guards, so an access before or after any of them faults. The rest of each block must keep its
-canary bytes and the inputs their values, and a SysTick deadline (2^24 cycles; 64 × 2^24 for the two large sorts)
+canary bytes and the inputs their values, and a SysTick deadline (2^24 cycles; 64 × 2^24 for the five large sorts)
 ends a call that does not return. `run_spline_sort_bounds.py` computes the expected outputs, which are exact:
 
-- Sorts, 392 rows: the seven kernels at 0–5, 7–9, 15–17, 32 and 33 elements, ascending and descending, in place
+- Sorts, 532 rows: the seven kernels at 0–5, 7–9, 15–17, 24, 31–33, 48, 63 and 64 elements (every power of two
+  that a guarded block holds, the sizes next to them and two between them), ascending and descending, in place
   and out of place, on random, ascending, descending and mostly equal inputs (multiples of 1/8, one kind of zero,
-  no NaN). The reference is the sorted input. `arm_bitonic_sort_f32` sorts powers of two only, and its plain C
-  path orders a descending sort of four or more elements wrongly (reported, not changed here), so its 36 rows
-  outside ascending powers of two are checked as a permutation of the input. Two more cases sort a permutation of
-  0…n−1 in place with the bitonic sort at n = 32768 and 65536.
+  no NaN); each direction and placement meets each kind of input. The reference is the sorted input, for
+  `arm_bitonic_sort_f32` too: it runs the network of the next power of two without the comparisons that reach
+  past blockSize. Five more cases sort a permutation of 0…n−1 in place with the bitonic sort: ascending at
+  n = 32768, 65536 and 1000, descending at 65536 and 40000.
 - Splines, 392 rows: eight instances of 2, 3 and 5 nodes (hand-made cubic coefficients, and collinear points
   through `arm_spline_init_f32`, natural and, from 3 nodes, parabolic runout, with its `tempBuffer` and
   coefficient buffer guarded too) with the queries inside the nodes, in the first interval, on the last node,
@@ -863,10 +864,10 @@ ends a call that does not return. `run_spline_sort_bounds.py` computes the expec
   is a float32: the result is the same in any evaluation order, fused or not.
 
 It builds and runs two images, Helium (`-mcpu=cortex-m55`) and scalar (`-mcpu=cortex-m55+nomve`), which must
-report `PASS: 784 spline and 786 sort bounds cases (helium)` and `(scalar)`. It takes the options of the min/max
-runner (`--compiler`, `--linker`, `--opt`, `--source`). The negative control passes the upstream kernels through
-`--source`; because a fault ends the run, each one is linked into images of its own, and both of them must report
-that kernel's failure and no `PASS:` line:
+report `PASS: 784 spline and 1069 sort bounds cases (helium)` and `(scalar)`. A wrong result is reported once per
+kernel and blockSize. It takes the options of the min/max runner (`--compiler`, `--linker`, `--opt`, `--source`).
+The negative control passes the upstream kernels through `--source`; because a fault ends the run, each one is
+linked into images of its own, and both of them must report that kernel's failures and no `PASS:` line:
 
 - `arm_spline_interp_f32.c`: `FAIL: arm_spline_f32 n=2 direct inside blockSize=0 end-guarded: access 0 bytes past
   the end of xq` (the loops read the next query before testing the count);
@@ -874,8 +875,13 @@ that kernel's failure and no `PASS:` line:
   past the end of pDst` (`blockSize - 1` wraps);
 - `arm_selection_sort_f32.c`: `FAIL: arm_selection_sort_f32 blockSize=0 dir=1 out-of-place end-guarded: did not
   return in 1 x 2^24 SysTick cycles` (the same wrap: 2^32 − 1 iterations that touch no memory);
-- `arm_bitonic_sort_f32.c`: `FAIL: arm_bitonic_sort_f32 blockSize=32768 dir=1 in-place: did not return in 64 x
-  2^24 SysTick cycles` (the pass size, a `uint16_t`, doubles to 0).
+- `arm_bitonic_sort_f32.c`, three lines: `FAIL: arm_bitonic_sort_f32 blockSize=3 dir=1 out-of-place end-guarded:
+  output 0 got 0x40100000 expected 0xbfc00000` (a length that is not a power of two is copied unsorted),
+  `FAIL: arm_bitonic_sort_f32 blockSize=4 dir=0 out-of-place end-guarded: output 0 got 0x421a8000 expected
+  0x42210000` (from four elements a descending sort merges in ascending order) and `FAIL: arm_bitonic_sort_f32
+  blockSize=32768 dir=1 in-place: did not return in 64 x 2^24 SysTick cycles` (the pass size, a `uint16_t`,
+  doubles to 0). It reports a wrong output at every size from 3, first ascending at the lengths that are not
+  powers of two and first descending at the powers of two.
 
 `test_run_spline_sort_bounds.py` pins the model, the case plan, the control's verdict and the patterns of the CI
 suite `SortExactF32`, which runs the sort rows of the same model on every variant of the Arm test framework.

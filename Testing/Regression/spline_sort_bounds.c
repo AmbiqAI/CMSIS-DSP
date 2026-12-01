@@ -13,10 +13,9 @@
  * that does not return.
  *
  * The cases and their exact expected outputs come from
- * run_spline_sort_bounds.py. A sort case flagged as a permutation (the
- * bitonic sort outside ascending powers of two) is compared after sorting
- * its output here. A fault or a missed deadline ends the run; a wrong result
- * is reported once per kernel and the run continues.
+ * run_spline_sort_bounds.py. A fault or a missed deadline ends the run; a
+ * wrong result is reported once per kernel and blockSize and the run
+ * continues.
  */
 #include "ARMCM55.h"
 #include "dsp/interpolation_functions.h"
@@ -30,11 +29,15 @@
 typedef struct {
     uint8_t alg; /* arm_sort_alg, or 6 for arm_merge_sort_f32 */
     uint8_t dir, inplace;
-    uint8_t mode; /* 0: the output is the sorted input, 1: a permutation of it */
     uint8_t n;
     uint16_t x; /* inputs in SSB_BITS */
-    uint32_t e; /* expected outputs (ascending for a permutation) */
+    uint32_t e; /* expected outputs */
 } ssb_sort_case_t;
+
+typedef struct {
+    uint32_t n;
+    uint8_t dir;
+} ssb_large_case_t;
 
 typedef struct {
     uint8_t kind; /* 0: coefficients given, 1: natural init, 2: parabolic runout init */
@@ -54,6 +57,7 @@ extern void regression_console_init(void);
 #define COUNT(a) (sizeof(a) / sizeof((a)[0]))
 #define BLOCKS 5U
 #define BLOCK_BYTES 256U
+#define BLOCK_FLOATS (BLOCK_BYTES / sizeof(float32_t))
 #define GUARD_BYTES REGRESSION_GUARD_BYTES(BLOCK_BYTES)
 #define STRIDE (GUARD_BYTES + BLOCK_BYTES)
 #define GUARD_ADDR(j) ((uintptr_t)arena + (j) * STRIDE)
@@ -87,6 +91,7 @@ static float32_t large[LARGE_MAX];
 
 static uint8_t at_end; /* the buffers of this case end at their upper guards */
 static unsigned kernel = SPLINE;
+static uint32_t block_size; /* of the call under test */
 static char what[96] = "startup";
 static volatile uint32_t periods_left;
 static uint32_t periods_given;
@@ -191,7 +196,7 @@ static float32_t *claim(uint32_t k, const char *name, uint32_t count, uint8_t wr
 {
     const uint32_t bytes = count * (uint32_t)sizeof(float32_t);
 
-    if (k >= BLOCKS || count > BLOCK_BYTES / sizeof(float32_t)) {
+    if (k >= BLOCKS || count > BLOCK_FLOATS) {
         return NULL;
     }
     buffers[k].name = name;
@@ -270,15 +275,14 @@ static int value_failure(const float32_t *out, uint32_t e, int index)
 static int sort_case(const ssb_sort_case_t *t, uint8_t end)
 {
     const uint32_t n = t->n;
-    float32_t sorted[BLOCK_BYTES / sizeof(float32_t)];
     float32_t *src, *dst, *work = NULL;
-    const float32_t *checked;
     int bad;
 
     snprintf(what, sizeof(what), "blockSize=%lu dir=%u %s %s", (unsigned long)n, t->dir,
              t->inplace ? "in-place" : "out-of-place", end ? "end-guarded" : "start-guarded");
     kernel = t->alg <= MERGE ? t->alg : MERGE;
-    if (t->alg > MERGE || t->dir > 1U || t->mode > 1U || !in_table(t->x, n) || !in_table(t->e, n)) {
+    block_size = n;
+    if (t->alg > MERGE || t->dir > 1U || !in_table(t->x, n) || !in_table(t->e, n)) {
         return CASE_INVALID;
     }
     begin_case(end);
@@ -309,43 +313,32 @@ static int sort_case(const ssb_sort_case_t *t, uint8_t end)
     if (!blocks_unchanged()) {
         return CASE_STRAY;
     }
-    checked = dst;
-    if (t->mode == 1U) {
-        memcpy(sorted, dst, n * sizeof(float32_t));
-        for (uint32_t i = 1; i < n; i++) {
-            const float32_t v = sorted[i];
-            uint32_t j = i;
-            for (; j > 0U && sorted[j - 1U] > v; j--) {
-                sorted[j] = sorted[j - 1U];
-            }
-            sorted[j] = v;
-        }
-        checked = sorted;
-    }
-    bad = first_mismatch(checked, t->e, n);
-    return bad < 0 ? CASE_OK : value_failure(checked, t->e, bad);
+    bad = first_mismatch(dst, t->e, n);
+    return bad < 0 ? CASE_OK : value_failure(dst, t->e, bad);
 }
 
 /* In place, on a permutation of 0..n-1; these sizes need no guard, only the deadline. */
-static int bitonic_large_case(uint32_t n)
+static int bitonic_large_case(const ssb_large_case_t *t)
 {
+    const uint32_t n = t->n;
     arm_sort_instance_f32 S;
 
-    snprintf(what, sizeof(what), "blockSize=%lu dir=1 in-place", (unsigned long)n);
+    snprintf(what, sizeof(what), "blockSize=%lu dir=%u in-place", (unsigned long)n, t->dir);
     kernel = 0U;
-    if (n == 0U || n > LARGE_MAX || (n & (n - 1U)) != 0U) {
+    block_size = n;
+    if (n == 0U || n > LARGE_MAX || t->dir > 1U || SSB_BITONIC_MULTIPLIER > UINT32_MAX / n) {
         return CASE_INVALID;
     }
     begin_case(1);
     for (uint32_t i = 0; i < n; i++) {
         large[i] = (float32_t)((i * SSB_BITONIC_MULTIPLIER) % n);
     }
-    arm_sort_init_f32(&S, ARM_SORT_BITONIC, ARM_SORT_ASCENDING);
+    arm_sort_init_f32(&S, ARM_SORT_BITONIC, (arm_sort_dir)t->dir);
     call_begin(0U, LARGE_PERIODS);
     arm_sort_f32(&S, large, large, n);
     call_end();
     for (uint32_t i = 0; i < n; i++) {
-        const float32_t expected = (float32_t)i;
+        const float32_t expected = (float32_t)(t->dir != 0U ? i : n - 1U - i);
         if (bits_of(&large[i]) != bits_of(&expected)) {
             bad_index = (int)i;
             bad_got = bits_of(&large[i]);
@@ -370,6 +363,7 @@ static int spline_case(const ssb_spline_case_t *t, uint8_t end)
     const uint32_t bs = t->n;
 
     kernel = SPLINE;
+    block_size = bs;
     snprintf(what, sizeof(what), "case with an instance out of range");
     if (t->instance >= COUNT(SSB_INSTANCES) || t->layout >= COUNT(SSB_LAYOUTS)) {
         return CASE_INVALID;
@@ -469,18 +463,24 @@ static int spline_case(const ssb_spline_case_t *t, uint8_t end)
 
 static unsigned failed[KERNELS], total[KERNELS];
 static unsigned spline_passed, sort_passed;
+/* One slot per blockSize that fits a block, and one for the larger ones. */
+static uint8_t reported[KERNELS][BLOCK_FLOATS + 2U];
 
 static void record(int result, unsigned *passed)
 {
+    const uint32_t slot = block_size <= BLOCK_FLOATS ? block_size : BLOCK_FLOATS + 1U;
+
     /* arm_spline_init_f32 runs inside a spline case: count the case under the kernel that failed. */
     total[kernel]++;
     if (result == CASE_OK) {
         (*passed)++;
         return;
     }
-    if (failed[kernel]++ != 0U) {
+    failed[kernel]++;
+    if (reported[kernel][slot] != 0U) {
         return;
     }
+    reported[kernel][slot] = 1U;
     if (result == CASE_INVALID) {
         printf("FAIL: %s %s: invalid case\n", NAMES[kernel], what);
     } else if (result == CASE_STRAY) {
@@ -511,7 +511,7 @@ int main(void)
         record(sort_case(&SSB_SORTS[i], 0), &sort_passed);
     }
     for (unsigned i = 0; i < COUNT(SSB_BITONIC_LARGE); i++) {
-        record(bitonic_large_case(SSB_BITONIC_LARGE[i]), &sort_passed);
+        record(bitonic_large_case(&SSB_BITONIC_LARGE[i]), &sort_passed);
     }
     for (unsigned k = 0; k < KERNELS; k++) {
         if (failed[k] != 0U) {
