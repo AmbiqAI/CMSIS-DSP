@@ -29,8 +29,9 @@ from pathlib import Path
 
 COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*", re.S)
 # Preprocessor lines may stand between the parameter list and the body: a kernel with one body after an
-# #if/#else choice of two parameter lists (arm_mfcc_f32) ends its declarator with #endif.
-DEFINITION = re.compile(r"^[A-Za-z_][\w \t\*]*?\b(arm_\w+)\s*\(([^;{]*?)\)\s*(?:#[^\n]*\s*)*\{", re.M | re.S)
+# #if/#else choice of two parameter lists (arm_mfcc_f32) ends its declarator with #endif. A definition may
+# be indented (arm_linear_interp_f32).
+DEFINITION = re.compile(r"^[ \t]*[A-Za-z_][\w \t\*]*?\b(arm_\w+)\s*\(([^;{]*?)\)\s*(?:#[^\n]*\s*)*\{", re.M | re.S)
 CALL = re.compile(r"\b(arm_\w+)\s*\(")
 DESC_FILES = ("desc.txt", "desc_f16.txt")
 BLOCK = re.compile(r"^(suite|group)\b")
