@@ -73,11 +73,14 @@ project:
         - file: ../Source/Tests/FIRQ7.cpp
         - file: ../Source/Tests/FIRQ15.cpp
         - file: ../Source/Tests/FIRQ31.cpp
+        - file: ../Source/Tests/FilterExactQ31.cpp
         - file: ../Source/Tests/InterpolationTestsF16.cpp
         - file: ../Source/Tests/InterpolationTestsF32.cpp
         - file: ../Source/Tests/InterpolationTestsQ7.cpp
         - file: ../Source/Tests/InterpolationTestsQ15.cpp
         - file: ../Source/Tests/InterpolationTestsQ31.cpp
+        - file: ../Source/Tests/MatInit.cpp
+        - file: ../Source/Tests/MatInitF16.cpp
         - file: ../Source/Tests/mfccdata.c
         - file: ../Source/Tests/mfccdata_f16.c
         - file: ../Source/Tests/MFCCF16.cpp
@@ -117,6 +120,8 @@ project:
         - file: ../Source/Tests/TransformRF64.cpp
         - file: ../Source/Tests/TransformRQ15.cpp
         - file: ../Source/Tests/TransformRQ31.cpp
+        - file: ../Source/Tests/TransformBufferSizes.cpp
+        - file: ../Source/Tests/TransformBufferSizesF16.cpp
         - file: ../Source/Tests/UnaryTestsF16.cpp
         - file: ../Source/Tests/UnaryTestsF32.cpp
         - file: ../Source/Tests/UnaryTestsF64.cpp

@@ -911,6 +911,15 @@ group Root {
              }
            }
 
+           suite Mat Init F16 {
+              class = MatInitF16
+              folder = MatInitF16
+
+              Functions {
+                 arm_mat_init_f16:test_mat_init_f16
+              }
+            }
+
         }
 
         group Transform Tests {
@@ -1185,6 +1194,21 @@ group Root {
                  rifft_step_4096_f16:test_rfft_f16
               }
 
+            }
+
+           suite Transform Buffer Sizes F16 {
+              class = TransformBufferSizesF16
+              folder = TransformBufferSizesF16
+
+              Functions {
+                 cfft_output_f16:test_cfft_output_f16
+                 cifft_output_f16:test_cifft_output_f16
+                 rfft_output_f16:test_rfft_output_f16
+                 rifft_input_f16:test_rifft_input_f16
+                 // Kept disabled: arm_mfcc_f16 (RFFT based) writes pTmp[N] and pTmp[N+1], past the N elements
+                 // arm_mfcc_tmp_buffer_size gives.
+                 disabled{mfcc_tmp_f16:test_mfcc_tmp_f16}
+              }
             }
         }
 

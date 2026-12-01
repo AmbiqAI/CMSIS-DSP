@@ -28,7 +28,7 @@ host_reference:
   manifest: cmsis_dsp_host_reference.json
   build_inputs: [Include, PrivateInclude, Source, cmake, Testing/hct/host_reference]
 pack:
-  api: "1.3"
+  api: "1.4"
   descriptors: descriptors
   modules: [basic_math, statistics, matrix, complex_math, fast_math, support, interpolation]
 # The FVP tests link CMSISDSP from Source/ through the root CMakeLists.txt. Helium on cortex-m55; float16
