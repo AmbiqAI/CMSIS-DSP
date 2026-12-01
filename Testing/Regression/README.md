@@ -591,7 +591,13 @@ It takes the options of the min/max runner (`--compiler`, `--linker`, `--opt`, `
 `arm_vlog_f16.c` (and `arm_vexp_f16.c`, which is unchanged) through `--source` and the upstream header through
 `--vec-math-header`. The runner accepts it only when the Helium image prints a
 `FAIL: <function> <n> of <m> cases (<k> elements), <j> of 65536 sweep inputs` line for each of `arm_vlog_f16`,
-`arm_vexp_f16` and `vlogq_f16`, the scalar image for `arm_vlog_f16`, and neither prints `PASS:`.
+`arm_vexp_f16` and `vlogq_f16`, the scalar image for `arm_vlog_f16`, and neither prints `PASS:`. With Arm GNU
+14.3.1 and with ATfE 20.1.0 at `-O3` the Helium image reports
+`FAIL: arm_vlog_f16 15 of 16 cases (266 elements), 34787 of 65536 sweep inputs` (the 33 793 zeros, negatives,
+infinities and NaN, and 994 subnormals), `FAIL: arm_vexp_f16 8 of 16 cases (79 elements), 12916 of 65536 sweep
+inputs` (every input from 11.09375 up but 11.09375 itself, and +inf) and
+`FAIL: vlogq_f16 0 of 0 cases (997 elements), 33793 of 65536 sweep inputs` (997 of the 1023 subnormal scalings),
+and the scalar image `FAIL: arm_vlog_f16 15 of 16 cases (266 elements), 34783 of 65536 sweep inputs`.
 `test_run_mve_fast_math_f16_exact.py` pins the model, the case plan, the verdict and the suite's patterns.
 
 ## MVE FIR q31 state-bound regression
