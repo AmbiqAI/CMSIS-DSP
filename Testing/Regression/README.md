@@ -526,7 +526,7 @@ round the dot-product sum at bit 8. It must report `FAIL: 144 of 174 complex q15
   a NaN reference a NaN, and a finite one a finite result within the hct FastMath tolerance (1e-5 + 1.3e-6·|ref|).
   The inputs are the edges (±0, every subnormal power of two and other subnormals, negatives, ±inf, NaN, the
   overflow threshold 0x42B17216/0x42B17217, the underflow range), random bit patterns, uniform values in
-  [-110, 110), subnormal-only blocks, and every float in [88, 89] for `vexp_f32`.
+  [-110, 110), subnormal-only blocks of either sign, and every float in [88, 89] for `vexp_f32`.
 - `atan2_f32`: (±0, x < 0) gives ±pi exactly, (±0, ±0) returns `ARM_MATH_NANINF` and leaves the output untouched,
   and (±1.25, ±0) gives ±pi/2.
 
@@ -534,5 +534,5 @@ Every output block is followed by a canary. It takes the options of the min/max 
 `--opt`, `--source`) and `--vec-math-header`, an `arm_vec_math.h` put ahead of `Include/` (the Helium float log
 and exp are inline functions of that header). The negative control passes the upstream kernels through `--source`
 and the upstream header through `--vec-math-header`; with Arm GNU both images must report `FAIL:`. With LLVM the
-`+nomve` image of the upstream sources passes, since clang keeps the `signbit(y)` test that GCC drops under
-`-fno-signed-zeros`.
+Helium image must report `FAIL:` and the `+nomve` image must pass as usual, since clang keeps the `signbit(y)` test
+that GCC drops under `-fno-signed-zeros`.

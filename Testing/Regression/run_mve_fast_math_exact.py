@@ -11,7 +11,8 @@ the signed-zero quadrant, the (0, 0) status and the x = 0 axis exactly. The regr
 compiler (Arm GNU or an LLVM clang) and the library's -ffast-math, and links with an Arm GNU toolchain.
 
 Negative control: pass unmodified upstream copies of the kernels through --source and the upstream
-arm_vec_math.h through --vec-math-header (put ahead of Include/); both images must then report FAIL.
+arm_vec_math.h through --vec-math-header (put ahead of Include/). With Arm GNU both images must then
+report FAIL; with LLVM the Helium image must report FAIL and the +nomve image must pass as usual.
 """
 import argparse
 import math
@@ -286,7 +287,9 @@ for image, cpu in IMAGES:
     (out / 'run.log').write_text(log)
     print(f'== {image} ({cpu})\n{log}')
     # The UART shutdown path returns zero even when the test reports failure.
-    if control:
+    # Under LLVM the +nomve image of the upstream sources passes: clang keeps the signbit(y) test in
+    # arm_atan2_f32 that GCC drops under -fno-signed-zeros, and nothing else there differs.
+    if control and not (is_clang and image == 'nomve'):
         if 'FAIL:' not in log or 'PASS:' in log:
             failed.append(image)
     elif result.returncode or 'FAIL:' in log or expected not in log:

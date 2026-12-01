@@ -265,15 +265,32 @@ static unsigned q31_random(uint32_t *checked)
 
 static unsigned f32_random(uint32_t *checked)
 {
-    unsigned failed = 0;
+    unsigned failed = 0, sub_failed = 0, sub_n = 0, sub_neg = 0;
     for (uint32_t b = 0; b < FM_RANDOM_BLOCKS / 4U; b++) {
         uint32_t n = (b & 1U) ? BLOCK : 1U + next_random() % BLOCK;
-        /* random bit patterns; every fourth block subnormals and zeros */
+        /* random bit patterns; every fourth block subnormals and zeros of either sign */
+        int sub = (b & 3U) == 3U;
         for (uint32_t i = 0; i < n; i++) {
             uint32_t r = next_random();
-            inf32[i] = from_bits((b & 3U) == 3U ? (r & 0x807FFFFFU) >> (next_random() & 15U) : r);
+            uint32_t k = next_random() & 15U;
+            inf32[i] = from_bits(sub ? (r & 0x80000000U) | ((r & 0x007FFFFFU) >> k) : r);
+            if (sub && (bits_of(inf32[i]) & 0x7F800000U) != 0U) {
+                printf("  vlog_f32 subnormal [%u]: 0x%08X is not subnormal\n", (unsigned)i,
+                       (unsigned)bits_of(inf32[i]));
+                failed++;
+            }
         }
-        failed += f32_block("vlog_f32 random", n, 0);
+        if (sub) {
+            unsigned f = f32_block("vlog_f32 subnormal", n, 0);
+            for (uint32_t i = 0; i < n; i++) {
+                sub_neg += bits_of(inf32[i]) >> 31;
+            }
+            sub_failed += f;
+            sub_n += n;
+            failed += f;
+        } else {
+            failed += f32_block("vlog_f32 random", n, 0);
+        }
         for (uint32_t i = 0; i < n; i++) {
             uint32_t r = next_random();
             /* uniform over [-110, 110) and random bit patterns */
@@ -281,6 +298,10 @@ static unsigned f32_random(uint32_t *checked)
         }
         failed += f32_block("vexp_f32 random", n, 1);
         *checked += 2U * n;
+    }
+    if (sub_failed) {
+        printf("  vlog_f32 subnormal blocks: %u of %u elements (%u negative) mismatch\n", sub_failed, sub_n,
+               sub_neg);
     }
     /* every float in [88, 89]: where expf overflows */
     for (uint32_t v = bits_of(88.0f); v <= bits_of(89.0f);) {
