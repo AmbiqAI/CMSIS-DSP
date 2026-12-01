@@ -54,6 +54,12 @@
 
 
 
+#if defined(ARM_MATH_NEON_FLOAT16) || !defined(ARM_MFCC_USE_CFFT)
+/* Bins sent through arm_cmplx_mag_f16 with the Nyquist bin: a multiple of the vector lengths of
+   its implementations, so that this bin is computed like the bins below it. */
+#define MFCC_F16_NYQUIST_BLOCK 8U
+#endif
+
 /**
   @addtogroup MFCCF16
   @{
@@ -98,6 +104,10 @@ ARM_DSP_ATTRIBUTE void arm_mfcc_f16(
   float16_t result;
   const float16_t *coefs=S->filterCoefs;
   arm_matrix_instance_f16 pDctMat;
+  uint32_t nbBins;
+#if defined(MFCC_F16_NYQUIST_BLOCK)
+  float16_t nyquist;
+#endif
 
   /* Normalize */
   arm_absmax_f16(pSrc,S->fftLen,&maxValue,&index);
@@ -114,7 +124,6 @@ ARM_DSP_ATTRIBUTE void arm_mfcc_f16(
   */
 #if defined(ARM_MATH_NEON_FLOAT16)
   arm_rfft_fast_f16(&(S->rfft),pSrc,pTmp,pTmp2,0);
-  pTmp[1]=0.0f16;
 #else
 #if defined(ARM_MFCC_USE_CFFT)
   /* some HW accelerator for CMSIS-DSP used in some boards
@@ -134,16 +143,31 @@ ARM_DSP_ATTRIBUTE void arm_mfcc_f16(
 #else
   /* Default RFFT based implementation */
   arm_rfft_fast_f16(&(S->rfft),pSrc,pTmp,0);
-  /* Unpack real values */
-  pTmp[S->fftLen]=pTmp[1];
-  pTmp[S->fftLen+1]=0.0f16;
-  pTmp[1]=0.0f;
 #endif
 #endif /* neon */
-  arm_cmplx_mag_f16(pTmp,pSrc,S->fftLen);
+#if defined(MFCC_F16_NYQUIST_BLOCK)
+  /* The RFFT writes the fftLen / 2 bins below the Nyquist bin and packs that
+     bin, which is real, into pTmp[1]. pTmp holds nothing more, so the Nyquist
+     bin gets its magnitude from a zeroed block at the start of pTmp once the
+     other bins have been converted. */
+  nbBins = S->fftLen >> 1;
+  nyquist = pTmp[1];
+  pTmp[1] = 0.0f16;
+  arm_cmplx_mag_f16(pTmp,pSrc,nbBins);
+  for(i=0; i < 2U * MFCC_F16_NYQUIST_BLOCK; i++)
+  {
+    pTmp[i] = 0.0f16;
+  }
+  pTmp[0] = nyquist;
+  arm_cmplx_mag_f16(pTmp,pSrc + nbBins,MFCC_F16_NYQUIST_BLOCK);
+  nbBins++;
+#else
+  nbBins = S->fftLen;
+  arm_cmplx_mag_f16(pTmp,pSrc,nbBins);
+#endif
   if ((_Float16)maxValue != 0.0f16)
   {
-     arm_scale_f16(pSrc,maxValue,pSrc,S->fftLen);
+     arm_scale_f16(pSrc,maxValue,pSrc,nbBins);
   }
 
   /* Apply MEL filters */

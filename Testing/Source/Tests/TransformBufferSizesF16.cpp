@@ -98,6 +98,24 @@ float16_t mfccWindow[4096], mfccFilter[4096], mfccDct[4];
         }
     }
 
+    void TransformBufferSizesF16::test_mfcc_nyquist_bin_f16()
+    {
+        /* A window of 16/N, an input of amplitude 0.25 and a mel weight of 0.5 on bin N/2 give 2 there. The
+           window is not a constant: the bin must stay below 256, where its square overflows a float16. */
+        const float16_t dct = (float16_t)0.5f, weight = (float16_t)0.5f;
+        for (uint32_t n : kRfftLengths)
+        {
+            arm_mfcc_instance_f16 S;
+            const uint32_t pos = n / 2, len = 1;
+            for (uint32_t i = 0; i < n; i++) mfccWindow[i] = (float16_t)(16.0f / (float32_t)n);
+            ASSERT_TRUE(arm_mfcc_init_f16(&S, n, 1, 1, &dct, &pos, &len, &weight, mfccWindow) == ARM_MATH_SUCCESS);
+            const int32_t size = arm_mfcc_tmp_buffer_size(ARCH, ARM_MATH_F16, n, 1, MFCC_USE_CFFT);
+            checkNyquistBin<float16_t>(arenaA, arenaB, n, size, (float16_t)0.25f, 0.5 * log(2.0 + 1.0e-4),
+                2.0e-2,
+                [&](float16_t *src, float16_t *dst, float16_t *tmp) { arm_mfcc_f16(&S, src, dst, tmp); });
+        }
+    }
+
     void TransformBufferSizesF16::setUp(Testing::testID_t id,std::vector<Testing::param_t>& params,Client::PatternMgr *mgr)
     {
         (void)id;

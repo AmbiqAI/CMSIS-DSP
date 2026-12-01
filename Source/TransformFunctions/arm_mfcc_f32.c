@@ -42,6 +42,11 @@
   @ingroup MFCC
  */
 
+#if defined(ARM_MATH_NEON) || !defined(ARM_MFCC_USE_CFFT)
+/* Bins sent through arm_cmplx_mag_f32 with the Nyquist bin: a multiple of the vector lengths of
+   its implementations, so that this bin is computed like the bins below it. */
+#define MFCC_F32_NYQUIST_BLOCK 8U
+#endif
 
 
 /**
@@ -102,6 +107,10 @@ ARM_DSP_ATTRIBUTE void arm_mfcc_f32(
   float32_t result;
   const float32_t *coefs=S->filterCoefs;
   arm_matrix_instance_f32 pDctMat;
+  uint32_t nbBins;
+#if defined(MFCC_F32_NYQUIST_BLOCK)
+  float32_t nyquist;
+#endif
 
   /* Normalize */
   arm_absmax_f32(pSrc,S->fftLen,&maxValue,&index);
@@ -118,7 +127,6 @@ ARM_DSP_ATTRIBUTE void arm_mfcc_f32(
   */
 #if defined(ARM_MATH_NEON) 
   arm_rfft_fast_f32(&(S->rfft),pSrc,pTmp,pTmp2,0);
-  pTmp[1]=0.0f;
 #else
 #if defined(ARM_MFCC_USE_CFFT)
   /* some HW accelerator for CMSIS-DSP used in some boards
@@ -138,13 +146,31 @@ ARM_DSP_ATTRIBUTE void arm_mfcc_f32(
 #else
   /* Default RFFT based implementation */
   arm_rfft_fast_f32(&(S->rfft),pSrc,pTmp,0);
-  pTmp[1]=0.0f;
 #endif /* ARM_MFCC_USE_CFFT */
 #endif /* ARM_MATH_NEON */
-  arm_cmplx_mag_f32(pTmp,pSrc,S->fftLen);
+#if defined(MFCC_F32_NYQUIST_BLOCK)
+  /* The RFFT writes the fftLen / 2 bins below the Nyquist bin and packs that
+     bin, which is real, into pTmp[1]. pTmp holds nothing more, so the Nyquist
+     bin gets its magnitude from a zeroed block at the start of pTmp once the
+     other bins have been converted. */
+  nbBins = S->fftLen >> 1;
+  nyquist = pTmp[1];
+  pTmp[1] = 0.0f;
+  arm_cmplx_mag_f32(pTmp,pSrc,nbBins);
+  for(i=0; i < 2U * MFCC_F32_NYQUIST_BLOCK; i++)
+  {
+    pTmp[i] = 0.0f;
+  }
+  pTmp[0] = nyquist;
+  arm_cmplx_mag_f32(pTmp,pSrc + nbBins,MFCC_F32_NYQUIST_BLOCK);
+  nbBins++;
+#else
+  nbBins = S->fftLen;
+  arm_cmplx_mag_f32(pTmp,pSrc,nbBins);
+#endif
   if (maxValue != 0.0f)
   {
-     arm_scale_f32(pSrc,maxValue,pSrc,S->fftLen);
+     arm_scale_f32(pSrc,maxValue,pSrc,nbBins);
   }
 
   /* Apply MEL filters */

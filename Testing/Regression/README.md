@@ -822,3 +822,52 @@ that kernel's failure and no `PASS:` line:
 
 `test_run_spline_sort_bounds.py` pins the model, the case plan, the control's verdict and the patterns of the CI
 suite `SortExactF32`, which runs the sort rows of the same model on every variant of the Arm test framework.
+
+## MFCC buffer regression
+
+`mve_mfcc_tmp_buffer.c` runs `arm_mfcc_f32`, `arm_mfcc_f16`, `arm_mfcc_q31` and `arm_mfcc_q15` (RFFT based, the
+default) with a `pTmp` of exactly the length `arm_mfcc_tmp_buffer_size` returns. The image first checks that length
+against the "MFCC (RFFT based)" table of `Documentation/Doxygen/src/transformbuffers.md`: `fftLen` elements for f32
+and f16; for q31 and q15, `fftLen + 2` with Helium and `2·fftLen` without. `pTmp` and `pSrc` each end at an
+MPU-inaccessible guard; where they start on a 32-byte MPU granule (always, except for the fixed-point kernels with
+Helium) they also start right after one, otherwise canary bytes fill the granule below them. `pDst` ends at a guard
+and follows canary bytes.
+
+The cases are every `fftLen` from 32 to 4096 with two synthetic banks of six overlapping mel filters, `low`, which
+stops one bin below the Nyquist bin `fftLen/2` as the banks of Arm's generator do, and `nyquist`, whose last filter
+has a non-zero weight on that bin; and, at `fftLen` 256, 512 and 1024, the configurations of Arm's MFCC suites
+(`Testing/Source/Tests/mfccdata.c`, `mfccdata_f16.c`: 20 filters, 13 outputs). Each runs with three pairs of inputs
+from noise, a ±0.5 alternation (all of its energy in the Nyquist bin) and zeros (the path that skips the
+normalisation); the two inputs of a pair go through one instance in two calls without clearing `pTmp` in between,
+so the second call would pick up a value the first left past the transform's output. That is 57 cases per kernel.
+
+For `arm_mfcc_f32` and `arm_mfcc_f16` both outputs must be finite and equal, bit for bit, the outputs of the image's
+`reference_f32` and `reference_f16`: the upstream sequence of library calls on a `pTmp` of `2·fftLen` elements, with
+the Nyquist bin unpacked into `pTmp[fftLen]` as the upstream `arm_mfcc_f16` does. The fixed-point kernels are
+checked for their bounds and their `ARM_MATH_SUCCESS` status only. A MemManage fault is recovered; a case that
+faults past `pTmp` runs again with room between the documented length and the guard, found by bisection, so the
+image reports how many elements past `pTmp` a kernel reaches, how many of them it writes, and whether its output is
+then the reference's. Before the cases it checks that a read of the first and of the last word of each guard faults
+and is attributed to that guard. The guards use `REGRESSION_GUARD_BYTES` of `regression_checks.h`.
+
+The Helium `arm_rfft_q31` and `arm_rfft_q15` read two elements past their input (`arm_split_rfft_q31` and
+`arm_split_rfft_q15` load whole vectors from `pSrc[2]` on, and discard the result of the last two lanes), and the
+fixed-point MFCC passes its `pSrc` to them. That is not an MFCC access and is not fixed here: in the Helium image the
+fixed-point kernels get two readable canary elements between `pSrc` and its guard, and the canaries must not change.
+
+It builds and runs two images, Helium (`-mcpu=cortex-m55`) and scalar (`-mcpu=cortex-m55+nomve`), which must report
+`PASS: 228 MFCC buffer cases (helium)` and `(scalar)`. Built with Arm GNU the scalar image leaves `arm_mfcc_f16`
+out and reports `PASS: 171 MFCC buffer cases (scalar)`: for a CPU with FP16 and without MVE, Arm GNU 14.3.1 loads
+and stores a float16 with `vld1.16`/`vst1.16`, Advanced SIMD instructions the Cortex-M55 does not have (ATfE uses
+`vldr.16`/`vstr.16`). It takes the options of the min/max runner (`--compiler`, `--linker`, `--opt`, `--source`).
+The negative control passes the upstream `arm_mfcc_f32.c` and `arm_mfcc_f16.c` through `--source`. Both called `arm_cmplx_mag` over `fftLen`
+bins of a `pTmp` that holds `fftLen/2`, and so read `fftLen` elements past it; the f16 kernel first wrote the
+Nyquist bin into `pTmp[fftLen]` and `pTmp[fftLen + 1]`, and the f32 kernel took that bin from whatever those two
+elements held. The runner accepts the control only if every image reports, for each replaced kernel it runs,
+`FAIL: arm_mfcc_f32 57 of 57 cases touch memory outside the documented buffers` (and the same line for
+`arm_mfcc_f16`), each `fftLen` line as `past pTmp up to <fftLen> elements touched, 0 written` (f16: `2 written`),
+`FAIL: arm_mfcc_f32 24 of 57 cases give a wrong output or status` (the 24 `nyquist` cases, whose output depends on
+memory the kernel never wrote) and no such line for `arm_mfcc_f16`, whose output with the room is the reference's.
+The first case printed is
+`FAIL: arm_mfcc_f32 fftLen=32 bank=low inputs=noise,alternating touches 32 elements past the documented 32 of pTmp (0 written)`.
+`test_run_mve_mfcc_tmp_buffer.py` pins the case plan and the verdicts.

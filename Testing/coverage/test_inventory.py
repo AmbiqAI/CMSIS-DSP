@@ -145,6 +145,15 @@ class Analysis(Tree):
                    kernel("arm_add_f32", ["arm_orphan_f32"]) + "#endif\n")
         self.assertEqual(self.inventory().file_suites(ORPHAN), ["BasicTestsF32"])
 
+    def test_one_body_after_alternative_parameter_lists(self):
+        self.write(ADD, "#if defined(ARM_MATH_NEON)\nARM_DSP_ATTRIBUTE void arm_add_f32(float32_t *a,\n"
+                   "  float32_t *tmp\n  )\n#else\nARM_DSP_ATTRIBUTE void arm_add_f32(float32_t *a\n  )\n"
+                   "#endif\n{\n    arm_orphan_f32(a, 1);\n}\n")
+        found = self.inventory()
+        self.assertEqual(found.functions[ADD], {"arm_add_f32"})
+        self.assertEqual(found.file_suites(ADD), ["BasicTestsF32"])
+        self.assertEqual(found.file_suites(ORPHAN), ["BasicTestsF32"])
+
     def test_unclosed_kernel_body(self):
         self.write(ADD, "void arm_add_f32(void)\n{\n    arm_orphan_f32(x);\n")
         self.assertEqual(self.inventory().file_suites(ORPHAN), ["BasicTestsF32"])
@@ -282,6 +291,10 @@ class Shipped(unittest.TestCase):
         found = Inventory(root)
         self.assertIn("BasicTestsF32", found.suites)
         self.assertIn("BasicTestsF32", found.file_suites("Source/BasicMathFunctions/arm_add_f32.c"))
+        self.assertEqual(found.file_suites("Source/TransformFunctions/arm_mfcc_f32.c"),
+                         ["MFCCF32", "TransformBufferSizes"])
+        self.assertEqual(found.file_suites("Source/TransformFunctions/arm_mfcc_f16.c"),
+                         ["MFCCF16", "TransformBufferSizesF16"])
         words = set()
         for path in (root / "Testing/Source/Tests").glob("*.cpp"):
             words.update(re.findall(r"\w+", re.sub(r"/\*.*?\*/|//[^\n]*", " ", path.read_text(errors="replace"),

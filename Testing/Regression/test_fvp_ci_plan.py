@@ -114,6 +114,13 @@ class Plan(unittest.TestCase):
         for kernel in ('arm_float_to_q7.c', 'arm_float_to_q15.c', 'arm_float_to_q31.c', 'arm_f16_to_q15.c'):
             self.assertEqual(run_changed(['Source/SupportFunctions/' + kernel]), ['mve_float_to_q_exact'])
         self.assertEqual(run_changed(['Testing/Regression/mve_float_to_q_exact.c']), ['mve_float_to_q_exact'])
+        for kernel in ('arm_mfcc_f32.c', 'arm_mfcc_f16.c', 'arm_mfcc_q31.c', 'arm_mfcc_init_q15.c',
+                       'arm_rfft_fast_f32.c', 'arm_transform_buffer_sizes.c'):
+            self.assertEqual(run_changed(['Source/TransformFunctions/' + kernel]), ['mve_mfcc_tmp_buffer'])
+        self.assertEqual(run_changed(['Source/ComplexMathFunctions/arm_cmplx_mag_f32.c']), ['mve_mfcc_tmp_buffer'])
+        self.assertEqual(run_changed(['Source/ComplexMathFunctions/arm_cmplx_mag_f16.c']),
+                         ['mve_mfcc_tmp_buffer', 'mve_tail_loads_remainder'])
+        self.assertEqual(run_changed(['Testing/Source/Tests/mfccdata_f16.c']), ['mve_mfcc_tmp_buffer'])
 
     def test_unrelated_change_selects_nothing(self):
         self.assertEqual(run_changed(['README.md', 'Source/SVMFunctions/arm_svm_linear_predict_f32.c']), [])

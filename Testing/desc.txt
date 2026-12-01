@@ -5123,11 +5123,10 @@ group Root {
                  rifft_input_q31:test_rifft_input_q31
                  rifft_input_q15:test_rifft_input_q15
                  mfcc_tmp_f32:test_mfcc_tmp_f32
-                 // Kept disabled: with a mel filter on bin N/2, arm_mfcc_f32 (RFFT based) reads pTmp[N] and
-                 // pTmp[N+1], past the N elements arm_mfcc_tmp_buffer_size gives (arm_cmplx_mag_f32 over fftLen bins).
-                 disabled{mfcc_tmp_nyquist_f32:test_mfcc_tmp_nyquist_f32}
+                 mfcc_tmp_nyquist_f32:test_mfcc_tmp_nyquist_f32
                  mfcc_tmp_q31:test_mfcc_tmp_q31
                  mfcc_tmp_q15:test_mfcc_tmp_q15
+                 mfcc_nyquist_bin_f32:test_mfcc_nyquist_bin_f32
               }
             }
         }
