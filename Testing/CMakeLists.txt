@@ -165,6 +165,7 @@ if (NOT DISABLEFLOAT16)
            Source/Tests/MISCF16.cpp
            Source/Tests/StatsTestsF16.cpp
            Source/Tests/SupportBarTestsF16.cpp
+           Source/Tests/SupportExactF16.cpp
            Source/Tests/SupportTestsF16.cpp
            Source/Tests/SVMF16.cpp
            Source/Tests/TransformCF16.cpp
