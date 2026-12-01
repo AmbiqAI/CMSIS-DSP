@@ -172,11 +172,11 @@ static q15x8_t vlogq_q15(q15x8_t src)
    */
    for(i = 0; i < LOG_Q15_ACCURACY ; i++)
    {
+      /* x < 2^(16-1), so (2x * 2x) >> 16 is the scalar (x * x) >> (16-2) */
+      x = vshlq_n_u16(x,1);
       x = vmulhq_u16(x,x);
-      x = vshlq_n_u16(x,2);
 
-
-      p = vcmphiq_u16(x,vdupq_n_u16(LOQ_Q15_THRESHOLD));
+      p = vcmpcsq_n_u16(x,LOQ_Q15_THRESHOLD);
       y = vaddq_m_n_u16(y, y,inc,p);
       x = vshrq_m_n_u16(x,x,1,p);
 
