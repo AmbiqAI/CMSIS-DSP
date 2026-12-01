@@ -103,7 +103,8 @@ class Model(unittest.TestCase):
         if name is None:
             self.skipTest('no C math library to compare with')
         libm = ctypes.CDLL(name)
-        for function, reference in ((libm.logf, fm.log_reference), (libm.expf, fm.exp_reference)):
+        for function, reference in ((libm.logf, fm.log_reference), (libm.expf, fm.exp_reference),
+                                    (libm.tanhf, fm.tanh_reference)):
             function.restype, function.argtypes = ctypes.c_float, [ctypes.c_float]
             for pattern in range(65536):
                 value = function(fm.f16_from_bits(pattern))
@@ -112,6 +113,22 @@ class Model(unittest.TestCase):
                 if fm.classify(model) == fm.FINITE:
                     # The model rounds once from double, libm's float result is rounded a second time.
                     self.assertLessEqual(abs((host & 0x7FFF) - (model & 0x7FFF)), 1, hex(pattern))
+
+    def test_tanh_keeps_the_sign_and_is_one_from_the_threshold(self):
+        self.assertEqual(fm.TANH_ONE, 0x4482)
+        self.assertEqual(fm.f16_from_bits(fm.TANH_ONE), 4.5078125)
+        self.assertEqual(fm.tanh_reference(fm.TANH_ONE - 1), 0x3BFF)
+        for magnitude in range(0x7C01):
+            positive, negative = fm.tanh_reference(magnitude), fm.tanh_reference(magnitude | 0x8000)
+            self.assertEqual(negative, positive | 0x8000, hex(magnitude))
+            self.assertEqual(positive == 0x3C00, magnitude >= fm.TANH_ONE, hex(magnitude))
+            self.assertLessEqual(positive, 0x3C00, hex(magnitude))
+        self.assertEqual([fm.tanh_reference(b) for b in (0x0000, 0x8000, 0x0001, 0x8001, 0x7C00, 0xFC00)],
+                         [0x0000, 0x8000, 0x0001, 0x8001, 0x3C00, 0xBC00])
+        for nan in (0x7C01, 0x7E00, 0x7FFF, 0xFC01, 0xFE00, 0xFFFF):
+            self.assertEqual(fm.classify(fm.tanh_reference(nan)), fm.NAN, hex(nan))
+        self.assertIn('((ref & 0x7FFFU) == 0x3C00U) == ((in & 0x7FFFU) >= FM16_TANH_ONE)', TEST_C)
+        self.assertIn('((ref ^ in) & 0x8000U) == 0U', TEST_C)
 
     def test_class_table_packs_four_inputs_to_a_byte(self):
         for reference in fm.REFERENCES:
@@ -169,6 +186,9 @@ class CasePlan(unittest.TestCase):
         self.assertIn('#define FM16_MAX_N 255U', text)
         self.assertIn('#define FM16_BOUND_ABS 0.001\n', text)
         self.assertIn('#define FM16_BOUND_REL 0.001\n', text)
+        self.assertIn('#define FM16_TANH_ABS 0.001\n', text)
+        self.assertIn('#define FM16_TANH_REL 0.04\n', text)
+        self.assertIn('#define FM16_TANH_ONE 0x4482U\n', text)
         total = sum(len(v) for _, _, v in self.PLAN)
         self.assertIn(f'static const uint16_t FM16_IN[{total}]', text)
         self.assertEqual(text.count('{"arm_vlog_f16 '), 16)
@@ -186,6 +206,15 @@ class Bound(unittest.TestCase):
         self.assertIn('ASSERT_CLOSE_ERROR(ref,output,ABS_ERROR,REL_ERROR);', ARM_SUITE_CPP)
         self.assertIn('FM16_BOUND_ABS + FM16_BOUND_REL * fabs(ref)', TEST_C)
 
+    def test_tanh_bound_has_arms_absolute_term_and_none_at_one(self):
+        self.assertEqual(fm.TANH_BOUND['abs'], fm.BOUND['abs'])
+        self.assertGreater(fm.TANH_BOUND['rel'], fm.BOUND['rel'])
+        self.assertIn('(ref & 0x7FFFU) == 0x3C00U ? 0.0 : FM16_TANH_ABS + FM16_TANH_REL * fabs(', TEST_C)
+        # The sigmoid SVM is held to the same tolerance, and takes each of its three vtanhq_f16 calls.
+        self.assertIn('tanh_ends(ref, &lo, &hi);', TEST_C)
+        self.assertIn('static const uint32_t rows[] = {4U, 2U, 1U};', TEST_C)
+        self.assertEqual(fm.SIGMOID, 'SVMFunctions/arm_svm_sigmoid_predict_f16.c')
+        self.assertTrue((HERE.parents[1] / 'Source' / fm.SIGMOID).is_file())
 
     def test_outside_limits_cover_only_the_inputs_not_held_to_the_bound(self):
         self.assertEqual(sorted(fm.OUTSIDE_LIMIT), sorted(image for image, _ in fm.BUILDS))
@@ -198,6 +227,8 @@ class Bound(unittest.TestCase):
 class Control(unittest.TestCase):
     FAIL = 'FAIL: {} 3 of 16 cases (40 elements), 33793 of 65536 sweep inputs'
     EVERY = ['arm_vexp_f16.c', 'arm_vlog_f16.c', fm.HEADER]
+    HELIUM = ('arm_vlog_f16', 'arm_vexp_f16', 'vlogq_f16', 'vtanhq_f16', 'arm_svm_sigmoid_predict_f16')
+    WANTED = 'arm_svm_sigmoid_predict_f16, arm_vexp_f16, arm_vlog_f16, vlogq_f16, vtanhq_f16'
 
     def log(self, *names, passed=None):
         lines = ['== image', 'INFO: arm_vlog_f16 sweep: 0 finite results outside the bound'] + [
@@ -207,16 +238,20 @@ class Control(unittest.TestCase):
     def test_lines_are_the_ones_the_image_prints(self):
         self.assertIn('"FAIL: %s %u of %u cases (%u elements), %u of 65536 sweep inputs\\n"', TEST_C)
         self.assertIn('"PASS: %u float16 fast math cases, %u sweeps of 65536 inputs (" IMAGE ")\\n"', TEST_C)
-        self.assertEqual(fm.pass_line(32, 'helium'), 'PASS: 32 float16 fast math cases, 3 sweeps of 65536 inputs (helium)')
-        self.assertEqual(fm.pass_line(32, 'scalar'), 'PASS: 32 float16 fast math cases, 2 sweeps of 65536 inputs (scalar)')
-        for name in ('arm_vlog_f16', 'arm_vexp_f16', 'vlogq_f16'):
+        self.assertEqual(fm.pass_line(32, 'helium'), 'PASS: 32 float16 fast math cases, 5 sweeps of 65536 inputs (helium)')
+        self.assertEqual(fm.pass_line(32, 'scalar'), 'PASS: 32 float16 fast math cases, 3 sweeps of 65536 inputs (scalar)')
+        for name in self.HELIUM:
             self.assertIn(f'"{name}"', TEST_C)
+        self.assertIn('#define SWEEPS 5U', TEST_C)
+        self.assertIn('#define SWEEPS 3U', TEST_C)
 
     def test_what_each_upstream_file_breaks(self):
-        self.assertEqual(fm.control_failures(self.EVERY, 'helium'), ['arm_vexp_f16', 'arm_vlog_f16', 'vlogq_f16'])
+        self.assertEqual(fm.control_failures(self.EVERY, 'helium'), sorted(self.HELIUM))
         self.assertEqual(fm.control_failures(self.EVERY, 'scalar'), ['arm_vlog_f16'])
+        # The plain C sigmoid SVM takes tanhf, not the header.
         self.assertEqual(fm.control_failures([fm.HEADER], 'scalar'), [])
-        self.assertEqual(fm.control_failures([fm.HEADER], 'helium'), ['arm_vexp_f16', 'vlogq_f16'])
+        self.assertEqual(fm.control_failures([fm.HEADER], 'helium'),
+                         ['arm_svm_sigmoid_predict_f16', 'arm_vexp_f16', 'vlogq_f16', 'vtanhq_f16'])
         self.assertEqual(fm.control_failures(['arm_vlog_f16.c'], 'helium'), ['arm_vlog_f16'])
         # arm_vexp_f16.c is the upstream file: on its own it breaks nothing.
         self.assertEqual(fm.control_failures(['arm_vexp_f16.c'], 'helium'), [])
@@ -225,18 +260,21 @@ class Control(unittest.TestCase):
 
     def test_helium_control_needs_every_broken_function(self):
         expected = fm.pass_line(32, 'helium')
-        log = self.log('arm_vlog_f16', 'arm_vexp_f16', 'vlogq_f16')
+        log = self.log(*self.HELIUM)
         self.assertIsNone(fm.control_verdict('helium', log, self.EVERY, expected))
         self.assertEqual(fm.control_verdict('helium', self.log('arm_vlog_f16', 'vlogq_f16'), self.EVERY, expected),
-                         'failures reported for arm_vlog_f16, vlogq_f16, expected arm_vexp_f16, arm_vlog_f16, vlogq_f16')
+                         f'failures reported for arm_vlog_f16, vlogq_f16, expected {self.WANTED}')
+        # The functions of the first version of this test alone are not enough.
+        self.assertEqual(fm.control_verdict('helium', self.log(*self.HELIUM[:3]), self.EVERY, expected),
+                         f'failures reported for arm_vexp_f16, arm_vlog_f16, vlogq_f16, expected {self.WANTED}')
         self.assertEqual(fm.control_verdict('helium', '', self.EVERY, expected),
-                         'failures reported for nothing, expected arm_vexp_f16, arm_vlog_f16, vlogq_f16')
+                         f'failures reported for nothing, expected {self.WANTED}')
         self.assertEqual(fm.control_verdict('helium', self.log(), self.EVERY, expected),
-                         'failures reported for nothing, expected arm_vexp_f16, arm_vlog_f16, vlogq_f16')
+                         f'failures reported for nothing, expected {self.WANTED}')
 
     def test_helium_control_refuses_a_pass_line(self):
         expected = fm.pass_line(32, 'helium')
-        log = self.log('arm_vlog_f16', 'arm_vexp_f16', 'vlogq_f16')
+        log = self.log(*self.HELIUM)
         self.assertEqual(fm.control_verdict('helium', log + expected + '\n', self.EVERY, expected), 'reported PASS')
         self.assertEqual(fm.control_verdict('helium', self.log(passed=expected), self.EVERY, expected),
                          'reported PASS')
@@ -245,7 +283,7 @@ class Control(unittest.TestCase):
 
     def test_helium_control_refuses_any_other_fail_line(self):
         expected = fm.pass_line(32, 'helium')
-        log = self.log('arm_vlog_f16', 'arm_vexp_f16', 'vlogq_f16')
+        log = self.log(*self.HELIUM)
         # The image's own checks failed: its references or its float16 conversions, not the kernels.
         self.assertEqual(fm.control_verdict('helium', log + self.SELF_CHECK + '\n', self.EVERY, expected),
                          f'unexpected FAIL lines: {[self.SELF_CHECK]}')
@@ -255,10 +293,11 @@ class Control(unittest.TestCase):
                              f'unexpected FAIL lines: {[stray]}', stray)
         # A function the replaced files do not break fails, or one fails twice.
         self.assertEqual(fm.control_verdict('helium', log, [fm.HEADER], expected),
-                         'failures reported for arm_vexp_f16, arm_vlog_f16, vlogq_f16, expected arm_vexp_f16, vlogq_f16')
+                         f'failures reported for {self.WANTED}, '
+                         'expected arm_svm_sigmoid_predict_f16, arm_vexp_f16, vlogq_f16, vtanhq_f16')
         self.assertEqual(fm.control_verdict('helium', log + self.FAIL.format('nosuch') + '\n', self.EVERY, expected),
-                         'failures reported for arm_vexp_f16, arm_vlog_f16, nosuch, vlogq_f16, '
-                         'expected arm_vexp_f16, arm_vlog_f16, vlogq_f16')
+                         'failures reported for arm_svm_sigmoid_predict_f16, arm_vexp_f16, arm_vlog_f16, nosuch, '
+                         f'vlogq_f16, vtanhq_f16, expected {self.WANTED}')
         self.assertIsNotNone(fm.control_verdict('helium', log + self.FAIL.format('arm_vlog_f16') + '\n', self.EVERY,
                                                 expected))
         # Indented detail lines are not verdict lines.

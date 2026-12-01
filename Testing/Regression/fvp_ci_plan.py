@@ -133,7 +133,8 @@ RUNNERS = [
      'control': [a for f in SPLINE_SORT for a in ('--source', '@' + f)]},
     {'name': 'mve_fast_math_f16_exact', 'script': 'run_mve_fast_math_f16_exact.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH,
-     'paths': [FM + f for f in FAST_MATH_F16] + ['Include/arm_vec_math_f16.h', CT + 'arm_common_tables_f16.c'],
+     'paths': [FM + f for f in FAST_MATH_F16] + ['Include/arm_vec_math_f16.h', CT + 'arm_common_tables_f16.c',
+                                                 S + 'SVMFunctions/arm_svm_sigmoid_predict_f16.c'],
      'control': [a for f in FAST_MATH_F16 for a in ('--source', '@' + FM + f)]
      + ['--vec-math-header', '@Include/arm_vec_math_f16.h']},
     # The upstream arm_cfft_q31.c passes this guard test with Arm GNU 14.3.1 (it fails only under 15.2.1).

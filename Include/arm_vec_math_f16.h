@@ -311,13 +311,29 @@ __STATIC_INLINE f16x8_t vrecip_f16(f16x8_t vecIn)
 __STATIC_INLINE f16x8_t vtanhq_f16(
     f16x8_t val)
 {
+    /*
+     * From |val| = 4.5078125 (0x4482) the float16 nearest to tanh is +-1,
+     * which is returned as such: exp(2x) + 1 is more than vrecip_f16
+     * inverts from 5.164 and more than a float16 holds from 5.55. The
+     * clamp keeps the discarded lanes finite. The result takes the sign
+     * of the input, a zero result too, and a NaN returns the input; these
+     * are read from the bits, which -ffast-math cannot fold.
+     */
+    uint16x8_t      bits = vreinterpretq_u16_f16(val);
+    uint16x8_t      sign = vandq_u16(bits, vdupq_n_u16(0x8000));
+    uint16x8_t      mag = veorq_u16(bits, sign);
+    uint16x8_t      res;
     f16x8_t         x =
-        vminnmq_f16(vmaxnmq_f16(val, vdupq_n_f16(-10.f16)), vdupq_n_f16(10.0f16));
+        vminnmq_f16(vmaxnmq_f16(val, vdupq_n_f16(-4.5078125f16)), vdupq_n_f16(4.5078125f16));
     f16x8_t         exp2x = vexpq_f16(vmulq_n_f16(x, 2.f16));
     f16x8_t         num = vsubq_n_f16(exp2x, 1.f16);
     f16x8_t         den = vaddq_n_f16(exp2x, 1.f16);
     f16x8_t         tanh = vmulq_f16(num, vrecip_f16(den));
-    return tanh;
+
+    res = vorrq_u16(vreinterpretq_u16_f16(tanh), sign);
+    res = vpselq_u16(vorrq_u16(sign, vdupq_n_u16(0x3C00)), res, vcmpcsq_n_u16(mag, 0x4482));
+    res = vpselq_u16(bits, res, vcmphiq_n_u16(mag, 0x7C00));
+    return vreinterpretq_f16_u16(res);
 }
 
 #endif /* defined(ARM_MATH_MVE_FLOAT16)  && !defined(ARM_MATH_AUTOVECTORIZE)*/

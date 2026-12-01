@@ -544,14 +544,15 @@ and the upstream header through `--vec-math-header`; with Arm GNU both images mu
 Helium image must report `FAIL:` and the `+nomve` image must pass as usual, since clang keeps the `signbit(y)` test
 that GCC drops under `-fno-signed-zeros`.
 
-## Float16 FastMath vlog and vexp regression
+## Float16 FastMath vlog, vexp and tanh regression
 
-`mve_fast_math_f16_exact.c` checks `arm_vlog_f16`, `arm_vexp_f16` and the Helium `vlogq_f16` and `vexpq_f16` of
-`Include/arm_vec_math_f16.h` (`arm_vexp_f16` is `vexpq_f16`; `vlogq_f16`, which `arm_vlog_f16` does not use, is
-called through a wrapper built with the library's flags). `run_mve_fast_math_f16_exact.py` builds it twice, for
-Helium (`-mcpu=cortex-m55`) and for the plain C paths (`-mcpu=cortex-m55+nomve`), with the library's
-`-ffast-math`; the images must report `PASS: 32 float16 fast math cases, 3 sweeps of 65536 inputs (helium)` and
-`PASS: 32 float16 fast math cases, 2 sweeps of 65536 inputs (scalar)`. It is a runner of its own rather than a
+`mve_fast_math_f16_exact.c` checks `arm_vlog_f16`, `arm_vexp_f16`, the Helium `vlogq_f16`, `vexpq_f16` and
+`vtanhq_f16` of `Include/arm_vec_math_f16.h` (`arm_vexp_f16` is `vexpq_f16`; `vlogq_f16`, which `arm_vlog_f16`
+does not use, and `vtanhq_f16` are called through a wrapper built with the library's flags) and the tanh of
+`arm_svm_sigmoid_predict_f16`, the one kernel that calls `vtanhq_f16`. `run_mve_fast_math_f16_exact.py` builds it
+twice, for Helium (`-mcpu=cortex-m55`) and for the plain C paths (`-mcpu=cortex-m55+nomve`), with the library's
+`-ffast-math`; the images must report `PASS: 32 float16 fast math cases, 5 sweeps of 65536 inputs (helium)` and
+`PASS: 32 float16 fast math cases, 3 sweeps of 65536 inputs (scalar)`. It is a runner of its own rather than a
 part of `run_mve_fast_math_exact.py`: the scalar image builds its float16 kernels with other flags, the header
 replaced by the control is another one, and its sweeps are exhaustive.
 
@@ -579,11 +580,35 @@ The reference is the target's `logf`/`expf` of the input, rounded to float16 as 
 - `vlogq_f16` of each subnormal x must agree with `vlogq_f16(1024·x) − 10·ln 2` within the bound: the two share
   the mantissa's polynomial, so this holds only if the subnormal is normalised.
 
+`vtanhq_f16` takes every bit pattern in the same whole vectors, against the target's `tanhf` rounded to float16:
+
+- a NaN gives a NaN, every other input a finite result with the sign of the reference, a zero result too (−0
+  gives −0);
+- where the reference is ±1, from |x| = 4.5078125 (0x4482) to ±inf, the result is ±1;
+- below that it is within 1e-3 + 4e-2·|ref|: the absolute term of `FastMathF16`, and a relative term for the
+  float16 arithmetic as it is, which the range fix leaves bit for bit. `vtanhq_f16` is
+  (e^2x − 1)·`vrecip_f16`(e^2x + 1) in float16 and is up to 3.9 % from tanh; the farthest result is printed,
+  `INFO: vtanhq_f16 sweep: farthest from tanhf by 38574 millionths, at 0x43D0` (3.90625) with Arm GNU 14.3.1 and
+  38086 with ATfE 20.1.0, at `-O2` and `-O3`: under `-ffast-math` ATfE contracts other products and sums, and
+  1053 of its results from 3.81 up are one float16 step from Arm GNU's.
+
+`arm_svm_sigmoid_predict_f16` returns only a class, `classes[sum > 0]`, so its tanh is read through the
+intercept. One support vector holds the input, for the sample {1} with gamma 1 and coef0 0, and the other support
+vectors and their coefficients are zero: with the coefficient 1 and the intercept −hi the second class means
+tanh > hi, with the coefficient −1 and the intercept lo it means tanh < lo (a float16 sum keeps the sign of a
+difference). lo and hi are the float16 ends of the tolerance above, so neither may happen. Every input but the
+2046 NaN takes both calls with 4, 2 and 1 support vectors, which are the three `vtanhq_f16` calls of the Helium
+kernel (four rows, two rows and one row, under predicates of 4, 2 and 1 lanes), in each row in turn. The plain C
+path takes `tanhf` and passes the same sweep in the scalar image. A NaN is left out because the class of a NaN
+sum is the compiler's choice under `-ffast-math` on either path, and the sign of a zero does not reach the tanh:
+the dot product drops it.
+
 The class of every reference must be the one of the runner's model (`log_reference`, `exp_reference`), from which
-the framework suite `FastMathClassF16` takes its references. The test handles float16 values as bits with its own
+the framework suite `FastMathClassF16` takes its references; a `tanhf` reference must have the sign of its input
+and be ±1 from `TANH_ONE` (0x4482) up, as `tanh_reference` is. The test handles float16 values as bits with its own
 conversions, which the Helium image checks against the FPU's: under `-mcpu=cortex-m55+nomve` Arm GNU 14.3.1 loads
 a float16 with the Advanced SIMD `VLD1`, which is undefined on the M55. For the same reason the scalar image
-builds the two kernels for `-mcpu=cortex-m55` with `ARM_MATH_AUTOVECTORIZE`, their plain C paths as the test
+builds the kernels for `-mcpu=cortex-m55` with `ARM_MATH_AUTOVECTORIZE`, their plain C paths as the test
 framework's variant F builds them.
 
 It takes the options of the min/max runner (`--compiler`, `--linker`, `--opt`, `--source`) and
@@ -591,15 +616,21 @@ It takes the options of the min/max runner (`--compiler`, `--linker`, `--opt`, `
 `arm_vlog_f16.c` (and `arm_vexp_f16.c`, which is unchanged) through `--source` and the upstream header through
 `--vec-math-header`. The runner accepts it only when the Helium image prints a
 `FAIL: <function> <n> of <m> cases (<k> elements), <j> of 65536 sweep inputs` line for each of `arm_vlog_f16`,
-`arm_vexp_f16` and `vlogq_f16`, the scalar image for `arm_vlog_f16`, and neither prints any other `FAIL:` line
-(such as a failed check of the references or of the test's float16 conversions) or `PASS:`. With Arm GNU
-14.3.1 and with ATfE 20.1.0 at `-O3` the Helium image reports
+`arm_vexp_f16`, `vlogq_f16`, `vtanhq_f16` and `arm_svm_sigmoid_predict_f16`, the scalar image for `arm_vlog_f16`,
+and neither prints any other `FAIL:` line (such as a failed check of the references or of the test's float16
+conversions) or `PASS:`. With Arm GNU 14.3.1 and with ATfE 20.1.0 at `-O3` the Helium image reports
 `FAIL: arm_vlog_f16 15 of 16 cases (266 elements), 34787 of 65536 sweep inputs` (the 33 793 zeros, negatives,
 infinities and NaN, and 994 subnormals), `FAIL: arm_vexp_f16 8 of 16 cases (79 elements), 12916 of 65536 sweep
-inputs` (every input from 11.09375 up but 11.09375 itself, and +inf) and
-`FAIL: vlogq_f16 0 of 0 cases (997 elements), 33793 of 65536 sweep inputs` (997 of the 1023 subnormal scalings),
-and the scalar image `FAIL: arm_vlog_f16 15 of 16 cases (266 elements), 34783 of 65536 sweep inputs`.
-`test_run_mve_fast_math_f16_exact.py` pins the model, the case plan, the verdict and the suite's patterns.
+inputs` (every input from 11.09375 up but 11.09375 itself, and +inf),
+`FAIL: vlogq_f16 0 of 0 cases (997 elements), 33793 of 65536 sweep inputs` (997 of the 1023 subnormal scalings)
+and `FAIL: vtanhq_f16 0 of 0 cases (0 elements), 31477 of 65536 sweep inputs`: the 14 038 inputs from 5.16796875
+to +inf, which give −inf or NaN, 159 of the 169 from 4.5078125 to 5.1640625 (down to 0.029 at 5.1640625), the
+14 207 from −4.5078125 to −inf (−1.0107), the 1024 quiet NaN (−1.0107) and the 2049 from −0 to −1.22e-4 (+0).
+The sigmoid SVM line is `FAIL: arm_svm_sigmoid_predict_f16 0 of 0 cases (0 elements), 14376 of 65536 sweep
+inputs` with Arm GNU (the 14 207 and the 159, and the 10 inputs whose tanh is −inf; the other 14 028 give a NaN
+sum, whose class is the first one there) and 14366 with ATfE (the 14 207 and the 159). The scalar image reports
+`FAIL: arm_vlog_f16 15 of 16 cases (266 elements), 34783 of 65536 sweep inputs`.
+`test_run_mve_fast_math_f16_exact.py` pins the models, the case plan, the verdict and the suite's patterns.
 
 ## MVE FIR q31 state-bound regression
 
