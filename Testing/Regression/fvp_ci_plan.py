@@ -79,6 +79,10 @@ RUNNERS = [
                for i in ('', '_init')],
      'control': [a for k in ('fir', 'fir_decimate', 'fir_interpolate', 'biquad_cascade_df1')
                  for a in ('--source', '@' + FI + f'arm_{k}_q31.c')]},
+    {'name': 'mve_fir_q15_q7_exact', 'script': 'run_mve_fir_q15_q7_exact.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [FI + f'arm_fir{i}_{t}.c' for t in ('q15', 'q7') for i in ('', '_init')],
+     'control': [a for t in ('q15', 'q7') for a in ('--source', '@' + FI + f'arm_fir_{t}.c')]},
     {'name': 'mve_cmplx_q31_q15_exact', 'script': 'run_mve_cmplx_q31_q15_exact.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH,
      'paths': [CM + f for f in CMPLX_EXACT],
