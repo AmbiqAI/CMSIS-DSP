@@ -42,6 +42,7 @@ FAST_MATH_F16 = ['arm_vlog_f16.c', 'arm_vexp_f16.c']
 # The kernels the helium-order host reference stands for (Testing/hct/host_reference/CMakeLists.txt).
 HELIUM_ORDER = [CM + 'arm_cmplx_mult_cmplx_f32.c', MA + 'arm_mat_cmplx_mult_f32.c', MA + 'arm_mat_vec_mult_f32.c']
 CMPLX_MULT_TYPES = ['f32', 'f16', 'q31', 'q15']
+MULT_TYPES = ['q31', 'opt_q31', 'q15', 'q7']
 
 
 def mve_tail_loads(group, sources, control):
@@ -176,6 +177,15 @@ RUNNERS = [
     {'name': 'mve_mat_cmplx_mult_tail', 'script': 'run_mve_mat_cmplx_mult_tail.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH, 'paths': [MA + f'arm_mat_cmplx_mult_{t}.c' for t in CMPLX_MULT_TYPES],
      'control': [a for t in CMPLX_MULT_TYPES for a in ('--source', '@' + MA + f'arm_mat_cmplx_mult_{t}.c')]},
+    # arm_mat_mult_opt_q31, _q15 and _q7 transpose B; arm_helium_utils.h has the 32-bit and 16-bit transposes,
+    # real and complex.
+    {'name': 'mve_mat_mult_tail', 'script': 'run_mve_mat_mult_tail.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [MA + f'arm_mat_mult_{t}.c' for t in MULT_TYPES]
+     + [MA + f'arm_mat_trans_{t}.c' for t in ('q31', 'q15', 'q7')]
+     + [MA + f'arm_mat_cmplx_trans_{t}.c' for t in ('q31', 'q15', 'f32', 'f16')],
+     'control': [a for t in MULT_TYPES for a in ('--source', '@' + MA + f'arm_mat_mult_{t}.c')]
+     + ['--source', '@Include/arm_helium_utils.h']},
     {'name': 'mve_fir_decimate_f32_state', 'script': 'run_mve_fir_decimate_f32_state.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH, 'paths': [FI + 'arm_fir_decimate_f32.c', FI + 'arm_fir_decimate_init_f32.c'],
      'control': ['--decimate-source', '@' + FI + 'arm_fir_decimate_f32.c']},

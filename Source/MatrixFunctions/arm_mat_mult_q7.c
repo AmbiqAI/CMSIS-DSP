@@ -93,8 +93,8 @@ __STATIC_FORCEINLINE arm_status arm_mat_mult_q7_2x2_mve(
 
     vecB = vldrbq_gather_offset_z(pInB, vecColBOffs, p0);
 
-    vecA0 = vldrbq_s8(pInA0);
-    vecA1 = vldrbq_s8(pInA1);
+    vecA0 = vldrbq_z_s8(pInA0, p0);
+    vecA1 = vldrbq_z_s8(pInA1, p0);
 
     acc0 = vmladavq_s8(vecA0, vecB);
     acc1 = vmladavq_s8(vecA1, vecB);
@@ -144,9 +144,9 @@ __STATIC_FORCEINLINE arm_status arm_mat_mult_q7_3x3_mve(
 
     vecB = vldrbq_gather_offset_z(pInB, vecColBOffs, p0);
 
-    vecA0 = vldrbq_s8(pInA0);
-    vecA1 = vldrbq_s8(pInA1);
-    vecA2 = vldrbq_s8(pInA2);
+    vecA0 = vldrbq_z_s8(pInA0, p0);
+    vecA1 = vldrbq_z_s8(pInA1, p0);
+    vecA2 = vldrbq_z_s8(pInA2, p0);
 
     acc0 = vmladavq_s8(vecA0, vecB);
     acc1 = vmladavq_s8(vecA1, vecB);
@@ -214,10 +214,10 @@ __STATIC_FORCEINLINE arm_status arm_mat_mult_q7_4x4_mve(
 
     vecB = vldrbq_gather_offset_z(pInB, vecColBOffs, p0);
 
-    vecA0 = vldrbq_s8(pInA0);
-    vecA1 = vldrbq_s8(pInA1);
-    vecA2 = vldrbq_s8(pInA2);
-    vecA3 = vldrbq_s8(pInA3);
+    vecA0 = vldrbq_z_s8(pInA0, p0);
+    vecA1 = vldrbq_z_s8(pInA1, p0);
+    vecA2 = vldrbq_z_s8(pInA2, p0);
+    vecA3 = vldrbq_z_s8(pInA3, p0);
 
     acc0 = vmladavq_s8(vecA0, vecB);
     acc1 = vmladavq_s8(vecA1, vecB);
@@ -394,12 +394,11 @@ ARM_DSP_ATTRIBUTE arm_status arm_mat_mult_q7(
             acc2 = 0L;
             acc3 = 0L;
 
-            vecA = vld1q(pSrcAVec);  
-            pSrcAVec += 16;
-
             blkCnt = numColsA >> 4;
             while (blkCnt > 0U)
             {
+                vecA = vld1q(pSrcAVec);
+                pSrcAVec += 16;
                 vecB = vld1q(pSrcBVec);  
                 pSrcBVec += 16;
                 acc0 = vmladavaq_s8(acc0, vecA, vecB);
@@ -409,8 +408,6 @@ ARM_DSP_ATTRIBUTE arm_status arm_mat_mult_q7(
                 vecB2 = vld1q(pSrcB2Vec);  
                 pSrcB2Vec += 16;
                 acc2 = vmladavaq_s8(acc2, vecA, vecB2);
-                vecA = vld1q(pSrcAVec);  
-                pSrcAVec += 16;
                 acc3 = vmladavaq_s8(acc3, vecA2, vecB2);
 
                 blkCnt--;
@@ -423,13 +420,13 @@ ARM_DSP_ATTRIBUTE arm_status arm_mat_mult_q7(
             if (blkCnt > 0U)
             {
                 mve_pred16_t p0 = vctp8q(blkCnt);
-                vecB = vld1q(pSrcBVec);
+                vecA = vldrbq_z_s8(pSrcAVec, p0);
+                vecB = vldrbq_z_s8(pSrcBVec, p0);
                 acc0 = vmladavaq_p_s8(acc0, vecA, vecB, p0);
-                vecA2 = vld1q(pSrcA2Vec);
+                vecA2 = vldrbq_z_s8(pSrcA2Vec, p0);
                 acc1 = vmladavaq_p_s8(acc1, vecA2, vecB, p0);
-                vecB2 = vld1q(pSrcB2Vec);
+                vecB2 = vldrbq_z_s8(pSrcB2Vec, p0);
                 acc2 = vmladavaq_p_s8(acc2, vecA, vecB2, p0);
-                vecA = vld1q(pSrcAVec);
                 acc3 = vmladavaq_p_s8(acc3, vecA2, vecB2, p0);
             }
 
@@ -502,8 +499,8 @@ ARM_DSP_ATTRIBUTE arm_status arm_mat_mult_q7(
             if (blkCnt > 0U)
             {
                 mve_pred16_t p0 = vctp8q(blkCnt);
-                vecA = vld1q(pSrcAVec);
-                vecB = vld1q(pSrcBVec);
+                vecA = vldrbq_z_s8(pSrcAVec, p0);
+                vecB = vldrbq_z_s8(pSrcBVec, p0);
                 acc0 = vmladavaq_p_s8(acc0, vecA, vecB, p0);
             }
 
@@ -568,8 +565,8 @@ ARM_DSP_ATTRIBUTE arm_status arm_mat_mult_q7(
             if (blkCnt > 0U)
             {
                 mve_pred16_t p0 = vctp8q(blkCnt);
-                vecA = vld1q(pSrcAVec);
-                vecB = vld1q(pSrcBVec);
+                vecA = vldrbq_z_s8(pSrcAVec, p0);
+                vecB = vldrbq_z_s8(pSrcBVec, p0);
                 acc0 = vmladavaq_p_s8(acc0, vecA, vecB, p0);
             }
 

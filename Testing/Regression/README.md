@@ -1075,3 +1075,81 @@ runs `arm_mat_cmplx_mult_f16` on 164 of the shapes (one and two columns of B, an
 +inf or −inf in the odd rows and with a NaN in the even rows from the third on: 438 calls. It copies A and B in
 front of 16 elements of NaN, so on a target without an MPU a read past either matrix puts NaN into a finite
 output.
+
+## Matrix-product tail regression
+
+`mve_mat_mult_tail.c` runs `arm_mat_mult_q31`, `arm_mat_mult_opt_q31`, `arm_mat_mult_q15` and `arm_mat_mult_q7` on
+an A of rows × inner and a B of inner × cols. The last three keep the transpose of B in `pState`, which the image
+gives the inner × cols elements the transpose takes. A, B and that buffer each end at an MPU-inaccessible guard.
+The Helium kernels read past all three:
+
+- `arm_mat_mult_q31` takes a row of A four values at a time against four rows of one column of B. For the last,
+  partial block it gathered B under the tail predicate and loaded A as a whole vector, and its 2×2 and 3×3
+  routines loaded four values of a row of two or three: up to three values past the row, past A at the last row.
+  `arm_mat_mult_opt_q31` has the same 2×2 and 3×3 routines.
+- `arm_mat_mult_opt_q31`, `arm_mat_mult_q15` and `arm_mat_mult_q7` multiply rows of A by rows of the transpose
+  (4, 8 and 16 values at a time), two rows by two rows, then the last column and the last row. For the last
+  partial block they loaded whole vectors of A and of the transpose and predicated only the multiply, and the
+  two-row loop loaded the first vector of its upper row before it knew the row was that long: up to 3, 7 and 15
+  values past A and past `pState`. The 2×2, 3×3 and 4×4 routines of q15 and q7 loaded 8 and 16 values per row of A.
+- `arm_mat_trans_q31` and `arm_mat_trans_q15` (the generic routines of `arm_helium_utils.h`, also behind
+  `arm_mat_trans_f32` and `arm_mat_trans_f16`) gathered a whole vector of a column for its last partial block:
+  up to three (16-bit: seven) rows past the source, which for the products is B.
+- `arm_mat_cmplx_trans_q31`, `_f32`, `_q15` and `_f16` (the complex routines of the same header, which have no
+  square special cases) gather a column two rows at a time (16-bit: four) and did the same: one row (16-bit: up
+  to three) past the source.
+
+Nothing wrong came of the values, which met zeroed or unselected lanes or were not stored. Every one of these
+loads is predicated now, and the two-row loop loads a vector where it uses it.
+
+The cases are every shape with rows of 1, 2, 3, 4, 5 and 8, inner from 1 to 17 and cols from 1 to 5, 510 per
+product: one row, one column, pairs of rows and columns with and without a last one (q31: four-row blocks and
+every count of remaining rows), every remainder of a row for each vector length, and the 1×1 to 4×4 routines.
+`arm_mat_trans_q31` and `arm_mat_trans_q15` run on the 85 sources of inner × cols, from the place of B into the
+place of `pState`, so a write past the destination faults too; the four complex transposes run on the same 85
+shapes of complex elements (every remainder of the rows of a vector, at one to five columns). A transposed output
+must have the bits of its input; the float inputs are finite values of both signs given by their bits. The image
+and `run_mve_mat_mult_tail.py` share the generator of the inputs, and the runner computes the expected outputs in
+Python integers with the plain C definition: the 64-bit sum of the products shifted right by 31 and truncated
+(q31), shifted right by 15 and saturated (q15, inputs over the full range), or the 32-bit sum shifted right by 7
+and saturated (q7, full range). The q31 inputs are multiples of 16 below 2^27, for which no sum wraps and the
+upstream q31 kernels, which round every product at 2^-8, are exact too (`run_mve_mat_q31_products.py` has the full
+range).
+
+A MemManage fault is recovered: the case is counted as reading past that matrix and runs again without that one
+guard, so one run reports every matrix a kernel reads past, and its outputs. Before the cases the image checks,
+for each of the eight sets of guards, that a read of the first and of the last word of a guard faults and is
+attributed to it exactly when the guard is on. The outputs lie between canary bytes, and canary bytes precede
+`pState`. The guards use `REGRESSION_GUARD_BYTES` of `regression_checks.h`.
+
+It builds and runs two images, Helium (`-mcpu=cortex-m55`) and scalar (`-mcpu=cortex-m55+nomve`), which must report
+`PASS: 2550 matrix-product tail cases (helium)` and `(scalar)`. Built with Arm GNU the scalar image leaves
+`arm_mat_cmplx_trans_f16` out and reports `PASS: 2465 matrix-product tail cases (scalar)`: for a CPU with FP16
+and without MVE, Arm GNU 14.3.1 loads and stores a float16 with `vld1.16`/`vst1.16`, Advanced SIMD instructions
+the Cortex-M55 does not have (ATfE uses `vldr.16`/`vstr.16`). It takes the options of the min/max runner
+(`--compiler`, `--linker`, `--opt`, `--source`). The negative control passes the four upstream kernels and the
+upstream `arm_helium_utils.h` through `--source` (the header replaces the one in a copy of `Include`). The runner
+accepts it only if the scalar image passes (the plain C paths load no vectors) and the Helium image reports, for
+what was replaced, exactly the cases the runner's `upstream_reads_past` gives, with correct outputs once the
+guards are off:
+
+| Kernel | past `pSrcA` | past `pSrcB` | past `pState` | of |
+| --- | --- | --- | --- | --- |
+| `arm_mat_mult_q31` | 389 | | | 510 |
+| `arm_mat_mult_opt_q31` | 389 | 377 | 387 | 510 |
+| `arm_mat_mult_q15` | 449 | 426 | 446 | 510 |
+| `arm_mat_mult_q7` | 480 | | 477 | 510 |
+| `arm_mat_trans_q31` | | 63 (`pSrc`) | | 85 |
+| `arm_mat_trans_q15` | | 71 (`pSrc`) | | 85 |
+| `arm_mat_cmplx_trans_q31`, `_f32` | | 45 (`pSrc`: an odd number of rows) | | 85 |
+| `arm_mat_cmplx_trans_q15`, `_f16` | | 65 (`pSrc`: rows not a multiple of four) | | 85 |
+
+as `FAIL: arm_mat_mult_q15 449 of 510 cases read past pSrcA` and so on; the first cases printed are
+`FAIL: arm_mat_mult_q31 1x1x2: reads past pSrcA, ...` and `FAIL: arm_mat_trans_q31 1x1x1: reads past pSrc, ...`.
+`arm_mat_mult_q7` transposes with `arm_mat_trans_q7`, which predicates its gather since #15. The model leaves out
+one load of the two-row loop whose value is never used (a compiler removes it from `-O1` on), so the control
+refuses `--opt O0`. `test_run_mve_mat_mult_tail.py` pins the model, the case plan and the verdict.
+
+The coverage gate reads the framework suites only: Arm's `BinaryTestsQ31`, `BinaryTestsQ15` and `BinaryTestsQ7`
+run every changed line of the four kernels on the Helium variants. `arm_helium_utils.h` is outside the gate's
+scope (`Source` and `Include/dsp`).
