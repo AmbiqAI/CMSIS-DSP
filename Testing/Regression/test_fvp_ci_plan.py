@@ -125,6 +125,12 @@ class Plan(unittest.TestCase):
                          ['mve_cmplx_mag_f16_small', 'mve_mfcc_tmp_buffer', 'mve_tail_loads_remainder'])
         self.assertEqual(run_changed(['Testing/Regression/mve_cmplx_mag_f16_small.c']), ['mve_cmplx_mag_f16_small'])
         self.assertEqual(run_changed(['Testing/Source/Tests/mfccdata_f16.c']), ['mve_mfcc_tmp_buffer'])
+        for kind, before, after in (('f32', [], ['mve_tail_loads_f32']), ('f16', [], ['mve_tail_loads_f16']),
+                                    ('q31', ['mve_mat_q31_products'], ['mve_tail_loads_fixed']),
+                                    ('q15', ['mat_q15_scale_cmplx_exact'], ['mve_tail_loads_fixed'])):
+            self.assertEqual(run_changed([f'Source/MatrixFunctions/arm_mat_cmplx_mult_{kind}.c']),
+                             before + ['mve_mat_cmplx_mult_tail'] + after)
+        self.assertEqual(run_changed(['Testing/Regression/mve_mat_cmplx_mult_tail.c']), ['mve_mat_cmplx_mult_tail'])
 
     def test_unrelated_change_selects_nothing(self):
         self.assertEqual(run_changed(['README.md', 'Source/SVMFunctions/arm_svm_linear_predict_f32.c']), [])

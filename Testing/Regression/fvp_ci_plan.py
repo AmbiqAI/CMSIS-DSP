@@ -39,6 +39,7 @@ FLOAT_TO_Q = ['arm_float_to_q7.c', 'arm_float_to_q15.c', 'arm_float_to_q31.c', '
 SPLINE_SORT = [IN + 'arm_spline_interp_f32.c'] + [SU + f'arm_{k}_sort_f32.c' for k in ('bubble', 'selection',
                                                                                      'bitonic')]
 FAST_MATH_F16 = ['arm_vlog_f16.c', 'arm_vexp_f16.c']
+CMPLX_MULT_TYPES = ['f32', 'f16', 'q31', 'q15']
 
 
 def mve_tail_loads(group, sources, control):
@@ -166,6 +167,9 @@ RUNNERS = [
         'Testing/Source/Tests/mfccdata_f16.c', 'Testing/Include/Tests/mfccdata.h',
         'Testing/Include/Tests/mfccdata_f16.h'],
      'control': ['--source', '@' + TR + 'arm_mfcc_f32.c', '--source', '@' + TR + 'arm_mfcc_f16.c']},
+    {'name': 'mve_mat_cmplx_mult_tail', 'script': 'run_mve_mat_cmplx_mult_tail.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH, 'paths': [MA + f'arm_mat_cmplx_mult_{t}.c' for t in CMPLX_MULT_TYPES],
+     'control': [a for t in CMPLX_MULT_TYPES for a in ('--source', '@' + MA + f'arm_mat_cmplx_mult_{t}.c')]},
     {'name': 'mve_fir_decimate_f32_state', 'script': 'run_mve_fir_decimate_f32_state.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH, 'paths': [FI + 'arm_fir_decimate_f32.c', FI + 'arm_fir_decimate_init_f32.c'],
      'control': ['--decimate-source', '@' + FI + 'arm_fir_decimate_f32.c']},
