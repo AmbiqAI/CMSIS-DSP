@@ -544,6 +544,56 @@ and the upstream header through `--vec-math-header`; with Arm GNU both images mu
 Helium image must report `FAIL:` and the `+nomve` image must pass as usual, since clang keeps the `signbit(y)` test
 that GCC drops under `-fno-signed-zeros`.
 
+## Float16 FastMath vlog and vexp regression
+
+`mve_fast_math_f16_exact.c` checks `arm_vlog_f16`, `arm_vexp_f16` and the Helium `vlogq_f16` and `vexpq_f16` of
+`Include/arm_vec_math_f16.h` (`arm_vexp_f16` is `vexpq_f16`; `vlogq_f16`, which `arm_vlog_f16` does not use, is
+called through a wrapper built with the library's flags). `run_mve_fast_math_f16_exact.py` builds it twice, for
+Helium (`-mcpu=cortex-m55`) and for the plain C paths (`-mcpu=cortex-m55+nomve`), with the library's
+`-ffast-math`; the images must report `PASS: 32 float16 fast math cases, 3 sweeps of 65536 inputs (helium)` and
+`PASS: 32 float16 fast math cases, 2 sweeps of 65536 inputs (scalar)`. It is a runner of its own rather than a
+part of `run_mve_fast_math_exact.py`: the scalar image builds its float16 kernels with other flags, the header
+replaced by the control is another one, and its sweeps are exhaustive.
+
+Every float16 bit pattern goes through each function, in blocks of 8, 16, 24 and 248 so that in the Helium image
+each one takes the Helium loop and none is checked only on a scalar tail. The 32 cases are each kernel's edges (±0,
+subnormals, negatives, ±inf, NaN, normals either side of 1; for the exponential the overflow threshold
+0x498B/0x498C = 11.0859375/11.09375 and the underflow range), padded to whole vectors, and blocks of n = 0–9, 15,
+16, 17, 23 and 255 drawn from the edges and from every bit pattern; each case runs a second time in place. Every
+output block is followed by a canary.
+
+The reference is the target's `logf`/`expf` of the input, rounded to float16 as the plain C paths round it:
+
+- an infinite reference needs the same infinity, a NaN reference a NaN, a finite reference a finite result;
+- a finite result must also be within the bound of Arm's `FastMathF16` suite (1e-3 + 1e-3·|ref|) where the
+  arithmetic meets it: `arm_vlog_f16` on every Helium lane and, on a scalar lane, for every input that is not a
+  positive normal (those take `logf`); `arm_vexp_f16` on every scalar lane (`expf`) and, on a Helium lane, for
+  every input up to zero;
+- the other finite results are counted over the sweeps when they are outside the bound, and the count may not
+  exceed the one of the arithmetic as it is, which the special-input fix leaves bit for bit: 1589 for the Helium
+  `arm_vexp_f16` (positive inputs: `vexpq_f16` reduces with a float16 ln 2, up to 3.8 times the bound at 10.4),
+  14 359 for `vlogq_f16` (14 228 positive normals and 131 subnormals: its float16 polynomial is up to 36 times
+  the bound away near 1) and 11 for the plain C `arm_vlog_f16` (positive normals: `-ffast-math` reassociates the
+  table arithmetic, 10 % over the bound at most). The counts are the same with Arm GNU 14.3.1 and ATfE 20.1.0 at
+  `-O2` and `-O3`, and are printed on `INFO:` lines;
+- `vlogq_f16` of each subnormal x must agree with `vlogq_f16(1024·x) − 10·ln 2` within the bound: the two share
+  the mantissa's polynomial, so this holds only if the subnormal is normalised.
+
+The class of every reference must be the one of the runner's model (`log_reference`, `exp_reference`), from which
+the framework suite `FastMathClassF16` takes its references. The test handles float16 values as bits with its own
+conversions, which the Helium image checks against the FPU's: under `-mcpu=cortex-m55+nomve` Arm GNU 14.3.1 loads
+a float16 with the Advanced SIMD `VLD1`, which is undefined on the M55. For the same reason the scalar image
+builds the two kernels for `-mcpu=cortex-m55` with `ARM_MATH_AUTOVECTORIZE`, their plain C paths as the test
+framework's variant F builds them.
+
+It takes the options of the min/max runner (`--compiler`, `--linker`, `--opt`, `--source`) and
+`--vec-math-header`, an `arm_vec_math_f16.h` put ahead of `Include/`. The negative control passes the upstream
+`arm_vlog_f16.c` (and `arm_vexp_f16.c`, which is unchanged) through `--source` and the upstream header through
+`--vec-math-header`. The runner accepts it only when the Helium image prints a
+`FAIL: <function> <n> of <m> cases (<k> elements), <j> of 65536 sweep inputs` line for each of `arm_vlog_f16`,
+`arm_vexp_f16` and `vlogq_f16`, the scalar image for `arm_vlog_f16`, and neither prints `PASS:`.
+`test_run_mve_fast_math_f16_exact.py` pins the model, the case plan, the verdict and the suite's patterns.
+
 ## MVE FIR q31 state-bound regression
 
 `mve_fir_q31_state_bound.c` runs `arm_fir_q31` with each documented buffer ending at an MPU-inaccessible guard: the
