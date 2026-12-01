@@ -73,10 +73,17 @@ class Plan(unittest.TestCase):
         self.assertEqual(run_changed(['Source/FilteringFunctions/arm_fir_interpolate_q31.c']), ['mve_q31_filter_exact'])
         self.assertEqual(run_changed(['Source/FilteringFunctions/arm_fir_decimate_q31.c']),
                          ['mve_q31_filter_exact', 'mve_fir_decimate_fixed_state'])
-        self.assertEqual(run_changed(['Source/FilteringFunctions/arm_fir_q31.c']), ['mve_q31_filter_exact'])
+        self.assertEqual(run_changed(['Source/FilteringFunctions/arm_fir_q31.c']),
+                         ['mve_q31_filter_exact', 'mve_fir_q31_state_bound'])
         self.assertEqual(run_changed(['Source/FilteringFunctions/arm_biquad_cascade_df1_q31.c']),
                          ['mve_q31_filter_exact'])
-        self.assertEqual(run_changed(['Source/FilteringFunctions/arm_fir_init_q31.c']), ['mve_q31_filter_exact'])
+        self.assertEqual(run_changed(['Source/FilteringFunctions/arm_fir_init_q31.c']),
+                         ['mve_q31_filter_exact', 'mve_fir_q31_state_bound'])
+        # The state-bound runner takes its integer model from the exactness runner.
+        self.assertEqual(run_changed(['Testing/Regression/run_mve_q31_filter_exact.py']),
+                         ['mve_q31_filter_exact', 'mve_fir_q31_state_bound'])
+        self.assertEqual(run_changed(['Testing/Regression/mve_fir_q31_state_bound.c']), ['mve_fir_q31_state_bound'])
+        self.assertEqual(run_changed(['Testing/Regression/mve_q31_filter_exact.c']), ['mve_q31_filter_exact'])
         self.assertEqual(run_changed(['Source/FilteringFunctions/arm_biquad_cascade_df1_init_q31.c']),
                          ['mve_q31_filter_exact'])
         self.assertEqual(run_changed(['Source/FilteringFunctions/arm_biquad_cascade_df1_q15.c']),

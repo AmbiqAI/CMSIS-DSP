@@ -71,10 +71,12 @@
             q63_t           acc[4];                                        \
                                                                            \
             acc[j] = 0;                                                    \
-            for (int i = 0; i < nbVecTaps; i++) {                          \
+            for (int i = 0; i < nbVecTaps - 1; i++) {                      \
                 vecIn0 = vld1q(pSmp + 4 * i);                  \
                 acc[j] = vmlaldavaq(acc[j], vecIn0, vecCoeffs[i]);       \
             }                                                              \
+            vecIn0 = vldrwq_z_s32(pSmp + 4 * (nbVecTaps - 1), pLastTaps);  \
+            acc[j] = vmlaldavaq(acc[j], vecIn0, vecCoeffs[nbVecTaps - 1]); \
             *pOutput++ = (q31_t)asrl(acc[j], 31);                          \
         }
 
@@ -128,6 +130,9 @@
                                                                                          \
     for (int i = 0; i < NBVECTAPS; i++)                                                  \
         vecCoeffs[i] = vld1q(pCoeffs + 4 * i);                                           \
+                                                                                         \
+    /* No state is stored behind the last tap: its vector loads the valid lanes only */  \
+    const mve_pred16_t pLastTaps = vctp32q(numTaps - 4U * (NBVECTAPS - 1U));             \
                                                                                          \
     /*                                                                                   \
      * pState points to state array which contains previous frame (numTaps - 1) samples  \
@@ -240,6 +245,10 @@ static void arm_fir_q31_1_4_mve(const arm_fir_instance_q31 * S,
      * load 4 coefs
      */
     q31x4_t vecCoeffs = *(q31x4_t *) pCoeffs;
+    /*
+     * No state is stored behind the last tap: load the numTaps valid lanes only
+     */
+    const mve_pred16_t pTaps = vctp32q(numTaps);
 
     blkCnt = blockSize >> 2;
     while (blkCnt > 0U)
@@ -253,16 +262,16 @@ static void arm_fir_q31_1_4_mve(const arm_fir_instance_q31 * S,
         pStateCur += 4;
         pTempSrc += 4;
 
-        vecIn0 = vld1q(pSamplesTmp);
+        vecIn0 = vldrwq_z_s32(pSamplesTmp, pTaps);
         acc0 = vmlaldavq(vecIn0, vecCoeffs);
 
-        vecIn0 = vld1q(&pSamplesTmp[1]);
+        vecIn0 = vldrwq_z_s32(&pSamplesTmp[1], pTaps);
         acc1 = vmlaldavq(vecIn0, vecCoeffs);
 
-        vecIn0 = vld1q(&pSamplesTmp[2]);
+        vecIn0 = vldrwq_z_s32(&pSamplesTmp[2], pTaps);
         acc2 = vmlaldavq(vecIn0, vecCoeffs);
 
-        vecIn0 = vld1q(&pSamplesTmp[3]);
+        vecIn0 = vldrwq_z_s32(&pSamplesTmp[3], pTaps);
         acc3 = vmlaldavq(vecIn0, vecCoeffs);
 
         acc0 = asrl(acc0, 31);
@@ -283,24 +292,25 @@ static void arm_fir_q31_1_4_mve(const arm_fir_instance_q31 * S,
     }
 
     uint32_t  residual = blockSize & 3;
+    const mve_pred16_t pResidual = vctp32q(residual);
     switch (residual)
     {
     case 3:
         {
             /*
-             * Save 4 input samples in the history buffer
+             * Save the remaining input samples in the history buffer
              */
-            *(q31x4_t *) pStateCur = *(q31x4_t *) pTempSrc;
+            vstrwq_p_s32(pStateCur, vldrwq_z_s32(pTempSrc, pResidual), pResidual);
             pStateCur += 4;
             pTempSrc += 4;
 
-            vecIn0 = vld1q(pSamples);
+            vecIn0 = vldrwq_z_s32(pSamples, pTaps);
             acc0 = vmlaldavq(vecIn0, vecCoeffs);
 
-            vecIn0 = vld1q(&pSamples[1]);
+            vecIn0 = vldrwq_z_s32(&pSamples[1], pTaps);
             acc1 = vmlaldavq(vecIn0, vecCoeffs);
 
-            vecIn0 = vld1q(&pSamples[2]);
+            vecIn0 = vldrwq_z_s32(&pSamples[2], pTaps);
             acc2 = vmlaldavq(vecIn0, vecCoeffs);
 
             acc0 = asrl(acc0, 31);
@@ -316,16 +326,16 @@ static void arm_fir_q31_1_4_mve(const arm_fir_instance_q31 * S,
     case 2:
         {
             /*
-             * Save 4 input samples in the history buffer
+             * Save the remaining input samples in the history buffer
              */
-            vst1q(pStateCur, vld1q(pTempSrc));
+            vstrwq_p_s32(pStateCur, vldrwq_z_s32(pTempSrc, pResidual), pResidual);
             pStateCur += 4;
             pTempSrc += 4;
 
-            vecIn0 = vld1q(pSamples);
+            vecIn0 = vldrwq_z_s32(pSamples, pTaps);
             acc0 = vmlaldavq(vecIn0, vecCoeffs);
 
-            vecIn0 = vld1q(&pSamples[1]);
+            vecIn0 = vldrwq_z_s32(&pSamples[1], pTaps);
             acc1 = vmlaldavq(vecIn0, vecCoeffs);
 
             acc0 = asrl(acc0, 31);
@@ -339,13 +349,13 @@ static void arm_fir_q31_1_4_mve(const arm_fir_instance_q31 * S,
     case 1:
         {
             /*
-             * Save 4 input samples in the history buffer
+             * Save the remaining input samples in the history buffer
              */
-            vst1q(pStateCur, vld1q(pTempSrc));
+            vstrwq_p_s32(pStateCur, vldrwq_z_s32(pTempSrc, pResidual), pResidual);
             pStateCur += 4;
             pTempSrc += 4;
 
-            vecIn0 = vld1q(pSamples);
+            vecIn0 = vldrwq_z_s32(pSamples, pTaps);
             acc0 = vmlaldavq(vecIn0, vecCoeffs);
 
             acc0 = asrl(acc0, 31);
@@ -373,7 +383,7 @@ static void arm_fir_q31_1_4_mve(const arm_fir_instance_q31 * S,
     if (blkCnt > 0U)
     {
         mve_pred16_t p0 = vctp32q(blkCnt);
-        vstrwq_p_s32(pTempDest, vld1q(pTempSrc), p0);
+        vstrwq_p_s32(pTempDest, vldrwq_z_s32(pTempSrc, p0), p0);
     }
 }
 
@@ -589,6 +599,8 @@ static void arm_fir_q31_29_32_mve(const arm_fir_instance_q31 * S,
 
     /* load last 4 coef */
     vecCoeffs0 = vld1q(pCoeffs + 4 * MAX_VECT_BATCH);
+    /* No state is stored behind the last tap: its vector loads the valid lanes only */
+    const mve_pred16_t pLastTaps = vctp32q(numTaps - 4U * MAX_VECT_BATCH);
     arm_fir_partial_accu_ptr = (q63_t*)S->pState;
     pOutput = pDst;
     pSamples = pState + (MAX_VECT_BATCH * 4);
@@ -605,16 +617,16 @@ static void arm_fir_q31_29_32_mve(const arm_fir_instance_q31 * S,
         acc3 = *arm_fir_partial_accu_ptr++;
 
 
-        vecIn0 = vld1q(&pSamples[0]);
+        vecIn0 = vldrwq_z_s32(&pSamples[0], pLastTaps);
         acc0 = vmlaldavaq(acc0, vecIn0, vecCoeffs0);
 
-        vecIn0 = vld1q(&pSamples[1]);
+        vecIn0 = vldrwq_z_s32(&pSamples[1], pLastTaps);
         acc1 = vmlaldavaq(acc1, vecIn0, vecCoeffs0);
 
-        vecIn0 = vld1q(&pSamples[2]);
+        vecIn0 = vldrwq_z_s32(&pSamples[2], pLastTaps);
         acc2 = vmlaldavaq(acc2, vecIn0, vecCoeffs0);
 
-        vecIn0 = vld1q(&pSamples[3]);
+        vecIn0 = vldrwq_z_s32(&pSamples[3], pLastTaps);
         acc3 = vmlaldavaq(acc3, vecIn0, vecCoeffs0);
 
         *pOutput++ = asrl(acc0, 31);
@@ -667,6 +679,7 @@ ARM_DSP_ATTRIBUTE void arm_fir_q31(
     uint32_t  blkCnt;
     q31x4_t vecIn0;
     uint32_t  tapsBlkCnt = (numTaps + 3) / 4;
+    mve_pred16_t pLastTaps;
     q63_t     acc0, acc1, acc2, acc3;
     q31x4_t vecCoeffs;
 
@@ -720,6 +733,11 @@ ARM_DSP_ATTRIBUTE void arm_fir_q31(
      * pStateCur points to the location where the new input data should be written
      */
     pStateCur   = &(pState[(numTaps - 1u)]);
+    /*
+     * No state is stored behind the last tap: the last block of taps loads
+     * the valid lanes only
+     */
+    pLastTaps   = vctp32q(numTaps - 4U * (tapsBlkCnt - 1U));
     pSamples    = pState;
     pTempSrc    = pSrc;
     pOutput     = pDst;
@@ -741,7 +759,7 @@ ARM_DSP_ATTRIBUTE void arm_fir_q31(
         pStateCur += 4;
         pTempSrc += 4;
 
-        int       i = tapsBlkCnt;
+        int       i = tapsBlkCnt - 1;
         while (i > 0)
         {
             /*
@@ -769,6 +787,23 @@ ARM_DSP_ATTRIBUTE void arm_fir_q31(
             i--;
         }
 
+        /*
+         * last block of taps
+         */
+        vecCoeffs = *(q31x4_t *) pCoeffsTmp;
+
+        vecIn0 = vldrwq_z_s32(pSamplesTmp, pLastTaps);
+        acc0 = vmlaldavaq(acc0, vecIn0, vecCoeffs);
+
+        vecIn0 = vldrwq_z_s32(&pSamplesTmp[1], pLastTaps);
+        acc1 = vmlaldavaq(acc1, vecIn0, vecCoeffs);
+
+        vecIn0 = vldrwq_z_s32(&pSamplesTmp[2], pLastTaps);
+        acc2 = vmlaldavaq(acc2, vecIn0, vecCoeffs);
+
+        vecIn0 = vldrwq_z_s32(&pSamplesTmp[3], pLastTaps);
+        acc3 = vmlaldavaq(acc3, vecIn0, vecCoeffs);
+
         /* .62 -> .31 conversion and store accumulators */
         acc0 = asrl(acc0, 31);
         acc1 = asrl(acc1, 31);
@@ -789,6 +824,7 @@ ARM_DSP_ATTRIBUTE void arm_fir_q31(
     }
 
     int32_t  residual = blockSize & 3;
+    const mve_pred16_t pResidual = vctp32q(residual);
     switch (residual)
     {
     case 3:
@@ -801,13 +837,13 @@ ARM_DSP_ATTRIBUTE void arm_fir_q31(
             acc2 = 0LL;
 
             /*
-             * Save 4 input samples in the history buffer
+             * Save the remaining input samples in the history buffer
              */
-            *(q31x4_t *) pStateCur = *(q31x4_t *) pTempSrc;
+            vstrwq_p_s32(pStateCur, vldrwq_z_s32(pTempSrc, pResidual), pResidual);
             pStateCur += 4;
             pTempSrc += 4;
 
-            int       i = tapsBlkCnt;
+            int       i = tapsBlkCnt - 1;
             while (i > 0)
             {
                 vecCoeffs = *(q31x4_t *) pCoeffsTmp;
@@ -825,6 +861,17 @@ ARM_DSP_ATTRIBUTE void arm_fir_q31(
                 pCoeffsTmp += 4;
                 i--;
             }
+
+            vecCoeffs = *(q31x4_t *) pCoeffsTmp;
+
+            vecIn0 = vldrwq_z_s32(pSamplesTmp, pLastTaps);
+            acc0 = vmlaldavaq(acc0, vecIn0, vecCoeffs);
+
+            vecIn0 = vldrwq_z_s32(&pSamplesTmp[1], pLastTaps);
+            acc1 = vmlaldavaq(acc1, vecIn0, vecCoeffs);
+
+            vecIn0 = vldrwq_z_s32(&pSamplesTmp[2], pLastTaps);
+            acc2 = vmlaldavaq(acc2, vecIn0, vecCoeffs);
 
             acc0 = asrl(acc0, 31);
             acc1 = asrl(acc1, 31);
@@ -845,13 +892,13 @@ ARM_DSP_ATTRIBUTE void arm_fir_q31(
             acc1 = 0LL;
 
             /*
-             * Save 4 input samples in the history buffer
+             * Save the remaining input samples in the history buffer
              */
-            vst1q(pStateCur, vld1q(pTempSrc));
+            vstrwq_p_s32(pStateCur, vldrwq_z_s32(pTempSrc, pResidual), pResidual);
             pStateCur += 4;
             pTempSrc += 4;
 
-            int       i = tapsBlkCnt;
+            int       i = tapsBlkCnt - 1;
             while (i > 0)
             {
                 vecCoeffs = *(q31x4_t *) pCoeffsTmp;
@@ -866,6 +913,14 @@ ARM_DSP_ATTRIBUTE void arm_fir_q31(
                 pCoeffsTmp += 4;
                 i--;
             }
+
+            vecCoeffs = *(q31x4_t *) pCoeffsTmp;
+
+            vecIn0 = vldrwq_z_s32(pSamplesTmp, pLastTaps);
+            acc0 = vmlaldavaq(acc0, vecIn0, vecCoeffs);
+
+            vecIn0 = vldrwq_z_s32(&pSamplesTmp[1], pLastTaps);
+            acc1 = vmlaldavaq(acc1, vecIn0, vecCoeffs);
 
             acc0 = asrl(acc0, 31);
             acc1 = asrl(acc1, 31);
@@ -883,13 +938,13 @@ ARM_DSP_ATTRIBUTE void arm_fir_q31(
             acc0 = 0LL;
 
             /*
-             * Save 4 input samples in the history buffer
+             * Save the remaining input samples in the history buffer
              */
-            vst1q(pStateCur, vld1q(pTempSrc));
+            vstrwq_p_s32(pStateCur, vldrwq_z_s32(pTempSrc, pResidual), pResidual);
             pStateCur += 4;
             pTempSrc += 4;
 
-            int       i = tapsBlkCnt;
+            int       i = tapsBlkCnt - 1;
             while (i > 0)
             {
                 vecCoeffs = *(q31x4_t *) pCoeffsTmp;
@@ -901,6 +956,11 @@ ARM_DSP_ATTRIBUTE void arm_fir_q31(
                 pCoeffsTmp += 4;
                 i--;
             }
+
+            vecCoeffs = *(q31x4_t *) pCoeffsTmp;
+
+            vecIn0 = vldrwq_z_s32(pSamplesTmp, pLastTaps);
+            acc0 = vmlaldavaq(acc0, vecIn0, vecCoeffs);
 
             acc0 = asrl(acc0, 31);
 
@@ -927,7 +987,7 @@ ARM_DSP_ATTRIBUTE void arm_fir_q31(
     if (blkCnt > 0)
     {
         mve_pred16_t p0 = vctp32q(blkCnt);
-        vstrwq_p_s32(pTempDest, vld1q(pTempSrc), p0);
+        vstrwq_p_s32(pTempDest, vldrwq_z_s32(pTempSrc, p0), p0);
     }
 }
 
