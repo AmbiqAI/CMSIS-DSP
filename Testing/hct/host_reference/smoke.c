@@ -1,5 +1,7 @@
 /* Calls a few families of the host reference, compiled and linked only from what its manifest says.
-   Exits 0 when every result is the exact expected value. */
+   Exits 0 when every result is the exact expected value. With HOST_REFERENCE_ORDER_HELIUM defined it expects
+   the helium-order build (CMSISDSP_HOST_REFERENCE_ORDER=helium), whose three float kernels round and sum as
+   their Helium paths do. */
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
@@ -87,12 +89,84 @@ static void matrix(void)
         re = fmaf(-x_data[2 * k + 1], y_data[2 * k + 1], re);
         im = fmaf(x_data[2 * k], y_data[2 * k + 1], im);
     }
+    /* Helium keeps the even and the odd columns of A in two partial sums and adds them at the end. */
+    float32_t lane_re[2] = {0.0f, 0.0f}, lane_im[2] = {0.0f, 0.0f};
+    for (int k = 0; k < 3; k++) {
+        lane_re[k & 1] = fmaf(x_data[2 * k], y_data[2 * k], lane_re[k & 1]);
+        lane_im[k & 1] = fmaf(x_data[2 * k], y_data[2 * k + 1], lane_im[k & 1]);
+        lane_re[k & 1] = fmaf(-x_data[2 * k + 1], y_data[2 * k + 1], lane_re[k & 1]);
+        lane_im[k & 1] = fmaf(x_data[2 * k + 1], y_data[2 * k], lane_im[k & 1]);
+    }
+    const float32_t helium_re = lane_re[0] + lane_re[1], helium_im = lane_im[0] + lane_im[1];
+    expect(helium_re != re || helium_im != im, "the complex matrix inputs tell the two orders apart");
     arm_matrix_instance_f32 x, y, z;
     arm_mat_init_f32(&x, 1, 3, x_data);
     arm_mat_init_f32(&y, 3, 1, y_data);
     arm_mat_init_f32(&z, 1, 1, z_data);
     expect(arm_mat_cmplx_mult_f32(&x, &y, &z) == ARM_MATH_SUCCESS, "arm_mat_cmplx_mult_f32 status");
+#if defined(HOST_REFERENCE_ORDER_HELIUM)
+    expect(z_data[0] == helium_re && z_data[1] == helium_im, "arm_mat_cmplx_mult_f32 sums in helium order");
+#else
     expect(z_data[0] == re && z_data[1] == im, "arm_mat_cmplx_mult_f32 fuses each product in source order");
+#endif
+
+    /* A 2x7 matrix by a vector. In source order every product is fused into one sum; Helium keeps four partial
+       sums, one for each lane, pads the last vector with zeros and adds the lanes in order. */
+    float32_t m_data[14] = {-21.085138321f, -265.506317139f, -39.420627594f, 216.988510132f, -983.17956543f,
+                            614.381591797f, 7.25f, 1234.5f, -0.001953125f, 88.0625f, -4096.75f, 3.0000002384f,
+                            -517.33331299f, 0.33333334327f};
+    const float32_t v_data[7] = {-679.41125488f, 243.38092041f, 509.467803955f, 699.698791504f, 464.595245361f,
+                                 -835.859069824f, 1.0000001192f};
+    float32_t w_data[2];
+    float32_t in_order[2], in_lanes[2];
+    for (int r = 0; r < 2; r++) {
+        float32_t sum = 0.0f;
+        float32_t lane[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+        for (int c = 0; c < 7; c++) {
+            sum = fmaf(m_data[7 * r + c], v_data[c], sum);
+            lane[c & 3] = fmaf(v_data[c], m_data[7 * r + c], lane[c & 3]);
+        }
+        in_order[r] = sum;
+        in_lanes[r] = ((lane[0] + lane[1]) + lane[2]) + lane[3];
+    }
+    expect(in_order[0] != in_lanes[0] || in_order[1] != in_lanes[1],
+           "the matrix-vector inputs tell the two orders apart");
+    arm_matrix_instance_f32 m;
+    arm_mat_init_f32(&m, 2, 7, m_data);
+    arm_mat_vec_mult_f32(&m, v_data, w_data);
+#if defined(HOST_REFERENCE_ORDER_HELIUM)
+    expect(memcmp(w_data, in_lanes, sizeof w_data) == 0, "arm_mat_vec_mult_f32 sums in helium order");
+#else
+    expect(memcmp(w_data, in_order, sizeof w_data) == 0, "arm_mat_vec_mult_f32 sums in source order");
+#endif
+}
+
+static void complex_math(void)
+{
+    /* (a + bi)(c + di): Helium rounds a*c and a*d and fuses the other product of each part into it. The plain C
+       path leaves the fused product to the compiler, so only the helium-order build has one expected value. */
+    const float32_t p[6] = {-21.085138321f, -265.506317139f, 216.988510132f, -39.420627594f, 1.0000001192f,
+                            3.0000002384f};
+    const float32_t q[6] = {-679.41125488f, 243.38092041f, 699.698791504f, 509.467803955f, 0.33333334327f,
+                            -0.11111111194f};
+    float32_t out[6], helium[6], other[6];
+    for (int k = 0; k < 3; k++) {
+        const float32_t a = p[2 * k], b = p[2 * k + 1], c = q[2 * k], d = q[2 * k + 1];
+        const float32_t ac = a * c, ad = a * d, bd = b * d, bc = b * c;
+        helium[2 * k] = fmaf(-b, d, ac);
+        helium[2 * k + 1] = fmaf(b, c, ad);
+        other[2 * k] = fmaf(a, c, -bd);
+        other[2 * k + 1] = fmaf(a, d, bc);
+    }
+    expect(memcmp(helium, other, sizeof helium) != 0, "the complex inputs tell the two roundings apart");
+    arm_cmplx_mult_cmplx_f32(p, q, out, 3);
+#if defined(HOST_REFERENCE_ORDER_HELIUM)
+    expect(memcmp(out, helium, sizeof out) == 0, "arm_cmplx_mult_cmplx_f32 rounds as Helium does");
+#else
+    for (int k = 0; k < 6; k++) {
+        expect(out[k] == helium[k] || out[k] == other[k], "arm_cmplx_mult_cmplx_f32 fuses one product");
+    }
+#endif
 }
 
 static void filtering(void)
@@ -131,6 +205,7 @@ int main(void)
 {
     basic_math();
     matrix();
+    complex_math();
     filtering();
     transform();
     printf("%s: %d failure(s)\n", failures ? "FAIL" : "PASS", failures);

@@ -974,6 +974,45 @@ zero, no other `FAIL:` line and no `PASS:`, and the scalar image passes. With Ar
 at `-O3` the line is `FAIL: arm_cmplx_mag_f16 21 of 28 cases (68 elements), 17101 of 93008 sweep inputs`.
 `test_run_mve_cmplx_mag_f16_small.py` pins the model, the case plan and the verdict.
 
+## Helium-order host reference regression
+
+`mve_helium_order_reference.c` holds the plain C sources of `Testing/hct/host_reference/helium_order` to the Helium
+kernels they stand for: `arm_cmplx_mult_cmplx_f32`, `arm_mat_vec_mult_f32` and `arm_mat_cmplx_mult_f32`.
+helia-core-tester records the cortex-m55 goldens of these three kernels on the host from those sources (the host
+reference built with `CMSISDSP_HOST_REFERENCE_ORDER=helium`, the profile's `helium_order` variant), because their
+Helium paths round and sum in an order the plain C kernels do not: lane by lane in the two matrix kernels, and with
+the other product fused in the complex multiply. On wide inputs the plain C result is then outside the float
+tolerance, and no tolerance is widened for it.
+
+The image links each source next to its kernel as `helium_order_<kernel>`, runs both on the same random inputs
+(normal floats of either sign with exponents from -12 to 12, so sums cancel and round) and requires the same bits
+in every output element, with a canary word on each side of both outputs. Per seed, of three: complex multiplies
+of 1 to 24, 31, 32, 33, 64, 127 and 255 samples; matrix-vector products of 1-9 rows by 1-13 columns and 16x17,
+5x7 and 17x16; complex matrix products of every shape up to 6x6x6 but 1x1x1 (the 2x2, 3x3 and 4x4 kernels among
+them) and 16x17x9, 8x9x7, 9x8x7, 17x16x17 and 5x15x4. 1x1 is left out: the Helium kernel computes it as scalar
+code and the source hands it to the plain C kernel, which the image replaces with a stub that fails the run if it
+is called.
+
+`run_mve_helium_order_reference.py` builds the kernels as helia-core-tester builds the library, with `-ffast-math`
+and `-fno-associative-math` (`Testing/hct/target`), and the sources as the host reference builds them
+(`-O2 -fno-fast-math -ffp-contract=fast`, no vectorization). The image must report
+`PASS: 1110 helium-order cases, 26223 elements`. It takes `--compiler`, `--linker` and `--opt` (the kernels'
+level) like the min/max runner.
+
+The negative control (`--control source-order`) builds the plain C kernels of `Source/` in place of the sources.
+The runner accepts it only when the image prints one `FAIL: <kernel> <n> of <m> cases (<k> of <j> elements)` line
+for each of the three kernels, with n and k above zero, no other `FAIL:` line and no `PASS:`. With Arm GNU 14.3.1
+at `-O3` the lines are `arm_cmplx_mult_cmplx_f32 85 of 90 cases (1296 of 5052 elements)`,
+`arm_mat_vec_mult_f32 264 of 360 cases (699 of 1869 elements)` and
+`arm_mat_cmplx_mult_f32 630 of 660 cases (7562 of 19302 elements)`; ATfE 20.1.0 gives 83 cases and 680 elements
+for the first and the same for the other two. `test_run_mve_helium_order_reference.py` pins the case count, the
+kernel list (against the host reference project and the CI plan) and both verdicts.
+
+Not modelled: with an odd number of columns in A, the Helium `arm_mat_cmplx_mult_f32` adds A's next two values
+times a zeroed lane of B to one partial sum (it loads a whole vector of A there, two floats past an odd-width row
+and past the end of A on the last row). For finite values that changes at most the sign of a zero partial sum;
+the image gives A two floats of slack.
+
 ## Complex matrix-product tail regression
 
 `mve_mat_cmplx_mult_tail.c` runs `arm_mat_cmplx_mult_f32`, `arm_mat_cmplx_mult_f16`, `arm_mat_cmplx_mult_q31` and

@@ -125,7 +125,19 @@ class Plan(unittest.TestCase):
                          ['mve_cmplx_mag_f16_small', 'mve_mfcc_tmp_buffer', 'mve_tail_loads_remainder'])
         self.assertEqual(run_changed(['Testing/Regression/mve_cmplx_mag_f16_small.c']), ['mve_cmplx_mag_f16_small'])
         self.assertEqual(run_changed(['Testing/Source/Tests/mfccdata_f16.c']), ['mve_mfcc_tmp_buffer'])
-        for kind, before, after in (('f32', [], ['mve_tail_loads_f32']), ('f16', [], ['mve_tail_loads_f16']),
+        self.assertEqual(run_changed(['Source/ComplexMathFunctions/arm_cmplx_mult_cmplx_f32.c']),
+                         ['mve_helium_order_reference'])
+        self.assertEqual(run_changed(['Source/MatrixFunctions/arm_mat_cmplx_mult_f32.c']),
+                         ['mve_helium_order_reference', 'mve_mat_cmplx_mult_tail', 'mve_tail_loads_f32'])
+        self.assertEqual(run_changed(['Source/MatrixFunctions/arm_mat_vec_mult_f32.c']),
+                         ['mve_helium_order_reference', 'mve_matvec_tail', 'mve_tail_loads_f32'])
+        for kernel in ('arm_cmplx_mult_cmplx_f32.c', 'arm_mat_cmplx_mult_f32.c', 'arm_mat_vec_mult_f32.c'):
+            self.assertEqual(run_changed(['Testing/hct/host_reference/helium_order/' + kernel]),
+                             ['mve_helium_order_reference'])
+        self.assertEqual(run_changed(['Testing/Regression/mve_helium_order_reference.c']),
+                         ['mve_helium_order_reference'])
+        for kind, before, after in (('f32', ['mve_helium_order_reference'], ['mve_tail_loads_f32']),
+                                    ('f16', [], ['mve_tail_loads_f16']),
                                     ('q31', ['mve_mat_q31_products'], ['mve_tail_loads_fixed']),
                                     ('q15', ['mat_q15_scale_cmplx_exact'], ['mve_tail_loads_fixed'])):
             self.assertEqual(run_changed([f'Source/MatrixFunctions/arm_mat_cmplx_mult_{kind}.c']),

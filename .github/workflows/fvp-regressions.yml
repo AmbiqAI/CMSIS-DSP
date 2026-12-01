@@ -11,6 +11,7 @@ on:
       - 'Include/**'
       - 'PrivateInclude/**'
       - 'Testing/Regression/**'
+      - 'Testing/hct/host_reference/helium_order/**'
       - 'Testing/PatternGeneration/SupportExact*.py'
       - 'Testing/Patterns/DSP/Support/SupportExact*/**'
       - 'Testing/Source/Tests/mfccdata*.c'
