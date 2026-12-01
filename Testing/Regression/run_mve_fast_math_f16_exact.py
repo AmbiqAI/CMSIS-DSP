@@ -17,7 +17,8 @@ library's -ffast-math, and links with an Arm GNU toolchain.
 
 Negative control: pass an unmodified upstream arm_vlog_f16.c through --source and the upstream arm_vec_math_f16.h
 through --vec-math-header (put ahead of Include/). The Helium image must then report a failure for each of
-arm_vlog_f16, arm_vexp_f16 and vlogq_f16, and the scalar image for arm_vlog_f16.
+arm_vlog_f16, arm_vexp_f16 and vlogq_f16, and the scalar image for arm_vlog_f16, with no other FAIL line and no
+PASS line (control_verdict).
 """
 import argparse
 import math
@@ -45,6 +46,7 @@ SIZES = list(range(0, 10)) + [15, 16, 17, 23, 255]
 # and in the order arm_vlog_f16, arm_vexp_f16, vlogq_f16: the counts of arithmetic the special-input fix leaves
 # as it was, the same with Arm GNU 14.3.1 and ATfE 20.1.0 at -O2 and -O3. More than that fails.
 OUTSIDE_LIMIT = {'helium': (0, 1589, 14359), 'scalar': (11, 0, 0)}
+FAIL_SUMMARY = re.compile(r'FAIL: (\S+) \d+ of \d+ cases \(\d+ elements\), \d+ of 65536 sweep inputs')
 # What an upstream file breaks, per image: the names on the FAIL lines the negative control must see.
 CONTROL_FAILURES = {'arm_vlog_f16.c': {'helium': ['arm_vlog_f16'], 'scalar': ['arm_vlog_f16']},
                     HEADER: {'helium': ['arm_vexp_f16', 'vlogq_f16'], 'scalar': []}}
@@ -179,17 +181,25 @@ def control_failures(replaced, image):
 def control_verdict(image, log, replaced, expected):
     """None when a negative control's image behaved as required, else the reason it did not.
 
-    An image the replaced files break must report each broken function failing and must not pass; an image they
-    leave alone must pass."""
+    An image the replaced files break must print one summary FAIL line for each broken function, no other FAIL
+    line (a reference or conversion self-check that fails means the test, not the kernel, is broken) and no PASS
+    line; an image they leave alone must pass."""
     lines = [line.strip() for line in log.splitlines()]
+    fails = [x for x in lines if x.startswith('FAIL:')]
+    passes = [x for x in lines if x.startswith('PASS:')]
     wanted = control_failures(replaced, image)
     if not wanted:
-        return None if expected in lines and not any(x.startswith('FAIL:') for x in lines) else 'did not pass'
-    undetected = [k for k in wanted if not any(
-        re.fullmatch(rf'FAIL: {k} \d+ of \d+ cases \(\d+ elements\), \d+ of 65536 sweep inputs', x) for x in lines)]
-    if undetected:
-        return 'no failure reported for ' + ', '.join(undetected)
-    return 'reported PASS' if any(x.startswith('PASS:') for x in lines) else None
+        return None if passes == [expected] and not fails else 'did not pass'
+    if passes:
+        return 'reported PASS'
+    matches = [FAIL_SUMMARY.fullmatch(x) for x in fails]
+    other = [x for x, m in zip(fails, matches) if m is None]
+    if other:
+        return f'unexpected FAIL lines: {other}'
+    named = sorted(m.group(1) for m in matches)
+    if named != wanted:
+        return f'failures reported for {", ".join(named) or "nothing"}, expected {", ".join(wanted)}'
+    return None
 
 
 def main():

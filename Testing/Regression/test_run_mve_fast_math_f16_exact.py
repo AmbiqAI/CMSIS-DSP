@@ -221,28 +221,68 @@ class Control(unittest.TestCase):
         # arm_vexp_f16.c is the upstream file: on its own it breaks nothing.
         self.assertEqual(fm.control_failures(['arm_vexp_f16.c'], 'helium'), [])
 
+    SELF_CHECK = "FAIL: 1 references outside the model's class, 0 float16 conversions"
+
     def test_helium_control_needs_every_broken_function(self):
         expected = fm.pass_line(32, 'helium')
         log = self.log('arm_vlog_f16', 'arm_vexp_f16', 'vlogq_f16')
         self.assertIsNone(fm.control_verdict('helium', log, self.EVERY, expected))
         self.assertEqual(fm.control_verdict('helium', self.log('arm_vlog_f16', 'vlogq_f16'), self.EVERY, expected),
-                         'no failure reported for arm_vexp_f16')
-        self.assertEqual(fm.control_verdict('helium', self.log(passed=expected), self.EVERY, expected),
-                         'no failure reported for arm_vexp_f16, arm_vlog_f16, vlogq_f16')
-        self.assertEqual(fm.control_verdict('helium', log + expected + '\n', self.EVERY, expected), 'reported PASS')
+                         'failures reported for arm_vlog_f16, vlogq_f16, expected arm_vexp_f16, arm_vlog_f16, vlogq_f16')
         self.assertEqual(fm.control_verdict('helium', '', self.EVERY, expected),
-                         'no failure reported for arm_vexp_f16, arm_vlog_f16, vlogq_f16')
+                         'failures reported for nothing, expected arm_vexp_f16, arm_vlog_f16, vlogq_f16')
+        self.assertEqual(fm.control_verdict('helium', self.log(), self.EVERY, expected),
+                         'failures reported for nothing, expected arm_vexp_f16, arm_vlog_f16, vlogq_f16')
+
+    def test_helium_control_refuses_a_pass_line(self):
+        expected = fm.pass_line(32, 'helium')
+        log = self.log('arm_vlog_f16', 'arm_vexp_f16', 'vlogq_f16')
+        self.assertEqual(fm.control_verdict('helium', log + expected + '\n', self.EVERY, expected), 'reported PASS')
+        self.assertEqual(fm.control_verdict('helium', self.log(passed=expected), self.EVERY, expected),
+                         'reported PASS')
+        self.assertEqual(fm.control_verdict('helium', log + 'PASS: anything\n', self.EVERY, expected),
+                         'reported PASS')
+
+    def test_helium_control_refuses_any_other_fail_line(self):
+        expected = fm.pass_line(32, 'helium')
+        log = self.log('arm_vlog_f16', 'arm_vexp_f16', 'vlogq_f16')
+        # The image's own checks failed: its references or its float16 conversions, not the kernels.
+        self.assertEqual(fm.control_verdict('helium', log + self.SELF_CHECK + '\n', self.EVERY, expected),
+                         f'unexpected FAIL lines: {[self.SELF_CHECK]}')
+        self.assertIn('"FAIL: %u references outside the model\'s class, %u float16 conversions\\n"', TEST_C)
+        for stray in ('FAIL: arm_vlog_f16 3 of 16 cases', 'FAIL:', 'FAIL: target reported a HardFault'):
+            self.assertEqual(fm.control_verdict('helium', log + stray + '\n', self.EVERY, expected),
+                             f'unexpected FAIL lines: {[stray]}', stray)
+        # A function the replaced files do not break fails, or one fails twice.
+        self.assertEqual(fm.control_verdict('helium', log, [fm.HEADER], expected),
+                         'failures reported for arm_vexp_f16, arm_vlog_f16, vlogq_f16, expected arm_vexp_f16, vlogq_f16')
+        self.assertEqual(fm.control_verdict('helium', log + self.FAIL.format('nosuch') + '\n', self.EVERY, expected),
+                         'failures reported for arm_vexp_f16, arm_vlog_f16, nosuch, vlogq_f16, '
+                         'expected arm_vexp_f16, arm_vlog_f16, vlogq_f16')
+        self.assertIsNotNone(fm.control_verdict('helium', log + self.FAIL.format('arm_vlog_f16') + '\n', self.EVERY,
+                                                expected))
+        # Indented detail lines are not verdict lines.
+        detail = '  arm_vlog_f16 edges [0] in 0x0000: reference 0xFC00, got 0xC933\n'
+        self.assertIsNone(fm.control_verdict('helium', detail + log, self.EVERY, expected))
 
     def test_scalar_control(self):
         expected = fm.pass_line(32, 'scalar')
         self.assertIsNone(fm.control_verdict('scalar', self.log('arm_vlog_f16'), self.EVERY, expected))
         self.assertEqual(fm.control_verdict('scalar', self.log(passed=expected), self.EVERY, expected),
-                         'no failure reported for arm_vlog_f16')
+                         'reported PASS')
+        self.assertEqual(fm.control_verdict('scalar', self.log('arm_vlog_f16', 'arm_vexp_f16'), self.EVERY, expected),
+                         'failures reported for arm_vexp_f16, arm_vlog_f16, expected arm_vlog_f16')
+        self.assertEqual(fm.control_verdict('scalar', self.log('arm_vlog_f16') + self.SELF_CHECK + '\n', self.EVERY,
+                                            expected), f'unexpected FAIL lines: {[self.SELF_CHECK]}')
         # The header alone leaves the plain C paths as they are: the scalar image must pass.
         self.assertIsNone(fm.control_verdict('scalar', self.log(passed=expected), [fm.HEADER], expected))
         self.assertEqual(fm.control_verdict('scalar', self.log('arm_vlog_f16'), [fm.HEADER], expected), 'did not pass')
         self.assertEqual(fm.control_verdict('scalar', '', [fm.HEADER], expected), 'did not pass')
         self.assertEqual(fm.control_verdict('scalar', self.log(passed=fm.pass_line(32, 'helium')), [fm.HEADER],
+                                            expected), 'did not pass')
+        self.assertEqual(fm.control_verdict('scalar', self.log(passed=expected) + self.SELF_CHECK + '\n',
+                                            [fm.HEADER], expected), 'did not pass')
+        self.assertEqual(fm.control_verdict('scalar', self.log(passed=expected) + expected + '\n', [fm.HEADER],
                                             expected), 'did not pass')
 
     def test_scalar_kernels_build_as_variant_f(self):
