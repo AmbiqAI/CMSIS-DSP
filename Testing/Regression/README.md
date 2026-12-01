@@ -521,9 +521,8 @@ round the dot-product sum at bit 8. It must report `FAIL: 144 of 174 complex q15
   full-range and exponent-spread inputs at n = 0–9, 15, 16, 17, 35 and 255; for q31 also 14 inputs whose squaring
   lands exactly on the `>=` threshold; the edge list is padded to whole vectors so each edge takes the Helium path).
   The image then checks every q15 input, in blocks of multiples of 8 so each takes the Helium path, and
-  `--random-blocks` (default 4096)
-  blocks of up to 255 random q31 inputs over every exponent against the scalar path of the same source, compiled a
-  second time with `ARM_MATH_AUTOVECTORIZE`.
+  `--random-blocks` (default 4096) blocks of up to 255 random q31 inputs over every exponent against the scalar
+  path of the same source, compiled a second time with `ARM_MATH_AUTOVECTORIZE`.
 - `vlog_f32` and `vexp_f32` compare with the target's `logf`/`expf`: an infinite reference needs the same infinity,
   a NaN reference a NaN, and a finite one a finite result within the hct FastMath tolerance (1e-5 + 1.3e-6·|ref|).
   The inputs are the edges (±0, every subnormal power of two and other subnormals, negatives, ±inf, NaN, the
