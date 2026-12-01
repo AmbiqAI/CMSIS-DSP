@@ -42,7 +42,7 @@ jobs:
         with:
           fetch-depth: 2
       - name: Test the planner and the filter case plans
-        run: python3 -m unittest Testing/Regression/test_fvp_ci_plan.py Testing/Regression/test_run_mve_q31_filter_exact.py Testing/Regression/test_run_mve_fir_q15_q7_exact.py -v
+        run: python3 -m unittest Testing/Regression/test_fvp_ci_plan.py Testing/Regression/test_run_mve_q31_filter_exact.py Testing/Regression/test_run_mve_fir_q31_state_bound.py Testing/Regression/test_run_mve_fir_q15_q7_exact.py -v
       - name: Choose the runners
         id: plan
         run: |
