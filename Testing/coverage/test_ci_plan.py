@@ -186,6 +186,60 @@ FILTERING_F16 = {
     "arm_levinson_durbin_f16.c": "MISCF16",
 }
 
+# The float16 kernels outside FilteringFunctions: the suite that tests each, by folder under Source. A changed
+# kernel may run other float16 suites as well (arm_add_f16.c also runs StatsTestsF16).
+FLOAT16 = {
+    "BasicMathFunctions": {"BasicTestsF16": "abs add clip dot_prod mult negate offset scale sub"},
+    "BayesFunctions": {"BayesF16": "gaussian_naive_bayes_predict"},
+    "ComplexMathFunctions": {"ComplexTestsF16": "cmplx_conj cmplx_dot_prod cmplx_mag cmplx_mag_squared "
+                                                "cmplx_mult_cmplx cmplx_mult_real"},
+    "DistanceFunctions": {"DistanceTestsF16": "braycurtis_distance canberra_distance chebyshev_distance "
+                                              "cityblock_distance correlation_distance cosine_distance "
+                                              "euclidean_distance jensenshannon_distance minkowski_distance"},
+    "FastMathFunctions": {"FastMathF16": "atan2 vexp vinverse vlog"},
+    "InterpolationFunctions": {"InterpolationTestsF16": "bilinear_interp linear_interp"},
+    "MatrixFunctions": {"BinaryTestsF16": "mat_cmplx_mult mat_mult",
+                        "UnaryTestsF16": "householder mat_add mat_cholesky mat_cmplx_trans mat_inverse mat_qr "
+                                         "mat_scale mat_solve_lower_triangular mat_solve_upper_triangular mat_sub "
+                                         "mat_trans mat_vec_mult"},
+    "SVMFunctions": {"SVMF16": "svm_linear_init svm_linear_predict svm_polynomial_init svm_polynomial_predict "
+                               "svm_rbf_init svm_rbf_predict svm_sigmoid_init svm_sigmoid_predict"},
+    "StatisticsFunctions": {"StatsTestsF16": "absmax absmax_no_idx absmin absmin_no_idx accumulate entropy "
+                                             "kullback_leibler logsumexp_dot_prod logsumexp max max_no_idx mean "
+                                             "min min_no_idx mse power rms std var"},
+    "SupportFunctions": {"SupportBarTestsF16": "barycenter",
+                         "SupportTestsF16": "copy fill weighted_average"},
+    "TransformFunctions": {"MFCCF16": "mfcc mfcc_init",
+                           "TransformCF16": "cfft cfft_init cfft_radix4",
+                           "TransformRF16": "rfft_fast rfft_fast_init"},
+}
+FLOAT16_CONVERSIONS = ("arm_f16_to_f64.c", "arm_f16_to_float.c", "arm_f16_to_q15.c", "arm_f64_to_f16.c",
+                       "arm_float_to_f16.c", "arm_q15_to_f16.c")
+# No test reaches these: the deprecated radix-2 transform, the deprecated radix-4 init and their bit reversal,
+# the radix-8 butterfly, which arm_cfft_f16 does not use, and arm_mat_init_f16, which MatInitF16 passes to a
+# helper instead of calling.
+FLOAT16_UNREACHED = (
+    "Source/MatrixFunctions/arm_mat_init_f16.c",
+    "Source/TransformFunctions/arm_bitreversal_f16.c",
+    "Source/TransformFunctions/arm_cfft_radix2_f16.c",
+    "Source/TransformFunctions/arm_cfft_radix2_init_f16.c",
+    "Source/TransformFunctions/arm_cfft_radix4_init_f16.c",
+    "Source/TransformFunctions/arm_cfft_radix8_f16.c",
+)
+E02 = ("BasicTestsF16", "StatsTestsF16", "SupportTestsF16", "SupportBarTestsF16", "InterpolationTestsF16", "SVMF16",
+       "BayesF16", "DistanceTestsF16", "TransformCF16", "TransformRF16")
+# UnaryTestsF16 and BinaryTestsF16 fail on F and H at -O0, so the kernels only they reach run no suite yet.
+FLOAT16_SUITES_LEFT_OUT = ("BinaryTestsF16", "UnaryTestsF16")
+
+
+def float16_kernels():
+    """{kernel path: the suite that tests it} for FLOAT16 and FLOAT16_CONVERSIONS."""
+    kernels = {f"Source/SupportFunctions/{name}": "SupportTestsF16" for name in FLOAT16_CONVERSIONS}
+    for folder, suites in FLOAT16.items():
+        for suite, names in suites.items():
+            kernels.update({f"Source/{folder}/arm_{name}_f16.c": suite for name in names.split()})
+    return kernels
+
 
 class Shipped(unittest.TestCase):
     @classmethod
@@ -222,8 +276,10 @@ class Shipped(unittest.TestCase):
                     self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], [suite])
 
     def test_float16_log_and_exp_kernels_run_the_fast_math_suites(self):
-        # arm_mfcc_f16 takes the logarithm of its mel energies, so its suites run for arm_vlog_f16.c as well.
-        for kernel, more in (("arm_vlog_f16.c", ["MFCCF16", "TransformBufferSizesF16"]), ("arm_vexp_f16.c", [])):
+        # arm_mfcc_f16 takes the logarithm of its mel energies and the Helium naive Bayes that of its class
+        # priors, so their suites run for arm_vlog_f16.c as well.
+        for kernel, more in (("arm_vlog_f16.c", ["MFCCF16", "TransformBufferSizesF16", "BayesF16"]),
+                             ("arm_vexp_f16.c", [])):
             with self.subTest(kernel=kernel):
                 targets, _ = ci_plan.plan(self.inventory, self.enabled, [f"Source/FastMathFunctions/{kernel}"])
                 self.assertEqual(targets, ["FastMathF16", "FastMathClassF16"] + more)
@@ -236,6 +292,74 @@ class Shipped(unittest.TestCase):
         targets, _ = ci_plan.plan(self.inventory, self.enabled, ["Source/FilteringFunctions/arm_fir_f32.c"])
         self.assertTrue(targets)
         self.assertFalse(set(targets) & set(FILTERING_F16.values()))
+        for kernel in ("BasicMathFunctions/arm_add_f32.c", "StatisticsFunctions/arm_mean_f32.c",
+                       "SupportFunctions/arm_float_to_q15.c", "InterpolationFunctions/arm_linear_interp_f32.c",
+                       "DistanceFunctions/arm_cosine_distance_f32.c", "MatrixFunctions/arm_mat_mult_f32.c",
+                       "TransformFunctions/arm_cfft_f32.c", "TransformFunctions/arm_rfft_fast_f32.c"):
+            with self.subTest(kernel=kernel):
+                targets, _ = ci_plan.plan(self.inventory, self.enabled, [f"Source/{kernel}"])
+                self.assertTrue(targets)
+                self.assertEqual([name for name in targets if name.endswith("F16")], [])
+
+    def test_remaining_float16_suites_are_enabled(self):
+        self.assertLessEqual(set(E02), set(self.enabled))
+        float16 = {name for name in self.inventory.suites if name.endswith("F16")}
+        self.assertEqual(float16 - set(self.enabled), set(FLOAT16_SUITES_LEFT_OUT))
+
+    def test_every_float16_kernel_runs_the_suite_that_tests_it(self):
+        kernels = float16_kernels()
+        named = sorted(path for path in self.inventory.kernels if "f16" in os.path.basename(path))
+        filtering = [f"Source/FilteringFunctions/{name}" for name in FILTERING_F16]
+        self.assertEqual(named, sorted([*kernels, *filtering, *FLOAT16_UNREACHED]))
+        for path, suite in kernels.items():
+            with self.subTest(kernel=path):
+                targets, _ = ci_plan.plan(self.inventory, self.enabled, [path])
+                if suite in FLOAT16_SUITES_LEFT_OUT:
+                    self.assertIn(suite, self.inventory.suites_for(path)[0])
+                    self.assertNotIn(suite, targets)
+                else:
+                    self.assertIn(suite, targets)
+                self.assertEqual([name for name in targets if not name.endswith("F16")], [])
+
+    def test_float16_kernel_no_test_reaches_runs_no_suite(self):
+        for path in FLOAT16_UNREACHED:
+            with self.subTest(kernel=path):
+                self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], [])
+
+    def test_float16_kernels_shared_by_several_suites(self):
+        for kernel, suites in (
+                ("BasicMathFunctions/arm_add_f16.c", ["BasicTestsF16", "StatsTestsF16"]),
+                ("BasicMathFunctions/arm_dot_prod_f16.c", ["MFCCF16", "TransformBufferSizesF16", "BasicTestsF16",
+                                                          "DistanceTestsF16"]),
+                ("StatisticsFunctions/arm_max_f16.c", ["StatsTestsF16", "BayesF16"]),
+                ("StatisticsFunctions/arm_mean_f16.c", ["StatsTestsF16", "DistanceTestsF16"]),
+                ("SupportFunctions/arm_f16_to_q15.c", ["SupportExactF16", "SupportTestsF16"]),
+                ("SupportFunctions/arm_fill_f16.c", ["SupportTestsF16", "SupportBarTestsF16"]),
+                ("TransformFunctions/arm_cfft_f16.c", ["MFCCF16", "TransformBufferSizesF16", "TransformCF16",
+                                                       "TransformRF16"]),
+                ("TransformFunctions/arm_rfft_fast_f16.c", ["MFCCF16", "TransformBufferSizesF16", "TransformRF16"])):
+            with self.subTest(kernel=kernel):
+                self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [f"Source/{kernel}"])[0], suites)
+
+    def test_remaining_float16_suite_sources_run_only_their_suite(self):
+        for suite in E02:
+            for path in (f"Testing/Source/Tests/{suite}.cpp", f"Testing/Include/Tests/{suite}.h"):
+                with self.subTest(path=path):
+                    self.assertTrue(os.path.isfile(os.path.join(self.root, path)))
+                    self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], [suite])
+
+    def test_float16_patterns_run_the_suites_of_their_folder(self):
+        for path, suites in (
+                ("Testing/Patterns/DSP/BasicMaths/BasicMathsF16/Input1_f16.txt", ["BasicTestsF16"]),
+                ("Testing/Patterns/DSP/Stats/StatsF16/Input1_f16.txt", ["StatsTestsF16"]),
+                ("Testing/Patterns/DSP/Distance/DistanceF16/Dims1_s16.txt", ["DistanceTestsF16"]),
+                ("Testing/Patterns/DSP/Matrix/Unary/UnaryF16/DimsInvert1_s16.txt", []),
+                # The complex and the real transform read one folder.
+                ("Testing/Patterns/DSP/Transform/TransformF16/ComplexInputSamples_Noisy_16_1_f16.txt",
+                 ["TransformCF16", "TransformRF16"])):
+            with self.subTest(path=path):
+                self.assertTrue(os.path.isfile(os.path.join(self.root, path)))
+                self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], suites)
 
     def test_exact_filter_kernels_run_their_exact_suites(self):
         root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

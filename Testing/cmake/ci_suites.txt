@@ -122,3 +122,26 @@ MatInitF16
 FIRF16
 BIQUADF16
 MISCF16
+# E02: the remaining float16 suites
+# UnaryTestsF16 and BinaryTestsF16 are left out: on F and H at -O0 the scalar float16 Cholesky and complex
+# matrix product, built without fused multiply-add, fail their tests.
+# abs, add, clip, dot product, mult, negate, offset, scale and sub
+BasicTestsF16
+# max, min, absmax, absmin, mean, power, rms, std, var, mse, accumulate, entropy, logsumexp and Kullback-Leibler
+StatsTestsF16
+# copy, fill, weighted average and the conversions between float16 and q15, float32 and float64
+SupportTestsF16
+# arm_barycenter_f16
+SupportBarTestsF16
+# linear and bilinear interpolation
+InterpolationTestsF16
+# linear, polynomial, RBF and sigmoid SVM prediction
+SVMF16
+# Gaussian naive Bayes prediction
+BayesF16
+# Bray-Curtis, Canberra, Chebyshev, city block, correlation, cosine, Euclidean, Jensen-Shannon and Minkowski
+DistanceTestsF16
+# arm_cfft_f16, forward and inverse, at each length from 16 to 4096
+TransformCF16
+# arm_rfft_fast_f16, forward and inverse, at each length from 32 to 4096
+TransformRF16
