@@ -143,6 +143,17 @@ class Plan(unittest.TestCase):
             self.assertEqual(run_changed([f'Source/MatrixFunctions/arm_mat_cmplx_mult_{kind}.c']),
                              before + ['mve_mat_cmplx_mult_tail'] + after)
         self.assertEqual(run_changed(['Testing/Regression/mve_mat_cmplx_mult_tail.c']), ['mve_mat_cmplx_mult_tail'])
+        for kernel, before in (('mult_q31', ['mve_mat_q31_products']), ('mult_opt_q31', ['mve_mat_q31_products']),
+                               ('mult_q15', []), ('mult_q7', []), ('trans_q31', ['mve_mat_q31_products']),
+                               ('trans_q15', []), ('trans_q7', []), ('cmplx_trans_q31', []),
+                               ('cmplx_trans_q15', [])):
+            self.assertEqual(run_changed([f'Source/MatrixFunctions/arm_mat_{kernel}.c']),
+                             before + ['mve_mat_mult_tail', 'mve_tail_loads_fixed'], kernel)
+        for kind in ('f32', 'f16'):
+            self.assertEqual(run_changed([f'Source/MatrixFunctions/arm_mat_cmplx_trans_{kind}.c']),
+                             ['mve_mat_mult_tail', f'mve_tail_loads_{kind}'])
+        self.assertEqual(run_changed(['Testing/Regression/mve_mat_mult_tail.c']), ['mve_mat_mult_tail'])
+        self.assertEqual(run_changed(['Testing/Regression/run_mve_mat_mult_tail.py']), ['mve_mat_mult_tail'])
 
     def test_unrelated_change_selects_nothing(self):
         self.assertEqual(run_changed(['README.md', 'Source/SVMFunctions/arm_svm_linear_predict_f32.c']), [])
