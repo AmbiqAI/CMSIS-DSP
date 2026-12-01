@@ -543,3 +543,46 @@ and exp are inline functions of that header). The negative control passes the up
 and the upstream header through `--vec-math-header`; with Arm GNU both images must report `FAIL:`. With LLVM the
 Helium image must report `FAIL:` and the `+nomve` image must pass as usual, since clang keeps the `signbit(y)` test
 that GCC drops under `-fno-signed-zeros`.
+
+## Spline and sort bounds regression
+
+`spline_sort_bounds.c` checks that `arm_spline_f32`, `arm_sort_f32` with each of its six algorithms and
+`arm_merge_sort_f32` touch only their documented buffers and return, from blockSize 0. These kernels are plain C
+on every target. Every buffer of a call (the queries, the output and the instance's `x`, `y` and coefficients; a
+sort's input, its output and the merge sort's working buffer) lies in a block of its own between two
+MPU-inaccessible guards, and each case runs twice: with the buffers ending at their upper guards, then starting
+at their lower guards, so an access before or after any of them faults. The rest of each block must keep its
+canary bytes and the inputs their values, and a SysTick deadline (2^24 cycles; 64 × 2^24 for the two large sorts)
+ends a call that does not return. `run_spline_sort_bounds.py` computes the expected outputs, which are exact:
+
+- Sorts, 392 rows: the seven kernels at 0–5, 7–9, 15–17, 32 and 33 elements, ascending and descending, in place
+  and out of place, on random, ascending, descending and mostly equal inputs (multiples of 1/8, one kind of zero,
+  no NaN). The reference is the sorted input. `arm_bitonic_sort_f32` sorts powers of two only, and its plain C
+  path orders a descending sort of four or more elements wrongly (reported, not changed here), so its 36 rows
+  outside ascending powers of two are checked as a permutation of the input. Two more cases sort a permutation of
+  0…n−1 in place with the bitonic sort at n = 32768 and 65536.
+- Splines, 392 rows: eight instances of 2, 3 and 5 nodes (hand-made cubic coefficients, and collinear points
+  through `arm_spline_init_f32`, natural and, from 3 nodes, parabolic runout, with its `tempBuffer` and
+  coefficient buffer guarded too) with the queries inside the nodes, in the first interval, on the last node,
+  below the first node, above the last one and across all of them, at blockSize 0–5 and 7–9. A case makes two
+  calls on one instance, each followed by a zero-length call at the end of the buffers. Nodes and queries are
+  multiples of 1/2, b, c and d integers and the y values odd multiples of 1/16, so every product and partial sum
+  is a float32: the result is the same in any evaluation order, fused or not.
+
+It builds and runs two images, Helium (`-mcpu=cortex-m55`) and scalar (`-mcpu=cortex-m55+nomve`), which must
+report `PASS: 784 spline and 786 sort bounds cases (helium)` and `(scalar)`. It takes the options of the min/max
+runner (`--compiler`, `--linker`, `--opt`, `--source`). The negative control passes the upstream kernels through
+`--source`; because a fault ends the run, each one is linked into images of its own, and both of them must report
+that kernel's failure and no `PASS:` line:
+
+- `arm_spline_interp_f32.c`: `FAIL: arm_spline_f32 n=2 direct inside blockSize=0 end-guarded: access 0 bytes past
+  the end of xq` (the loops read the next query before testing the count);
+- `arm_bubble_sort_f32.c`: `FAIL: arm_bubble_sort_f32 blockSize=0 dir=1 out-of-place end-guarded: access 0 bytes
+  past the end of pDst` (`blockSize - 1` wraps);
+- `arm_selection_sort_f32.c`: `FAIL: arm_selection_sort_f32 blockSize=0 dir=1 out-of-place end-guarded: did not
+  return in 1 x 2^24 SysTick cycles` (the same wrap: 2^32 − 1 iterations that touch no memory);
+- `arm_bitonic_sort_f32.c`: `FAIL: arm_bitonic_sort_f32 blockSize=32768 dir=1 in-place: did not return in 64 x
+  2^24 SysTick cycles` (the pass size, a `uint16_t`, doubles to 0).
+
+`test_run_spline_sort_bounds.py` pins the model, the case plan, the control's verdict and the patterns of the CI
+suite `SortExactF32`, which runs the sort rows of the same model on every variant of the Arm test framework.

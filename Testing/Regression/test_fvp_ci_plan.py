@@ -79,6 +79,15 @@ class Plan(unittest.TestCase):
         self.assertEqual(run_changed(['Source/FilteringFunctions/arm_fir_init_q31.c']), ['mve_q31_filter_exact'])
         self.assertEqual(run_changed(['Source/FilteringFunctions/arm_biquad_cascade_df1_init_q31.c']),
                          ['mve_q31_filter_exact'])
+        for kernel in ('InterpolationFunctions/arm_spline_interp_f32.c',
+                       'InterpolationFunctions/arm_spline_interp_init_f32.c', 'SupportFunctions/arm_sort_f32.c',
+                       'SupportFunctions/arm_sort_init_f32.c', 'SupportFunctions/arm_bitonic_sort_f32.c',
+                       'SupportFunctions/arm_bubble_sort_f32.c', 'SupportFunctions/arm_heap_sort_f32.c',
+                       'SupportFunctions/arm_insertion_sort_f32.c', 'SupportFunctions/arm_quick_sort_f32.c',
+                       'SupportFunctions/arm_selection_sort_f32.c', 'SupportFunctions/arm_merge_sort_f32.c',
+                       'SupportFunctions/arm_merge_sort_init_f32.c'):
+            self.assertEqual(run_changed(['Source/' + kernel]), ['spline_sort_bounds'], kernel)
+        self.assertEqual(run_changed(['Testing/Regression/spline_sort_bounds.c']), ['spline_sort_bounds'])
         self.assertEqual(run_changed(['Testing/Regression/mve_tail_loads_f16.c']), ['mve_tail_loads_f16'])
 
     def test_unrelated_change_selects_nothing(self):
