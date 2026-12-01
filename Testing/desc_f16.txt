@@ -947,6 +947,23 @@ group Root {
                 }
 
              }
+
+              // Ambiq: arm_mat_cmplx_mult_f16 exactly, next to non-finite rows too (AMBIQ_PATCHES.md #TBD).
+              suite Binary Exact F16 {
+                class = BinaryExactF16
+                folder = BinaryExactF16
+
+                Pattern INPUTSA_F16_ID : InputsA1_f16.txt
+                Pattern INPUTSB_F16_ID : InputsB1_f16.txt
+                Pattern CONFIGS_U32_ID : Configs1_u32.txt
+                Pattern REFS_F16_ID : Refs1_f16.txt
+
+                Output  OUT_F16_ID : Output
+
+                Functions {
+                  arm_mat_cmplx_mult_f16:test_mat_cmplx_mult_exact_f16
+                }
+              }
            }
 
            suite Mat Init F16 {

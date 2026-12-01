@@ -118,6 +118,8 @@ TransformBufferSizesF16
 # G20: Matrix init
 MatInit
 MatInitF16
+# #TBD: arm_mat_cmplx_mult_f16 exactly at every remainder of its row and column loops, next to non-finite rows too
+BinaryExactF16
 # E17: Filtering float16 (FIR, biquad, correlate and levinson)
 FIRF16
 BIQUADF16

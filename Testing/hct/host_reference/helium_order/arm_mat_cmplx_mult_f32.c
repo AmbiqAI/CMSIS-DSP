@@ -7,8 +7,8 @@
    4x4 kernels start each partial sum with VCMUL, a rounded product, where the general one fuses onto +0.
    1x1 is scalar code there, as in the plain C path, which sums every term in column order.
 
-   Not modelled: with an odd number of columns in A, Helium adds A's next two values times a zeroed B lane to
-   the odd partial sum. For finite values that changes nothing but the sign of a zero partial sum. */
+   With an odd number of columns in A the last vector holds one term, and its other lanes of A and B are
+   loaded as zeros: the odd partial sum takes +0 * +0, which turns a -0 into +0. */
 #if !defined(CMSISDSP_HOST_REFERENCE_ORDER_HELIUM)
 #error "this file is part of the helium-order host reference only"
 #endif
@@ -59,6 +59,10 @@ arm_status arm_mat_cmplx_mult_f32(const arm_matrix_instance_f32 *pSrcA, const ar
                 }
                 re[lane] = fmaf(-b, d, re[lane]);
                 im[lane] = fmaf(b, c, im[lane]);
+            }
+            if ((numColsA & 1U) != 0U) {
+                re[1] = fmaf(0.0f, 0.0f, re[1]);
+                im[1] = fmaf(0.0f, 0.0f, im[1]);
             }
             pOut[2U * (i * numColsB + j)] = re[0] + re[1];
             pOut[2U * (i * numColsB + j) + 1U] = im[0] + im[1];

@@ -18,7 +18,7 @@ TEST_C = (HERE / 'mve_helium_order_reference.c').read_text()
 HOST_REFERENCE = (REPO / 'Testing/hct/host_reference/CMakeLists.txt').read_text()
 HCT_TARGET = (REPO / 'Testing/hct/target/CMakeLists.txt').read_text()
 MODELS = REPO / 'Testing/hct/host_reference/helium_order'
-PASS = f'PASS: {ho.CASES} helium-order cases, 26223 elements'
+PASS = f'PASS: {ho.CASES} helium-order cases, 34964 elements'
 SUMMARIES = [f'FAIL: {kernel} 3 of 90 cases (7 of 900 elements)' for _, kernel in ho.KERNELS]
 
 
@@ -30,6 +30,8 @@ def log(*lines):
 class Plan(unittest.TestCase):
     def test_the_case_count_is_the_image_loops(self):
         self.assertEqual(int(re.search(r'#define SEEDS (\d+)U', TEST_C).group(1)), ho.SEEDS)
+        self.assertEqual(int(re.search(r'#define TINY_PASSES (\d+)U', TEST_C).group(1)), ho.TINY_PASSES)
+        self.assertIn('seed < SEEDS + TINY_PASSES', TEST_C)
         lengths = re.search(r'lengths\[\] = \{([^}]*)\}', TEST_C).group(1).split(',')
         shapes = re.findall(r'\{\d+U, \d+U, \d+U\}', re.search(r'shapes\[\]\[3\] = \{(.*?)\};', TEST_C).group(1))
         extra_vec = len(re.findall(r'^        mat_vec_mult\(&tallies\[1\], \d+U, \d+U\);', TEST_C, re.M))
@@ -39,8 +41,8 @@ class Plan(unittest.TestCase):
         self.assertEqual(len(re.findall(r'<= 6U; [ijk]\+\+\)', TEST_C)), 3)
         self.assertIn('if (i * j * k != 1U)', TEST_C)
         per_seed = (24 + len(lengths)) + (9 * 13 + extra_vec) + (6 ** 3 - 1 + len(shapes))
-        self.assertEqual(ho.CASES, ho.SEEDS * per_seed)
-        self.assertEqual(ho.CASES, 1110)
+        self.assertEqual(ho.CASES, (ho.SEEDS + ho.TINY_PASSES) * per_seed)
+        self.assertEqual(ho.CASES, 1480)
 
     def test_the_largest_case_fits_the_image_buffers(self):
         max_dim = int(re.search(r'#define MAX_DIM (\d+)U', TEST_C).group(1))
@@ -87,8 +89,8 @@ class Verdict(unittest.TestCase):
                             ((PASS, SUMMARIES[1]), 'reported FAIL: arm_mat_vec_mult_f32'),
                             ((PASS, 'FAIL: the model called the plain C kernel 2 times'), 'reported FAIL: the model'),
                             ((PASS, PASS), 'no PASS line'),
-                            (('PASS: 1110 helium-order cases',), 'no PASS line'),
-                            ((f'PASS: {ho.CASES - 1} helium-order cases, 26223 elements',), 'ran 1109 cases'),
+                            (('PASS: 1480 helium-order cases',), 'no PASS line'),
+                            ((f'PASS: {ho.CASES - 1} helium-order cases, 34964 elements',), 'ran 1479 cases'),
                             ((f'PASS: {ho.CASES} helium-order cases, 0 elements',), 'compared no element'),
                             ((f'  {PASS} trailing',), 'no PASS line')):
             with self.subTest(lines=lines):

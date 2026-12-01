@@ -986,7 +986,8 @@ tolerance, and no tolerance is widened for it.
 
 The image links each source next to its kernel as `helium_order_<kernel>`, runs both on the same random inputs
 (normal floats of either sign with exponents from -12 to 12, so sums cancel and round) and requires the same bits
-in every output element, with a canary word on each side of both outputs. Per seed, of three: complex multiplies
+in every output element, with a canary word on each side of both outputs. A fourth pass draws exponents from -112
+to -88, where every product is +0 or -0 and the outputs are sums of signed zeros. Per pass: complex multiplies
 of 1 to 24, 31, 32, 33, 64, 127 and 255 samples; matrix-vector products of 1-9 rows by 1-13 columns and 16x17,
 5x7 and 17x16; complex matrix products of every shape up to 6x6x6 but 1x1x1 (the 2x2, 3x3 and 4x4 kernels among
 them) and 16x17x9, 8x9x7, 9x8x7, 17x16x17 and 5x15x4. 1x1 is left out: the Helium kernel computes it as scalar
@@ -996,19 +997,81 @@ is called.
 `run_mve_helium_order_reference.py` builds the kernels as helia-core-tester builds the library, with `-ffast-math`
 and `-fno-associative-math` (`Testing/hct/target`), and the sources as the host reference builds them
 (`-O2 -fno-fast-math -ffp-contract=fast`, no vectorization). The image must report
-`PASS: 1110 helium-order cases, 26223 elements`. It takes `--compiler`, `--linker` and `--opt` (the kernels'
+`PASS: 1480 helium-order cases, 34964 elements`. It takes `--compiler`, `--linker` and `--opt` (the kernels'
 level) like the min/max runner.
 
 The negative control (`--control source-order`) builds the plain C kernels of `Source/` in place of the sources.
 The runner accepts it only when the image prints one `FAIL: <kernel> <n> of <m> cases (<k> of <j> elements)` line
 for each of the three kernels, with n and k above zero, no other `FAIL:` line and no `PASS:`. With Arm GNU 14.3.1
-at `-O3` the lines are `arm_cmplx_mult_cmplx_f32 85 of 90 cases (1296 of 5052 elements)`,
-`arm_mat_vec_mult_f32 264 of 360 cases (699 of 1869 elements)` and
-`arm_mat_cmplx_mult_f32 630 of 660 cases (7562 of 19302 elements)`; ATfE 20.1.0 gives 83 cases and 680 elements
+at `-O3` the lines are `arm_cmplx_mult_cmplx_f32 115 of 120 cases (2138 of 6736 elements)`,
+`arm_mat_vec_mult_f32 372 of 480 cases (1001 of 2492 elements)` and
+`arm_mat_cmplx_mult_f32 849 of 880 cases (10323 of 25736 elements)`; ATfE 20.1.0 gives 113 cases and 1108 elements
 for the first and the same for the other two. `test_run_mve_helium_order_reference.py` pins the case count, the
 kernel list (against the host reference project and the CI plan) and both verdicts.
 
-Not modelled: with an odd number of columns in A, the Helium `arm_mat_cmplx_mult_f32` adds A's next two values
-times a zeroed lane of B to one partial sum (it loads a whole vector of A there, two floats past an odd-width row
-and past the end of A on the last row). For finite values that changes at most the sign of a zero partial sum;
-the image gives A two floats of slack.
+With an odd number of columns in A, the Helium `arm_mat_cmplx_mult_f32` loads the last vector of A and of B with
+its unused lanes zeroed, so one partial sum takes +0 * +0; the source models that, and the signed-zero pass holds
+it. (Before the tail loads were predicated, the kernel loaded a whole vector of A there and the sign of such a
+zero depended on what followed the row.)
+
+## Complex matrix-product tail regression
+
+`mve_mat_cmplx_mult_tail.c` runs `arm_mat_cmplx_mult_f32`, `arm_mat_cmplx_mult_f16`, `arm_mat_cmplx_mult_q31` and
+`arm_mat_cmplx_mult_q15` on an A of rows × inner and a B of inner × cols that each end at an MPU-inaccessible
+guard. The Helium kernels take a row of A two complex elements at a time (f16 and q15: four) against as many rows
+of one column of B. For the last, partial block the float and q31 kernels gathered B under the tail predicate but
+loaded A as a whole vector, and the q15 kernel predicated A but gathered four rows of B; the 3×3 routines of f32
+and f16 loaded whole vectors of a three-element row too (the q31 one predicates). What was read past a row of A
+was multiplied by the zeroed lanes of B and accumulated: an out-of-bounds read at the last row of A (q15: past B),
+and in the float kernels NaN in every output of a row whose successor starts with an infinity or a NaN, where the
+plain C path gives the finite products. All of these loads are predicated now.
+
+The cases are every shape with rows and inner from 1 to 9 and cols from 1 to 4, 324 per kernel: every count of
+four-row blocks (q31: two-row) and remaining rows, every remainder of a row, one to four columns (q15 takes two
+at a time), and the 1×1 to 4×4 routines. The image and `run_mve_mat_cmplx_mult_tail.py` share the generator of
+the inputs; the runner computes the expected outputs exactly. For q31 and q15 they are the plain C definition in
+Python integers, the 64-bit sum of the products shifted right by 31 or 15 and saturated (q15 inputs span the full
+range; q31 inputs stay below 2^27, so no sum saturates: `run_mve_mat_q31_products.py` has those). The float inputs
+are multiples of 1/4 up to 7/4 in magnitude, so every product and partial sum is exact in float32 and in float16
+in any order of summation, and an output must have the expected bits (a zero of either sign for a zero).
+
+The float kernels also run each shape with a non-finite first element in every second row of A: +inf or −inf in
+its real part (`inf-odd`, `inf-even`) or a NaN in its imaginary part (`nan-odd`, `nan-even`), in the odd rows or
+in the even rows from the third on, 1080 further cases per kernel. Such a row's outputs must have the class IEEE
+754 gives them in any order of summation (NaN where the infinity meets a zero of B, otherwise an infinity of the
+product's sign; NaN for a NaN), and the rows between them must keep their finite bits.
+
+A MemManage fault is recovered: the case is counted as reading past that matrix and runs again without the
+guards, so one run reports each kernel's bounds and outputs. Before the cases the image checks that a read of the
+first and of the last word of each guard faults and is attributed to that guard. The outputs lie between canary
+bytes, and canary bytes follow the q15 kernel's scratch buffer, which has the 2·inner·cols elements its plain C
+path uses. The guards use `REGRESSION_GUARD_BYTES` of `regression_checks.h`.
+
+It builds and runs two images, Helium (`-mcpu=cortex-m55`) and scalar (`-mcpu=cortex-m55+nomve`), which must report
+`PASS: 3456 complex matrix-product tail cases (helium)` and `(scalar)`. Built with Arm GNU the scalar image leaves
+`arm_mat_cmplx_mult_f16` out and reports `PASS: 2052 complex matrix-product tail cases (scalar)`: for a CPU with
+FP16 and without MVE, Arm GNU 14.3.1 loads and stores a float16 with `vld1.16`/`vst1.16`, Advanced SIMD
+instructions the Cortex-M55 does not have (ATfE uses `vldr.16`/`vstr.16`). It takes the options of the min/max
+runner (`--compiler`, `--linker`, `--opt`, `--source`). The negative control passes the upstream kernels through
+`--source`. The runner accepts it only if the scalar image passes (the plain C paths load no vectors) and the
+Helium image reports, for the replaced kernels, exactly the cases the runner's `upstream_reads_past` and
+`upstream_leaks` give:
+`FAIL: arm_mat_cmplx_mult_f32 779 of 1404 cases read past pSrcA` and
+`FAIL: arm_mat_cmplx_mult_f32 600 of 1404 cases give a wrong output or status` (an odd inner, the 1×1 product
+apart; the wrong outputs are those of its cases with a non-finite row),
+`FAIL: arm_mat_cmplx_mult_f16 1088 of 1404 cases read past pSrcA` and
+`FAIL: arm_mat_cmplx_mult_f16 838 of 1404 cases give a wrong output or status` (an inner that is not a multiple of
+four, the 1×1 and 2×2 products apart), `FAIL: arm_mat_cmplx_mult_q31 178 of 324 cases read past pSrcA` (an odd
+inner, the 1×1 and 3×3 products apart) and `FAIL: arm_mat_cmplx_mult_q15 252 of 324 cases read past pSrcB` (an
+inner that is not a multiple of four), both with correct outputs once the guards are off. The
+first cases printed are `FAIL: arm_mat_cmplx_mult_f32 1x1x2 finite: reads past pSrcA, ...` and
+`FAIL: arm_mat_cmplx_mult_f32 2x1x1 inf-odd: element 0 is 0x7fc00000, expected 0xc02c0000`.
+`test_run_mve_mat_cmplx_mult_tail.py` pins the model, the case plan and the verdict.
+
+The coverage gate reads the framework suites only. Arm's `BinaryTestsF32`, `BinaryTestsQ31` and `BinaryTestsQ15`
+run the changed loads of their kernels; `BinaryTestsF16` is not in CI, so the suite `BinaryExactF16`
+(`Testing/desc_f16.txt`, patterns from `PatternGeneration/BinaryExactF16.py`, which imports the runner's model)
+runs `arm_mat_cmplx_mult_f16` on 164 of the shapes (one and two columns of B, and 3×3 and 4×4), each finite, with
++inf or −inf in the odd rows and with a NaN in the even rows from the third on: 438 calls. It copies A and B in
+front of 16 elements of NaN, so on a target without an MPU a read past either matrix puts NaN into a finite
+output.

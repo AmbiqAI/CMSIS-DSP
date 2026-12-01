@@ -30,6 +30,7 @@ project:
         - file: ../Source/Tests/BasicTestsQ31.cpp
         - file: ../Source/Tests/BayesF16.cpp
         - file: ../Source/Tests/BayesF32.cpp
+        - file: ../Source/Tests/BinaryExactF16.cpp
         - file: ../Source/Tests/BinaryTestsF16.cpp
         - file: ../Source/Tests/BinaryTestsF32.cpp
         - file: ../Source/Tests/BinaryTestsF64.cpp

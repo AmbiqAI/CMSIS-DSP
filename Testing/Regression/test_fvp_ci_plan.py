@@ -128,7 +128,7 @@ class Plan(unittest.TestCase):
         self.assertEqual(run_changed(['Source/ComplexMathFunctions/arm_cmplx_mult_cmplx_f32.c']),
                          ['mve_helium_order_reference'])
         self.assertEqual(run_changed(['Source/MatrixFunctions/arm_mat_cmplx_mult_f32.c']),
-                         ['mve_helium_order_reference', 'mve_tail_loads_f32'])
+                         ['mve_helium_order_reference', 'mve_mat_cmplx_mult_tail', 'mve_tail_loads_f32'])
         self.assertEqual(run_changed(['Source/MatrixFunctions/arm_mat_vec_mult_f32.c']),
                          ['mve_helium_order_reference', 'mve_matvec_tail', 'mve_tail_loads_f32'])
         for kernel in ('arm_cmplx_mult_cmplx_f32.c', 'arm_mat_cmplx_mult_f32.c', 'arm_mat_vec_mult_f32.c'):
@@ -136,6 +136,13 @@ class Plan(unittest.TestCase):
                              ['mve_helium_order_reference'])
         self.assertEqual(run_changed(['Testing/Regression/mve_helium_order_reference.c']),
                          ['mve_helium_order_reference'])
+        for kind, before, after in (('f32', ['mve_helium_order_reference'], ['mve_tail_loads_f32']),
+                                    ('f16', [], ['mve_tail_loads_f16']),
+                                    ('q31', ['mve_mat_q31_products'], ['mve_tail_loads_fixed']),
+                                    ('q15', ['mat_q15_scale_cmplx_exact'], ['mve_tail_loads_fixed'])):
+            self.assertEqual(run_changed([f'Source/MatrixFunctions/arm_mat_cmplx_mult_{kind}.c']),
+                             before + ['mve_mat_cmplx_mult_tail'] + after)
+        self.assertEqual(run_changed(['Testing/Regression/mve_mat_cmplx_mult_tail.c']), ['mve_mat_cmplx_mult_tail'])
 
     def test_unrelated_change_selects_nothing(self):
         self.assertEqual(run_changed(['README.md', 'Source/SVMFunctions/arm_svm_linear_predict_f32.c']), [])
