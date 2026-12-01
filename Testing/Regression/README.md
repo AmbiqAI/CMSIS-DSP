@@ -986,7 +986,8 @@ tolerance, and no tolerance is widened for it.
 
 The image links each source next to its kernel as `helium_order_<kernel>`, runs both on the same random inputs
 (normal floats of either sign with exponents from -12 to 12, so sums cancel and round) and requires the same bits
-in every output element, with a canary word on each side of both outputs. Per seed, of three: complex multiplies
+in every output element, with a canary word on each side of both outputs. A fourth pass draws exponents from -112
+to -88, where every product is +0 or -0 and the outputs are sums of signed zeros. Per pass: complex multiplies
 of 1 to 24, 31, 32, 33, 64, 127 and 255 samples; matrix-vector products of 1-9 rows by 1-13 columns and 16x17,
 5x7 and 17x16; complex matrix products of every shape up to 6x6x6 but 1x1x1 (the 2x2, 3x3 and 4x4 kernels among
 them) and 16x17x9, 8x9x7, 9x8x7, 17x16x17 and 5x15x4. 1x1 is left out: the Helium kernel computes it as scalar
@@ -996,22 +997,22 @@ is called.
 `run_mve_helium_order_reference.py` builds the kernels as helia-core-tester builds the library, with `-ffast-math`
 and `-fno-associative-math` (`Testing/hct/target`), and the sources as the host reference builds them
 (`-O2 -fno-fast-math -ffp-contract=fast`, no vectorization). The image must report
-`PASS: 1110 helium-order cases, 26223 elements`. It takes `--compiler`, `--linker` and `--opt` (the kernels'
+`PASS: 1480 helium-order cases, 34964 elements`. It takes `--compiler`, `--linker` and `--opt` (the kernels'
 level) like the min/max runner.
 
 The negative control (`--control source-order`) builds the plain C kernels of `Source/` in place of the sources.
 The runner accepts it only when the image prints one `FAIL: <kernel> <n> of <m> cases (<k> of <j> elements)` line
 for each of the three kernels, with n and k above zero, no other `FAIL:` line and no `PASS:`. With Arm GNU 14.3.1
-at `-O3` the lines are `arm_cmplx_mult_cmplx_f32 85 of 90 cases (1296 of 5052 elements)`,
-`arm_mat_vec_mult_f32 264 of 360 cases (699 of 1869 elements)` and
-`arm_mat_cmplx_mult_f32 630 of 660 cases (7562 of 19302 elements)`; ATfE 20.1.0 gives 83 cases and 680 elements
+at `-O3` the lines are `arm_cmplx_mult_cmplx_f32 115 of 120 cases (2138 of 6736 elements)`,
+`arm_mat_vec_mult_f32 372 of 480 cases (1001 of 2492 elements)` and
+`arm_mat_cmplx_mult_f32 849 of 880 cases (10323 of 25736 elements)`; ATfE 20.1.0 gives 113 cases and 1108 elements
 for the first and the same for the other two. `test_run_mve_helium_order_reference.py` pins the case count, the
 kernel list (against the host reference project and the CI plan) and both verdicts.
 
-Not modelled: with an odd number of columns in A, the Helium `arm_mat_cmplx_mult_f32` adds A's next two values
-times a zeroed lane of B to one partial sum (it loads a whole vector of A there, two floats past an odd-width row
-and past the end of A on the last row). For finite values that changes at most the sign of a zero partial sum;
-the image gives A two floats of slack.
+With an odd number of columns in A, the Helium `arm_mat_cmplx_mult_f32` loads the last vector of A and of B with
+its unused lanes zeroed, so one partial sum takes +0 * +0; the source models that, and the signed-zero pass holds
+it. (Before the tail loads were predicated, the kernel loaded a whole vector of A there and the sign of such a
+zero depended on what followed the row.)
 
 ## Complex matrix-product tail regression
 

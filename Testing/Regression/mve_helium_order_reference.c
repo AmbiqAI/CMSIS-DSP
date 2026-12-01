@@ -34,6 +34,8 @@ extern arm_status helium_order_arm_mat_cmplx_mult_f32(const arm_matrix_instance_
 #define MATRIX_FLOATS (2U * MAX_DIM * MAX_DIM + 2U)
 #define CANARY_BITS 0x5A5A5A5AU
 #define SEEDS 3U
+/* One more pass on inputs so small that every product is +0 or -0: the outputs are then sums of signed zeros. */
+#define TINY_PASSES 1U
 #define SHOWN 4U
 
 static float32_t in_a[MATRIX_FLOATS];
@@ -42,6 +44,7 @@ static float32_t in_b[MATRIX_FLOATS];
 static float32_t out_kernel[2U * MAX_DIM * MAX_DIM + 2U];
 static float32_t out_model[2U * MAX_DIM * MAX_DIM + 2U];
 static uint32_t rng_state = 0x1234ABCDU;
+static uint32_t lowest_exponent = 127U - 12U;
 static unsigned source_order_calls;
 
 typedef struct
@@ -73,11 +76,12 @@ static uint32_t next_u32(void)
     return rng_state;
 }
 
-/* A normal float of either sign with an exponent in [-12, 12]: sums of such products cancel and round. */
+/* A normal float of either sign with an exponent in a range of 25, [-12, 12] unless a pass moves it: sums of
+   such products cancel and round. */
 static float32_t next_float(void)
 {
     const uint32_t r = next_u32();
-    const uint32_t bits = (r & 0x80000000U) | ((127U - 12U + ((r >> 23) & 0xFFU) % 25U) << 23) | (r & 0x007FFFFFU);
+    const uint32_t bits = (r & 0x80000000U) | ((lowest_exponent + ((r >> 23) & 0xFFU) % 25U) << 23) | (r & 0x007FFFFFU);
     float32_t value;
 
     memcpy(&value, &bits, sizeof value);
@@ -197,8 +201,10 @@ int main(void)
     unsigned seed, i, j, k, failed = 0U, cases = 0U, elements = 0U;
 
     regression_console_init();
-    for (seed = 0U; seed < SEEDS; seed++)
+    for (seed = 0U; seed < SEEDS + TINY_PASSES; seed++)
     {
+        /* Exponents [-112, -88]: a product is at most 2^-174, far below the smallest subnormal. */
+        lowest_exponent = (seed < SEEDS) ? (127U - 12U) : (127U - 112U);
         for (i = 1U; i <= 24U; i++)
         {
             cmplx_mult_cmplx(&tallies[0], i);

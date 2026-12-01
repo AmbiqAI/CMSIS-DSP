@@ -8,7 +8,8 @@ as their Helium paths do (Testing/hct/host_reference/helium_order, the host refe
 CMSISDSP_HOST_REFERENCE_ORDER=helium), because the plain C kernels sum in another order and differ by more than
 the float tolerance on wide inputs. This regression holds those sources to the Helium kernels: the image links
 each one next to its kernel as helium_order_<kernel>, runs both on the same random inputs (normal floats of
-either sign, exponents -12 to 12) and requires the same bits in every output element.
+either sign, exponents -12 to 12, and one pass with exponents -112 to -88, where every product is a signed
+zero) and requires the same bits in every output element.
 
 The kernels are built as hct builds the library, with -ffast-math and -fno-associative-math (Testing/hct/target):
 the sources stand for the order the Helium code is written in, which a compiler free to reassociate may change.
@@ -30,8 +31,9 @@ KERNELS = (('ComplexMathFunctions', 'arm_cmplx_mult_cmplx_f32'),
            ('MatrixFunctions', 'arm_mat_cmplx_mult_f32'))
 CONTROLS = ('source-order',)
 SEEDS = 3
-# Per seed: lengths 1 to 24 and six longer ones; 9 x 13 shapes and three larger; 6^3 shapes less 1x1x1 and five larger.
-CASES = SEEDS * ((24 + 6) + (9 * 13 + 3) + (6 ** 3 - 1 + 5))
+TINY_PASSES = 1
+# Per pass: lengths 1 to 24 and six longer ones; 9 x 13 shapes and three larger; 6^3 shapes less 1x1x1 and five larger.
+CASES = (SEEDS + TINY_PASSES) * ((24 + 6) + (9 * 13 + 3) + (6 ** 3 - 1 + 5))
 FAIL_SUMMARY = re.compile(r'FAIL: (\S+) (\d+) of (\d+) cases \((\d+) of (\d+) elements\)')
 PASS_LINE = re.compile(r'PASS: (\d+) helium-order cases, (\d+) elements')
 # The host reference's floating-point flags (Testing/hct/host_reference/CMakeLists.txt) that exist on the target.
