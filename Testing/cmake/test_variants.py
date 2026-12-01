@@ -9,6 +9,7 @@ VARIANTS = "ABCIDEFGH"
 M4 = "Cortex-M4 has no __fp16"
 NO_F16 = {"D": M4, "E": M4, "I": "variant I builds with DISABLEFLOAT16"}
 HOST_COMPILER = "the host compiler has no __fp16"
+E17 = ["BIQUADF16", "FIRF16", "MISCF16"]
 
 
 def ci_suites():
@@ -44,6 +45,7 @@ class Variants(unittest.TestCase):
     def test_ci_list_per_variant(self):
         suites = ci_suites()
         float16 = [name for name in suites if name.endswith("F16")]
+        self.assertLessEqual(set(E17), set(float16))
         # The CI's hosts are x86-64, where GCC has no __fp16; an Arm host has it.
         for options, without in ((["-DHOST_FLOAT16=OFF"], {**NO_F16, **{variant: HOST_COMPILER for variant in "ABC"}}),
                                  ([], NO_F16)):
