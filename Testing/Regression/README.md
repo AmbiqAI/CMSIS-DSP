@@ -519,14 +519,18 @@ round the dot-product sum at bit 8. It must report `FAIL: 144 of 174 complex q15
 - `vlog_q15` and `vlog_q31` compare bit for bit with the scalar path. The runner computes the expected values of
   58 cases with a Python port of `arm_scalar_log_q15`/`q31` (edges, the extremes, every 2^k and 2^k ± 1, random
   full-range and exponent-spread inputs at n = 0–9, 15, 16, 17, 35 and 255; for q31 also 14 inputs whose squaring
-  lands exactly on the `>=` threshold). The image then checks every q15 input and `--random-blocks` (default 4096)
+  lands exactly on the `>=` threshold; the edge list is padded to whole vectors so each edge takes the Helium path).
+  The image then checks every q15 input, in blocks of multiples of 8 so each takes the Helium path, and
+  `--random-blocks` (default 4096)
   blocks of up to 255 random q31 inputs over every exponent against the scalar path of the same source, compiled a
   second time with `ARM_MATH_AUTOVECTORIZE`.
 - `vlog_f32` and `vexp_f32` compare with the target's `logf`/`expf`: an infinite reference needs the same infinity,
   a NaN reference a NaN, and a finite one a finite result within the hct FastMath tolerance (1e-5 + 1.3e-6·|ref|).
   The inputs are the edges (±0, every subnormal power of two and other subnormals, negatives, ±inf, NaN, the
   overflow threshold 0x42B17216/0x42B17217, the underflow range), random bit patterns, uniform values in
-  [-110, 110), subnormal-only blocks of either sign, and every float in [88, 89] for `vexp_f32`.
+  [-110, 110), subnormal-only blocks of either sign, and every float in [88, 89] for `vexp_f32`, in blocks of
+  multiples of 4 (the last padded, the padding not compared) so each takes the Helium path. The edge lists are
+  padded to whole vectors in the same way.
 - `atan2_f32`: (±0, x < 0) gives ±pi exactly, (±0, ±0) returns `ARM_MATH_NANINF` and leaves the output untouched,
   and (±1.25, ±0) gives ±pi/2.
 

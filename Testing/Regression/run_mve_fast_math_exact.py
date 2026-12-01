@@ -104,13 +104,19 @@ def q31_ties():
     return out
 
 
+def vector_lanes(values, lanes):
+    # Pad with leading values to a whole number of vectors, so every value reaches the Helium path
+    # rather than the scalar tail (the n-length cases cover the tails).
+    return values + values[:-len(values) % lanes]
+
+
 def fixed_cases(bits, rng, extra):
     lo, hi = -(1 << (bits - 1)), (1 << (bits - 1)) - 1
     edges = {0, 1, -1, 2, -2, lo, hi, lo + 1, hi - 1}
     for k in range(bits - 1):
         edges |= {1 << k, (1 << k) - 1, (1 << k) + 1, -(1 << k), -(1 << k) - 1}
     edges = sorted(v for v in edges | set(extra) if lo <= v <= hi)
-    out = [('edges', edges)]
+    out = [('edges', vector_lanes(edges, 128 // bits))]
     for n in list(range(0, 10)) + [15, 16, 17, 35, 255]:
         out.append((f'n{n}_full', [rng.randint(lo, hi) for _ in range(n)]))
         out.append((f'n{n}_spread', [rng.randint(lo, hi) >> rng.randint(0, bits - 1) for _ in range(n)]))
@@ -129,7 +135,7 @@ def float_cases(rng):
     exp_edges += [0x42B17216, 0x42B17217, 0x42B17218, 0xC2AEAC4F, 0xC2AEAC50]
     out = []
     for exp_fn, edges, tag in ((0, log_edges, 'vlog'), (1, exp_edges, 'vexp')):
-        out.append((f'{tag}_edges', exp_fn, edges))
+        out.append((f'{tag}_edges', exp_fn, vector_lanes(edges, 4)))
         for n in list(range(1, 10)) + [16, 17, 255]:
             out.append((f'{tag}_edges_n{n}', exp_fn, [rng.choice(edges) for _ in range(n)]))
     return out

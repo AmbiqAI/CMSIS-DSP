@@ -139,8 +139,9 @@ static unsigned vlog_q31_block(const char *name, uint32_t n, const q31_t *expect
     return failed;
 }
 
-/* exp_fn != 0: arm_vexp_f32 against expf; otherwise arm_vlog_f32 against logf. */
-static unsigned f32_block(const char *name, uint32_t n, int exp_fn)
+/* exp_fn != 0: arm_vexp_f32 against expf; otherwise arm_vlog_f32 against logf.
+ * The kernel runs on n elements; the first n_check are compared. */
+static unsigned f32_block_part(const char *name, uint32_t n, uint32_t n_check, int exp_fn)
 {
     unsigned failed = 0;
     for (uint32_t i = 0; i <= n; i++) {
@@ -151,7 +152,7 @@ static unsigned f32_block(const char *name, uint32_t n, int exp_fn)
     } else {
         arm_vlog_f32(inf32, outf32, n);
     }
-    for (uint32_t i = 0; i < n; i++) {
+    for (uint32_t i = 0; i < n_check; i++) {
         float32_t ref = exp_fn ? expf(inf32[i]) : logf(inf32[i]);
         if (!f32_matches(outf32[i], ref)) {
             report(name, i, bits_of(inf32[i]), bits_of(ref), bits_of(outf32[i]));
@@ -163,6 +164,11 @@ static unsigned f32_block(const char *name, uint32_t n, int exp_fn)
         failed++;
     }
     return failed;
+}
+
+static unsigned f32_block(const char *name, uint32_t n, int exp_fn)
+{
+    return f32_block_part(name, n, n, exp_fn);
 }
 
 static unsigned run_fixed_cases(unsigned *cases_failed)
@@ -228,9 +234,11 @@ static unsigned run_atan2_cases(unsigned *cases_failed)
     return failed;
 }
 
+/* Lengths are multiples of 8, so every input takes the Helium path (the
+ * fixed cases cover the scalar tails). */
 static unsigned q15_exhaustive(void)
 {
-    static const uint32_t lengths[] = {1, 2, 3, 7, 8, 9, 15, 16, 17, 255};
+    static const uint32_t lengths[] = {8, 16, 24, 248};
     unsigned failed = 0;
     uint32_t value = 0, k = 0;
     while (value < 0x10000U) {
@@ -243,6 +251,9 @@ static unsigned q15_exhaustive(void)
         }
         failed += vlog_q15_block("vlog_q15 all", n, NULL);
         value += n;
+    }
+    if (failed) {
+        printf("  vlog_q15 all: %u of 65536 inputs mismatch\n", failed);
     }
     return failed;
 }
@@ -303,16 +314,18 @@ static unsigned f32_random(uint32_t *checked)
         printf("  vlog_f32 subnormal blocks: %u of %u elements (%u negative) mismatch\n", sub_failed, sub_n,
                sub_neg);
     }
-    /* every float in [88, 89]: where expf overflows */
+    /* every float in [88, 89], where expf overflows, through the Helium path:
+     * blocks are a multiple of 4 and the last is padded with uncompared values */
     for (uint32_t v = bits_of(88.0f); v <= bits_of(89.0f);) {
-        uint32_t n = BLOCK;
+        uint32_t n = BLOCK & ~3U;
         if (n > bits_of(89.0f) - v + 1U) {
             n = bits_of(89.0f) - v + 1U;
         }
-        for (uint32_t i = 0; i < n; i++) {
+        uint32_t padded = (n + 3U) & ~3U;
+        for (uint32_t i = 0; i < padded; i++) {
             inf32[i] = from_bits(v + i);
         }
-        failed += f32_block("vexp_f32 [88, 89]", n, 1);
+        failed += f32_block_part("vexp_f32 [88, 89]", padded, n, 1);
         *checked += n;
         v += n;
     }
