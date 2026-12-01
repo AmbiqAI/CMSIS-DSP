@@ -523,6 +523,38 @@ group Root {
                  disabled{arm_svm_oneclass_predict_f16:test_svm_linear_predict_f16}
               }
            }
+
+           // Ambiq: each SVM prediction on inputs whose class is exact, at 0 to 9 support vectors
+           // (AMBIQ_PATCHES.md #TBD).
+           suite SVM Exact F16 {
+              class = SVMExactF16
+              folder = SVMExactF16
+
+              Pattern INPUTSLINEAR_F16_ID : InputsLinear1_f16.txt
+              Pattern CONFIGSLINEAR_S16_ID : ConfigsLinear1_s16.txt
+              Pattern REFSLINEAR_S32_ID : RefsLinear1_s32.txt
+
+              Pattern INPUTSPOLY_F16_ID : InputsPoly1_f16.txt
+              Pattern CONFIGSPOLY_S16_ID : ConfigsPoly1_s16.txt
+              Pattern REFSPOLY_S32_ID : RefsPoly1_s32.txt
+
+              Pattern INPUTSRBF_F16_ID : InputsRBF1_f16.txt
+              Pattern CONFIGSRBF_S16_ID : ConfigsRBF1_s16.txt
+              Pattern REFSRBF_S32_ID : RefsRBF1_s32.txt
+
+              Pattern INPUTSSIGMOID_F16_ID : InputsSigmoid1_f16.txt
+              Pattern CONFIGSSIGMOID_S16_ID : ConfigsSigmoid1_s16.txt
+              Pattern REFSSIGMOID_S32_ID : RefsSigmoid1_s32.txt
+
+              Output  OUT_S32_ID : Output
+
+              Functions {
+                 arm_svm_linear_predict_f16:test_svm_linear_exact_f16
+                 arm_svm_polynomial_predict_f16:test_svm_polynomial_exact_f16
+                 arm_svm_rbf_predict_f16:test_svm_rbf_exact_f16
+                 arm_svm_sigmoid_predict_f16:test_svm_sigmoid_exact_f16
+              }
+           }
         }
 
         group Bayes Tests {

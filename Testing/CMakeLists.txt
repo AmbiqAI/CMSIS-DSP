@@ -116,6 +116,7 @@ add_executable(test main.cpp
     Source/Tests/SupportTestsQ7.cpp
     Source/Tests/SupportTestsQ15.cpp
     Source/Tests/SupportTestsQ31.cpp
+    Source/Tests/SVMExactF32.cpp
     Source/Tests/SVMF32.cpp
     Source/Tests/TransformCF32.cpp
     Source/Tests/TransformCF64.cpp
@@ -173,6 +174,7 @@ if (NOT DISABLEFLOAT16)
            Source/Tests/SupportBarTestsF16.cpp
            Source/Tests/SupportExactF16.cpp
            Source/Tests/SupportTestsF16.cpp
+           Source/Tests/SVMExactF16.cpp
            Source/Tests/SVMF16.cpp
            Source/Tests/TransformCF16.cpp
            Source/Tests/TransformRF16.cpp

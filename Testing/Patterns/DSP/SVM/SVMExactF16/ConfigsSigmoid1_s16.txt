@@ -1,0 +1,2702 @@
+H
+1350
+// support vectors
+0x0000
+// dimension
+0x0003
+// offset of the inputs
+0x0000
+// twice the intercept
+0x0001
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0000
+// dimension
+0x0003
+// offset of the inputs
+0x0000
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0000
+// dimension
+0x0008
+// offset of the inputs
+0x0003
+// twice the intercept
+0x0001
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0002
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0000
+// dimension
+0x0008
+// offset of the inputs
+0x0003
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0002
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0000
+// dimension
+0x0011
+// offset of the inputs
+0x000B
+// twice the intercept
+0x0001
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0001
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0000
+// dimension
+0x0011
+// offset of the inputs
+0x000B
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0001
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0001
+// dimension
+0x0003
+// offset of the inputs
+0x001C
+// twice the intercept
+0x0003
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0001
+// dimension
+0x0003
+// offset of the inputs
+0x001C
+// twice the intercept
+0x0001
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0001
+// dimension
+0x0008
+// offset of the inputs
+0x0023
+// twice the intercept
+0x0001
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0002
+// coef0
+0xFFF0
+// degree
+0x0000
+// support vectors
+0x0001
+// dimension
+0x0008
+// offset of the inputs
+0x0023
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0002
+// coef0
+0xFFF0
+// degree
+0x0000
+// support vectors
+0x0001
+// dimension
+0x0011
+// offset of the inputs
+0x0034
+// twice the intercept
+0x0001
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0001
+// dimension
+0x0011
+// offset of the inputs
+0x0034
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0001
+// dimension
+0x0003
+// offset of the inputs
+0x0057
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0000
+// lone coefficient
+0xFFFF
+// gamma
+0x0002
+// coef0
+0xFFF0
+// degree
+0x0000
+// support vectors
+0x0001
+// dimension
+0x0003
+// offset of the inputs
+0x0057
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0000
+// lone coefficient
+0x0001
+// gamma
+0x0002
+// coef0
+0xFFF0
+// degree
+0x0000
+// support vectors
+0x0002
+// dimension
+0x0003
+// offset of the inputs
+0x005E
+// twice the intercept
+0x0001
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0002
+// dimension
+0x0003
+// offset of the inputs
+0x005E
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0002
+// dimension
+0x0008
+// offset of the inputs
+0x0069
+// twice the intercept
+0x0005
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0002
+// dimension
+0x0008
+// offset of the inputs
+0x0069
+// twice the intercept
+0x0003
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0002
+// dimension
+0x0011
+// offset of the inputs
+0x0083
+// twice the intercept
+0x0001
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0001
+// coef0
+0xFFF0
+// degree
+0x0000
+// support vectors
+0x0002
+// dimension
+0x0011
+// offset of the inputs
+0x0083
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0001
+// coef0
+0xFFF0
+// degree
+0x0000
+// support vectors
+0x0002
+// dimension
+0x0003
+// offset of the inputs
+0x00B8
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0000
+// lone coefficient
+0x0001
+// gamma
+0x0002
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0002
+// dimension
+0x0003
+// offset of the inputs
+0x00B8
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0000
+// lone coefficient
+0xFFFF
+// gamma
+0x0002
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0002
+// dimension
+0x0003
+// offset of the inputs
+0x00B8
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0001
+// lone coefficient
+0x0001
+// gamma
+0x0002
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0002
+// dimension
+0x0003
+// offset of the inputs
+0x00B8
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0001
+// lone coefficient
+0xFFFF
+// gamma
+0x0002
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0003
+// dimension
+0x0003
+// offset of the inputs
+0x00C3
+// twice the intercept
+0x0007
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0003
+// dimension
+0x0003
+// offset of the inputs
+0x00C3
+// twice the intercept
+0x0005
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0003
+// dimension
+0x0008
+// offset of the inputs
+0x00D2
+// twice the intercept
+0xFFFD
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0003
+// dimension
+0x0008
+// offset of the inputs
+0x00D2
+// twice the intercept
+0xFFFB
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0003
+// dimension
+0x0011
+// offset of the inputs
+0x00F5
+// twice the intercept
+0xFFFD
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0002
+// coef0
+0xFFF0
+// degree
+0x0000
+// support vectors
+0x0003
+// dimension
+0x0011
+// offset of the inputs
+0x00F5
+// twice the intercept
+0xFFFB
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0002
+// coef0
+0xFFF0
+// degree
+0x0000
+// support vectors
+0x0003
+// dimension
+0x0003
+// offset of the inputs
+0x013C
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0000
+// lone coefficient
+0x0001
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0003
+// dimension
+0x0003
+// offset of the inputs
+0x013C
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0000
+// lone coefficient
+0xFFFF
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0003
+// dimension
+0x0003
+// offset of the inputs
+0x013C
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0001
+// lone coefficient
+0xFFFF
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0003
+// dimension
+0x0003
+// offset of the inputs
+0x013C
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0001
+// lone coefficient
+0x0001
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0003
+// dimension
+0x0003
+// offset of the inputs
+0x013C
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0002
+// lone coefficient
+0xFFFF
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0003
+// dimension
+0x0003
+// offset of the inputs
+0x013C
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0002
+// lone coefficient
+0x0001
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0004
+// dimension
+0x0003
+// offset of the inputs
+0x014B
+// twice the intercept
+0x0005
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0004
+// dimension
+0x0003
+// offset of the inputs
+0x014B
+// twice the intercept
+0x0003
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0004
+// dimension
+0x0008
+// offset of the inputs
+0x015E
+// twice the intercept
+0x0009
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0001
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0004
+// dimension
+0x0008
+// offset of the inputs
+0x015E
+// twice the intercept
+0x0007
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0001
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0004
+// dimension
+0x0011
+// offset of the inputs
+0x018A
+// twice the intercept
+0x0003
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0001
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0004
+// dimension
+0x0011
+// offset of the inputs
+0x018A
+// twice the intercept
+0x0001
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0001
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0004
+// dimension
+0x0003
+// offset of the inputs
+0x01E3
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0000
+// lone coefficient
+0xFFFF
+// gamma
+0x0002
+// coef0
+0xFFF0
+// degree
+0x0000
+// support vectors
+0x0004
+// dimension
+0x0003
+// offset of the inputs
+0x01E3
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0000
+// lone coefficient
+0x0001
+// gamma
+0x0002
+// coef0
+0xFFF0
+// degree
+0x0000
+// support vectors
+0x0004
+// dimension
+0x0003
+// offset of the inputs
+0x01E3
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0001
+// lone coefficient
+0xFFFF
+// gamma
+0x0002
+// coef0
+0xFFF0
+// degree
+0x0000
+// support vectors
+0x0004
+// dimension
+0x0003
+// offset of the inputs
+0x01E3
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0001
+// lone coefficient
+0x0001
+// gamma
+0x0002
+// coef0
+0xFFF0
+// degree
+0x0000
+// support vectors
+0x0004
+// dimension
+0x0003
+// offset of the inputs
+0x01E3
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0002
+// lone coefficient
+0xFFFF
+// gamma
+0x0002
+// coef0
+0xFFF0
+// degree
+0x0000
+// support vectors
+0x0004
+// dimension
+0x0003
+// offset of the inputs
+0x01E3
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0002
+// lone coefficient
+0x0001
+// gamma
+0x0002
+// coef0
+0xFFF0
+// degree
+0x0000
+// support vectors
+0x0004
+// dimension
+0x0003
+// offset of the inputs
+0x01E3
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0003
+// lone coefficient
+0xFFFF
+// gamma
+0x0002
+// coef0
+0xFFF0
+// degree
+0x0000
+// support vectors
+0x0004
+// dimension
+0x0003
+// offset of the inputs
+0x01E3
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0003
+// lone coefficient
+0x0001
+// gamma
+0x0002
+// coef0
+0xFFF0
+// degree
+0x0000
+// support vectors
+0x0005
+// dimension
+0x0003
+// offset of the inputs
+0x01F6
+// twice the intercept
+0x0003
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0005
+// dimension
+0x0003
+// offset of the inputs
+0x01F6
+// twice the intercept
+0x0001
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0005
+// dimension
+0x0008
+// offset of the inputs
+0x020D
+// twice the intercept
+0x0001
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0001
+// coef0
+0xFFF0
+// degree
+0x0000
+// support vectors
+0x0005
+// dimension
+0x0008
+// offset of the inputs
+0x020D
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0001
+// coef0
+0xFFF0
+// degree
+0x0000
+// support vectors
+0x0005
+// dimension
+0x0011
+// offset of the inputs
+0x0242
+// twice the intercept
+0x0003
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0002
+// coef0
+0xFFF0
+// degree
+0x0000
+// support vectors
+0x0005
+// dimension
+0x0011
+// offset of the inputs
+0x0242
+// twice the intercept
+0x0001
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0002
+// coef0
+0xFFF0
+// degree
+0x0000
+// support vectors
+0x0005
+// dimension
+0x0003
+// offset of the inputs
+0x02AD
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0000
+// lone coefficient
+0xFFFF
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0005
+// dimension
+0x0003
+// offset of the inputs
+0x02AD
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0000
+// lone coefficient
+0x0001
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0005
+// dimension
+0x0003
+// offset of the inputs
+0x02AD
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0001
+// lone coefficient
+0x0001
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0005
+// dimension
+0x0003
+// offset of the inputs
+0x02AD
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0001
+// lone coefficient
+0xFFFF
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0005
+// dimension
+0x0003
+// offset of the inputs
+0x02AD
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0002
+// lone coefficient
+0x0001
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0005
+// dimension
+0x0003
+// offset of the inputs
+0x02AD
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0002
+// lone coefficient
+0xFFFF
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0005
+// dimension
+0x0003
+// offset of the inputs
+0x02AD
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0003
+// lone coefficient
+0x0001
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0005
+// dimension
+0x0003
+// offset of the inputs
+0x02AD
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0003
+// lone coefficient
+0xFFFF
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0005
+// dimension
+0x0003
+// offset of the inputs
+0x02AD
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0004
+// lone coefficient
+0xFFFF
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0005
+// dimension
+0x0003
+// offset of the inputs
+0x02AD
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0004
+// lone coefficient
+0x0001
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0006
+// dimension
+0x0003
+// offset of the inputs
+0x02C4
+// twice the intercept
+0x0003
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0002
+// coef0
+0xFFF0
+// degree
+0x0000
+// support vectors
+0x0006
+// dimension
+0x0003
+// offset of the inputs
+0x02C4
+// twice the intercept
+0x0001
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0002
+// coef0
+0xFFF0
+// degree
+0x0000
+// support vectors
+0x0006
+// dimension
+0x0008
+// offset of the inputs
+0x02DF
+// twice the intercept
+0x0001
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0002
+// coef0
+0xFFF0
+// degree
+0x0000
+// support vectors
+0x0006
+// dimension
+0x0008
+// offset of the inputs
+0x02DF
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0002
+// coef0
+0xFFF0
+// degree
+0x0000
+// support vectors
+0x0006
+// dimension
+0x0011
+// offset of the inputs
+0x031D
+// twice the intercept
+0xFFFD
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0006
+// dimension
+0x0011
+// offset of the inputs
+0x031D
+// twice the intercept
+0xFFFB
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0006
+// dimension
+0x0003
+// offset of the inputs
+0x039A
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0000
+// lone coefficient
+0x0001
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0006
+// dimension
+0x0003
+// offset of the inputs
+0x039A
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0000
+// lone coefficient
+0xFFFF
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0006
+// dimension
+0x0003
+// offset of the inputs
+0x039A
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0001
+// lone coefficient
+0xFFFF
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0006
+// dimension
+0x0003
+// offset of the inputs
+0x039A
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0001
+// lone coefficient
+0x0001
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0006
+// dimension
+0x0003
+// offset of the inputs
+0x039A
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0002
+// lone coefficient
+0x0001
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0006
+// dimension
+0x0003
+// offset of the inputs
+0x039A
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0002
+// lone coefficient
+0xFFFF
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0006
+// dimension
+0x0003
+// offset of the inputs
+0x039A
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0003
+// lone coefficient
+0xFFFF
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0006
+// dimension
+0x0003
+// offset of the inputs
+0x039A
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0003
+// lone coefficient
+0x0001
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0006
+// dimension
+0x0003
+// offset of the inputs
+0x039A
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0004
+// lone coefficient
+0x0001
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0006
+// dimension
+0x0003
+// offset of the inputs
+0x039A
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0004
+// lone coefficient
+0xFFFF
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0006
+// dimension
+0x0003
+// offset of the inputs
+0x039A
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0005
+// lone coefficient
+0x0001
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0006
+// dimension
+0x0003
+// offset of the inputs
+0x039A
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0005
+// lone coefficient
+0xFFFF
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0007
+// dimension
+0x0003
+// offset of the inputs
+0x03B5
+// twice the intercept
+0x0001
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0001
+// coef0
+0xFFF0
+// degree
+0x0000
+// support vectors
+0x0007
+// dimension
+0x0003
+// offset of the inputs
+0x03B5
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0001
+// coef0
+0xFFF0
+// degree
+0x0000
+// support vectors
+0x0007
+// dimension
+0x0008
+// offset of the inputs
+0x03D4
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0002
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0007
+// dimension
+0x0008
+// offset of the inputs
+0x03D4
+// twice the intercept
+0xFFFD
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0002
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0007
+// dimension
+0x0011
+// offset of the inputs
+0x041B
+// twice the intercept
+0x0005
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0002
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0007
+// dimension
+0x0011
+// offset of the inputs
+0x041B
+// twice the intercept
+0x0003
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0002
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0007
+// dimension
+0x0003
+// offset of the inputs
+0x04AA
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0000
+// lone coefficient
+0x0001
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0007
+// dimension
+0x0003
+// offset of the inputs
+0x04AA
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0000
+// lone coefficient
+0xFFFF
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0007
+// dimension
+0x0003
+// offset of the inputs
+0x04AA
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0001
+// lone coefficient
+0x0001
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0007
+// dimension
+0x0003
+// offset of the inputs
+0x04AA
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0001
+// lone coefficient
+0xFFFF
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0007
+// dimension
+0x0003
+// offset of the inputs
+0x04AA
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0002
+// lone coefficient
+0xFFFF
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0007
+// dimension
+0x0003
+// offset of the inputs
+0x04AA
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0002
+// lone coefficient
+0x0001
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0007
+// dimension
+0x0003
+// offset of the inputs
+0x04AA
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0003
+// lone coefficient
+0x0001
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0007
+// dimension
+0x0003
+// offset of the inputs
+0x04AA
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0003
+// lone coefficient
+0xFFFF
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0007
+// dimension
+0x0003
+// offset of the inputs
+0x04AA
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0004
+// lone coefficient
+0x0001
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0007
+// dimension
+0x0003
+// offset of the inputs
+0x04AA
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0004
+// lone coefficient
+0xFFFF
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0007
+// dimension
+0x0003
+// offset of the inputs
+0x04AA
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0005
+// lone coefficient
+0xFFFF
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0007
+// dimension
+0x0003
+// offset of the inputs
+0x04AA
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0005
+// lone coefficient
+0x0001
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0007
+// dimension
+0x0003
+// offset of the inputs
+0x04AA
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0006
+// lone coefficient
+0xFFFF
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0007
+// dimension
+0x0003
+// offset of the inputs
+0x04AA
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0006
+// lone coefficient
+0x0001
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0008
+// dimension
+0x0003
+// offset of the inputs
+0x04C9
+// twice the intercept
+0x0001
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0008
+// dimension
+0x0003
+// offset of the inputs
+0x04C9
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0008
+// dimension
+0x0008
+// offset of the inputs
+0x04EC
+// twice the intercept
+0xFFF9
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0008
+// dimension
+0x0008
+// offset of the inputs
+0x04EC
+// twice the intercept
+0xFFF7
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0008
+// dimension
+0x0011
+// offset of the inputs
+0x053C
+// twice the intercept
+0x0007
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0008
+// dimension
+0x0011
+// offset of the inputs
+0x053C
+// twice the intercept
+0x0005
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0008
+// dimension
+0x0003
+// offset of the inputs
+0x05DD
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0000
+// lone coefficient
+0x0001
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0008
+// dimension
+0x0003
+// offset of the inputs
+0x05DD
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0000
+// lone coefficient
+0xFFFF
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0008
+// dimension
+0x0003
+// offset of the inputs
+0x05DD
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0001
+// lone coefficient
+0x0001
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0008
+// dimension
+0x0003
+// offset of the inputs
+0x05DD
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0001
+// lone coefficient
+0xFFFF
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0008
+// dimension
+0x0003
+// offset of the inputs
+0x05DD
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0002
+// lone coefficient
+0x0001
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0008
+// dimension
+0x0003
+// offset of the inputs
+0x05DD
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0002
+// lone coefficient
+0xFFFF
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0008
+// dimension
+0x0003
+// offset of the inputs
+0x05DD
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0003
+// lone coefficient
+0xFFFF
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0008
+// dimension
+0x0003
+// offset of the inputs
+0x05DD
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0003
+// lone coefficient
+0x0001
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0008
+// dimension
+0x0003
+// offset of the inputs
+0x05DD
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0004
+// lone coefficient
+0xFFFF
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0008
+// dimension
+0x0003
+// offset of the inputs
+0x05DD
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0004
+// lone coefficient
+0x0001
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0008
+// dimension
+0x0003
+// offset of the inputs
+0x05DD
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0005
+// lone coefficient
+0xFFFF
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0008
+// dimension
+0x0003
+// offset of the inputs
+0x05DD
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0005
+// lone coefficient
+0x0001
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0008
+// dimension
+0x0003
+// offset of the inputs
+0x05DD
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0006
+// lone coefficient
+0x0001
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0008
+// dimension
+0x0003
+// offset of the inputs
+0x05DD
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0006
+// lone coefficient
+0xFFFF
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0008
+// dimension
+0x0003
+// offset of the inputs
+0x05DD
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0007
+// lone coefficient
+0xFFFF
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0008
+// dimension
+0x0003
+// offset of the inputs
+0x05DD
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0007
+// lone coefficient
+0x0001
+// gamma
+0x0001
+// coef0
+0x0010
+// degree
+0x0000
+// support vectors
+0x0009
+// dimension
+0x0003
+// offset of the inputs
+0x0600
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0001
+// coef0
+0xFFF0
+// degree
+0x0000
+// support vectors
+0x0009
+// dimension
+0x0003
+// offset of the inputs
+0x0600
+// twice the intercept
+0xFFFD
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0001
+// coef0
+0xFFF0
+// degree
+0x0000
+// support vectors
+0x0009
+// dimension
+0x0008
+// offset of the inputs
+0x0627
+// twice the intercept
+0x0009
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0001
+// coef0
+0xFFF0
+// degree
+0x0000
+// support vectors
+0x0009
+// dimension
+0x0008
+// offset of the inputs
+0x0627
+// twice the intercept
+0x0007
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0001
+// coef0
+0xFFF0
+// degree
+0x0000
+// support vectors
+0x0009
+// dimension
+0x0011
+// offset of the inputs
+0x0680
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0009
+// dimension
+0x0011
+// offset of the inputs
+0x0680
+// twice the intercept
+0xFFFD
+// lone coefficient at
+0xFFFF
+// lone coefficient
+0x0000
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0009
+// dimension
+0x0003
+// offset of the inputs
+0x0733
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0000
+// lone coefficient
+0x0001
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0009
+// dimension
+0x0003
+// offset of the inputs
+0x0733
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0000
+// lone coefficient
+0xFFFF
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0009
+// dimension
+0x0003
+// offset of the inputs
+0x0733
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0001
+// lone coefficient
+0xFFFF
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0009
+// dimension
+0x0003
+// offset of the inputs
+0x0733
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0001
+// lone coefficient
+0x0001
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0009
+// dimension
+0x0003
+// offset of the inputs
+0x0733
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0002
+// lone coefficient
+0xFFFF
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0009
+// dimension
+0x0003
+// offset of the inputs
+0x0733
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0002
+// lone coefficient
+0x0001
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0009
+// dimension
+0x0003
+// offset of the inputs
+0x0733
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0003
+// lone coefficient
+0x0001
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0009
+// dimension
+0x0003
+// offset of the inputs
+0x0733
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0003
+// lone coefficient
+0xFFFF
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0009
+// dimension
+0x0003
+// offset of the inputs
+0x0733
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0004
+// lone coefficient
+0xFFFF
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0009
+// dimension
+0x0003
+// offset of the inputs
+0x0733
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0004
+// lone coefficient
+0x0001
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0009
+// dimension
+0x0003
+// offset of the inputs
+0x0733
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0005
+// lone coefficient
+0x0001
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0009
+// dimension
+0x0003
+// offset of the inputs
+0x0733
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0005
+// lone coefficient
+0xFFFF
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0009
+// dimension
+0x0003
+// offset of the inputs
+0x0733
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0006
+// lone coefficient
+0x0001
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0009
+// dimension
+0x0003
+// offset of the inputs
+0x0733
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0006
+// lone coefficient
+0xFFFF
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0009
+// dimension
+0x0003
+// offset of the inputs
+0x0733
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0007
+// lone coefficient
+0x0001
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0009
+// dimension
+0x0003
+// offset of the inputs
+0x0733
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0007
+// lone coefficient
+0xFFFF
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0009
+// dimension
+0x0003
+// offset of the inputs
+0x0733
+// twice the intercept
+0xFFFF
+// lone coefficient at
+0x0008
+// lone coefficient
+0xFFFF
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
+// support vectors
+0x0009
+// dimension
+0x0003
+// offset of the inputs
+0x0733
+// twice the intercept
+0x0001
+// lone coefficient at
+0x0008
+// lone coefficient
+0x0001
+// gamma
+0x0002
+// coef0
+0x0000
+// degree
+0x0000
