@@ -871,3 +871,41 @@ memory the kernel never wrote) and no such line for `arm_mfcc_f16`, whose output
 The first case printed is
 `FAIL: arm_mfcc_f32 fftLen=32 bank=low inputs=noise,alternating touches 32 elements past the documented 32 of pTmp (0 written)`.
 `test_run_mve_mfcc_tmp_buffer.py` pins the case plan and the verdicts.
+
+## Float16 complex magnitude regression (small magnitudes)
+
+`mve_cmplx_mag_f16_small.c` checks `arm_cmplx_mag_f16` on magnitudes down to zero. The Helium kernel takes the
+square root of the float16 sum of squares with a Newton iteration on 1/sqrt(sum) and squares its estimate; for a
+magnitude under 3.7e-3 that square left the float16 range, and the kernel returned 0 (under 3.0e-4 and from 2.07e-3
+to 3.73e-3) or +inf (from 3.0e-4 to 2.07e-3) in its loop, and 0 or a value up to 28 % low in its tail. A mel filter
+of `arm_mfcc_f16` over such a bin then held +inf.
+
+`run_mve_cmplx_mag_f16_small.py` builds it twice, for Helium (`-mcpu=cortex-m55`) and for the plain C path
+(`-mcpu=cortex-m55+nomve`), with the library's `-ffast-math`; the images must report
+`PASS: 28 complex magnitude cases, 93008 sweep inputs (helium)` and `(scalar)`. The two sweeps are every float16
+magnitude whose square stays finite as the real part, with a zero imaginary part (23 552 inputs, up to 256) and
+with an equal imaginary part (22 952), signs alternating. Each runs twice: in blocks of 8, 16, 24 and 248, so that
+every input meets the Helium loop, and in blocks of 7, which the Helium kernel sends through its predicated tail.
+The 28 cases are the edges (zeros, subnormals, the magnitudes above, 2^-7 where the sum of squares becomes normal,
+both parts small, ordinary values, the largest squares), padded to whole vectors, and blocks of n = 0–9, 15, 16, 17
+and 23 drawn from the edges and from random pairs. Every output block is followed by a canary, and an output is
+preset to a value that fails, so a lane that is not written is found.
+
+The runner computes the expected values in exact arithmetic: a result is right when it is, within the relative
+error of Arm's `ComplexTestsF16` (6e-2, |a − b| over the mean of |a| and |b|), the square root of a float16 sum of
+the two squares, with either, both or neither square rounded first. The header holds the lowest and the highest
+float16 bit pattern of a right result and the image compares integers, so the check does not depend on the
+target's float16 support: a magnitude whose square rounds to zero (under 1.73e-4) must give exactly 0, and one
+whose sum of squares is two units of the smallest subnormal the root of that. Inputs whose square leaves the
+float16 range (from 256) are not part of it: there the Helium loop returns NaN and the plain C path and the Helium
+tail +inf, which this regression does not cover.
+
+The scalar image builds the kernel for `-mcpu=cortex-m55` with `ARM_MATH_AUTOVECTORIZE`, its plain C path as the
+test framework's variant F builds it: under `-mcpu=cortex-m55+nomve` Arm GNU 14.3.1 loads a float16 with the
+Advanced SIMD `VLD1`, which is undefined on the M55. It takes the options of the min/max runner (`--compiler`,
+`--linker`, `--opt`, `--source`). The negative control passes the upstream `arm_cmplx_mag_f16.c` through
+`--source`; the runner accepts it only when the Helium image prints one
+`FAIL: arm_cmplx_mag_f16 <n> of 28 cases (<k> elements), <j> of 93008 sweep inputs` line with n, k and j above
+zero, no other `FAIL:` line and no `PASS:`, and the scalar image passes. With Arm GNU 14.3.1 and with ATfE 20.1.0
+at `-O3` the line is `FAIL: arm_cmplx_mag_f16 18 of 28 cases (69 elements), 17101 of 93008 sweep inputs`.
+`test_run_mve_cmplx_mag_f16_small.py` pins the model, the case plan and the verdict.
