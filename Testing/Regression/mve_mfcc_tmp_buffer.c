@@ -6,11 +6,12 @@
  * pTmp has exactly the length arm_mfcc_tmp_buffer_size gives, which must be
  * the length of Documentation/Doxygen/src/transformbuffers.md for the RFFT
  * based MFCC. pTmp and pSrc each end at an MPU-inaccessible guard and, where
- * they start on a 32-byte MPU granule (always, except for the fixed-point
- * kernels with Helium), start right after another; otherwise canary bytes fill
- * the granule below them. pDst ends at a guard and follows canary bytes. Each
- * case makes two calls on one instance without clearing pTmp in between, so a
- * value left by the first call is there for the second to pick up.
+ * they start on a 32-byte MPU granule (always, except for the pTmp of the
+ * fixed-point kernels with Helium), start right after another; otherwise
+ * canary bytes fill the granule below them. pDst ends at a guard and follows
+ * canary bytes. Each case makes two calls on one instance without clearing
+ * pTmp in between, so a value left by the first call is there for the second
+ * to pick up.
  *
  * For arm_mfcc_f32 and arm_mfcc_f16 both outputs must equal, bit for bit, the
  * outputs of reference_f32/reference_f16: the upstream sequence of library
@@ -96,10 +97,6 @@ extern void regression_console_init(void);
 #define DST_END (SRC_END + GUARD_BYTES + DST_SLOT_BYTES)
 #define ARENA_BYTES (DST_END + GUARD_BYTES)
 #define CANARY 0x5AU
-/* The Helium arm_rfft_q31 and arm_rfft_q15 load whole vectors from pSrc[2] on and so read two elements past
- * their input, which the MFCC passes on as its pSrc. That is their defect, not the MFCC's: the fixed-point
- * kernels get that much readable canary after pSrc in the Helium image. */
-#define HELIUM_RFFT_OVERREAD (HELIUM_IMAGE ? 2U : 0U)
 #define GRANULE 32U
 #define REGIONS 5U
 #define FPSCR_LTPSIZE_MASK (7UL << 16)
@@ -114,7 +111,7 @@ enum { RUN_OK, RUN_TMP_HIGH, RUN_TMP_LOW, RUN_SRC_HIGH, RUN_SRC_LOW, RUN_DST, RU
 typedef struct {
     uint32_t documented;  /* elements of pTmp */
     uint32_t room, written; /* elements past pTmp that were needed, and that changed */
-    int outside;          /* a canary before pTmp, around pSrc or before pDst changed */
+    int outside;          /* a canary before pTmp, before pSrc or before pDst changed */
     int wrong;            /* 0, or 1 + the first call whose output or status is wrong */
 } result_t;
 
@@ -540,9 +537,8 @@ static int run_once(const mfcc_case_t *t, uint32_t room_words, result_t *r)
     const uint32_t elem = ELEMENT[t->kernel];
     const uint32_t nb_dct = t->bank == BANK_ARM ? ARM_DCT : SYN_DCT;
     const uint32_t doc_bytes = r->documented * elem, room_bytes = room_words * sizeof(uint32_t);
-    const uint32_t src_pad = has_reference(t->kernel) ? 0U : HELIUM_RFFT_OVERREAD * elem;
     uint8_t *const tmp = arena + TMP_END - room_bytes - doc_bytes;
-    uint8_t *const src = arena + SRC_END - src_pad - t->n * elem;
+    uint8_t *const src = arena + SRC_END - t->n * elem;
     uint8_t *const dst = arena + DST_END - nb_dct * elem;
     uint8_t *const dst_slot = arena + DST_END - DST_SLOT_BYTES;
 
@@ -583,8 +579,6 @@ static int run_once(const mfcc_case_t *t, uint32_t room_words, result_t *r)
     for (const uint8_t *p = (const uint8_t *)tmp_map; p < tmp; ++p)
         r->outside |= *p != CANARY;
     for (const uint8_t *p = (const uint8_t *)src_map; p < src; ++p)
-        r->outside |= *p != CANARY;
-    for (const uint8_t *p = src + t->n * elem; p < arena + SRC_END; ++p)
         r->outside |= *p != CANARY;
     for (const uint8_t *p = dst_slot; p < dst; ++p)
         r->outside |= *p != CANARY;
@@ -734,7 +728,7 @@ int main(void)
                 printf("FAIL: %s fftLen=%u bank=%s inputs=%s touches %lu elements past the documented %lu of pTmp "
                        "(%lu written)%s\n", KERNEL_NAME[t->kernel], t->n, BANK_NAME[t->bank],
                        INPUTS_NAME[t->inputs], (unsigned long)r.room, (unsigned long)r.documented,
-                       (unsigned long)r.written, r.outside ? "; a canary before pTmp, around pSrc or before pDst changed" : "");
+                       (unsigned long)r.written, r.outside ? "; a canary before pTmp, before pSrc or before pDst changed" : "");
             bound[t->kernel][li]++;
             touched[t->kernel][li] = r.room > touched[t->kernel][li] ? r.room : touched[t->kernel][li];
             written[t->kernel][li] = r.written > written[t->kernel][li] ? r.written : written[t->kernel][li];
