@@ -956,7 +956,7 @@ group Root {
 
            }
 
-           // Ambiq: every sort algorithm at each blockSize from 0, exactly (AMBIQ_PATCHES.md #135).
+           // Ambiq: every sort algorithm at each blockSize from 0, exactly (AMBIQ_PATCHES.md #135, #TBD).
            suite Sort exact F32 {
               class = SortExactF32
               folder = SortExactF32
@@ -964,8 +964,6 @@ group Root {
               Pattern INPUTS_F32_ID : Inputs1_f32.txt
               Pattern CONFIGS_U32_ID : Configs1_u32.txt
               Pattern REFS_F32_ID : Refs1_f32.txt
-              Pattern BITONICCONFIGS_U32_ID : BitonicConfigs1_u32.txt
-              Pattern BITONICREFS_F32_ID : BitonicRefs1_f32.txt
               Pattern BITONICLARGE_U32_ID : BitonicLarge1_u32.txt
 
               Output  OUT_F32_ID : Output
@@ -978,7 +976,7 @@ group Root {
                 arm_sort_f32 quick:test_quick_sort_f32
                 arm_sort_f32 selection:test_selection_sort_f32
                 arm_merge_sort_f32:test_merge_sort_f32
-                arm_sort_f32 bitonic from 32768 elements:test_bitonic_sort_large_f32
+                arm_sort_f32 bitonic beyond 64 elements:test_bitonic_sort_large_f32
               }
            }
         }

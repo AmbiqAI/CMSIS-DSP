@@ -8,9 +8,7 @@ Every buffer of a call sits against an MPU-inaccessible guard, once with its end
 start, so a read or a write outside the documented buffers faults; a SysTick deadline reports a call that does
 not return. Expected outputs are exact:
 - a sort only moves its inputs, so the reference is Python's sorted(); the inputs are multiples of 1/8 with one
-  kind of zero and no NaN, so ties cannot show. arm_bitonic_sort_f32 sorts powers of two only, and its plain C
-  path orders a descending sort of four or more elements wrongly: those cases are checked as a permutation of
-  the input (sort_mode);
+  kind of zero and no NaN, so ties cannot show;
 - the spline cases use nodes and queries that are multiples of 1/2, integer b, c and d and y values that are odd
   multiples of 1/16, so every product and partial sum of a(i) + b(i)t + c(i)t^2 + d(i)t^3 is a float32 and the
   result is the same in any evaluation order, fused or not, and never zero. The cases that go through
@@ -20,7 +18,7 @@ The regression compiles with the given compiler (Arm GNU or ATfE clang) and link
 images are built and run, Helium (-mcpu=cortex-m55) and scalar (-mcpu=cortex-m55+nomve); the kernels are plain C
 in both. For the negative control, pass unmodified upstream copies of the kernels through --source: each one is
 built into images of its own, in place of the checkout's file of the same name, and must make both fail in the
-way CONTROL_FAILURE states.
+way CONTROL_FAILURE states: every pattern of the kernel must match a line of the log.
 """
 import argparse
 from fractions import Fraction
@@ -34,13 +32,19 @@ from pathlib import Path
 IN, SU = 'InterpolationFunctions/', 'SupportFunctions/'
 # The kernels a negative control can replace, and how the upstream copy of each must fail.
 CONTROL_FAILURE = {
-    IN + 'arm_spline_interp_f32.c': r'FAIL: arm_spline_f32 .*: access \d+ bytes past the end of xq',
-    SU + 'arm_bubble_sort_f32.c': r'FAIL: arm_bubble_sort_f32 blockSize=0 .*: access \d+ bytes past the end of '
-                                  r'(pSrc|pDst)',
-    SU + 'arm_selection_sort_f32.c': r'FAIL: arm_selection_sort_f32 blockSize=0 .*: did not return in \d+ x 2\^24 '
-                                     r'SysTick cycles',
-    SU + 'arm_bitonic_sort_f32.c': r'FAIL: arm_bitonic_sort_f32 blockSize=32768 .*: did not return in \d+ x 2\^24 '
-                                   r'SysTick cycles',
+    IN + 'arm_spline_interp_f32.c': (r'FAIL: arm_spline_f32 .*: access \d+ bytes past the end of xq',),
+    SU + 'arm_bubble_sort_f32.c': (r'FAIL: arm_bubble_sort_f32 blockSize=0 .*: access \d+ bytes past the end of '
+                                   r'(pSrc|pDst)',),
+    SU + 'arm_selection_sort_f32.c': (r'FAIL: arm_selection_sort_f32 blockSize=0 .*: did not return in \d+ x 2\^24 '
+                                      r'SysTick cycles',),
+    # Upstream leaves a length that is not a power of two unsorted, merges a descending sort in ascending order
+    # from four elements and counts its passes in 16 bits.
+    SU + 'arm_bitonic_sort_f32.c': (r'FAIL: arm_bitonic_sort_f32 blockSize=3 dir=1 .*: output \d+ got '
+                                    r'0x[0-9a-f]{8} expected 0x[0-9a-f]{8}',
+                                    r'FAIL: arm_bitonic_sort_f32 blockSize=4 dir=0 .*: output \d+ got '
+                                    r'0x[0-9a-f]{8} expected 0x[0-9a-f]{8}',
+                                    r'FAIL: arm_bitonic_sort_f32 blockSize=32768 .*: did not return in \d+ x 2\^24 '
+                                    r'SysTick cycles'),
 }
 KERNELS = list(CONTROL_FAILURE)
 OTHERS = [IN + 'arm_spline_interp_init_f32.c'] + [SU + f'arm_{k}_f32.c' for k in (
@@ -51,12 +55,13 @@ BUILDS = (('helium', 'cortex-m55'), ('scalar', 'cortex-m55+nomve'))
 SORT_NAMES = ('bitonic', 'bubble', 'heap', 'insertion', 'quick', 'selection', 'merge')
 BITONIC, MERGE = 0, 6
 DESCENDING, ASCENDING = 0, 1
-EXACT, PERMUTATION = 0, 1
-SORT_SIZES = (0, 1, 2, 3, 4, 5, 7, 8, 9, 15, 16, 17, 32, 33)
-SEGMENT = 40
+# Every power of two that a guarded block of the image holds, the sizes next to them and two between them.
+SORT_SIZES = (0, 1, 2, 3, 4, 5, 7, 8, 9, 15, 16, 17, 24, 31, 32, 33, 48, 63, 64)
+SEGMENT = 72
+# (size, direction) of the sorts of a permutation of 0..n-1 that the image runs in place with the bitonic sort.
 # arm_bitonic_sort_f32 counted its passes in 16 bits: from 32768 elements the pass size wrapped to 0 and the call
-# never returned. The image sorts a permutation of 0..n-1 in place for these sizes.
-BITONIC_LARGE = (32768, 65536)
+# never returned. The other rows are a descending sort and lengths that are not powers of two beyond one block.
+BITONIC_LARGE = ((32768, ASCENDING), (65536, ASCENDING), (65536, DESCENDING), (1000, ASCENDING), (40000, DESCENDING))
 BITONIC_MULTIPLIER = 40503
 
 # Splines.
@@ -89,35 +94,27 @@ def sort_pool():
     return pool
 
 
-def sort_mode(alg, n, direction):
-    """EXACT when the output must be the sorted input, PERMUTATION when only its values are checked."""
-    if alg != BITONIC or n <= 2:
-        return EXACT
-    return EXACT if n & (n - 1) == 0 and direction == ASCENDING else PERMUTATION
-
-
 def sort_cases(pool):
-    """Rows of (alg, direction, in place, n, input offset, mode, expected). The offset depends on the size,
-    direction and placement only, so every algorithm sorts the same inputs."""
+    """Rows of (alg, direction, in place, n, input offset, expected). The offset depends on the size, direction
+    and placement only, so every algorithm sorts the same inputs; the segment moves on by one from a size to the
+    next, so each direction and placement meets each kind of input."""
     rows = []
     for alg in range(len(SORT_NAMES)):
         k = 0
         for n in SORT_SIZES:
             for direction in (ASCENDING, DESCENDING):
                 for inplace in (0, 1):
-                    xo = (k % 4) * SEGMENT + (k * 5) % 7
+                    xo = ((k + k // 4) % 4) * SEGMENT + (k * 5) % 7
                     k += 1
                     if xo + n > len(pool) or xo % SEGMENT + n > SEGMENT:
                         raise ValueError(f'sort case of {n} elements at {xo} leaves its segment')
-                    mode = sort_mode(alg, n, direction)
-                    values = pool[xo:xo + n]
-                    expected = sorted(values, reverse=mode == EXACT and direction == DESCENDING)
-                    rows.append((alg, direction, inplace, n, xo, mode, expected))
+                    expected = sorted(pool[xo:xo + n], reverse=direction == DESCENDING)
+                    rows.append((alg, direction, inplace, n, xo, expected))
     return rows
 
 
 def bitonic_large_input(n):
-    """A permutation of 0..n-1 (n a power of two): the image and the framework suite build the same one."""
+    """A permutation of 0..n-1: the image and the framework suite build the same one."""
     values = [(i * BITONIC_MULTIPLIER) % n for i in range(n)]
     if n * BITONIC_MULTIPLIER >= 2**32 or sorted(values) != list(range(n)):
         raise ValueError(f'{BITONIC_MULTIPLIER} does not permute 0..{n - 1} in 32 bits')
@@ -204,8 +201,8 @@ def header():
 
     pool = sort_pool()
     put(pool)
-    sorts = [f'    {{{alg}, {direction}, {inplace}, {mode}, {n}, {xo}, {put(expected)}}},'
-             for alg, direction, inplace, n, xo, mode, expected in sort_cases(pool)]
+    sorts = [f'    {{{alg}, {direction}, {inplace}, {n}, {xo}, {put(expected)}}},'
+             for alg, direction, inplace, n, xo, expected in sort_cases(pool)]
     instances = [f'    {{{kind}, {len(x)}, {put(x)}, {put(y)}, {put(b + c + d)}}},'
                  for kind, x, y, b, c, d in spline_instances()]
     splines = [f'    {{{index}, {layout}, {len(queries)}, {put(queries)}, {put(expected)}}},'
@@ -217,8 +214,8 @@ def header():
             f'static const ssb_instance_t SSB_INSTANCES[{len(instances)}] = {{\n' + '\n'.join(instances) + '\n};\n'
             f'static const ssb_spline_case_t SSB_SPLINES[{len(splines)}] = {{\n' + '\n'.join(splines) + '\n};\n'
             f'static const char *const SSB_LAYOUTS[{len(SPLINE_LAYOUTS)}] = {{{names}}};\n'
-            f'static const uint32_t SSB_BITONIC_LARGE[{len(BITONIC_LARGE)}] = {{'
-            + ', '.join(f'{n}U' for n in BITONIC_LARGE) + '};\n'
+            f'static const ssb_large_case_t SSB_BITONIC_LARGE[{len(BITONIC_LARGE)}] = {{'
+            + ', '.join(f'{{{n}U, {direction}}}' for n, direction in BITONIC_LARGE) + '};\n'
             f'#define SSB_BITONIC_MULTIPLIER {BITONIC_MULTIPLIER}U\n')
 
 
@@ -229,12 +226,13 @@ def pass_line(image):
 
 
 def control_verdict(kernel, log):
-    """None when the log of an image built with the upstream kernel shows its documented failure, else why not."""
+    """None when the log of an image built with the upstream kernel shows its documented failures, else why not."""
     lines = [line.strip() for line in log.splitlines()]
     if any(line.startswith('PASS:') for line in lines):
         return f'{Path(kernel).name}: the image reports PASS'
-    if not any(re.fullmatch(CONTROL_FAILURE[kernel], line) for line in lines):
-        return f'{Path(kernel).name}: no line matches {CONTROL_FAILURE[kernel]!r}'
+    for pattern in CONTROL_FAILURE[kernel]:
+        if not any(re.fullmatch(pattern, line) for line in lines):
+            return f'{Path(kernel).name}: no line matches {pattern!r}'
     return None
 
 
