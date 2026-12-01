@@ -12,7 +12,10 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'PatternGeneration'))
 import run_mve_float_to_q_exact as f2q  # noqa: E402
+import SupportExactF16 as suite16  # noqa: E402
+import SupportExactF32 as suite32  # noqa: E402
 
 POOL = f2q.pool()
 BELOW_HALF = 0x3EFFFFFF  # the largest float below 0.5
@@ -258,6 +261,82 @@ class Header(unittest.TestCase):
         scalar = f2q.header(POOL, False, 'scalar')
         self.assertIn('#define F2Q_HELIUM 0\n#define F2Q_ROUNDING 0\n', scalar)
         self.assertNotEqual(text.split('F2Q_EXPECTED_Q15')[1], scalar.split('F2Q_EXPECTED_Q15')[1])
+
+
+class FrameworkSuites(unittest.TestCase):
+    """The patterns of the SupportExactF32 and SupportExactF16 framework suites."""
+
+    def test_committed_patterns_are_the_model_s(self):
+        for suite in (suite32, suite16):
+            files = suite.patterns()
+            folder = Path(suite.FOLDER)
+            self.assertEqual(sorted(p.name for p in folder.iterdir()), sorted(files), suite.__name__)
+            for name, text in files.items():
+                self.assertEqual((folder / name).read_text(), text, f'{name}: rerun {suite.__name__}.py')
+
+    def test_every_input_has_a_defined_c_cast_in_both_builds(self):
+        values = suite32.inputs()
+        self.assertEqual(len(values), 512)
+        for b in values:
+            for kernel in f2q.FLOAT_KERNELS:
+                for rounding in (False, True):
+                    self.assertFalse(f2q.float_to_q(kernel, b, rounding)[1], (hex(b), kernel, rounding))
+        values = suite16.inputs()
+        self.assertEqual(len(values), 370)
+        for b in values:
+            for rounding in (False, True):
+                self.assertFalse(f2q.f16_to_q15(b, rounding)[1], (hex(b), rounding))
+
+    def test_inputs_reach_the_limits_and_the_ties(self):
+        values = set(suite32.inputs())
+        for pattern in (0, 0x80000000, 1, 0x007FFFFF, BELOW_HALF, bits(1.0), bits(-1.0), 0x3F7FFFFF, 0x3F800001,
+                        bits(255.0), bits((2 ** 23 + 1) / 2.0 ** 31)):
+            self.assertIn(pattern, values, hex(pattern))
+        for kernel, (shift, _, _, out) in f2q.FLOAT_KERNELS.items():
+            self.assertIn(f2q.neighbours(bits(0.5 / 2.0 ** shift))[0], values)
+            got = {f2q.float_to_q(kernel, b, False)[0] for b in values}
+            self.assertTrue({-2 ** (out - 1), -1, 0, 1, 2 ** (out - 1) - 1} <= got, kernel)
+        values = set(suite16.inputs())
+        for pattern in (0, 0x8000, 1, 0x03FF, 0x3C00, 0xBC00, 0x3FFF, 0xBFFF, 0x2801):
+            self.assertIn(pattern, values, hex(pattern))
+        self.assertTrue({-32768, -1, 0, 1, 32767} <= {f2q.f16_to_q15(b, False)[0] for b in values})
+
+    def test_the_two_builds_and_vcvta_differ_on_the_inputs(self):
+        values = suite32.inputs()
+        plan = suite32.rows(len(values))
+        for kernel in suite32.KERNELS:
+            plain = suite32.references(kernel, values, plan, False)
+            rounded = suite32.references(kernel, values, plan, True)
+            self.assertEqual(len(plain), 8883)
+            self.assertGreater(sum(a != b for a, b in zip(plain, rounded)), 1000, kernel)
+        values = suite16.inputs()
+        plan = suite32.rows(len(values))
+        plain, rounded = (suite16.references(values, plan, r) for r in (False, True))
+        self.assertEqual(len(plain), 6373)
+        self.assertGreater(sum(a != b for a, b in zip(plain, rounded)), 1000)
+
+    def test_blocks_reach_the_loop_and_the_tail_of_every_kernel(self):
+        self.assertEqual(suite32.SIZES, (0, 1, 3, 4, 7, 8, 15, 16, 17, 33))
+        for count, lanes_list in ((len(suite32.inputs()), (4, 8, 16)), (len(suite16.inputs()), (8,))):
+            plan = suite32.rows(count)
+            self.assertEqual(sorted({n for n, _ in plan}), list(suite32.SIZES))
+            self.assertTrue(all(0 <= start and start + n <= count for n, start in plan))
+            self.assertLessEqual(max(n for n, _ in plan), 64)
+            for lanes in lanes_list:
+                in_loop, in_tail = set(), set()
+                for n, start in plan:
+                    split = n - n % lanes
+                    in_loop.update(range(start, start + split))
+                    in_tail.update(range(start + split, start + n))
+                self.assertEqual((len(in_loop), len(in_tail)), (count, count), lanes)
+        self.assertEqual(len(suite32.rows(512)), 1300)
+
+    def test_pattern_file_format(self):
+        self.assertEqual(suite32.render('q7', [-128, 127, -1], ['a', 'b', 'c']),
+                         'B\n3\n// a\n0x80\n// b\n0x7F\n// c\n0xFF\n')
+        self.assertEqual(suite32.render('q15', [-32768], ['m']), 'H\n1\n// m\n0x8000\n')
+        self.assertEqual(suite32.render('q31', [-1], ['m']), 'W\n1\n// m\n0xFFFFFFFF\n')
+        self.assertEqual(suite32.render('f32', [0x3F800000], ['1.0']), 'W\n1\n// 1.0\n0x3F800000\n')
 
 
 class Build(unittest.TestCase):
