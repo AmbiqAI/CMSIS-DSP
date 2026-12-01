@@ -908,7 +908,7 @@ then the reference's. Before the cases it checks that a read of the first and of
 and is attributed to that guard. The guards use `REGRESSION_GUARD_BYTES` of `regression_checks.h`.
 
 The fixed-point MFCC passes its `pSrc` to `arm_rfft_q31` and `arm_rfft_q15`, whose Helium forward transform read
-two elements past its input until #TBD ("Fixed-point RFFT input-bound regression" below). Until then the Helium
+two elements past its input until #145 ("Fixed-point RFFT input-bound regression" below). Until then the Helium
 image gave these kernels two readable canary elements between `pSrc` and its guard; now their `pSrc` ends at the
 guard like the others, and a kernel that reads past it reports `faults past pSrc`.
 
