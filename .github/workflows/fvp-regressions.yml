@@ -41,8 +41,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
-      - name: Test the planner and the Q31 filter case plan
-        run: python3 -m unittest Testing/Regression/test_fvp_ci_plan.py Testing/Regression/test_run_mve_q31_filter_exact.py -v
+      - name: Test the planner and the case plans
+        run: python3 -m unittest Testing/Regression/test_fvp_ci_plan.py Testing/Regression/test_run_mve_q31_filter_exact.py Testing/Regression/test_run_spline_sort_bounds.py -v
       - name: Choose the runners
         id: plan
         run: |
