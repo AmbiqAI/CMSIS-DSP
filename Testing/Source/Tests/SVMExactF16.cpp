@@ -5,7 +5,7 @@
 
 /*
  * Ambiq: the linear, polynomial, rbf and sigmoid SVM predictions at each number of support vectors from 0 to 9
- * (AMBIQ_PATCHES.md #TBD). PatternGeneration/SVMExact.py takes the cases and their classes from the model of
+ * (AMBIQ_PATCHES.md #148). PatternGeneration/SVMExact.py takes the cases and their classes from the model of
  * Regression/run_mve_svm_predict_exact.py, which runs the same kernels on Corstone-300 against MPU guards: the
  * inputs are chosen so that the class does not depend on the order of the sums or on the accuracy of exp and
  * tanh, so the references hold on every variant.

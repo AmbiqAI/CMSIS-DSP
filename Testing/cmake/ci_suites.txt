@@ -65,7 +65,7 @@ UnaryTestsF32
 UnaryTestsQ31
 UnaryTestsQ15
 UnaryTestsQ7
-# #TBD: each SVM prediction at 0 to 9 support vectors, on inputs whose class is exact
+# #148: each SVM prediction at 0 to 9 support vectors, on inputs whose class is exact
 SVMExactF32
 SVMExactF16
 # E15: FIR

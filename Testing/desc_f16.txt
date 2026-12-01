@@ -525,7 +525,7 @@ group Root {
            }
 
            // Ambiq: each SVM prediction on inputs whose class is exact, at 0 to 9 support vectors
-           // (AMBIQ_PATCHES.md #TBD).
+           // (AMBIQ_PATCHES.md #148).
            suite SVM Exact F16 {
               class = SVMExactF16
               folder = SVMExactF16
