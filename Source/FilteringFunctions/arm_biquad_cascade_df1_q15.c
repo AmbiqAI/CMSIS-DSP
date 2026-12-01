@@ -60,44 +60,93 @@
 
 #if defined(ARM_MATH_MVEI) && !defined(ARM_MATH_AUTOVECTORIZE)
 
+/*
+ * One output: the eight products of a coefficient vector and the input vector, summed in 64 bits.
+ * shift is negative, so sqrshrl shifts left and rounds nothing: the top 16 of the 48 saturated bits
+ * are the sum shifted right by 15 - postShift, truncated, and saturated to 16 bits.
+ */
+__STATIC_FORCEINLINE q31_t arm_biquad_df1_q15_out(
+    q15x8_t coeffs, q15x8_t in, int shift)
+{
+    int64_t acc = vmlaldavq(coeffs, in);
+
+    acc = sqrshrl_sat48(acc, shift);
+    return (q31_t) ((acc >> 32) & 0xffffffff);
+}
+
+/*
+ * Four outputs from in = { x[n-2] ... x[n+5] }, y[n-1] and y[n-2]; lanes 6 and 7 of in are replaced
+ * by outputs. y[n] and y[n+1] are stored; y[n+2] and y[n+3] are returned in *yn2 and *yn1.
+ */
+__STATIC_FORCEINLINE void arm_biquad_df1_q15_quad(
+    q15x8_t in, q15x8_t coeffs0, q15x8_t coeffs1, q15x8_t coeffs2, q15x8_t coeffs3, int shift,
+    q31_t *yn1, q31_t *yn2, q15_t *pOut)
+{
+    q31_t out;
+
+    in[6] = *yn2;
+    in[7] = *yn1;
+    out = arm_biquad_df1_q15_out(coeffs0, in, shift);
+    pOut[0] = (q15_t) out;
+
+    in[6] = out;
+    out = arm_biquad_df1_q15_out(coeffs1, in, shift);
+    pOut[1] = (q15_t) out;
+
+    in[7] = out;
+    out = arm_biquad_df1_q15_out(coeffs2, in, shift);
+    *yn2 = out;
+
+    in[6] = out;
+    *yn1 = arm_biquad_df1_q15_out(coeffs3, in, shift);
+}
+
 ARM_DSP_ATTRIBUTE void arm_biquad_cascade_df1_q15(
   const arm_biquad_casd_df1_inst_q15 * S,
   const q15_t * pSrc,
         q15_t * pDst,
         uint32_t blockSize)
 {
-    const q15_t    *pIn = pSrc; /*  input pointer initialization  */
-    q15_t          *pOut = pDst;        /*  output pointer initialization */
-    int             shift;
-    uint32_t        sample, stages = S->numStages;      /*  loop counters                 */
-    int             postShift = S->postShift;
-    q15x8_t         bCoeffs0, bCoeffs1, bCoeffs2, bCoeffs3;     /*  Coefficients vector           */
-    q15_t          *pState = S->pState; /*  pState pointer initialization */
-    q15x8_t         inVec0;
-    int64_t         acc;
-    const q15_t     *pCoeffs = S->pCoeffs;       /*  coeff pointer initialization  */
-    q31_t           out, out1;
+    const q15_t    *pIn = pSrc;
+    q15_t          *pOut = pDst;
+    uint32_t        sample, stages = S->numStages;
+    const int       shift = (15 - S->postShift) - 32;
+    q15x8_t         bCoeffs0, bCoeffs1, bCoeffs2, bCoeffs3;
+    q15_t          *pState = S->pState;
+    q15x8_t         inVec;
+    const q15_t    *pCoeffs = S->pCoeffs;
+    q31_t           yn1, yn2;
+    q15_t           last[8];
 
-    shift = (15 - postShift) - 32;
+    if (blockSize == 0U)
+    {
+        return;
+    }
 
     do {
         q15_t           a2 = pCoeffs[5];
         q15_t           a1 = pCoeffs[4];
 
+        /*
+         * bCoeffs0 { b2  b1  b0   0   0   0  a2  a1 }
+         * bCoeffs1 {  0  b2  b1  b0   0   0  a1  a2 }
+         * bCoeffs2 {  0   0  b2  b1  b0   0  a2  a1 }
+         * bCoeffs3 {  0   0   0  b2  b1  b0  a1  a2 }
+         */
         bCoeffs0 = vdupq_n_s16(0);
-        bCoeffs0[0] = pCoeffs[3];       // b2
-        bCoeffs0[1] = pCoeffs[2];       // b1
-        bCoeffs0[2] = pCoeffs[0];       // b0
+        bCoeffs0[0] = pCoeffs[3];
+        bCoeffs0[1] = pCoeffs[2];
+        bCoeffs0[2] = pCoeffs[0];
 
-        uint32_t        zero = 0;
+        uint32_t        carry = 0;
         bCoeffs1 = bCoeffs0;
-        bCoeffs1 = vshlcq_s16(bCoeffs1, &zero, 16);
+        bCoeffs1 = vshlcq_s16(bCoeffs1, &carry, 16);
 
         bCoeffs2 = bCoeffs1;
-        bCoeffs2 = vshlcq_s16(bCoeffs2, &zero, 16);
+        bCoeffs2 = vshlcq_s16(bCoeffs2, &carry, 16);
 
         bCoeffs3 = bCoeffs2;
-        bCoeffs3 = vshlcq_s16(bCoeffs3, &zero, 16);
+        bCoeffs3 = vshlcq_s16(bCoeffs3, &carry, 16);
 
         bCoeffs0[6] = a2;
         bCoeffs0[7] = a1;
@@ -109,192 +158,87 @@ ARM_DSP_ATTRIBUTE void arm_biquad_cascade_df1_q15(
         bCoeffs3 =
             (q15x8_t)vsetq_lane_s32(vgetq_lane_s32((q31x4_t) bCoeffs1, 3), (q31x4_t) bCoeffs3, 3);
 
+        /*
+         * inVec { x[n-2]  x[n-1]  x[n] ... x[n+5] }: the history comes from the state and the
+         * predicated loads read only samples of this block. Lanes 6 and 7 are replaced by outputs.
+         */
+        carry = (uint16_t) pState[1] | ((uint32_t) (uint16_t) pState[0] << 16);
+        inVec = vldrhq_z_s16(pIn, vctp16q(blockSize));
+        inVec = vshlcq_s16(inVec, &carry, 32);
 
-        /* 2 first elements are garbage, will be updated with history */
-        inVec0 = vld1q(pIn - 2);
-        pIn += 2;
-
-        inVec0[0] = pState[1];
-        inVec0[1] = pState[0];
-        inVec0[6] = pState[3];
-        inVec0[7] = pState[2];
-
-        acc = vmlaldavq(bCoeffs0, inVec0);
-        acc = sqrshrl_sat48(acc, shift);
-        out1 = (q31_t) ((acc >> 32) & 0xffffffff);
-
-        inVec0[6] = out1;
-        acc = vmlaldavq(bCoeffs1, inVec0);
-        acc = sqrshrl_sat48(acc, shift);
-        out = (q31_t) ((acc >> 32) & 0xffffffff);
-
-        inVec0[7] = out;
-        *pOut++ = (q15_t) out1;
-        *pOut++ = (q15_t) out;
-
-        acc = vmlaldavq(bCoeffs2, inVec0);
-        acc = sqrshrl_sat48(acc, shift);
-        out1 = (q31_t) ((acc >> 32) & 0xffffffff);
-
-
-        inVec0[6] = out1;
-        acc = vmlaldavq(bCoeffs3, inVec0);
-        acc = sqrshrl_sat48(acc, shift);
-        out = (q31_t) ((acc >> 32) & 0xffffffff);
+        yn1 = pState[2];
+        yn2 = pState[3];
 
         /*
-         * main loop
+         * Four outputs per vector. The next vector is loaded before y[n+2] and y[n+3] are stored,
+         * because the later stages run in place and it starts at x[n+2]. It is loaded whole while
+         * x[n+2] ... x[n+9] are inside the block.
          */
-        sample = (blockSize - 4) >> 2U;
-        /* preload (efficient scheduling) */
-        inVec0 = vld1q(pIn);
-        pIn += 4;
+        sample = blockSize;
+        if (sample >= 10U)
+        {
+            uint32_t        quads = (sample - 6U) >> 2U;
 
-        /*
-         * Compute 4 outputs at a time.
-         */
-        while (sample > 0U) {
-
-            inVec0[6] = out1;
-            inVec0[7] = out;
-
-            /* store */
-            *pOut++ = (q15_t) out1;
-            *pOut++ = (q15_t) out;
-
-            /*
-             * in       { x0  x1  x2  x3  x4  x5  yn2  yn1 }
-             *                          x
-             * bCoeffs0 { b2  b1  b0   0   0   0   a2  a1 }
-             *
-             */
-            acc = vmlaldavq(bCoeffs0, inVec0);
-            /* shift + saturate to 16 bit */
-            acc = sqrshrl_sat48(acc, shift);
-            out1 = (q31_t) ((acc >> 32) & 0xffffffff);
-            inVec0[6] = out1;
-
-            /*
-             * in       { x0  x1  x2  x3  x4  x5  y0  yn1 }
-             *                          x
-             * bCoeffs1 {  0  b2  b1  b0   0   0  a1  a2 }
-             */
-            acc = vmlaldavq(bCoeffs1, inVec0);
-            acc = sqrshrl_sat48(acc, shift);
-            out = (q31_t) ((acc >> 32) & 0xffffffff);
-
-            *pOut++ = (q15_t) out1;
-            *pOut++ = (q15_t) out;
-
-
-            inVec0[7] = out;
-            /*
-             * in       { x0  x1  x2  x3  x4  x5  y0  yp1 }
-             *                         x
-             * bCoeffs2 { 0   0   b2  b1  b0   0  a2  a1 }
-             */
-            acc = vmlaldavq(bCoeffs2, inVec0);
-            acc = sqrshrl_sat48(acc, shift);
-            out1 = (q31_t) ((acc >> 32) & 0xffffffff);
-            inVec0[6] = out1;
-
-            /*
-             * in       { x0  x1  x2  x3  x4  x5  y0  yp1 }
-             *                         x
-             * bCoeffs2 {  0   0   0  b2  b1  b0  a1  a2  }
-             */
-            acc = vmlaldavq(bCoeffs3, inVec0);
-            acc = sqrshrl_sat48(acc, shift);
-            out = (q31_t) ((acc >> 32) & 0xffffffff);
-
-            inVec0 = vld1q(pIn);
+            sample -= 4U * quads;
+            /* In this loop pIn is at x[n+2], where the next vector starts. */
+            pIn += 2;
+            do
+            {
+                arm_biquad_df1_q15_quad(inVec, bCoeffs0, bCoeffs1, bCoeffs2, bCoeffs3, shift,
+                                        &yn1, &yn2, pOut);
+                inVec = vld1q(pIn);
+                pIn += 4;
+                pOut[2] = (q15_t) yn2;
+                pOut[3] = (q15_t) yn1;
+                pOut += 4;
+            }
+            while (--quads != 0U);
+            pIn -= 2;
+        }
+        while (sample >= 4U)
+        {
+            arm_biquad_df1_q15_quad(inVec, bCoeffs0, bCoeffs1, bCoeffs2, bCoeffs3, shift,
+                                    &yn1, &yn2, pOut);
             pIn += 4;
-
-            /* decrement the loop counter  */
-            sample--;
+            sample -= 4U;
+            inVec = vldrhq_z_s16(pIn - 2, vctp16q(sample + 2U));
+            pOut[2] = (q15_t) yn2;
+            pOut[3] = (q15_t) yn1;
+            pOut += 4;
         }
 
-        *pOut++ = (q15_t) out1;
-        *pOut++ = (q15_t) out;
+        /* One to three more outputs; inVec holds x[n-2], x[n-1] and the remaining samples. */
+        if (sample > 0U)
+        {
+            inVec[6] = yn2;
+            inVec[7] = yn1;
+            yn2 = yn1;
+            yn1 = arm_biquad_df1_q15_out(bCoeffs0, inVec, shift);
+            *pOut++ = (q15_t) yn1;
 
-        /*
-         * Tail handling
-         */
-        int32_t         loopRemainder = blockSize & 3;
+            if (sample > 1U)
+            {
+                inVec[6] = yn1;
+                yn2 = yn1;
+                yn1 = arm_biquad_df1_q15_out(bCoeffs1, inVec, shift);
+                *pOut++ = (q15_t) yn1;
 
-        if (loopRemainder == 3) {
-            inVec0[6] = out1;
-            inVec0[7] = out;
-
-            acc = vmlaldavq(bCoeffs0, inVec0);
-            acc = sqrshrl_sat48(acc, shift);
-            out1 = (q31_t) ((acc >> 32) & 0xffffffff);
-            inVec0[6] = out1;
-
-            acc = vmlaldavq(bCoeffs1, inVec0);
-            acc = sqrshrl_sat48(acc, shift);
-            out = (q31_t) ((acc >> 32) & 0xffffffff);
-
-            *pOut++ = (q15_t) out1;
-            *pOut++ = (q15_t) out;
-
-            inVec0[7] = out;
-            acc = vmlaldavq(bCoeffs2, inVec0);
-            acc = sqrshrl_sat48(acc, shift);
-            out1 = (q31_t) ((acc >> 32) & 0xffffffff);
-            *pOut++ = (q15_t) out1;
-
-            /* Store the updated state variables back into the pState array */
-            pState[0] = vgetq_lane_s16(inVec0, 4);
-            pState[1] = vgetq_lane_s16(inVec0, 3);
-            pState[3] = out;
-            pState[2] = out1;
-
-        } else if (loopRemainder == 2) {
-            inVec0[6] = out1;
-            inVec0[7] = out;
-
-            acc = vmlaldavq(bCoeffs0, inVec0);
-            acc = sqrshrl_sat48(acc, shift);
-            out1 = (q31_t) ((acc >> 32) & 0xffffffff);
-            inVec0[6] = out1;
-
-            acc = vmlaldavq(bCoeffs1, inVec0);
-            acc = sqrshrl_sat48(acc, shift);
-            out = (q31_t) ((acc >> 32) & 0xffffffff);
-
-            *pOut++ = (q15_t) out1;
-            *pOut++ = (q15_t) out;
-
-            /* Store the updated state variables back into the pState array */
-            pState[0] = vgetq_lane_s16(inVec0, 3);
-            pState[1] = vgetq_lane_s16(inVec0, 2);
-            pState[3] = out1;
-            pState[2] = out;
-        } else if (loopRemainder == 1) {
-
-            inVec0[6] = out1;
-            inVec0[7] = out;
-
-            acc = vmlaldavq(bCoeffs0, inVec0);
-            acc = sqrshrl_sat48(acc, shift);
-            out1 = (q31_t) ((acc >> 32) & 0xffffffff);
-            *pOut++ = (q15_t) out1;
-
-            /* Store the updated state variables back into the pState array */
-            pState[0] = vgetq_lane_s16(inVec0, 2);
-            pState[1] = vgetq_lane_s16(inVec0, 1);
-            pState[3] = out;
-            pState[2] = out1;
-
-
-        } else {
-            /* Store the updated state variables back into the pState array */
-            pState[0] = vgetq_lane_s16(inVec0, 1);
-            pState[1] = vgetq_lane_s16(inVec0, 0);
-            pState[3] = out1;
-            pState[2] = out;
+                if (sample > 2U)
+                {
+                    inVec[7] = yn1;
+                    yn2 = yn1;
+                    yn1 = arm_biquad_df1_q15_out(bCoeffs2, inVec, shift);
+                    *pOut++ = (q15_t) yn1;
+                }
+            }
         }
+
+        /* Lanes sample and sample + 1 are the last two inputs (the old x[n-1] when blockSize is 1). */
+        vst1q(last, inVec);
+        pState[0] = last[sample + 1U];
+        pState[1] = last[sample];
+        pState[2] = (q15_t) yn1;
+        pState[3] = (q15_t) yn2;
 
         pState += 4;
         pCoeffs += 6;
@@ -304,9 +248,6 @@ ARM_DSP_ATTRIBUTE void arm_biquad_cascade_df1_q15(
          * Subsequent stages occur in-place in the output buffer
          */
         pIn = pDst;
-        /*
-         * Reset to destination pointer
-         */
         pOut = pDst;
     }
     while (--stages);
