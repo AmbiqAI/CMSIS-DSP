@@ -78,6 +78,9 @@ class Plan(unittest.TestCase):
         self.assertEqual(run_changed(['Source/FilteringFunctions/arm_biquad_cascade_df1_init_q31.c']),
                          ['mve_q31_filter_exact'])
         self.assertEqual(run_changed(['Testing/Regression/mve_tail_loads_f16.c']), ['mve_tail_loads_f16'])
+        for kernel in ('arm_float_to_q7.c', 'arm_float_to_q15.c', 'arm_float_to_q31.c', 'arm_f16_to_q15.c'):
+            self.assertEqual(run_changed(['Source/SupportFunctions/' + kernel]), ['mve_float_to_q_exact'])
+        self.assertEqual(run_changed(['Testing/Regression/mve_float_to_q_exact.c']), ['mve_float_to_q_exact'])
 
     def test_unrelated_change_selects_nothing(self):
         self.assertEqual(run_changed(['README.md', 'Source/SVMFunctions/arm_svm_linear_predict_f32.c']), [])
