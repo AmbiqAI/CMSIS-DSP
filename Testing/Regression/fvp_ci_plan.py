@@ -44,6 +44,8 @@ HELIUM_ORDER = [CM + 'arm_cmplx_mult_cmplx_f32.c', MA + 'arm_mat_cmplx_mult_f32.
 CMPLX_MULT_TYPES = ['f32', 'f16', 'q31', 'q15']
 MULT_TYPES = ['q31', 'opt_q31', 'q15', 'q7']
 RFFT_TYPES = ['q31', 'q15']
+SVM = S + 'SVMFunctions/'
+SVM_KERNELS = [f'arm_svm_{k}_predict_{t}.c' for t in ('f32', 'f16') for k in ('polynomial', 'rbf', 'sigmoid')]
 BIQUADF16 = 'Testing/Patterns/DSP/Filtering/BIQUAD/BIQUADF16/'
 BIQUADF16_COEFS = ['BiquadCoefs1_f16.txt', 'AllBiquadCoefs2_f16.txt']
 
@@ -205,6 +207,12 @@ RUNNERS = [
      + [TR + 'RFFTFixedTables/*.c', TR + 'arm_transform_buffer_sizes.c', CT + 'arm_common_tables.c',
         'Scripts/genFixedRFFTTwiddleCoefs.py'],
      'control': [a for t in RFFT_TYPES for a in ('--source', '@' + TR + f'arm_rfft_{t}.c')]},
+    # The linear kernels are the upstream ones: the control has nothing to replace them with.
+    {'name': 'mve_svm_predict_exact', 'script': 'run_mve_svm_predict_exact.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [SVM + 'arm_svm_*_predict_f*.c', SVM + 'arm_svm_*_init_f*.c', CT + 'arm_common_tables.c',
+               CT + 'arm_common_tables_f16.c'],
+     'control': [a for f in SVM_KERNELS for a in ('--source', '@' + SVM + f)]},
     {'name': 'mve_fir_decimate_f32_state', 'script': 'run_mve_fir_decimate_f32_state.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH, 'paths': [FI + 'arm_fir_decimate_f32.c', FI + 'arm_fir_decimate_init_f32.c'],
      'control': ['--decimate-source', '@' + FI + 'arm_fir_decimate_f32.c']},
