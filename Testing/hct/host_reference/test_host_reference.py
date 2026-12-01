@@ -161,9 +161,12 @@ class HostReferenceBuildTest(unittest.TestCase):
     def test_a_caller_that_expects_the_helium_order_is_told_apart(self):
         result = smoke(self.manifest, self.build_dir / "smoke-helium", "-DHOST_REFERENCE_ORDER_HELIUM")
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
-        self.assertEqual(sorted(line for line in result.stdout.splitlines() if line.startswith("FAIL: arm_")),
-                         ["FAIL: arm_mat_cmplx_mult_f32 sums in helium order",
-                          "FAIL: arm_mat_vec_mult_f32 sums in helium order"])
+        failed = {line for line in result.stdout.splitlines() if line.startswith("FAIL: arm_")}
+        matrix = {"FAIL: arm_mat_cmplx_mult_f32 sums in helium order", "FAIL: arm_mat_vec_mult_f32 sums in helium order"}
+        # The plain C complex multiply leaves the fused product to the compiler: GCC fuses the one Helium
+        # rounds, Clang the one Helium fuses, so its check fails with GCC only.
+        self.assertLessEqual(matrix, failed)
+        self.assertLessEqual(failed, matrix | {"FAIL: arm_cmplx_mult_cmplx_f32 rounds as Helium does"})
 
     def test_hct_reads_the_manifest(self):
         hct = os.environ.get("HCT_ROOT")

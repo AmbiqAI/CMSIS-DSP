@@ -4,13 +4,13 @@
    Helium keeps four partial sums per row: lane j takes columns j, j + 4, j + 8, ..., each product fused into
    the lane (VFMA). A last partial vector is loaded with its unused lanes zeroed, so those lanes take
    +0 * +0. The row's result is ((lane0 + lane1) + lane2) + lane3. The plain C path sums the columns in order. */
-#include <math.h>
-
-#include "dsp/matrix_functions.h"
-
 #if !defined(CMSISDSP_HOST_REFERENCE_ORDER_HELIUM)
 #error "this file is part of the helium-order host reference only"
 #endif
+
+#include <math.h>
+
+#include "dsp/matrix_functions.h"
 
 void arm_mat_vec_mult_f32(const arm_matrix_instance_f32 *pSrcMat, const float32_t *pVec, float32_t *pDst)
 {

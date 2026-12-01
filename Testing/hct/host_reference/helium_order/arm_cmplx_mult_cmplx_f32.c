@@ -3,13 +3,13 @@
 
    Helium: VCMUL gives (a*c, a*d), each product rounded; VCMLA #90 then adds (-b*d, b*c) fused. The plain C
    path leaves the choice of the fused product to the compiler. */
-#include <math.h>
-
-#include "dsp/complex_math_functions.h"
-
 #if !defined(CMSISDSP_HOST_REFERENCE_ORDER_HELIUM)
 #error "this file is part of the helium-order host reference only"
 #endif
+
+#include <math.h>
+
+#include "dsp/complex_math_functions.h"
 
 void arm_cmplx_mult_cmplx_f32(const float32_t *pSrcA, const float32_t *pSrcB, float32_t *pDst, uint32_t numSamples)
 {

@@ -9,13 +9,13 @@
 
    Not modelled: with an odd number of columns in A, Helium adds A's next two values times a zeroed B lane to
    the odd partial sum. For finite values that changes nothing but the sign of a zero partial sum. */
-#include <math.h>
-
-#include "dsp/matrix_functions.h"
-
 #if !defined(CMSISDSP_HOST_REFERENCE_ORDER_HELIUM)
 #error "this file is part of the helium-order host reference only"
 #endif
+
+#include <math.h>
+
+#include "dsp/matrix_functions.h"
 
 /* The plain C kernel, which ../CMakeLists.txt compiles under this name. */
 extern arm_status arm_mat_cmplx_mult_f32_source_order(const arm_matrix_instance_f32 *pSrcA,
