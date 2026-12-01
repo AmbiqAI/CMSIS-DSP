@@ -577,6 +577,13 @@ and from two stages on before the start and past the end of the output; its valu
 output 0, state 0`). `test_run_mve_biquad_q15_exact.py` pins the model, the case plan and the cases the control
 keeps.
 
+The same 684 cases run in Arm's test framework as the `FilterExactQ15` suite, which is in
+`Testing/cmake/ci_suites.txt`, so the coverage gate sees every line of the kernel on the host and target
+variants. `Testing/PatternGeneration/FilterExactQ15.py` writes its patterns from this runner's pools, cases and
+model, which it imports, and `test_run_mve_biquad_q15_exact.py` fails when the checked-in patterns are not what
+it writes. The suite compares the outputs and the final state, makes the zero-length call and checks canary words
+around every buffer; it cannot see a read outside a buffer, which stays with the MPU guards of this regression.
+
 Two things are outside this regression, because the paths differ there and the documentation does not settle
 which is right. Beyond `postShift` 13 the shifted sum can exceed 32 bits: the plain C and DSP-extension paths keep
 its low 32 bits before saturating, while the Helium path saturates the 64-bit sum (with b0 = b1 = b2 = −32768,

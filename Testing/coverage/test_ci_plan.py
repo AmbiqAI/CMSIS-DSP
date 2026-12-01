@@ -179,6 +179,15 @@ class Shipped(unittest.TestCase):
         inventory = ci_plan.Inventory(root)
         self.assertTrue(ci_plan.read_suites(os.path.join(root, "Testing", "cmake", "ci_suites.txt"), inventory))
 
+    def test_exact_filter_kernels_run_their_exact_suites(self):
+        root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        inventory = ci_plan.Inventory(root)
+        enabled = ci_plan.read_suites(os.path.join(root, "Testing", "cmake", "ci_suites.txt"), inventory)
+        for kernel, suite in (("arm_biquad_cascade_df1_q31.c", "FilterExactQ31"),
+                              ("arm_biquad_cascade_df1_q15.c", "FilterExactQ15")):
+            targets, _ = ci_plan.plan(inventory, enabled, ["Source/FilteringFunctions/" + kernel])
+            self.assertIn(suite, targets)
+
 
 if __name__ == "__main__":
     unittest.main()

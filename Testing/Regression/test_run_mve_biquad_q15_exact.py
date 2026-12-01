@@ -164,6 +164,52 @@ class CasePlan(unittest.TestCase):
         self.assertIn(f'static const q15_t Q15B_C[{len(C)}]', text)
 
 
+class SuitePatterns(unittest.TestCase):
+    """The FilterExactQ15 framework suite reads patterns generated from this model."""
+
+    @classmethod
+    def setUpClass(cls):
+        testing = Path(__file__).resolve().parents[1]
+        sys.path.insert(0, str(testing / 'PatternGeneration'))
+        import FilterExactQ15
+        cls.generator = FilterExactQ15
+        cls.folder = testing / 'Patterns/DSP/Filtering/EXACT/FilterExactQ15'
+
+    def test_checked_in_patterns_are_the_model(self):
+        self.assertIs(self.generator.model, bq)
+        files = self.generator.patterns()
+        self.assertEqual(sorted(files), sorted(p.name for p in self.folder.iterdir()))
+        for name, text in files.items():
+            with self.subTest(name=name):
+                self.assertEqual((self.folder / name).read_text(), text)
+
+    def test_rows_and_references(self):
+        files = self.generator.patterns()
+
+        def words(name):
+            lines = files[name].splitlines()
+            values = [int(v, 16) for v in lines[3::2]]
+            self.assertEqual(int(lines[1]), len(values))
+            return lines[0], values
+
+        kind, configs = words('BiquadConfigs1_u32.txt')
+        self.assertEqual((kind, len(configs)), ('W', 7 * len(ROWS)))
+        self.assertEqual([tuple(configs[i:i + 7]) for i in range(0, len(configs), 7)],
+                         [r[:4] + r[5:8] for r in ROWS])
+        kind, refs = words('BiquadRefs1_q15.txt')
+        self.assertEqual(kind, 'H')
+        self.assertEqual(refs, [v & 0xFFFF for r in ROWS for v in r[8]])
+        self.assertEqual(words('Inputs1_q15.txt'), ('H', [v & 0xFFFF for v in X]))
+        self.assertEqual(words('Coefs1_q15.txt'), ('H', [v & 0xFFFF for v in C]))
+
+    def test_out_of_range_values_are_refused(self):
+        for values, kind in (([32768], 'q15'), ([-32769], 'q15'), ([-1], 'u32'), ([2**32], 'u32')):
+            with self.subTest(values=values, kind=kind), self.assertRaises(ValueError):
+                self.generator.pattern(values, kind)
+        self.assertEqual(self.generator.pattern([-1, 32767], 'q15'), 'H\n2\n// -1\n0xFFFF\n// 32767\n0x7FFF\n')
+        self.assertEqual(self.generator.pattern([], 'u32'), 'W\n0\n')
+
+
 class Control(unittest.TestCase):
     def test_control_drops_only_block_sizes_that_hang_upstream(self):
         rows = bq.control_rows(ROWS)
