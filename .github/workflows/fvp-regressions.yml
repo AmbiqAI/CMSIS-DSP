@@ -42,7 +42,7 @@ jobs:
         with:
           fetch-depth: 2
       - name: Test the planner and the runners' case plans
-        run: python3 -m unittest Testing/Regression/test_fvp_ci_plan.py Testing/Regression/test_run_mve_*.py -v
+        run: python3 -m unittest Testing/Regression/test_fvp_ci_plan.py Testing/Regression/test_run_*.py -v
       - name: Choose the runners
         id: plan
         run: |
