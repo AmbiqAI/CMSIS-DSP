@@ -156,6 +156,7 @@ if (NOT DISABLEFLOAT16)
         target_sources(test PUBLIC
            Source/Tests/BasicTestsF16.cpp
            Source/Tests/BayesF16.cpp
+           Source/Tests/BinaryExactF16.cpp
            Source/Tests/BinaryTestsF16.cpp
            Source/Tests/BIQUADF16.cpp
            Source/Tests/ComplexTestsF16.cpp

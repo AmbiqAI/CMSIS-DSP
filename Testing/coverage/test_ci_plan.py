@@ -390,6 +390,19 @@ class Shipped(unittest.TestCase):
             targets, _ = ci_plan.plan(inventory, enabled, ["Source/" + kernel])
             self.assertEqual(targets, [suite], kernel)
 
+    def test_complex_matrix_products_run_a_ci_suite(self):
+        # BinaryTestsF16 is not enabled, so the float16 kernel runs the exact suite alone.
+        root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        inventory = ci_plan.Inventory(root)
+        enabled = ci_plan.read_suites(os.path.join(root, "Testing", "cmake", "ci_suites.txt"), inventory)
+        for kind, suite in (("f32", "BinaryTestsF32"), ("f16", "BinaryExactF16"), ("q31", "BinaryTestsQ31"),
+                            ("q15", "BinaryTestsQ15")):
+            targets, _ = ci_plan.plan(inventory, enabled, [f"Source/MatrixFunctions/arm_mat_cmplx_mult_{kind}.c"])
+            self.assertEqual(targets, [suite], kind)
+        for path in ("Testing/Source/Tests/BinaryExactF16.cpp", "Testing/Include/Tests/BinaryExactF16.h",
+                     "Testing/Patterns/DSP/Matrix/Binary/BinaryExactF16/Refs1_f16.txt"):
+            self.assertEqual(ci_plan.plan(inventory, enabled, [path])[0], ["BinaryExactF16"], path)
+
 
 if __name__ == "__main__":
     unittest.main()
