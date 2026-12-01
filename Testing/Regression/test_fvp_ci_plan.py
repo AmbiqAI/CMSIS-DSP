@@ -7,6 +7,7 @@ import fnmatch
 import io
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -51,6 +52,18 @@ class Plan(unittest.TestCase):
                     self.assertTrue(any(fnmatch.fnmatchcase(f, p) for f in TRACKED))
             for f in plan.own_files(r)[:1]:
                 self.assertIn(f, TRACKED)
+
+    def test_every_planned_file_can_start_the_workflow(self):
+        # The workflow's own path filter decides whether the planner runs at all: a file a runner depends on
+        # that the filter leaves out would never select it.
+        text = (plan.REPO / '.github/workflows/fvp-regressions.yml').read_text()
+        block = re.search(r"  pull_request:\n(?:    .*\n)*?    paths:\n((?:      - '.*'\n)+)", text).group(1)
+        filters = [line.split("'")[1] for line in block.splitlines()]
+        self.assertIn('Source/**', filters)
+        for r in plan.RUNNERS:
+            for pattern in r['paths'] + plan.own_files(r) + plan.SHARED:
+                for f in (f for f in TRACKED if fnmatch.fnmatchcase(f, pattern)):
+                    self.assertTrue(any(fnmatch.fnmatchcase(f, w) for w in filters), (r['name'], f))
 
     def test_control_paths_exist_and_builds_are_valid(self):
         for r in plan.RUNNERS:
