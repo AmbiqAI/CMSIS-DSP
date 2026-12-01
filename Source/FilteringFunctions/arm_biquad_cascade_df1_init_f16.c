@@ -99,35 +99,54 @@ ARM_DSP_ATTRIBUTE void arm_biquad_cascade_df1_init_f16(
 
 #if defined(ARM_MATH_MVE_FLOAT16) && !defined(ARM_MATH_AUTOVECTORIZE)
 
+/* volatile rounds every product and sum to double in program order, so neither
+   FMA contraction nor -ffast-math reassociation can change the coefficients. */
+static float64_t mul_f64(float64_t x, float64_t y)
+{
+    volatile float64_t r = x * y;
+    return r;
+}
+
+static float64_t add_f64(float64_t x, float64_t y)
+{
+    volatile float64_t r = x + y;
+    return r;
+}
+
 /*
 
-The computation of the coefficients is done in float32 otherwise the
-resulting filter is too different from the expected one.
+The computation of the coefficients is done in double, each rounded once
+to float16, otherwise the resulting filter is too different from the
+expected one.
 
 */
 static void generateCoefsFastBiquadF16(float16_t b0, float16_t b1, float16_t b2, float16_t a1, float16_t a2,
                                 arm_biquad_mod_coef_f16 * newCoef)
 {
-    float32_t coeffs[8][12] = {
-        {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, (float32_t)b0, (float32_t)b1, (float32_t)b2, (float32_t)a1, (float32_t)a2},
-        {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, (float32_t)b0, (float32_t)b1, (float32_t)b2, 0.0f, (float32_t)a2, 0.0f},
-        {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, (float32_t)b0, (float32_t)b1, (float32_t)b2, 0.0f, 0.0f, 0.0f, 0.0f},
-        {0.0f, 0.0f, 0.0f, 0.0f, (float32_t)b0, (float32_t)b1, (float32_t)b2, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
-        {0.0f, 0.0f, 0.0f, (float32_t)b0, (float32_t)b1, (float32_t)b2, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
-        {0.0f, 0.0f, (float32_t)b0, (float32_t)b1, (float32_t)b2, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
-        {0.0f, (float32_t)b0, (float32_t)b1, (float32_t)b2, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
-        {(float32_t)b0, (float32_t)b1, (float32_t)b2, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f}
+    const float64_t b0d = (float64_t) b0;
+    const float64_t b1d = (float64_t) b1;
+    const float64_t b2d = (float64_t) b2;
+    const float64_t a1d = (float64_t) a1;
+    const float64_t a2d = (float64_t) a2;
+    float64_t coeffs[8][12] = {
+        {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, b0d, b1d, b2d, a1d, a2d},
+        {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, b0d, b1d, b2d, 0.0, a2d, 0.0},
+        {0.0, 0.0, 0.0, 0.0, 0.0, b0d, b1d, b2d, 0.0, 0.0, 0.0, 0.0},
+        {0.0, 0.0, 0.0, 0.0, b0d, b1d, b2d, 0.0, 0.0, 0.0, 0.0, 0.0},
+        {0.0, 0.0, 0.0, b0d, b1d, b2d, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+        {0.0, 0.0, b0d, b1d, b2d, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+        {0.0, b0d, b1d, b2d, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
+        {b0d, b1d, b2d, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0}
     };
 
     for (int i = 0; i < 12; i++)
     {
-        coeffs[1][i] += ((float32_t)a1 * coeffs[0][i]);
-        coeffs[2][i] += ((float32_t)a1 * coeffs[1][i]) + ((float32_t)a2 * coeffs[0][i]);
-        coeffs[3][i] += ((float32_t)a1 * coeffs[2][i]) + ((float32_t)a2 * coeffs[1][i]);
-        coeffs[4][i] += ((float32_t)a1 * coeffs[3][i]) + ((float32_t)a2 * coeffs[2][i]);
-        coeffs[5][i] += ((float32_t)a1 * coeffs[4][i]) + ((float32_t)a2 * coeffs[3][i]);
-        coeffs[6][i] += ((float32_t)a1 * coeffs[5][i]) + ((float32_t)a2 * coeffs[4][i]);
-        coeffs[7][i] += ((float32_t)a1 * coeffs[6][i]) + ((float32_t)a2 * coeffs[5][i]);
+        coeffs[1][i] = add_f64(coeffs[1][i], mul_f64(a1d, coeffs[0][i]));
+        for (int k = 2; k < 8; k++)
+        {
+            coeffs[k][i] = add_f64(coeffs[k][i],
+                                   add_f64(mul_f64(a1d, coeffs[k - 1][i]), mul_f64(a2d, coeffs[k - 2][i])));
+        }
 
         /*
          * transpose

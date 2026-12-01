@@ -723,6 +723,79 @@ is 0x00000000, expected 0x400D651C` and `FAIL: arm_biquad_cascade_df1_f32 set=0 
 17.6 times the f16 one, with an SNR of 4.9–22.9 dB. `test_run_mve_biquad_df1_float_state.py` pins the case plan,
 the bounds, which cases the control must fail, and that a model of the defect leaves both bounds.
 
+## Float16 biquad DF1 init coefficient regression
+
+`mve_biquad_df1_f16_init_coeffs.c` checks the look-ahead coefficients that `arm_biquad_cascade_df1_mve_init_f16`
+stores for the Helium `arm_biquad_cascade_df1_f16`. That kernel computes eight outputs at a time, so the init
+stores 96 float16 words per stage: the weight of each of eight inputs and of the four state words in each of
+eight outputs, sums of products of b0, b1, b2, a1, a2 up to the eighth degree. The init computed them in float32,
+from expressions the compiler may fuse into multiply-adds or, under `-ffast-math`, reorder, so the stored words
+depended on the compiler, the optimisation level and the flags. It now evaluates them in double, every product
+and sum through a `volatile` so that each is rounded in program order, and converts each result once to
+float16: the rule #123 gave the float32 init.
+
+`run_mve_biquad_df1_f16_init_coeffs.py` holds that rule as `stored()` (a Python float is the same double) and
+the exact expression in rationals, rounded once to float16, as `exact()`. It runs the init on 778 coefficient
+sets, in 401 calls of 0–4 stages, and the image compares all 96 words of every stage with `stored()` bit for bit
+(any NaN where a NaN is expected). The sets, by class:
+
+- `suite` (141), the stages of Arm's BIQUADF16 patterns; `stable` (128), random stable sections; `near_unstable`
+  (64), pole pairs at radius 1 − 2⁻ʲ for j = 3…10 at eight angles; `bits` (96), random finite bit patterns;
+- `tie` (68): b1 + a1·b0 exactly halfway between two float16 numbers, in seven binades, between subnormal
+  numbers, at the step to the first normal number and above the largest number; the even neighbour, or infinity,
+  is expected;
+- `f32_tie` (120): b1 + a1·b0 a quarter of a float32 unit above or below such a tie, in ten binades, so that a
+  float32 sum, fused or not, is the tie itself and rounds to the wrong neighbour;
+- `dyadic` (16): multiples of 1/2 up to 2, exact in float32 in any order;
+- `cancellation` (32): a2 = −a1²/2, where the weight of y[n−2] in output 7 is exactly zero, and b1, b2 or a2 set
+  to minus the float16 rounding of the terms they are added to;
+- `subnormal` (40), `extreme` (32: ±65504, ±2⁻²⁴, ±0, ±1, 32768 and the smallest normal number, all five at
+  ±65504 and at ±2⁻²⁴ among them) and `zeros` (4);
+- `nonfinite` (29): an infinity or a quiet NaN of either sign, or a signalling NaN, in each position, and
+  0 × ∞; the expected words follow IEEE 754 (a zero column times an infinite a1 is a NaN);
+- `double_rule` (8), below.
+
+In every finite set outside `double_rule` the stored word is the exact expression rounded once to float16, the
+sign of a zero aside; `plan()` refuses a set that is in the wrong class. This does not hold for every input: a
+double keeps 53 bits, and the exact value of an eighth-degree expression of float16 numbers can need more. The
+`double_rule` sets are built on that: coeffs[7][2] is b2 + a1·(b1 + a1·b0) + a2·b0, where b2 + a2·b0 is a float16
+tie and the middle term, below 2⁻⁴², is less than half a unit of the double sum. The double sum is then the tie,
+and the init stores the even neighbour where the exact value rounds to the other one: 6 words of each set, one
+float16 unit away (a1 = 2⁻²⁴, a2 = 0.5: stable sections). They pin the rule the init implements, which is a
+single rounding of the double evaluation and not a correct rounding of the exact expression.
+
+After every call the image also checks that the instance holds `numStages`, the modified coefficients and the
+state, that the 4 × `numStages` state words are zero, that the input coefficients are unchanged, and that
+nothing else was written: the stages after `numStages`, a guard stage on each side of the modified coefficients
+and eight guard words on each side of the state keep their fill. A call with 0 stages must write nothing.
+
+The runner builds and runs two Helium images (`-mcpu=cortex-m55`), one with `-ffast-math` and one with
+`-ffp-contract=off`, and takes the options of the min/max runner (`--compiler`, `--linker`, `--opt`, `--source`).
+They must report `PASS: 778 biquad DF1 f16 init coefficient sets (fast-math)` and `(strict)`. The look-ahead
+coefficients exist only in the Helium build (`ARM_MATH_MVE_FLOAT16` without `ARM_MATH_AUTOVECTORIZE`), so there
+is no scalar image.
+
+The negative control passes the earlier init through `--source`. The runner accepts it only when both images
+fail, in coefficient words and nothing else (`coef`, or `class` when a word is an infinity or a NaN on one side
+only), in every `f32_tie` set and in no `dyadic` set, and end with one summary line that counts the failing
+sets. With Arm GNU 14.3.1 at `-O3` the images end with
+`FAIL: arm_biquad_cascade_df1_mve_init_f16 141 of 778 sets, 941 words, largest distance 19968` (fast-math) and
+`FAIL: arm_biquad_cascade_df1_mve_init_f16 147 of 778 sets, 943 words, largest distance 1024` (strict); the
+distance is in float16 units between the stored and the expected word. A `f32_tie` line is
+`FAIL: arm_biquad_cascade_df1_mve_init_f16 class=f32_tie set=513 coef: 7 of 96 words differ, 0 in infinity or NaN,
+largest distance 1; coeffs[1][7] is 0x0400, expected 0x0401`. Besides the 120 `f32_tie` sets, the strict image
+fails 3 `suite` sets and 3 `stable` sets by one unit in 1 or 2 words (the fast-math image, whose sums are fused,
+1 `stable` set), the 8 `double_rule` sets, 2 `extreme` sets and 11 `cancellation` sets (fast-math 10): where the
+exact weight is zero, the float32 sums leave up to 6.1·10⁻⁵ for a1 = 2.8125, and 24 or an infinity for a1 = 90.
+
+`test_run_mve_biquad_df1_f16_init_coeffs.py` checks the model by exact rational arithmetic: the rounding to
+float16 is the identity on every float16 and, at each of the 31744 boundaries between adjacent magnitudes and
+in the doubles next to it on both sides, gives the neighbour below, the even neighbour and the neighbour above,
+as the conversion `stored()` uses does; `stored()` is the recurrence with every product and sum rounded to
+double by rational arithmetic, for every finite set; the exact coefficients reproduce eight steps of the direct
+form I recurrence from any history. It pins the classes (what each is built to hit, and that the stored word
+differs from the exact rounding in the `double_rule` sets only) and which logs the control accepts.
+
 ## MVE Q15 and Q7 FIR exactness regression
 
 `mve_fir_q15_q7_exact.c` checks `arm_fir_q15` and `arm_fir_q7` bit for bit against their plain C paths, and that
