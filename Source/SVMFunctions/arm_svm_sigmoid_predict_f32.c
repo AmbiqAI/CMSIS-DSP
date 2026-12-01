@@ -235,6 +235,8 @@ ARM_DSP_ATTRIBUTE void arm_svm_sigmoid_predict_f32(
                         vtanhq_f32(vaddq_n_f32(vmulq_n_f32(vtmp, S->gamma), S->coef0)),
                         vctp32q(2));
 
+        pDualCoef += 2;
+
         pSrcA += numCols * 2;
         row -= 2;
     }
