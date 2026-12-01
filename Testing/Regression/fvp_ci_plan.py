@@ -43,6 +43,8 @@ FAST_MATH_F16 = ['arm_vlog_f16.c', 'arm_vexp_f16.c']
 HELIUM_ORDER = [CM + 'arm_cmplx_mult_cmplx_f32.c', MA + 'arm_mat_cmplx_mult_f32.c', MA + 'arm_mat_vec_mult_f32.c']
 CMPLX_MULT_TYPES = ['f32', 'f16', 'q31', 'q15']
 MULT_TYPES = ['q31', 'opt_q31', 'q15', 'q7']
+BIQUADF16 = 'Testing/Patterns/DSP/Filtering/BIQUAD/BIQUADF16/'
+BIQUADF16_COEFS = ['BiquadCoefs1_f16.txt', 'AllBiquadCoefs2_f16.txt']
 
 
 def mve_tail_loads(group, sources, control):
@@ -96,6 +98,11 @@ RUNNERS = [
      'opts': O2_O3, 'compilers': BOTH,
      'paths': [FI + f'arm_biquad_cascade_df1{i}_{t}.c' for t in ('f32', 'f16') for i in ('', '_init')],
      'control': [a for t in ('f32', 'f16') for a in ('--source', '@' + FI + f'arm_biquad_cascade_df1_{t}.c')]},
+    # One class of its coefficient sets is the stages of Arm's BIQUADF16 patterns.
+    {'name': 'mve_biquad_df1_f16_init_coeffs', 'script': 'run_mve_biquad_df1_f16_init_coeffs.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [FI + 'arm_biquad_cascade_df1_init_f16.c'] + [BIQUADF16 + f for f in BIQUADF16_COEFS],
+     'control': ['--source', '@' + FI + 'arm_biquad_cascade_df1_init_f16.c']},
     {'name': 'mve_fir_q15_q7_exact', 'script': 'run_mve_fir_q15_q7_exact.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH,
      'paths': [FI + f'arm_fir{i}_{t}.c' for t in ('q15', 'q7') for i in ('', '_init')],

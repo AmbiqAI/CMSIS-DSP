@@ -107,9 +107,16 @@ class Plan(unittest.TestCase):
         for t in ('f32', 'f16'):
             for i in ('', '_init'):
                 self.assertEqual(run_changed([f'Source/FilteringFunctions/arm_biquad_cascade_df1{i}_{t}.c']),
-                                 ['mve_biquad_df1_float_state'])
+                                 ['mve_biquad_df1_float_state']
+                                 + (['mve_biquad_df1_f16_init_coeffs'] if (i, t) == ('_init', 'f16') else []))
         self.assertEqual(run_changed(['Testing/Regression/mve_biquad_df1_float_state.c']),
                          ['mve_biquad_df1_float_state'])
+        for changed in ('Testing/Regression/mve_biquad_df1_f16_init_coeffs.c',
+                        'Testing/Regression/run_mve_biquad_df1_f16_init_coeffs.py',
+                        'Testing/Patterns/DSP/Filtering/BIQUAD/BIQUADF16/BiquadCoefs1_f16.txt',
+                        'Testing/Patterns/DSP/Filtering/BIQUAD/BIQUADF16/AllBiquadCoefs2_f16.txt'):
+            self.assertEqual(run_changed([changed]), ['mve_biquad_df1_f16_init_coeffs'])
+        self.assertEqual(run_changed(['Testing/Patterns/DSP/Filtering/BIQUAD/BIQUADF16/BiquadInput1_f16.txt']), [])
         for changed in ('Source/FilteringFunctions/arm_fir_q15.c', 'Source/FilteringFunctions/arm_fir_q7.c',
                         'Source/FilteringFunctions/arm_fir_init_q15.c', 'Source/FilteringFunctions/arm_fir_init_q7.c',
                         'Testing/Regression/mve_fir_q15_q7_exact.c'):
