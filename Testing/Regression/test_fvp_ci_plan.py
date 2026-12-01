@@ -98,6 +98,10 @@ class Plan(unittest.TestCase):
                                  ['mve_biquad_df1_float_state'])
         self.assertEqual(run_changed(['Testing/Regression/mve_biquad_df1_float_state.c']),
                          ['mve_biquad_df1_float_state'])
+        for changed in ('Source/FilteringFunctions/arm_fir_q15.c', 'Source/FilteringFunctions/arm_fir_q7.c',
+                        'Source/FilteringFunctions/arm_fir_init_q15.c', 'Source/FilteringFunctions/arm_fir_init_q7.c',
+                        'Testing/Regression/mve_fir_q15_q7_exact.c'):
+            self.assertEqual(run_changed([changed]), ['mve_fir_q15_q7_exact'])
         for kernel in ('arm_float_to_q7.c', 'arm_float_to_q15.c', 'arm_float_to_q31.c', 'arm_f16_to_q15.c'):
             self.assertEqual(run_changed(['Source/SupportFunctions/' + kernel]), ['mve_float_to_q_exact'])
         self.assertEqual(run_changed(['Testing/Regression/mve_float_to_q_exact.c']), ['mve_float_to_q_exact'])
