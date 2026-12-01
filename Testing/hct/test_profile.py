@@ -175,6 +175,21 @@ class ProfileTest(unittest.TestCase):
                 continue
             self.assertIn(name, options, f"{name} is not an option of Source/CMakeLists.txt")
 
+    def test_the_fvp_library_keeps_float_sums_in_source_order(self):
+        # The recorded goldens sum in source order; hct builds the library with -Ofast, which would let the
+        # compiler reassociate. Only the hct project adds the option: the shipped Source/ build does not.
+        project = os.path.join(self.root, self.profile["build"].get("project", "."))
+        self.assertEqual(os.path.normpath(project), os.path.join(HERE, "target"))
+        with open(os.path.join(project, "CMakeLists.txt"), encoding="utf-8") as handle:
+            text = re.sub(r"#[^\n]*", "", handle.read())
+        self.assertRegex(text, r'add_subdirectory\("\$\{CMAKE_CURRENT_LIST_DIR\}/\.\./\.\./\.\./Source"')
+        self.assertRegex(text, r"target_compile_options\(CMSISDSP\s+PRIVATE\s+-fno-associative-math\)")
+        self.assertIn("FATAL_ERROR", text)
+        for relpath in ("CMakeLists.txt", os.path.join("Source", "CMakeLists.txt"),
+                        os.path.join("Source", "configDsp.cmake")):
+            with open(os.path.join(self.root, relpath), encoding="utf-8") as handle:
+                self.assertNotIn("associative-math", handle.read(), relpath)
+
     def test_pack_names_its_modules_and_descriptors(self):
         pack = self.profile["pack"]
         root = os.path.join(HERE, pack.get("path", "."))
