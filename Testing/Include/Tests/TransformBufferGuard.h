@@ -1,6 +1,7 @@
 #ifndef TRANSFORM_BUFFER_GUARD_H
 #define TRANSFORM_BUFFER_GUARD_H
 
+#include <cmath>
 #include <cstdint>
 #include <cstring>
 
@@ -233,6 +234,43 @@ void checkScratch(Arena &in, Arena &tmp, uint32_t nbIn, int32_t size, uint32_t s
     ASSERT_TRUE(memcmp(out[0], out[1], sizeof(out[0])) == 0);
 }
 
+
+/* True when v is within the relative bound of want. A NaN or an infinity is not, whatever the math flags. */
+inline bool closeTo(double v, double want, double relative)
+{
+    uint64_t bits;
+    memcpy(&bits, &v, sizeof(bits));
+    if ((bits & 0x7ff0000000000000ULL) == 0x7ff0000000000000ULL)
+    {
+        return false;
+    }
+    return fabs(v - want) <= relative * fabs(want);
+}
+
+/*
+ MFCC with one mel filter and one DCT output, run on x[i] = amplitude, -amplitude, ..., whose spectrum is the
+ Nyquist bin alone. The scratch buffer has `size` T elements. Fails if the output is not `want` within the
+ relative bound, or if the MFCC writes past the scratch buffer or the input.
+*/
+template <typename T, typename Run>
+void checkNyquistBin(Arena &in, Arena &tmp, uint32_t n, int32_t size, T amplitude, double want, double relative,
+                     Run run)
+{
+    const uint32_t bytes = bytesFor<T>(size);
+    ASSERT_TRUE(n * sizeof(T) <= kMaxDataBytes);
+    for (int k = 0; k < 2; k++)
+    {
+        T out = (T)0;
+        in.prepare(n * sizeof(T), kFills[k]);
+        tmp.prepare(bytes, kFills[k]);
+        T *p = in.data<T>();
+        for (uint32_t i = 0; i < n; i++) p[i] = (i & 1U) ? (T)-amplitude : amplitude;
+        run(p, &out, tmp.data<T>());
+        ASSERT_TRUE(in.intact());
+        ASSERT_TRUE(tmp.intact());
+        ASSERT_TRUE(closeTo((double)out, want, relative));
+    }
+}
 
 /* Two mel filters of constant weight covering bins [1, last]. */
 inline void mfccFilters(uint32_t pos[2], uint32_t len[2], uint32_t n, uint32_t last)
