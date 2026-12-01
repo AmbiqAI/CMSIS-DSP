@@ -3481,6 +3481,15 @@ group Root {
                 }
              }
 
+             // Ambiq: the q15 biquad against its plain C path at every blockSize (AMBIQ_PATCHES.md #130).
+             suite Filter exact Q15 {
+                class = FilterExactQ15
+                folder = FilterExactQ15
+
+                Pattern INPUTS_Q15_ID : Inputs1_q15.txt
+                Pattern COEFS_Q15_ID : Coefs1_q15.txt
+                Pattern BIQUADCONFIGS_U32_ID : BiquadConfigs1_u32.txt
+                Pattern BIQUADREFS_Q15_ID : BiquadRefs1_q15.txt
              // Ambiq: the Q15 and Q7 FIR against their plain C paths, bit for bit (AMBIQ_PATCHES.md).
              suite FIR exact Q15 {
                 class = FirExactQ15
@@ -3494,6 +3503,7 @@ group Root {
                 Output  OUT_Q15_ID : Output
 
                 Functions {
+                  arm_biquad_cascade_df1_q15:test_biquad_cascade_df1_q15
                   arm_fir_q15:test_fir_q15
                 }
              }
