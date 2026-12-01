@@ -100,6 +100,7 @@ add_executable(test main.cpp
     Source/Tests/MISCQ15.cpp
     Source/Tests/MISCQ31.cpp
     Source/Tests/QuaternionTestsF32.cpp
+    Source/Tests/SortExactF32.cpp
     Source/Tests/StatsTestsF32.cpp
     Source/Tests/StatsTestsF64.cpp
     Source/Tests/StatsTestsQ7.cpp

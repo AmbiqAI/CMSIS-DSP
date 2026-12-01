@@ -92,6 +92,7 @@ project:
         - file: ../Source/Tests/MISCQ15.cpp
         - file: ../Source/Tests/MISCQ31.cpp
         - file: ../Source/Tests/QuaternionTestsF32.cpp
+        - file: ../Source/Tests/SortExactF32.cpp
         - file: ../Source/Tests/StatsTestsF16.cpp
         - file: ../Source/Tests/StatsTestsF32.cpp
         - file: ../Source/Tests/StatsTestsF64.cpp

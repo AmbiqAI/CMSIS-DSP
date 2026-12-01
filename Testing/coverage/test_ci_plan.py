@@ -179,6 +179,19 @@ class Shipped(unittest.TestCase):
         inventory = ci_plan.Inventory(root)
         self.assertTrue(ci_plan.read_suites(os.path.join(root, "Testing", "cmake", "ci_suites.txt"), inventory))
 
+    def test_sort_and_spline_kernels_run_a_ci_suite(self):
+        root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        inventory = ci_plan.Inventory(root)
+        enabled = ci_plan.read_suites(os.path.join(root, "Testing", "cmake", "ci_suites.txt"), inventory)
+        for kernel, suite in (("SupportFunctions/arm_sort_f32.c", "SortExactF32"),
+                              ("SupportFunctions/arm_bitonic_sort_f32.c", "SortExactF32"),
+                              ("SupportFunctions/arm_bubble_sort_f32.c", "SortExactF32"),
+                              ("SupportFunctions/arm_selection_sort_f32.c", "SortExactF32"),
+                              ("SupportFunctions/arm_merge_sort_f32.c", "SortExactF32"),
+                              ("InterpolationFunctions/arm_spline_interp_f32.c", "InterpolationTestsF32")):
+            targets, _ = ci_plan.plan(inventory, enabled, ["Source/" + kernel])
+            self.assertEqual(targets, [suite], kernel)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -48,6 +48,8 @@ SupportTestsQ31
 SupportTestsQ15
 SupportTestsQ7
 SupportBarTestsF32
+# #TBD: every sort algorithm at each blockSize from 0, exactly
+SortExactF32
 # E18: Matrix Unary
 UnaryTestsF64
 UnaryTestsF32
