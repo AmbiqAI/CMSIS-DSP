@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Ambiq Micro, Inc.
 # SPDX-License-Identifier: Apache-2.0
-"""Build/run the float16 FastMath regression (arm_vlog_f16, arm_vexp_f16, the Helium vlogq_f16 and vexpq_f16 of
-arm_vec_math_f16.h) on Corstone-300 (M55).
+"""Build/run the float16 FastMath regression (arm_vlog_f16, arm_vexp_f16, the Helium vlogq_f16, vexpq_f16 and
+vtanhq_f16 of arm_vec_math_f16.h, and the tanh of arm_svm_sigmoid_predict_f16) on Corstone-300 (M55).
 
 Every float16 bit pattern goes through each kernel and is compared with the target's logf/expf, rounded to
 float16 as the plain C paths round: an infinite reference needs the same infinity, a NaN reference a NaN, a
@@ -11,14 +11,19 @@ arithmetic meets it (see bounded() in mve_fast_math_f16_exact.c); the other fini
 counted and may not exceed OUTSIDE_LIMIT. The image also checks the class of each target reference against the model here (log_reference,
 exp_reference), which the framework suite FastMathClassF16 takes its references from.
 
+vtanhq_f16 takes every bit pattern too, against the target's tanhf: a NaN for a NaN, else a finite result with
+the sign of the reference, equal to it where it is +-1 (from TANH_ONE up) and within TANH_BOUND elsewhere.
+arm_svm_sigmoid_predict_f16 (vtanhq_f16 with Helium, tanhf in plain C) is held to the same through its class,
+for every input but the NaN.
+
 Two images are built and run, Helium (-mcpu=cortex-m55) and scalar (-mcpu=cortex-m55+nomve, the kernels' plain C
 paths); each must pass. The regression compiles with the given compiler (Arm GNU or an ATfE clang) and the
 library's -ffast-math, and links with an Arm GNU toolchain.
 
 Negative control: pass an unmodified upstream arm_vlog_f16.c through --source and the upstream arm_vec_math_f16.h
 through --vec-math-header (put ahead of Include/). The Helium image must then report a failure for each of
-arm_vlog_f16, arm_vexp_f16 and vlogq_f16, and the scalar image for arm_vlog_f16, with no other FAIL line and no
-PASS line (control_verdict).
+arm_vlog_f16, arm_vexp_f16, vlogq_f16, vtanhq_f16 and arm_svm_sigmoid_predict_f16, and the scalar image for
+arm_vlog_f16, with no other FAIL line and no PASS line (control_verdict).
 """
 import argparse
 import math
@@ -32,10 +37,14 @@ from pathlib import Path
 
 FM = 'FastMathFunctions/'
 KERNELS = ['arm_vlog_f16.c', 'arm_vexp_f16.c']
+SIGMOID = 'SVMFunctions/arm_svm_sigmoid_predict_f16.c'
 HEADER = 'arm_vec_math_f16.h'
 BUILDS = (('helium', 'cortex-m55'), ('scalar', 'cortex-m55+nomve'))
 # FastMathF16.cpp: ABS_ERROR and REL_ERROR of test_vlog_f16 and test_vexp_f16, |ref - val| <= abs + rel * |ref|.
 BOUND = {'abs': 1.0e-3, 'rel': 1.0e-3}
+# vtanhq_f16: the absolute term of BOUND, and a relative term for the float16 arithmetic as it is (up to 3.9 %
+# from tanh below TANH_ONE); no tolerance where the reference is +-1.
+TANH_BOUND = {'abs': 1.0e-3, 'rel': 4.0e-2}
 FINITE, PLUS_INF, MINUS_INF, NAN = 0, 1, 2, 3
 QNAN, F16_PLUS_INF, F16_MINUS_INF = 0x7E00, 0x7C00, 0xFC00
 VLOG, VEXP = 0, 1
@@ -49,7 +58,8 @@ OUTSIDE_LIMIT = {'helium': (0, 1589, 14359), 'scalar': (11, 0, 0)}
 FAIL_SUMMARY = re.compile(r'FAIL: (\S+) \d+ of \d+ cases \(\d+ elements\), \d+ of 65536 sweep inputs')
 # What an upstream file breaks, per image: the names on the FAIL lines the negative control must see.
 CONTROL_FAILURES = {'arm_vlog_f16.c': {'helium': ['arm_vlog_f16'], 'scalar': ['arm_vlog_f16']},
-                    HEADER: {'helium': ['arm_vexp_f16', 'vlogq_f16'], 'scalar': []}}
+                    HEADER: {'helium': ['arm_vexp_f16', 'vlogq_f16', 'vtanhq_f16', 'arm_svm_sigmoid_predict_f16'],
+                             'scalar': []}}
 
 
 def f16_from_bits(bits):
@@ -91,6 +101,16 @@ def exp_reference(bits):
 
 
 REFERENCES = (log_reference, exp_reference)
+
+
+def tanh_reference(bits):
+    """tanhf of a float16, rounded to float16: the sign of the input, a zero's too, and +-1 from TANH_ONE up."""
+    x = f16_from_bits(bits)
+    return QNAN if math.isnan(x) else f16_bits(math.tanh(x))
+
+
+# The smallest float16 whose tanh rounds to 1: 4.5078125.
+TANH_ONE = min(bits for bits in range(0x7C01) if tanh_reference(bits) == 0x3C00)
 
 
 def class_table(reference):
@@ -149,6 +169,9 @@ def header(plan, image):
             f'#define FM16_CASE_COUNT {len(plan)}U',
             f'#define FM16_BOUND_ABS {BOUND["abs"]!r}',
             f'#define FM16_BOUND_REL {BOUND["rel"]!r}',
+            f'#define FM16_TANH_ABS {TANH_BOUND["abs"]!r}',
+            f'#define FM16_TANH_REL {TANH_BOUND["rel"]!r}',
+            f'#define FM16_TANH_ONE 0x{TANH_ONE:04X}U',
             '#define FM16_OUTSIDE_LIMIT {' + ', '.join(f'{n}U' for n in OUTSIDE_LIMIT[image]) + '}',
             'typedef struct {\n    const char *name;\n    int fn;\n    uint32_t offset;\n    uint32_t n;\n} fm16_case_t;',
             f'static const uint16_t FM16_IN[{len(data)}] = {{\n'
@@ -162,7 +185,7 @@ def header(plan, image):
 
 
 def pass_line(case_count, image):
-    return f'PASS: {case_count} float16 fast math cases, {3 if image == "helium" else 2} sweeps of 65536 inputs ' \
+    return f'PASS: {case_count} float16 fast math cases, {5 if image == "helium" else 3} sweeps of 65536 inputs ' \
            f'({image})'
 
 
@@ -247,7 +270,7 @@ def main():
         shutil.copyfile(args.vec_math_header, build_root / 'override' / HEADER)
         includes.append(build_root / 'override')
     includes += [repo / 'Include', repo / 'PrivateInclude', args.cmsis_core / 'Include', device / 'Include']
-    kernels = [replacements.get(k, repo / 'Source' / FM / k) for k in KERNELS]
+    kernels = [replacements.get(k, repo / 'Source' / FM / k) for k in KERNELS] + [repo / 'Source' / SIGMOID]
     test = here / 'mve_fast_math_f16_exact.c'
     is_clang = 'clang' in Path(args.compiler).name
     env = os.environ.copy()
@@ -271,7 +294,7 @@ def main():
         kernel_flags = cflags if image == 'helium' else scalar_kernel_flags(cflags)
         # (source, object, flags): the kernels, the float16 tables, the test (its checks without -ffast-math,
         # which could fold the NaN tests) and the console; for Helium the test file a second time, as the
-        # wrapper of the inline vlogq_f16 with the library's flags.
+        # wrapper of the inline vlogq_f16 and vtanhq_f16 with the library's flags.
         units = [(k, build / (k.stem + '.o'), kernel_flags) for k in kernels]
         units += [(repo / 'Source/CommonTables/arm_common_tables_f16.c', build / 'arm_common_tables_f16.o', cflags),
                   (test, build / 'mve_fast_math_f16_exact.o', cflags + ['-fno-fast-math']),
