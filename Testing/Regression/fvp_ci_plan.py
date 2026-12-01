@@ -43,6 +43,7 @@ FAST_MATH_F16 = ['arm_vlog_f16.c', 'arm_vexp_f16.c']
 HELIUM_ORDER = [CM + 'arm_cmplx_mult_cmplx_f32.c', MA + 'arm_mat_cmplx_mult_f32.c', MA + 'arm_mat_vec_mult_f32.c']
 CMPLX_MULT_TYPES = ['f32', 'f16', 'q31', 'q15']
 MULT_TYPES = ['q31', 'opt_q31', 'q15', 'q7']
+RFFT_TYPES = ['q31', 'q15']
 
 
 def mve_tail_loads(group, sources, control):
@@ -166,10 +167,12 @@ RUNNERS = [
      'opts': O2_O3, 'compilers': BOTH,
      'paths': [FI + 'arm_fir_q31.c', FI + 'arm_fir_init_q31.c', 'Testing/Regression/run_mve_q31_filter_exact.py'],
      'control': ['--source', '@' + FI + 'arm_fir_q31.c']},
-    # The kernel's Nyquist block is sized for the vector lengths of arm_cmplx_mag_f32 and arm_cmplx_mag_f16.
+    # The kernel's Nyquist block is sized for the vector lengths of arm_cmplx_mag_f32 and arm_cmplx_mag_f16. The
+    # fixed-point kernels pass their pSrc, which ends at a guard, to arm_rfft_q31 and arm_rfft_q15.
     {'name': 'mve_mfcc_tmp_buffer', 'script': 'run_mve_mfcc_tmp_buffer.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH,
      'paths': [TR + f'arm_mfcc_{i}{t}.c' for t in ('f32', 'f16', 'q31', 'q15') for i in ('', 'init_')]
+     + [TR + 'arm_rfft_q31.c', TR + 'arm_rfft_q15.c']
      + [TR + 'arm_rfft_fast_f32.c', TR + 'arm_rfft_fast_f16.c', CM + 'arm_cmplx_mag_f32.c',
         CM + 'arm_cmplx_mag_f16.c', TR + 'arm_transform_buffer_sizes.c', 'Testing/Source/Tests/mfccdata.c',
         'Testing/Source/Tests/mfccdata_f16.c', 'Testing/Include/Tests/mfccdata.h',
@@ -187,6 +190,14 @@ RUNNERS = [
      + [MA + f'arm_mat_cmplx_trans_{t}.c' for t in ('q31', 'q15', 'f32', 'f16')],
      'control': [a for t in MULT_TYPES for a in ('--source', '@' + MA + f'arm_mat_mult_{t}.c')]
      + ['--source', '@Include/arm_helium_utils.h']},
+    # The split stages' expected outputs come from the master tables, which the generator of the compact tables
+    # reads.
+    {'name': 'mve_rfft_input_bound', 'script': 'run_mve_rfft_input_bound.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [TR + f'arm_rfft_{i}{t}.c' for t in RFFT_TYPES for i in ('', 'init_')]
+     + [TR + 'RFFTFixedTables/*.c', TR + 'arm_transform_buffer_sizes.c', CT + 'arm_common_tables.c',
+        'Scripts/genFixedRFFTTwiddleCoefs.py'],
+     'control': [a for t in RFFT_TYPES for a in ('--source', '@' + TR + f'arm_rfft_{t}.c')]},
     {'name': 'mve_fir_decimate_f32_state', 'script': 'run_mve_fir_decimate_f32_state.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH, 'paths': [FI + 'arm_fir_decimate_f32.c', FI + 'arm_fir_decimate_init_f32.c'],
      'control': ['--decimate-source', '@' + FI + 'arm_fir_decimate_f32.c']},

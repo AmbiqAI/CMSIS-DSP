@@ -210,7 +210,7 @@ ARM_DSP_ATTRIBUTE void arm_split_rfft_q31(
     q31_t       *pDst,
     uint32_t     modifier)
 {
-    uint32_t        i;          /* Loop Counter */
+    int32_t         blkCnt;     /* Elements of pSrc left from pIn1 on */
     const q31_t    *pCoefA, *pCoefB;    /* Temporary pointers for twiddle factors */
     q31_t          *pOut1 = &pDst[2];
     q31_t          *pIn1 = &pSrc[2];
@@ -230,10 +230,10 @@ ARM_DSP_ATTRIBUTE void arm_split_rfft_q31(
 
     pIn1 = &pSrc[2];
 
-    i = fftLen - 1U;
-    i = i / 2 + 1;
-    while (i > 0U) {
-        q31x4_t         in1 = vld1q_s32(pIn1);
+    /* Bins 1 to fftLen - 1: pSrc ends two elements into the last vector. */
+    blkCnt = 2 * ((int32_t) fftLen - 1);
+    while (blkCnt > 0) {
+        q31x4_t         in1 = vldrwq_z_s32(pIn1, vctp32q((uint32_t) blkCnt));
         q31x4_t         in2 = vldrwq_gather_shifted_offset_s32(pSrc, offset);
         q31x4_t         coefA = vldrwq_gather_shifted_offset_s32(pCoefAb, offsetCoef);
         q31x4_t         coefB = vldrwq_gather_shifted_offset_s32(pCoefBb, offsetCoef);
@@ -247,7 +247,7 @@ ARM_DSP_ATTRIBUTE void arm_split_rfft_q31(
         offset -= 4;
 
         pIn1 += 4;
-        i -= 1;
+        blkCnt -= 4;
     }
 
     pDst[2 * fftLen] = (pSrc[0] - pSrc[1]) >> 1U;

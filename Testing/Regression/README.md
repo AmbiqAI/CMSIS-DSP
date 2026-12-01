@@ -923,9 +923,9 @@ suite `SortExactF32`, which runs the sort rows of the same model on every varian
 default) with a `pTmp` of exactly the length `arm_mfcc_tmp_buffer_size` returns. The image first checks that length
 against the "MFCC (RFFT based)" table of `Documentation/Doxygen/src/transformbuffers.md`: `fftLen` elements for f32
 and f16; for q31 and q15, `fftLen + 2` with Helium and `2·fftLen` without. `pTmp` and `pSrc` each end at an
-MPU-inaccessible guard; where they start on a 32-byte MPU granule (always, except for the fixed-point kernels with
-Helium) they also start right after one, otherwise canary bytes fill the granule below them. `pDst` ends at a guard
-and follows canary bytes.
+MPU-inaccessible guard; where they start on a 32-byte MPU granule (always, except for the `pTmp` of the fixed-point
+kernels with Helium) they also start right after one, otherwise canary bytes fill the granule below them. `pDst`
+ends at a guard and follows canary bytes.
 
 The cases are every `fftLen` from 32 to 4096 with two synthetic banks of six overlapping mel filters, `low`, which
 stops one bin below the Nyquist bin `fftLen/2` as the banks of Arm's generator do, and `nyquist`, whose last filter
@@ -944,10 +944,10 @@ image reports how many elements past `pTmp` a kernel reaches, how many of them i
 then the reference's. Before the cases it checks that a read of the first and of the last word of each guard faults
 and is attributed to that guard. The guards use `REGRESSION_GUARD_BYTES` of `regression_checks.h`.
 
-The Helium `arm_rfft_q31` and `arm_rfft_q15` read two elements past their input (`arm_split_rfft_q31` and
-`arm_split_rfft_q15` load whole vectors from `pSrc[2]` on, and discard the result of the last two lanes), and the
-fixed-point MFCC passes its `pSrc` to them. That is not an MFCC access and is not fixed here: in the Helium image the
-fixed-point kernels get two readable canary elements between `pSrc` and its guard, and the canaries must not change.
+The fixed-point MFCC passes its `pSrc` to `arm_rfft_q31` and `arm_rfft_q15`, whose Helium forward transform read
+two elements past its input until #145 ("Fixed-point RFFT input-bound regression" below). Until then the Helium
+image gave these kernels two readable canary elements between `pSrc` and its guard; now their `pSrc` ends at the
+guard like the others, and a kernel that reads past it reports `faults past pSrc`.
 
 It builds and runs two images, Helium (`-mcpu=cortex-m55`) and scalar (`-mcpu=cortex-m55+nomve`), which must report
 `PASS: 228 MFCC buffer cases (helium)` and `(scalar)`. Built with Arm GNU the scalar image leaves `arm_mfcc_f16`
@@ -1190,3 +1190,70 @@ refuses `--opt O0`. `test_run_mve_mat_mult_tail.py` pins the model, the case pla
 The coverage gate reads the framework suites only: Arm's `BinaryTestsQ31`, `BinaryTestsQ15` and `BinaryTestsQ7`
 run every changed line of the four kernels on the Helium variants. `arm_helium_utils.h` is outside the gate's
 scope (`Source` and `Include/dsp`).
+
+## Fixed-point RFFT input-bound regression
+
+`mve_rfft_input_bound.c` runs `arm_rfft_q31` and `arm_rfft_q15`, forward and inverse, with `pSrc` and `pDst` each
+ending at an MPU-inaccessible guard. `pSrc` has the transform length, `fftLen` elements, for the forward transform
+and the `fftLen + 2` of `arm_rifft_input_buffer_size` for the inverse; `pDst` has the length of
+`arm_rfft_output_buffer_size` for the forward transform (`fftLen + 2` with Helium, `2·fftLen` without) and `fftLen`
+for the inverse. The image first checks the two functions against the "RFFT Output Buffer Size" and "RIFFT Input
+Buffer Size" tables of `Documentation/Doxygen/src/transformbuffers.md`. Where a buffer starts on a 32-byte MPU
+granule it also starts right after a guard; otherwise canary bytes fill the granule below it.
+
+The Helium forward transform read two elements past `pSrc`, at every length. After the complex transform of half
+the length, in place in `pSrc`, `arm_split_rfft_q31` and `arm_split_rfft_q15` take bins 1 to `fftLen/2 − 1` from
+`pSrc[2]` on, two (q15: four) to a vector. The last vector holds one bin (q15: three), and its load of four
+(q15: eight) elements ended at `pSrc[fftLen + 1]`. What it read went into `pDst[fftLen]` and `pDst[fftLen + 1]`,
+which the kernel then overwrites with the Nyquist bin, so no output depended on it. The load is now predicated by
+the elements `pSrc` has left. Everything else in the two stages was in bounds and is unchanged: the gather of the
+mirrored bins ends at `pSrc[0]`; the coefficient gathers of the last vector read the two guard elements after the
+tables (#2, `run_mve_rfft_table_guards.py`); the last store writes `pDst[fftLen]` and `pDst[fftLen + 1]`, inside
+the `fftLen + 2` of the Helium output; and the inverse stages, Helium and plain C, read the `fftLen + 2` elements
+the inverse transform documents. `arm_mfcc_q31` and `arm_mfcc_q15` hand their `pSrc` of `fftLen` samples to these
+transforms; "MFCC buffer regression" above now ends it at a guard too.
+
+The cases are every length from 32 to 8192, forward and inverse, on an instance from the initializer of that
+length (compact tables) and from `arm_rfft_init_q31`/`arm_rfft_init_q15` (the master tables with a stride): 36 per
+kernel. Each must give, bit for bit, the output of the same call on buffers with room around them, and leave the
+same values in `pSrc`, where the forward transform keeps its complex transform. The Helium and the plain C
+transforms round differently (Arm's suites allow an absolute error), so there is no exact model of a whole
+transform.
+There is one of the split stages: the Helium image also calls `arm_split_rfft_q31`, `arm_split_rifft_q31`,
+`arm_split_rfft_q15` and `arm_split_rifft_q15` with the instance's tables on random inputs, 18 cases each, against
+outputs that `run_mve_rfft_input_bound.py` computes in Python integers from the coefficients of
+`Source/CommonTables/arm_common_tables.c` (read with `Scripts/genFixedRFFTTwiddleCoefs.py`): a bin is the halved
+sum (`vhaddq`) of two complex products, each part of which is the doubled sum or difference of two products, its
+high half, saturated (`vqdmladhq`, `vqdmlsdhq` and their exchanging forms). The image and the runner share the
+generator of the inputs; a q31 input is below 2^30 in magnitude, so that the sum and the difference of the first
+two, which the forward stage halves, fit 32 bits.
+
+A MemManage fault is recovered. A case that faults past `pSrc` runs again with four more bytes (one q31 element,
+two q15 elements) of canary between `pSrc` and its guard, up to 16 elements, so one run reports how far past `pSrc`
+a kernel reaches, whether it writes there, and its output with that room. The room grows four bytes at a time
+because the Helium q15 transform moves its bins as 32-bit words and takes an alignment fault on a `pSrc` that is
+not on a multiple of four. Before the cases the image checks that a read of the first and of the last word of each
+of the four guards faults and is attributed to that guard. Any other fault ends the run with `FAIL: HardFault`.
+The guards use `REGRESSION_GUARD_BYTES` of `regression_checks.h`.
+
+It builds and runs two images, Helium (`-mcpu=cortex-m55`) and scalar (`-mcpu=cortex-m55+nomve`), which must report
+`PASS: 144 fixed-point RFFT input-bound cases (helium)` and `PASS: 72 fixed-point RFFT input-bound cases (scalar)`
+(the scalar image has no split-stage cases: their expected outputs are the Helium arithmetic's). It takes the
+options of the min/max runner (`--compiler`, `--linker`, `--opt`, `--source`). The negative control passes the
+upstream `arm_rfft_q31.c` and `arm_rfft_q15.c` through `--source`. The runner accepts it only if the scalar image
+passes (the plain C stages load no vectors) and the Helium image reports every forward case of a replaced kernel,
+and no other, with correct outputs once it has the room:
+
+```
+FAIL: arm_rfft_q31 18 of 36 cases touch up to 2 elements past pSrc (0 written)
+FAIL: arm_rfft_q15 18 of 36 cases touch up to 2 elements past pSrc (0 written)
+FAIL: arm_split_rfft_q31 18 of 18 cases touch up to 2 elements past pSrc (0 written)
+FAIL: arm_split_rfft_q15 18 of 18 cases touch up to 2 elements past pSrc (0 written)
+```
+
+The first case printed is
+`FAIL: arm_rfft_q31 fftLen=32 forward sized: touches 2 elements past pSrc (0 written), address ..., pc ...`.
+`test_run_mve_rfft_input_bound.py` pins the model, the case plan and the verdict.
+
+The coverage gate reads the framework suites only: Arm's `TransformRQ31` and `TransformRQ15`, both in
+`Testing/cmake/ci_suites.txt`, run every changed line of the two kernels on the Helium variants.
