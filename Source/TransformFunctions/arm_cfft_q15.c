@@ -36,6 +36,20 @@
 #include "arm_vec_fft.h"
 
 
+/*
+ * The last radix-4 stage loads and stores the complex pairs of each block of
+ * 16 with 16-bit gathers and scatters: a q15 buffer is only guaranteed to be
+ * halfword aligned, and the 32-bit accesses used before fault with UNALIGNED
+ * on a buffer at 2 mod 4. Each vector holds the pairs 4 apart that one
+ * butterfly input needs, in the same lane order as the former 32-bit gathers.
+ */
+static const uint16_t arm_cfft_q15_last_stage_offsets[4][8] = {
+    {0, 1, 8, 9, 16, 17, 24, 25},    /* pairs 0, 4,  8, 12 */
+    {2, 3, 10, 11, 18, 19, 26, 27},  /* pairs 1, 5,  9, 13 */
+    {4, 5, 12, 13, 20, 21, 28, 29},  /* pairs 2, 6, 10, 14 */
+    {6, 7, 14, 15, 22, 23, 30, 31}   /* pairs 3, 7, 11, 15 */
+};
+
 static void _arm_radix4_butterfly_q15_mve(
     const arm_cfft_instance_q15 * S,
     q15_t   *pSrc,
@@ -48,10 +62,6 @@ static void _arm_radix4_butterfly_q15_mve(
     uint32_t  n1, n2;
     uint32_t  stage = 0;
     int32_t  iter = 1;
-    static const int32_t strides[4] = {
-        (0 - 16) * (int32_t)sizeof(q15_t *), (4 - 16) * (int32_t)sizeof(q15_t *),
-        (8 - 16) * (int32_t)sizeof(q15_t *), (12 - 16) * (int32_t)sizeof(q15_t *)
-    };
 
     /*
      * Process first stages
@@ -159,87 +169,47 @@ static void _arm_radix4_butterfly_q15_mve(
     }
 
     /*
-     * start of Last stage process
+     * start of Last stage process: halfword gathers and scatters only, so a
+     * buffer at any halfword address is accepted; the transform length is at
+     * least 16, and every access stays inside the current block of 16 pairs.
      */
-    uint32x4_t vecScGathAddr = vld1q_u32 ((uint32_t*)strides);
-    vecScGathAddr = vecScGathAddr + (uint32_t) pSrc;
-    /*
-     * The address vector is advanced with vaddq_n_u32 and the gathers use no
-     * writeback: Arm GNU Toolchain 15.2.Rel1 (GCC 15.2.1) miscompiles
-     * vldrwq_gather_base_wb here, issuing the gathers and scatters that follow
-     * it from the address before the writeback (Testing/Regression/
-     * mve_cfft_q31_guard.c). 14.3.Rel1 and 15.3.Rel1 compile it correctly.
-     */
-
-    /*
-     * load scheduling
-     */
-    vecScGathAddr = vaddq_n_u32(vecScGathAddr, 64U);
-    vecA = (q15x8_t) vldrwq_gather_base_s32(vecScGathAddr, 0);
-    vecC = (q15x8_t) vldrwq_gather_base_s32(vecScGathAddr, 8);
-
-    /*
-     * The transform length is at least 16, so there is at least one block.
-     * The last block is processed after the loop without the pre-load for a
-     * next iteration, which would read past the end of the buffer.
-     */
-    blkCnt = (fftLen >> 4) - 1U;
-    while (blkCnt > 0U)
     {
-        vecSum0 = vhaddq(vecA, vecC);
-        vecDiff0 = vhsubq(vecA, vecC);
+        const uint16x8_t vecOffA = vld1q(arm_cfft_q15_last_stage_offsets[0]);
+        const uint16x8_t vecOffB = vld1q(arm_cfft_q15_last_stage_offsets[1]);
+        const uint16x8_t vecOffC = vld1q(arm_cfft_q15_last_stage_offsets[2]);
+        const uint16x8_t vecOffD = vld1q(arm_cfft_q15_last_stage_offsets[3]);
+        q15_t *pBlock = pSrc;
 
-        vecB = (q15x8_t) vldrwq_gather_base_s32(vecScGathAddr, 4);
-        vecD = (q15x8_t) vldrwq_gather_base_s32(vecScGathAddr, 12);
+        blkCnt = fftLen >> 4;
+        while (blkCnt > 0U)
+        {
+            vecA = vldrhq_gather_shifted_offset_s16(pBlock, vecOffA);
+            vecB = vldrhq_gather_shifted_offset_s16(pBlock, vecOffB);
+            vecC = vldrhq_gather_shifted_offset_s16(pBlock, vecOffC);
+            vecD = vldrhq_gather_shifted_offset_s16(pBlock, vecOffD);
 
-        vecSum1 = vhaddq(vecB, vecD);
-        vecDiff1 = vhsubq(vecB, vecD);
-        /*
-         * pre-load for next iteration
-         */
-        vecScGathAddr = vaddq_n_u32(vecScGathAddr, 64U);
-        vecA = (q15x8_t) vldrwq_gather_base_s32(vecScGathAddr, 0);
-        vecC = (q15x8_t) vldrwq_gather_base_s32(vecScGathAddr, 8);
+            vecSum0 = vhaddq(vecA, vecC);
+            vecDiff0 = vhsubq(vecA, vecC);
 
-        vecTmp0 = vhaddq(vecSum0, vecSum1);
-        vstrwq_scatter_base_s32(vecScGathAddr, -64, (int32x4_t) vecTmp0);
+            vecSum1 = vhaddq(vecB, vecD);
+            vecDiff1 = vhsubq(vecB, vecD);
 
-        vecTmp0 = vhsubq(vecSum0, vecSum1);
-        vstrwq_scatter_base_s32(vecScGathAddr, -64 + 4, (int32x4_t) vecTmp0);
+            vecTmp0 = vhaddq(vecSum0, vecSum1);
+            vstrhq_scatter_shifted_offset_s16(pBlock, vecOffA, vecTmp0);
 
-        vecTmp0 = MVE_CMPLX_SUB_FX_A_ixB(vecDiff0, vecDiff1);
-        vstrwq_scatter_base_s32(vecScGathAddr, -64 + 8, (int32x4_t) vecTmp0);
+            vecTmp0 = vhsubq(vecSum0, vecSum1);
+            vstrhq_scatter_shifted_offset_s16(pBlock, vecOffB, vecTmp0);
 
-        vecTmp0 = MVE_CMPLX_ADD_FX_A_ixB(vecDiff0, vecDiff1);
-        vstrwq_scatter_base_s32(vecScGathAddr, -64 + 12, (int32x4_t) vecTmp0);
+            vecTmp0 = MVE_CMPLX_SUB_FX_A_ixB(vecDiff0, vecDiff1);
+            vstrhq_scatter_shifted_offset_s16(pBlock, vecOffC, vecTmp0);
 
-        blkCnt--;
+            vecTmp0 = MVE_CMPLX_ADD_FX_A_ixB(vecDiff0, vecDiff1);
+            vstrhq_scatter_shifted_offset_s16(pBlock, vecOffD, vecTmp0);
+
+            pBlock += 32;
+            blkCnt--;
+        }
     }
-
-    /* last block, without the pre-load */
-    {
-        vecSum0 = vhaddq(vecA, vecC);
-        vecDiff0 = vhsubq(vecA, vecC);
-
-        vecB = (q15x8_t) vldrwq_gather_base_s32(vecScGathAddr, 4);
-        vecD = (q15x8_t) vldrwq_gather_base_s32(vecScGathAddr, 12);
-
-        vecSum1 = vhaddq(vecB, vecD);
-        vecDiff1 = vhsubq(vecB, vecD);
-
-        vecTmp0 = vhaddq(vecSum0, vecSum1);
-        vstrwq_scatter_base_s32(vecScGathAddr, 0, (int32x4_t) vecTmp0);
-
-        vecTmp0 = vhsubq(vecSum0, vecSum1);
-        vstrwq_scatter_base_s32(vecScGathAddr, 4, (int32x4_t) vecTmp0);
-
-        vecTmp0 = MVE_CMPLX_SUB_FX_A_ixB(vecDiff0, vecDiff1);
-        vstrwq_scatter_base_s32(vecScGathAddr, 8, (int32x4_t) vecTmp0);
-
-        vecTmp0 = MVE_CMPLX_ADD_FX_A_ixB(vecDiff0, vecDiff1);
-        vstrwq_scatter_base_s32(vecScGathAddr, 12, (int32x4_t) vecTmp0);
-    }
-
 }
 
 static void arm_cfft_radix4by2_q15_mve(const arm_cfft_instance_q15 *S, q15_t *pSrc, uint32_t fftLen)
@@ -263,8 +233,9 @@ static void arm_cfft_radix4by2_q15_mve(const arm_cfft_instance_q15 *S, q15_t *pS
 
     while (blkCnt > 0U)
     {
-        vecIn0 = *(q15x8_t *) pIn0;
-        vecIn1 = *(q15x8_t *) pIn1;
+        /* vld1q: the in-place buffer is only guaranteed halfword alignment */
+        vecIn0 = vld1q(pIn0);
+        vecIn1 = vld1q(pIn1);
 
         vecIn0 = vecIn0 >> 1;
         vecIn1 = vecIn1 >> 1;
@@ -292,7 +263,7 @@ static void arm_cfft_radix4by2_q15_mve(const arm_cfft_instance_q15 *S, q15_t *pS
     blkCnt = (fftLen << 1) >> 3;
     while (blkCnt > 0U)
     {
-        vecIn0 = *(q15x8_t *) pIn0;
+        vecIn0 = vld1q(pIn0);
         vecIn0 = vecIn0 << 1;
         vst1q(pIn0, vecIn0);
         pIn0 += 8;
@@ -322,11 +293,6 @@ static void _arm_radix4_butterfly_inverse_q15_mve(const arm_cfft_instance_q15 *S
     uint32_t  n1, n2;
     uint32_t  stage = 0;
     int32_t  iter = 1;
-    static const int32_t strides[4] = {
-        (0 - 16) * (int32_t)sizeof(q15_t *), (4 - 16) * (int32_t)sizeof(q15_t *),
-        (8 - 16) * (int32_t)sizeof(q15_t *), (12 - 16) * (int32_t)sizeof(q15_t *)
-    };
-
 
     /*
      * Process first stages
@@ -434,85 +400,46 @@ static void _arm_radix4_butterfly_inverse_q15_mve(const arm_cfft_instance_q15 *S
     }
 
     /*
-     * start of Last stage process
+     * start of Last stage process: halfword gathers and scatters only, so a
+     * buffer at any halfword address is accepted; the transform length is at
+     * least 16, and every access stays inside the current block of 16 pairs.
      */
-    uint32x4_t vecScGathAddr = vld1q_u32((uint32_t*)strides);
-    vecScGathAddr = vecScGathAddr + (uint32_t) pSrc;
-    /*
-     * The address vector is advanced with vaddq_n_u32 and the gathers use no
-     * writeback: Arm GNU Toolchain 15.2.Rel1 (GCC 15.2.1) miscompiles
-     * vldrwq_gather_base_wb here, issuing the gathers and scatters that follow
-     * it from the address before the writeback (Testing/Regression/
-     * mve_cfft_q31_guard.c). 14.3.Rel1 and 15.3.Rel1 compile it correctly.
-     */
-
-    /*
-     * load scheduling
-     */
-    vecScGathAddr = vaddq_n_u32(vecScGathAddr, 64U);
-    vecA = (q15x8_t) vldrwq_gather_base_s32(vecScGathAddr, 0);
-    vecC = (q15x8_t) vldrwq_gather_base_s32(vecScGathAddr, 8);
-
-    /*
-     * The transform length is at least 16, so there is at least one block.
-     * The last block is processed after the loop without the pre-load for a
-     * next iteration, which would read past the end of the buffer.
-     */
-    blkCnt = (fftLen >> 4) - 1U;
-    while (blkCnt > 0U)
     {
-        vecSum0 = vhaddq(vecA, vecC);
-        vecDiff0 = vhsubq(vecA, vecC);
+        const uint16x8_t vecOffA = vld1q(arm_cfft_q15_last_stage_offsets[0]);
+        const uint16x8_t vecOffB = vld1q(arm_cfft_q15_last_stage_offsets[1]);
+        const uint16x8_t vecOffC = vld1q(arm_cfft_q15_last_stage_offsets[2]);
+        const uint16x8_t vecOffD = vld1q(arm_cfft_q15_last_stage_offsets[3]);
+        q15_t *pBlock = pSrc;
 
-        vecB = (q15x8_t) vldrwq_gather_base_s32(vecScGathAddr, 4);
-        vecD = (q15x8_t) vldrwq_gather_base_s32(vecScGathAddr, 12);
+        blkCnt = fftLen >> 4;
+        while (blkCnt > 0U)
+        {
+            vecA = vldrhq_gather_shifted_offset_s16(pBlock, vecOffA);
+            vecB = vldrhq_gather_shifted_offset_s16(pBlock, vecOffB);
+            vecC = vldrhq_gather_shifted_offset_s16(pBlock, vecOffC);
+            vecD = vldrhq_gather_shifted_offset_s16(pBlock, vecOffD);
 
-        vecSum1 = vhaddq(vecB, vecD);
-        vecDiff1 = vhsubq(vecB, vecD);
-        /*
-         * pre-load for next iteration
-         */
-        vecScGathAddr = vaddq_n_u32(vecScGathAddr, 64U);
-        vecA = (q15x8_t) vldrwq_gather_base_s32(vecScGathAddr, 0);
-        vecC = (q15x8_t) vldrwq_gather_base_s32(vecScGathAddr, 8);
+            vecSum0 = vhaddq(vecA, vecC);
+            vecDiff0 = vhsubq(vecA, vecC);
 
-        vecTmp0 = vhaddq(vecSum0, vecSum1);
-        vstrwq_scatter_base_s32(vecScGathAddr, -64, (int32x4_t) vecTmp0);
+            vecSum1 = vhaddq(vecB, vecD);
+            vecDiff1 = vhsubq(vecB, vecD);
 
-        vecTmp0 = vhsubq(vecSum0, vecSum1);
-        vstrwq_scatter_base_s32(vecScGathAddr, -64 + 4, (int32x4_t) vecTmp0);
+            vecTmp0 = vhaddq(vecSum0, vecSum1);
+            vstrhq_scatter_shifted_offset_s16(pBlock, vecOffA, vecTmp0);
 
-        vecTmp0 = MVE_CMPLX_ADD_FX_A_ixB(vecDiff0, vecDiff1);
-        vstrwq_scatter_base_s32(vecScGathAddr, -64 + 8, (int32x4_t) vecTmp0);
+            vecTmp0 = vhsubq(vecSum0, vecSum1);
+            vstrhq_scatter_shifted_offset_s16(pBlock, vecOffB, vecTmp0);
 
-        vecTmp0 = MVE_CMPLX_SUB_FX_A_ixB(vecDiff0, vecDiff1);
-        vstrwq_scatter_base_s32(vecScGathAddr, -64 + 12, (int32x4_t) vecTmp0);
+            vecTmp0 = MVE_CMPLX_ADD_FX_A_ixB(vecDiff0, vecDiff1);
+            vstrhq_scatter_shifted_offset_s16(pBlock, vecOffC, vecTmp0);
 
-        blkCnt--;
-    }
+            vecTmp0 = MVE_CMPLX_SUB_FX_A_ixB(vecDiff0, vecDiff1);
+            vstrhq_scatter_shifted_offset_s16(pBlock, vecOffD, vecTmp0);
 
-    /* last block, without the pre-load */
-    {
-        vecSum0 = vhaddq(vecA, vecC);
-        vecDiff0 = vhsubq(vecA, vecC);
-
-        vecB = (q15x8_t) vldrwq_gather_base_s32(vecScGathAddr, 4);
-        vecD = (q15x8_t) vldrwq_gather_base_s32(vecScGathAddr, 12);
-
-        vecSum1 = vhaddq(vecB, vecD);
-        vecDiff1 = vhsubq(vecB, vecD);
-
-        vecTmp0 = vhaddq(vecSum0, vecSum1);
-        vstrwq_scatter_base_s32(vecScGathAddr, 0, (int32x4_t) vecTmp0);
-
-        vecTmp0 = vhsubq(vecSum0, vecSum1);
-        vstrwq_scatter_base_s32(vecScGathAddr, 4, (int32x4_t) vecTmp0);
-
-        vecTmp0 = MVE_CMPLX_ADD_FX_A_ixB(vecDiff0, vecDiff1);
-        vstrwq_scatter_base_s32(vecScGathAddr, 8, (int32x4_t) vecTmp0);
-
-        vecTmp0 = MVE_CMPLX_SUB_FX_A_ixB(vecDiff0, vecDiff1);
-        vstrwq_scatter_base_s32(vecScGathAddr, 12, (int32x4_t) vecTmp0);
+            pBlock += 32;
+            blkCnt--;
+        }
     }
 }
 
@@ -538,8 +465,9 @@ static void arm_cfft_radix4by2_inverse_q15_mve(const arm_cfft_instance_q15 *S, q
 
     while (blkCnt > 0U)
     {
-        vecIn0 = *(q15x8_t *) pIn0;
-        vecIn1 = *(q15x8_t *) pIn1;
+        /* vld1q: the in-place buffer is only guaranteed halfword alignment */
+        vecIn0 = vld1q(pIn0);
+        vecIn1 = vld1q(pIn1);
 
         vecIn0 = vecIn0 >> 1;
         vecIn1 = vecIn1 >> 1;
@@ -568,7 +496,7 @@ static void arm_cfft_radix4by2_inverse_q15_mve(const arm_cfft_instance_q15 *S, q
     blkCnt = (fftLen << 1) >> 3;
     while (blkCnt > 0U)
     {
-        vecIn0 = *(q15x8_t *) pIn0;
+        vecIn0 = vld1q(pIn0);
         vecIn0 = vecIn0 << 1;
         vst1q(pIn0, vecIn0);
         pIn0 += 8;
