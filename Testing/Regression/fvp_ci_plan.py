@@ -39,6 +39,8 @@ FLOAT_TO_Q = ['arm_float_to_q7.c', 'arm_float_to_q15.c', 'arm_float_to_q31.c', '
 SPLINE_SORT = [IN + 'arm_spline_interp_f32.c'] + [SU + f'arm_{k}_sort_f32.c' for k in ('bubble', 'selection',
                                                                                      'bitonic')]
 FAST_MATH_F16 = ['arm_vlog_f16.c', 'arm_vexp_f16.c']
+# The kernels the helium-order host reference stands for (Testing/hct/host_reference/CMakeLists.txt).
+HELIUM_ORDER = [CM + 'arm_cmplx_mult_cmplx_f32.c', MA + 'arm_mat_cmplx_mult_f32.c', MA + 'arm_mat_vec_mult_f32.c']
 
 
 def mve_tail_loads(group, sources, control):
@@ -140,6 +142,10 @@ RUNNERS = [
                          'arm_common_tables_f16.c', 'arm_const_structs_f16.c', 'arm_mve_tables_f16.c')]
      + [BM + 'arm_shift_q31.c', BM + 'arm_shift_q15.c'],
      'control': [a for t in CFFT_TYPES for a in ('--source', '@' + TR + f'arm_cfft_{t}.c')]},
+    # The plain C sources helia-core-tester records the cortex-m55 goldens from, against the Helium kernels.
+    {'name': 'mve_helium_order_reference', 'script': 'run_mve_helium_order_reference.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH, 'paths': HELIUM_ORDER + ['Testing/hct/host_reference/helium_order/*.c'],
+     'control': ['--control', 'source-order']},
     {'name': 'mve_matvec_tail', 'script': 'run_mve_matvec_tail.py', 'args': [],
      'opts': FIXED, 'compilers': GCC, 'paths': [MA + 'arm_mat_vec_mult_f32.c'],
      'control': ['--matrix-source', '@' + MA + 'arm_mat_vec_mult_f32.c']},

@@ -158,6 +158,29 @@ class ProfileTest(unittest.TestCase):
                         self.assertTrue(any(os.path.commonpath([target, root]) == root for root in inputs), target)
         self.assertGreater(found, 0)
 
+    def test_the_helium_cpus_record_from_the_helium_order_reference(self):
+        # A CPU built with Helium sums a few float kernels in lane order; its goldens come from the host
+        # reference built in that order, and every other CPU's from the plain one.
+        variants = self.profile["host_reference"]["variants"]
+        self.assertEqual(variants, {"helium_order": {"definitions": {"CMSISDSP_HOST_REFERENCE_ORDER": "helium"},
+                                                     "cpus": ["cortex-m55"]}})
+        helium_cpus = sorted(cpu for cpu, values in self.profile["build"]["cpu_definitions"].items()
+                             if values.get("HELIUM") == "ON")
+        self.assertEqual(sorted(variants["helium_order"]["cpus"]), helium_cpus)
+        project = os.path.join(self.root, self.profile["host_reference"]["project"])
+        with open(os.path.join(project, "CMakeLists.txt"), encoding="utf-8") as handle:
+            text = handle.read()
+        self.assertIn('CMSISDSP_HOST_REFERENCE_ORDER MATCHES "^(source|helium)$"', text)
+        self.assertIn('\\"reference_definitions\\": {${reference_definitions}}', text)
+        kernels = re.search(r"set\(HOST_REFERENCE_HELIUM_ORDER_KERNELS\s+([^)]*)\)", text).group(1).split()
+        self.assertEqual(len(kernels), 3)
+        for kernel in kernels:
+            self.assertTrue(os.path.isfile(os.path.join(self.root, "Source", kernel + ".c")), kernel)
+            self.assertTrue(os.path.isfile(os.path.join(project, "helium_order", os.path.basename(kernel) + ".c")),
+                            kernel)
+        self.assertEqual(sorted(os.listdir(os.path.join(project, "helium_order"))),
+                         sorted(os.path.basename(kernel) + ".c" for kernel in kernels))
+
     def test_build_names_a_target_and_options_of_this_checkout(self):
         build = self.profile["build"]
         project = os.path.join(self.root, build.get("project", "."))

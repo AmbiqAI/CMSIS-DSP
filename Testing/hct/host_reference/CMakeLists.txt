@@ -13,6 +13,14 @@
 # tolerance. Nothing else may change IEEE results: no reassociation, no fast math. No vectorization either: the
 # targets run these kernels as scalar code, and x86 GCC's SLP vectorizer pairs a complex product's two fused
 # multiply-adds as one fused and one rounded product (vfmadd231ps, vmulps, vaddsubps).
+#
+# -DCMSISDSP_HOST_REFERENCE_ORDER=helium builds the variant the cortex-m55 goldens are recorded from (the
+# profile's host_reference.variants). It differs in the kernels of HOST_REFERENCE_HELIUM_ORDER_KERNELS only: their
+# Helium paths sum floats in lane order, which the plain C kernels cannot match within the float tolerance on
+# wide inputs. Each is built from helium_order/<kernel>.c, plain C that rounds and sums as the Helium path
+# does (Testing/Regression/run_mve_helium_order_reference.py holds each to its kernel bit for bit on the
+# Corstone-300 model), and the plain C kernel stays in the archive as <kernel>_source_order. The manifest's
+# reference_definitions says which build it describes.
 cmake_minimum_required(VERSION 3.23)
 project(cmsis_dsp_host_reference LANGUAGES C)
 
@@ -46,6 +54,14 @@ endfunction()
 option(CMSISDSP_HOST_REFERENCE "Build the CMSIS-DSP host reference; this project builds nothing else" ON)
 if(NOT CMSISDSP_HOST_REFERENCE)
   host_reference_fail("this project only builds the host reference; configure it with CMSISDSP_HOST_REFERENCE=ON")
+endif()
+set(CMSISDSP_HOST_REFERENCE_ORDER "source" CACHE STRING
+    "The order float sums take: source (the plain C kernels) or helium (as the Helium paths of a few kernels)")
+set(HOST_REFERENCE_HELIUM_ORDER_KERNELS
+    ComplexMathFunctions/arm_cmplx_mult_cmplx_f32 MatrixFunctions/arm_mat_cmplx_mult_f32
+    MatrixFunctions/arm_mat_vec_mult_f32)
+if(NOT CMSISDSP_HOST_REFERENCE_ORDER MATCHES "^(source|helium)$")
+  host_reference_fail("CMSISDSP_HOST_REFERENCE_ORDER names no order this project builds (source or helium)")
 endif()
 if(CMAKE_CROSSCOMPILING)
   host_reference_fail(
@@ -308,6 +324,39 @@ target_compile_definitions(CMSISDSP PUBLIC ${float16_definitions})
 # Catches path macros added to the target itself, which the configure probes cannot see.
 target_sources(CMSISDSP PRIVATE "${CMAKE_CURRENT_LIST_DIR}/host_reference_guard.c")
 
+set(reference_definitions "")
+if(CMSISDSP_HOST_REFERENCE_ORDER STREQUAL "helium")
+  get_target_property(library_sources CMSISDSP SOURCES)
+  get_target_property(library_source_dir CMSISDSP SOURCE_DIR)
+  foreach(kernel IN LISTS HOST_REFERENCE_HELIUM_ORDER_KERNELS)
+    get_filename_component(name "${kernel}" NAME)
+    set(plain_c "${DSP_ROOT}/Source/${kernel}.c")
+    set(helium_order "${CMAKE_CURRENT_LIST_DIR}/helium_order/${name}.c")
+    # Exactly one source of the library must be the kernel: a second definition of <kernel> in the archive
+    # would not fail the link, and which one a caller got would depend on the order of the members.
+    set(matches 0)
+    foreach(source IN LISTS library_sources)
+      get_filename_component(source "${source}" ABSOLUTE BASE_DIR "${library_source_dir}")
+      if(source STREQUAL plain_c)
+        math(EXPR matches "${matches} + 1")
+      endif()
+    endforeach()
+    if(NOT matches EQUAL 1)
+      host_reference_fail("the helium order replaces ${kernel}.c, which the library lists ${matches} times; "
+                          "it must build that file exactly once")
+    endif()
+    if(NOT EXISTS "${helium_order}")
+      host_reference_fail("no helium-order source for ${name} (${helium_order})")
+    endif()
+    set_property(SOURCE "${plain_c}" TARGET_DIRECTORY CMSISDSP APPEND PROPERTY
+                 COMPILE_DEFINITIONS "${name}=${name}_source_order")
+    target_sources(CMSISDSP PRIVATE "${helium_order}")
+    set_property(SOURCE "${helium_order}" TARGET_DIRECTORY CMSISDSP APPEND PROPERTY
+                 COMPILE_DEFINITIONS CMSISDSP_HOST_REFERENCE_ORDER_HELIUM)
+  endforeach()
+  set(reference_definitions "\"CMSISDSP_HOST_REFERENCE_ORDER\": \"helium\"")
+endif()
+
 set(options ${HOST_REFERENCE_OPTIONS})
 string(REPLACE ";" "\", \"" options "${options}")
 set(includes "$<FILTER:$<REMOVE_DUPLICATES:$<TARGET_PROPERTY:CMSISDSP,INTERFACE_INCLUDE_DIRECTORIES>>,INCLUDE,.+>")
@@ -322,6 +371,7 @@ file(GENERATE OUTPUT "${HOST_REFERENCE_MANIFEST}" CONTENT "{
   \"library_compile_options\": [\"${options}\"],
   \"link_libraries\": [\"m\"],
   \"float16_type\": \"${float16_type}\",
+  \"reference_definitions\": {${reference_definitions}},
   \"c_compiler\": {
     \"path\": \"${CMAKE_C_COMPILER}\",
     \"id\": \"${CMAKE_C_COMPILER_ID}\",
@@ -330,4 +380,5 @@ file(GENERATE OUTPUT "${HOST_REFERENCE_MANIFEST}" CONTENT "{
 }
 ")
 message(STATUS "CMSIS-DSP host reference: ${CMAKE_C_COMPILER_ID} ${CMAKE_C_COMPILER_VERSION}, "
-               "float16_t = ${float16_type} (evaluated ${f16_evaluation}), manifest ${HOST_REFERENCE_MANIFEST}")
+               "float16_t = ${float16_type} (evaluated ${f16_evaluation}), float sums in "
+               "${CMSISDSP_HOST_REFERENCE_ORDER} order, manifest ${HOST_REFERENCE_MANIFEST}")

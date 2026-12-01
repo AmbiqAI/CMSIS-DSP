@@ -18,7 +18,7 @@ concurrency:
 env:
   # The helia-core-tester commit that reads the manifest: the dev/kernel-contracts-dsp merge of E15
   # (AmbiqAI/helia-core-tester#554), which reads the export's enums. Both workflows pin the same commit.
-  HCT_REF: 229b64d24a2a79552289afb13a6db55702da16a8
+  HCT_REF: 044e62affb7a4f9f5752ee59e1eca02402915046
 
 jobs:
   host-reference:
