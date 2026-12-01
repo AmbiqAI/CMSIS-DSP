@@ -918,7 +918,7 @@ const arm_sort_instance_f32 * S,
       float32_t * pDst, 
       uint32_t blockSize)
 {
-    uint16_t s, i;
+    uint32_t s, i;
     uint8_t dir = S->dir;
 
 #if defined(ARM_MATH_NEON) 
@@ -1028,7 +1028,7 @@ const arm_sort_instance_f32 * S,
 
     if( (blockSize & (blockSize-1)) == 0 ) // Powers of 2 only
     {
-        for(s=2; s<=blockSize; s=s*2)
+        for(s=2; s!=0U && s<=blockSize; s=s*2)
         {
     	    for(i=0; i<blockSize; i=i+s)
     	        arm_bitonic_sort_core_f32(pA+i, s, dir);

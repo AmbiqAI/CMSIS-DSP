@@ -53,6 +53,8 @@ SupportBarTestsF32
 # rounded on variant C)
 SupportExactF32
 SupportExactF16
+# #135: every sort algorithm at each blockSize from 0, exactly
+SortExactF32
 # E18: Matrix Unary
 UnaryTestsF64
 UnaryTestsF32

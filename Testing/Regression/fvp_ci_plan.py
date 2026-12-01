@@ -29,12 +29,15 @@ S = 'Source/'
 BM, CT, CM = S + 'BasicMathFunctions/', S + 'CommonTables/', S + 'ComplexMathFunctions/'
 FI, MA, ST = S + 'FilteringFunctions/', S + 'MatrixFunctions/', S + 'StatisticsFunctions/'
 SU, TR, FM = S + 'SupportFunctions/', S + 'TransformFunctions/', S + 'FastMathFunctions/'
+IN = S + 'InterpolationFunctions/'
 MIN_MAX = ['min', 'max', 'absmin', 'absmax']
 CFFT_TYPES = ['f32', 'q31', 'q15', 'f16']
 CMPLX_MAG_EXACT = ['mult_real_q31', 'mag_squared_q15', 'mag_squared_q31', 'mag_fast_q15']
 CMPLX_EXACT = ['arm_cmplx_mult_cmplx_q15.c', 'arm_cmplx_mult_cmplx_q31.c', 'arm_cmplx_dot_prod_q31.c']
 FAST_MATH = ['arm_vlog_q15.c', 'arm_vlog_q31.c', 'arm_vlog_f32.c', 'arm_vexp_f32.c', 'arm_atan2_f32.c']
 FLOAT_TO_Q = ['arm_float_to_q7.c', 'arm_float_to_q15.c', 'arm_float_to_q31.c', 'arm_f16_to_q15.c']
+SPLINE_SORT = [IN + 'arm_spline_interp_f32.c'] + [SU + f'arm_{k}_sort_f32.c' for k in ('bubble', 'selection',
+                                                                                     'bitonic')]
 
 
 def mve_tail_loads(group, sources, control):
@@ -108,6 +111,10 @@ RUNNERS = [
     {'name': 'mve_float_to_q_exact', 'script': 'run_mve_float_to_q_exact.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH, 'paths': [SU + f for f in FLOAT_TO_Q],
      'control': [a for f in FLOAT_TO_Q for a in ('--source', '@' + SU + f)]},
+    {'name': 'spline_sort_bounds', 'script': 'run_spline_sort_bounds.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [IN + 'arm_spline_interp_f32.c', IN + 'arm_spline_interp_init_f32.c', SU + 'arm_*sort*_f32.c'],
+     'control': [a for f in SPLINE_SORT for a in ('--source', '@' + f)]},
     # The upstream arm_cfft_q31.c passes this guard test with Arm GNU 14.3.1 (it fails only under 15.2.1).
     {'name': 'mve_cfft_q31_guard', 'script': 'run_mve_cfft_q31_guard.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH,
