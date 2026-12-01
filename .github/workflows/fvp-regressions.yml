@@ -13,6 +13,8 @@ on:
       - 'Testing/Regression/**'
       - 'Testing/PatternGeneration/SupportExact*.py'
       - 'Testing/Patterns/DSP/Support/SupportExact*/**'
+      - 'Testing/Source/Tests/mfccdata*.c'
+      - 'Testing/Include/Tests/mfccdata*.h'
       - 'Testing/cmake/target/corstone300_tests.ld'
       - 'Testing/cmake/target/tests_sections.ld'
       - 'Testing/cmake/vcpkg-configuration.json'

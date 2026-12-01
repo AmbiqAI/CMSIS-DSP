@@ -13,6 +13,7 @@ ComplexTestsF64
 ComplexTestsF32
 ComplexTestsQ31
 ComplexTestsQ15
+ComplexTestsF16
 # E09: Interpolation
 InterpolationTestsF32
 InterpolationTestsQ31

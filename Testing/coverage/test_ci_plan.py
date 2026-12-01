@@ -207,6 +207,14 @@ class Shipped(unittest.TestCase):
                 self.assertEqual(targets, [suite])
                 self.assertEqual(mapped, {f"{folder}/{name}": [suite]})
 
+    def test_float16_complex_magnitude_runs_its_suites(self):
+        # ComplexTestsF16 calls the kernel in whole vectors and remainders; MFCCF16 reaches it through arm_mfcc_f16.
+        targets, _ = ci_plan.plan(self.inventory, self.enabled, ["Source/ComplexMathFunctions/arm_cmplx_mag_f16.c"])
+        self.assertIn("ComplexTestsF16", targets)
+        self.assertIn("MFCCF16", targets)
+        self.assertEqual(ci_plan.plan(self.inventory, self.enabled, ["Testing/Source/Tests/ComplexTestsF16.cpp"])[0],
+                         ["ComplexTestsF16"])
+
     def test_float16_suite_sources_run_only_their_suite(self):
         for suite in sorted(set(FILTERING_F16.values())):
             for path in (f"Testing/Source/Tests/{suite}.cpp", f"Testing/Include/Tests/{suite}.h"):

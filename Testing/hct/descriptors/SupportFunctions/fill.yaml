@@ -1,0 +1,951 @@
+schema: hct/descriptor/1
+name: support_fill_f32_n0_zero
+entry: arm_fill_f32
+params:
+  n: 0
+  value: 0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f32_n1_zero
+entry: arm_fill_f32
+params:
+  n: 1
+  value: 0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f32_n3_zero
+entry: arm_fill_f32
+params:
+  n: 3
+  value: 0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f32_n4_zero
+entry: arm_fill_f32
+params:
+  n: 4
+  value: 0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f32_n5_zero
+entry: arm_fill_f32
+params:
+  n: 5
+  value: 0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f32_n19_zero
+entry: arm_fill_f32
+params:
+  n: 19
+  value: 0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f32_n255_zero
+entry: arm_fill_f32
+params:
+  n: 255
+  value: 0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f32_n0_mzero
+entry: arm_fill_f32
+params:
+  n: 0
+  value: -0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f32_n1_mzero
+entry: arm_fill_f32
+params:
+  n: 1
+  value: -0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f32_n3_mzero
+entry: arm_fill_f32
+params:
+  n: 3
+  value: -0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f32_n4_mzero
+entry: arm_fill_f32
+params:
+  n: 4
+  value: -0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f32_n5_mzero
+entry: arm_fill_f32
+params:
+  n: 5
+  value: -0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f32_n19_mzero
+entry: arm_fill_f32
+params:
+  n: 19
+  value: -0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f32_n255_mzero
+entry: arm_fill_f32
+params:
+  n: 255
+  value: -0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f32_n0_p1p5
+entry: arm_fill_f32
+params:
+  n: 0
+  value: 1.5
+---
+schema: hct/descriptor/1
+name: support_fill_f32_n1_p1p5
+entry: arm_fill_f32
+params:
+  n: 1
+  value: 1.5
+---
+schema: hct/descriptor/1
+name: support_fill_f32_n3_p1p5
+entry: arm_fill_f32
+params:
+  n: 3
+  value: 1.5
+---
+schema: hct/descriptor/1
+name: support_fill_f32_n4_p1p5
+entry: arm_fill_f32
+params:
+  n: 4
+  value: 1.5
+---
+schema: hct/descriptor/1
+name: support_fill_f32_n5_p1p5
+entry: arm_fill_f32
+params:
+  n: 5
+  value: 1.5
+---
+schema: hct/descriptor/1
+name: support_fill_f32_n19_p1p5
+entry: arm_fill_f32
+params:
+  n: 19
+  value: 1.5
+---
+schema: hct/descriptor/1
+name: support_fill_f32_n255_p1p5
+entry: arm_fill_f32
+params:
+  n: 255
+  value: 1.5
+---
+schema: hct/descriptor/1
+name: support_fill_f32_n0_mmax
+entry: arm_fill_f32
+params:
+  n: 0
+  value: -3.4028234663852886e+38
+---
+schema: hct/descriptor/1
+name: support_fill_f32_n1_mmax
+entry: arm_fill_f32
+params:
+  n: 1
+  value: -3.4028234663852886e+38
+---
+schema: hct/descriptor/1
+name: support_fill_f32_n3_mmax
+entry: arm_fill_f32
+params:
+  n: 3
+  value: -3.4028234663852886e+38
+---
+schema: hct/descriptor/1
+name: support_fill_f32_n4_mmax
+entry: arm_fill_f32
+params:
+  n: 4
+  value: -3.4028234663852886e+38
+---
+schema: hct/descriptor/1
+name: support_fill_f32_n5_mmax
+entry: arm_fill_f32
+params:
+  n: 5
+  value: -3.4028234663852886e+38
+---
+schema: hct/descriptor/1
+name: support_fill_f32_n19_mmax
+entry: arm_fill_f32
+params:
+  n: 19
+  value: -3.4028234663852886e+38
+---
+schema: hct/descriptor/1
+name: support_fill_f32_n255_mmax
+entry: arm_fill_f32
+params:
+  n: 255
+  value: -3.4028234663852886e+38
+---
+schema: hct/descriptor/1
+name: support_fill_f64_n0_zero
+entry: arm_fill_f64
+params:
+  n: 0
+  value: 0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f64_n1_zero
+entry: arm_fill_f64
+params:
+  n: 1
+  value: 0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f64_n2_zero
+entry: arm_fill_f64
+params:
+  n: 2
+  value: 0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f64_n3_zero
+entry: arm_fill_f64
+params:
+  n: 3
+  value: 0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f64_n11_zero
+entry: arm_fill_f64
+params:
+  n: 11
+  value: 0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f64_n255_zero
+entry: arm_fill_f64
+params:
+  n: 255
+  value: 0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f64_n0_mzero
+entry: arm_fill_f64
+params:
+  n: 0
+  value: -0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f64_n1_mzero
+entry: arm_fill_f64
+params:
+  n: 1
+  value: -0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f64_n2_mzero
+entry: arm_fill_f64
+params:
+  n: 2
+  value: -0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f64_n3_mzero
+entry: arm_fill_f64
+params:
+  n: 3
+  value: -0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f64_n11_mzero
+entry: arm_fill_f64
+params:
+  n: 11
+  value: -0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f64_n255_mzero
+entry: arm_fill_f64
+params:
+  n: 255
+  value: -0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f64_n0_p1p5
+entry: arm_fill_f64
+params:
+  n: 0
+  value: 1.5
+---
+schema: hct/descriptor/1
+name: support_fill_f64_n1_p1p5
+entry: arm_fill_f64
+params:
+  n: 1
+  value: 1.5
+---
+schema: hct/descriptor/1
+name: support_fill_f64_n2_p1p5
+entry: arm_fill_f64
+params:
+  n: 2
+  value: 1.5
+---
+schema: hct/descriptor/1
+name: support_fill_f64_n3_p1p5
+entry: arm_fill_f64
+params:
+  n: 3
+  value: 1.5
+---
+schema: hct/descriptor/1
+name: support_fill_f64_n11_p1p5
+entry: arm_fill_f64
+params:
+  n: 11
+  value: 1.5
+---
+schema: hct/descriptor/1
+name: support_fill_f64_n255_p1p5
+entry: arm_fill_f64
+params:
+  n: 255
+  value: 1.5
+---
+schema: hct/descriptor/1
+name: support_fill_f64_n0_mmax
+entry: arm_fill_f64
+params:
+  n: 0
+  value: -1.7976931348623157e+308
+---
+schema: hct/descriptor/1
+name: support_fill_f64_n1_mmax
+entry: arm_fill_f64
+params:
+  n: 1
+  value: -1.7976931348623157e+308
+---
+schema: hct/descriptor/1
+name: support_fill_f64_n2_mmax
+entry: arm_fill_f64
+params:
+  n: 2
+  value: -1.7976931348623157e+308
+---
+schema: hct/descriptor/1
+name: support_fill_f64_n3_mmax
+entry: arm_fill_f64
+params:
+  n: 3
+  value: -1.7976931348623157e+308
+---
+schema: hct/descriptor/1
+name: support_fill_f64_n11_mmax
+entry: arm_fill_f64
+params:
+  n: 11
+  value: -1.7976931348623157e+308
+---
+schema: hct/descriptor/1
+name: support_fill_f64_n255_mmax
+entry: arm_fill_f64
+params:
+  n: 255
+  value: -1.7976931348623157e+308
+---
+schema: hct/descriptor/1
+name: support_fill_q7_n0_min
+entry: arm_fill_q7
+params:
+  n: 0
+  value: -128
+---
+schema: hct/descriptor/1
+name: support_fill_q7_n1_min
+entry: arm_fill_q7
+params:
+  n: 1
+  value: -128
+---
+schema: hct/descriptor/1
+name: support_fill_q7_n15_min
+entry: arm_fill_q7
+params:
+  n: 15
+  value: -128
+---
+schema: hct/descriptor/1
+name: support_fill_q7_n16_min
+entry: arm_fill_q7
+params:
+  n: 16
+  value: -128
+---
+schema: hct/descriptor/1
+name: support_fill_q7_n17_min
+entry: arm_fill_q7
+params:
+  n: 17
+  value: -128
+---
+schema: hct/descriptor/1
+name: support_fill_q7_n67_min
+entry: arm_fill_q7
+params:
+  n: 67
+  value: -128
+---
+schema: hct/descriptor/1
+name: support_fill_q7_n255_min
+entry: arm_fill_q7
+params:
+  n: 255
+  value: -128
+---
+schema: hct/descriptor/1
+name: support_fill_q7_n0_m1
+entry: arm_fill_q7
+params:
+  n: 0
+  value: -1
+---
+schema: hct/descriptor/1
+name: support_fill_q7_n1_m1
+entry: arm_fill_q7
+params:
+  n: 1
+  value: -1
+---
+schema: hct/descriptor/1
+name: support_fill_q7_n15_m1
+entry: arm_fill_q7
+params:
+  n: 15
+  value: -1
+---
+schema: hct/descriptor/1
+name: support_fill_q7_n16_m1
+entry: arm_fill_q7
+params:
+  n: 16
+  value: -1
+---
+schema: hct/descriptor/1
+name: support_fill_q7_n17_m1
+entry: arm_fill_q7
+params:
+  n: 17
+  value: -1
+---
+schema: hct/descriptor/1
+name: support_fill_q7_n67_m1
+entry: arm_fill_q7
+params:
+  n: 67
+  value: -1
+---
+schema: hct/descriptor/1
+name: support_fill_q7_n255_m1
+entry: arm_fill_q7
+params:
+  n: 255
+  value: -1
+---
+schema: hct/descriptor/1
+name: support_fill_q7_n0_zero
+entry: arm_fill_q7
+params:
+  n: 0
+  value: 0
+---
+schema: hct/descriptor/1
+name: support_fill_q7_n1_zero
+entry: arm_fill_q7
+params:
+  n: 1
+  value: 0
+---
+schema: hct/descriptor/1
+name: support_fill_q7_n15_zero
+entry: arm_fill_q7
+params:
+  n: 15
+  value: 0
+---
+schema: hct/descriptor/1
+name: support_fill_q7_n16_zero
+entry: arm_fill_q7
+params:
+  n: 16
+  value: 0
+---
+schema: hct/descriptor/1
+name: support_fill_q7_n17_zero
+entry: arm_fill_q7
+params:
+  n: 17
+  value: 0
+---
+schema: hct/descriptor/1
+name: support_fill_q7_n67_zero
+entry: arm_fill_q7
+params:
+  n: 67
+  value: 0
+---
+schema: hct/descriptor/1
+name: support_fill_q7_n255_zero
+entry: arm_fill_q7
+params:
+  n: 255
+  value: 0
+---
+schema: hct/descriptor/1
+name: support_fill_q7_n0_max
+entry: arm_fill_q7
+params:
+  n: 0
+  value: 127
+---
+schema: hct/descriptor/1
+name: support_fill_q7_n1_max
+entry: arm_fill_q7
+params:
+  n: 1
+  value: 127
+---
+schema: hct/descriptor/1
+name: support_fill_q7_n15_max
+entry: arm_fill_q7
+params:
+  n: 15
+  value: 127
+---
+schema: hct/descriptor/1
+name: support_fill_q7_n16_max
+entry: arm_fill_q7
+params:
+  n: 16
+  value: 127
+---
+schema: hct/descriptor/1
+name: support_fill_q7_n17_max
+entry: arm_fill_q7
+params:
+  n: 17
+  value: 127
+---
+schema: hct/descriptor/1
+name: support_fill_q7_n67_max
+entry: arm_fill_q7
+params:
+  n: 67
+  value: 127
+---
+schema: hct/descriptor/1
+name: support_fill_q7_n255_max
+entry: arm_fill_q7
+params:
+  n: 255
+  value: 127
+---
+schema: hct/descriptor/1
+name: support_fill_q15_n0_min
+entry: arm_fill_q15
+params:
+  n: 0
+  value: -32768
+---
+schema: hct/descriptor/1
+name: support_fill_q15_n1_min
+entry: arm_fill_q15
+params:
+  n: 1
+  value: -32768
+---
+schema: hct/descriptor/1
+name: support_fill_q15_n7_min
+entry: arm_fill_q15
+params:
+  n: 7
+  value: -32768
+---
+schema: hct/descriptor/1
+name: support_fill_q15_n8_min
+entry: arm_fill_q15
+params:
+  n: 8
+  value: -32768
+---
+schema: hct/descriptor/1
+name: support_fill_q15_n9_min
+entry: arm_fill_q15
+params:
+  n: 9
+  value: -32768
+---
+schema: hct/descriptor/1
+name: support_fill_q15_n35_min
+entry: arm_fill_q15
+params:
+  n: 35
+  value: -32768
+---
+schema: hct/descriptor/1
+name: support_fill_q15_n255_min
+entry: arm_fill_q15
+params:
+  n: 255
+  value: -32768
+---
+schema: hct/descriptor/1
+name: support_fill_q15_n0_m1
+entry: arm_fill_q15
+params:
+  n: 0
+  value: -1
+---
+schema: hct/descriptor/1
+name: support_fill_q15_n1_m1
+entry: arm_fill_q15
+params:
+  n: 1
+  value: -1
+---
+schema: hct/descriptor/1
+name: support_fill_q15_n7_m1
+entry: arm_fill_q15
+params:
+  n: 7
+  value: -1
+---
+schema: hct/descriptor/1
+name: support_fill_q15_n8_m1
+entry: arm_fill_q15
+params:
+  n: 8
+  value: -1
+---
+schema: hct/descriptor/1
+name: support_fill_q15_n9_m1
+entry: arm_fill_q15
+params:
+  n: 9
+  value: -1
+---
+schema: hct/descriptor/1
+name: support_fill_q15_n35_m1
+entry: arm_fill_q15
+params:
+  n: 35
+  value: -1
+---
+schema: hct/descriptor/1
+name: support_fill_q15_n255_m1
+entry: arm_fill_q15
+params:
+  n: 255
+  value: -1
+---
+schema: hct/descriptor/1
+name: support_fill_q15_n0_zero
+entry: arm_fill_q15
+params:
+  n: 0
+  value: 0
+---
+schema: hct/descriptor/1
+name: support_fill_q15_n1_zero
+entry: arm_fill_q15
+params:
+  n: 1
+  value: 0
+---
+schema: hct/descriptor/1
+name: support_fill_q15_n7_zero
+entry: arm_fill_q15
+params:
+  n: 7
+  value: 0
+---
+schema: hct/descriptor/1
+name: support_fill_q15_n8_zero
+entry: arm_fill_q15
+params:
+  n: 8
+  value: 0
+---
+schema: hct/descriptor/1
+name: support_fill_q15_n9_zero
+entry: arm_fill_q15
+params:
+  n: 9
+  value: 0
+---
+schema: hct/descriptor/1
+name: support_fill_q15_n35_zero
+entry: arm_fill_q15
+params:
+  n: 35
+  value: 0
+---
+schema: hct/descriptor/1
+name: support_fill_q15_n255_zero
+entry: arm_fill_q15
+params:
+  n: 255
+  value: 0
+---
+schema: hct/descriptor/1
+name: support_fill_q15_n0_max
+entry: arm_fill_q15
+params:
+  n: 0
+  value: 32767
+---
+schema: hct/descriptor/1
+name: support_fill_q15_n1_max
+entry: arm_fill_q15
+params:
+  n: 1
+  value: 32767
+---
+schema: hct/descriptor/1
+name: support_fill_q15_n7_max
+entry: arm_fill_q15
+params:
+  n: 7
+  value: 32767
+---
+schema: hct/descriptor/1
+name: support_fill_q15_n8_max
+entry: arm_fill_q15
+params:
+  n: 8
+  value: 32767
+---
+schema: hct/descriptor/1
+name: support_fill_q15_n9_max
+entry: arm_fill_q15
+params:
+  n: 9
+  value: 32767
+---
+schema: hct/descriptor/1
+name: support_fill_q15_n35_max
+entry: arm_fill_q15
+params:
+  n: 35
+  value: 32767
+---
+schema: hct/descriptor/1
+name: support_fill_q15_n255_max
+entry: arm_fill_q15
+params:
+  n: 255
+  value: 32767
+---
+schema: hct/descriptor/1
+name: support_fill_q31_n0_min
+entry: arm_fill_q31
+params:
+  n: 0
+  value: -2147483648
+---
+schema: hct/descriptor/1
+name: support_fill_q31_n1_min
+entry: arm_fill_q31
+params:
+  n: 1
+  value: -2147483648
+---
+schema: hct/descriptor/1
+name: support_fill_q31_n3_min
+entry: arm_fill_q31
+params:
+  n: 3
+  value: -2147483648
+---
+schema: hct/descriptor/1
+name: support_fill_q31_n4_min
+entry: arm_fill_q31
+params:
+  n: 4
+  value: -2147483648
+---
+schema: hct/descriptor/1
+name: support_fill_q31_n5_min
+entry: arm_fill_q31
+params:
+  n: 5
+  value: -2147483648
+---
+schema: hct/descriptor/1
+name: support_fill_q31_n19_min
+entry: arm_fill_q31
+params:
+  n: 19
+  value: -2147483648
+---
+schema: hct/descriptor/1
+name: support_fill_q31_n255_min
+entry: arm_fill_q31
+params:
+  n: 255
+  value: -2147483648
+---
+schema: hct/descriptor/1
+name: support_fill_q31_n0_m1
+entry: arm_fill_q31
+params:
+  n: 0
+  value: -1
+---
+schema: hct/descriptor/1
+name: support_fill_q31_n1_m1
+entry: arm_fill_q31
+params:
+  n: 1
+  value: -1
+---
+schema: hct/descriptor/1
+name: support_fill_q31_n3_m1
+entry: arm_fill_q31
+params:
+  n: 3
+  value: -1
+---
+schema: hct/descriptor/1
+name: support_fill_q31_n4_m1
+entry: arm_fill_q31
+params:
+  n: 4
+  value: -1
+---
+schema: hct/descriptor/1
+name: support_fill_q31_n5_m1
+entry: arm_fill_q31
+params:
+  n: 5
+  value: -1
+---
+schema: hct/descriptor/1
+name: support_fill_q31_n19_m1
+entry: arm_fill_q31
+params:
+  n: 19
+  value: -1
+---
+schema: hct/descriptor/1
+name: support_fill_q31_n255_m1
+entry: arm_fill_q31
+params:
+  n: 255
+  value: -1
+---
+schema: hct/descriptor/1
+name: support_fill_q31_n0_zero
+entry: arm_fill_q31
+params:
+  n: 0
+  value: 0
+---
+schema: hct/descriptor/1
+name: support_fill_q31_n1_zero
+entry: arm_fill_q31
+params:
+  n: 1
+  value: 0
+---
+schema: hct/descriptor/1
+name: support_fill_q31_n3_zero
+entry: arm_fill_q31
+params:
+  n: 3
+  value: 0
+---
+schema: hct/descriptor/1
+name: support_fill_q31_n4_zero
+entry: arm_fill_q31
+params:
+  n: 4
+  value: 0
+---
+schema: hct/descriptor/1
+name: support_fill_q31_n5_zero
+entry: arm_fill_q31
+params:
+  n: 5
+  value: 0
+---
+schema: hct/descriptor/1
+name: support_fill_q31_n19_zero
+entry: arm_fill_q31
+params:
+  n: 19
+  value: 0
+---
+schema: hct/descriptor/1
+name: support_fill_q31_n255_zero
+entry: arm_fill_q31
+params:
+  n: 255
+  value: 0
+---
+schema: hct/descriptor/1
+name: support_fill_q31_n0_max
+entry: arm_fill_q31
+params:
+  n: 0
+  value: 2147483647
+---
+schema: hct/descriptor/1
+name: support_fill_q31_n1_max
+entry: arm_fill_q31
+params:
+  n: 1
+  value: 2147483647
+---
+schema: hct/descriptor/1
+name: support_fill_q31_n3_max
+entry: arm_fill_q31
+params:
+  n: 3
+  value: 2147483647
+---
+schema: hct/descriptor/1
+name: support_fill_q31_n4_max
+entry: arm_fill_q31
+params:
+  n: 4
+  value: 2147483647
+---
+schema: hct/descriptor/1
+name: support_fill_q31_n5_max
+entry: arm_fill_q31
+params:
+  n: 5
+  value: 2147483647
+---
+schema: hct/descriptor/1
+name: support_fill_q31_n19_max
+entry: arm_fill_q31
+params:
+  n: 19
+  value: 2147483647
+---
+schema: hct/descriptor/1
+name: support_fill_q31_n255_max
+entry: arm_fill_q31
+params:
+  n: 255
+  value: 2147483647

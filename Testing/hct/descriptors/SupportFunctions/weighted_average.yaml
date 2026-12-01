@@ -1,0 +1,83 @@
+schema: hct/descriptor/1
+name: support_weighted_average_f32_n1_unit
+entry: arm_weighted_average_f32
+params:
+  n: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: support_weighted_average_f32_n3_unit
+entry: arm_weighted_average_f32
+params:
+  n: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: support_weighted_average_f32_n4_unit
+entry: arm_weighted_average_f32
+params:
+  n: 4
+  values: unit
+---
+schema: hct/descriptor/1
+name: support_weighted_average_f32_n5_unit
+entry: arm_weighted_average_f32
+params:
+  n: 5
+  values: unit
+---
+schema: hct/descriptor/1
+name: support_weighted_average_f32_n19_unit
+entry: arm_weighted_average_f32
+params:
+  n: 19
+  values: unit
+---
+schema: hct/descriptor/1
+name: support_weighted_average_f32_n255_unit
+entry: arm_weighted_average_f32
+params:
+  n: 255
+  values: unit
+---
+schema: hct/descriptor/1
+name: support_weighted_average_f32_n1_wide
+entry: arm_weighted_average_f32
+params:
+  n: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: support_weighted_average_f32_n3_wide
+entry: arm_weighted_average_f32
+params:
+  n: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: support_weighted_average_f32_n4_wide
+entry: arm_weighted_average_f32
+params:
+  n: 4
+  values: wide
+---
+schema: hct/descriptor/1
+name: support_weighted_average_f32_n5_wide
+entry: arm_weighted_average_f32
+params:
+  n: 5
+  values: wide
+---
+schema: hct/descriptor/1
+name: support_weighted_average_f32_n19_wide
+entry: arm_weighted_average_f32
+params:
+  n: 19
+  values: wide
+---
+schema: hct/descriptor/1
+name: support_weighted_average_f32_n255_wide
+entry: arm_weighted_average_f32
+params:
+  n: 255
+  values: wide

@@ -1,0 +1,881 @@
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uniform_x2_m0
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uniform
+  nodes: 2
+  m: 0
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uniform_x2_m1
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uniform
+  nodes: 2
+  m: 1
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uniform_x2_m3
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uniform
+  nodes: 2
+  m: 3
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uniform_x2_m4
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uniform
+  nodes: 2
+  m: 4
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uniform_x2_m5
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uniform
+  nodes: 2
+  m: 5
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uniform_x2_m19
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uniform
+  nodes: 2
+  m: 19
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uniform_x2_m64
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uniform
+  nodes: 2
+  m: 64
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uniform_x3_m0
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uniform
+  nodes: 3
+  m: 0
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uniform_x3_m1
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uniform
+  nodes: 3
+  m: 1
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uniform_x3_m3
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uniform
+  nodes: 3
+  m: 3
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uniform_x3_m4
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uniform
+  nodes: 3
+  m: 4
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uniform_x3_m5
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uniform
+  nodes: 3
+  m: 5
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uniform_x3_m19
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uniform
+  nodes: 3
+  m: 19
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uniform_x3_m64
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uniform
+  nodes: 3
+  m: 64
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uniform_x5_m0
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uniform
+  nodes: 5
+  m: 0
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uniform_x5_m1
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uniform
+  nodes: 5
+  m: 1
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uniform_x5_m3
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uniform
+  nodes: 5
+  m: 3
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uniform_x5_m4
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uniform
+  nodes: 5
+  m: 4
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uniform_x5_m5
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uniform
+  nodes: 5
+  m: 5
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uniform_x5_m19
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uniform
+  nodes: 5
+  m: 19
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uniform_x5_m64
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uniform
+  nodes: 5
+  m: 64
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uniform_x9_m0
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uniform
+  nodes: 9
+  m: 0
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uniform_x9_m1
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uniform
+  nodes: 9
+  m: 1
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uniform_x9_m3
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uniform
+  nodes: 9
+  m: 3
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uniform_x9_m4
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uniform
+  nodes: 9
+  m: 4
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uniform_x9_m5
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uniform
+  nodes: 9
+  m: 5
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uniform_x9_m19
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uniform
+  nodes: 9
+  m: 19
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uniform_x9_m64
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uniform
+  nodes: 9
+  m: 64
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uneven_x2_m0
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uneven
+  nodes: 2
+  m: 0
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uneven_x2_m1
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uneven
+  nodes: 2
+  m: 1
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uneven_x2_m3
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uneven
+  nodes: 2
+  m: 3
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uneven_x2_m4
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uneven
+  nodes: 2
+  m: 4
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uneven_x2_m5
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uneven
+  nodes: 2
+  m: 5
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uneven_x2_m19
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uneven
+  nodes: 2
+  m: 19
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uneven_x2_m64
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uneven
+  nodes: 2
+  m: 64
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uneven_x3_m0
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uneven
+  nodes: 3
+  m: 0
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uneven_x3_m1
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uneven
+  nodes: 3
+  m: 1
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uneven_x3_m3
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uneven
+  nodes: 3
+  m: 3
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uneven_x3_m4
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uneven
+  nodes: 3
+  m: 4
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uneven_x3_m5
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uneven
+  nodes: 3
+  m: 5
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uneven_x3_m19
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uneven
+  nodes: 3
+  m: 19
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uneven_x3_m64
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uneven
+  nodes: 3
+  m: 64
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uneven_x5_m0
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uneven
+  nodes: 5
+  m: 0
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uneven_x5_m1
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uneven
+  nodes: 5
+  m: 1
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uneven_x5_m3
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uneven
+  nodes: 5
+  m: 3
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uneven_x5_m4
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uneven
+  nodes: 5
+  m: 4
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uneven_x5_m5
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uneven
+  nodes: 5
+  m: 5
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uneven_x5_m19
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uneven
+  nodes: 5
+  m: 19
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uneven_x5_m64
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uneven
+  nodes: 5
+  m: 64
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uneven_x9_m0
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uneven
+  nodes: 9
+  m: 0
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uneven_x9_m1
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uneven
+  nodes: 9
+  m: 1
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uneven_x9_m3
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uneven
+  nodes: 9
+  m: 3
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uneven_x9_m4
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uneven
+  nodes: 9
+  m: 4
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uneven_x9_m5
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uneven
+  nodes: 9
+  m: 5
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uneven_x9_m19
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uneven
+  nodes: 9
+  m: 19
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_natural_uneven_x9_m64
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_NATURAL
+  spacing: uneven
+  nodes: 9
+  m: 64
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uniform_x3_m0
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uniform
+  nodes: 3
+  m: 0
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uniform_x3_m1
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uniform
+  nodes: 3
+  m: 1
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uniform_x3_m3
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uniform
+  nodes: 3
+  m: 3
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uniform_x3_m4
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uniform
+  nodes: 3
+  m: 4
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uniform_x3_m5
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uniform
+  nodes: 3
+  m: 5
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uniform_x3_m19
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uniform
+  nodes: 3
+  m: 19
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uniform_x3_m64
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uniform
+  nodes: 3
+  m: 64
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uniform_x5_m0
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uniform
+  nodes: 5
+  m: 0
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uniform_x5_m1
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uniform
+  nodes: 5
+  m: 1
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uniform_x5_m3
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uniform
+  nodes: 5
+  m: 3
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uniform_x5_m4
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uniform
+  nodes: 5
+  m: 4
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uniform_x5_m5
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uniform
+  nodes: 5
+  m: 5
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uniform_x5_m19
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uniform
+  nodes: 5
+  m: 19
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uniform_x5_m64
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uniform
+  nodes: 5
+  m: 64
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uniform_x9_m0
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uniform
+  nodes: 9
+  m: 0
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uniform_x9_m1
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uniform
+  nodes: 9
+  m: 1
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uniform_x9_m3
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uniform
+  nodes: 9
+  m: 3
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uniform_x9_m4
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uniform
+  nodes: 9
+  m: 4
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uniform_x9_m5
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uniform
+  nodes: 9
+  m: 5
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uniform_x9_m19
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uniform
+  nodes: 9
+  m: 19
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uniform_x9_m64
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uniform
+  nodes: 9
+  m: 64
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uneven_x3_m0
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uneven
+  nodes: 3
+  m: 0
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uneven_x3_m1
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uneven
+  nodes: 3
+  m: 1
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uneven_x3_m3
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uneven
+  nodes: 3
+  m: 3
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uneven_x3_m4
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uneven
+  nodes: 3
+  m: 4
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uneven_x3_m5
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uneven
+  nodes: 3
+  m: 5
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uneven_x3_m19
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uneven
+  nodes: 3
+  m: 19
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uneven_x3_m64
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uneven
+  nodes: 3
+  m: 64
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uneven_x5_m0
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uneven
+  nodes: 5
+  m: 0
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uneven_x5_m1
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uneven
+  nodes: 5
+  m: 1
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uneven_x5_m3
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uneven
+  nodes: 5
+  m: 3
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uneven_x5_m4
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uneven
+  nodes: 5
+  m: 4
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uneven_x5_m5
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uneven
+  nodes: 5
+  m: 5
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uneven_x5_m19
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uneven
+  nodes: 5
+  m: 19
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uneven_x5_m64
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uneven
+  nodes: 5
+  m: 64
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uneven_x9_m0
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uneven
+  nodes: 9
+  m: 0
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uneven_x9_m1
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uneven
+  nodes: 9
+  m: 1
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uneven_x9_m3
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uneven
+  nodes: 9
+  m: 3
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uneven_x9_m4
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uneven
+  nodes: 9
+  m: 4
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uneven_x9_m5
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uneven
+  nodes: 9
+  m: 5
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uneven_x9_m19
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uneven
+  nodes: 9
+  m: 19
+---
+schema: hct/descriptor/1
+name: interp_spline_f32_parabolic_runout_uneven_x9_m64
+entry: arm_spline_f32
+params:
+  type: ARM_SPLINE_PARABOLIC_RUNOUT
+  spacing: uneven
+  nodes: 9
+  m: 64
