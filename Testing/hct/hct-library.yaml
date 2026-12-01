@@ -27,6 +27,12 @@ host_reference:
   option: CMSISDSP_HOST_REFERENCE
   manifest: cmsis_dsp_host_reference.json
   build_inputs: [Include, PrivateInclude, Source, cmake, Testing/hct/host_reference]
+  # The Helium paths of a few float kernels sum in lane order, which the plain C kernels cannot match within
+  # the float tolerance on wide inputs; cortex-m55 goldens come from host_reference/helium_order instead.
+  variants:
+    helium_order:
+      definitions: {CMSISDSP_HOST_REFERENCE_ORDER: helium}
+      cpus: [cortex-m55]
 pack:
   api: "1.4"
   descriptors: descriptors
