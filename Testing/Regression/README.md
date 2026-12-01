@@ -592,3 +592,18 @@ nearest (`FAIL: arm_float_to_q15 n=8 start=1576 i=2 in=0x377FFFFF got 0 expected
 fail on the undefined inputs above. With Arm GNU 14.3.1 at `-O3` the Helium image reports 2312, 4143 and 2556 of
 15857 cases for Q7, Q15 and Q31 and 38708 of 204148 for float16, and the Helium image with the macro 1762, 33,
 1611 and 5373.
+
+The suite `SupportExactF32` runs the same arithmetic in the Arm test framework (`Testing/desc.txt`; its patterns
+come from `PatternGeneration/SupportExactF32.py`, which imports this runner's model), so the pull-request CI and
+its coverage gate reach the three float32 kernels: no other suite in `Testing/cmake/ci_suites.txt` calls them.
+It compares 1300 calls per kernel exactly (8883 outputs) at block sizes 0, 1, 3, 4, 7, 8, 15, 16, 17 and 33,
+placed so that each of its 512 inputs meets the vector loop and the tail of every kernel; the outputs are preset
+to the complement of their references, and the 16 elements after them must stay untouched. As it also runs where
+only the plain C path exists, every input has a defined C cast in all three kernels and both builds (no NaN or
+infinity, below 2^15 after the Q7 scaling). `ARM_MATH_ROUNDING` is private to the library, so the suite holds
+references for both builds and asks the library which it is through `arm_f64_to_q15`, a plain C kernel that
+follows the same macro: variant C checks the rounded references, the other variants the truncated ones, and a
+library that answers neither way fails every test. `SupportExactF16` is the float16 companion for
+`arm_f16_to_q15` (`Testing/desc_f16.txt`, 370 inputs below 2.0 in magnitude, 6373 outputs); like the other F16
+suites it is not in `ci_suites.txt` yet, so the gate does not see that kernel's Helium lines.
+`test_run_mve_float_to_q_exact.py` checks that the committed pattern files are the ones the model generates.
