@@ -155,6 +155,7 @@ if (NOT DISABLEFLOAT16)
            Source/Tests/BIQUADF16.cpp
            Source/Tests/ComplexTestsF16.cpp
            Source/Tests/DistanceTestsF16.cpp
+           Source/Tests/FastMathClassF16.cpp
            Source/Tests/FastMathF16.cpp
            Source/Tests/FIRF16.cpp
            Source/Tests/InterpolationTestsF16.cpp
