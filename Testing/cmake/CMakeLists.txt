@@ -373,6 +373,7 @@ function(add_dsp_test_suite suite)
                     -- $<TARGET_FILE:${name}>)
         if(CMSISDSP_TEST_COVERAGE)
             set_tests_properties(${name} PROPERTIES FIXTURES_REQUIRED dsp_coverage)
+            set_property(GLOBAL APPEND PROPERTY dsp_coverage_suites ${name})
         endif()
     else()
         set_target_properties(${name} PROPERTIES SUFFIX .elf)
@@ -390,6 +391,7 @@ function(add_dsp_test_suite suite)
                         --timeout ${CMSISDSP_TEST_TIMEOUT} -- ${run_image} $<TARGET_FILE:${name}>)
             if(CMSISDSP_TEST_COVERAGE)
                 set_tests_properties(${name} PROPERTIES FIXTURES_REQUIRED dsp_coverage)
+                set_property(GLOBAL APPEND PROPERTY dsp_coverage_suites ${name})
             endif()
         endif()
     endif()
@@ -428,14 +430,20 @@ elseif(test_target STREQUAL "host" OR NOT CMSISDSP_TEST_BUILD_ONLY)
     add_test(NAME coverage_reset
         COMMAND Python3::Interpreter ${CMAKE_CURRENT_LIST_DIR}/host_coverage.py reset --build-dir ${CMAKE_BINARY_DIR}
                 --transcripts ${transcript_dir})
+    # When every requested suite is skipped the variant still reports: the lines it compiled, none of them run.
+    get_property(coverage_suites GLOBAL PROPERTY dsp_coverage_suites)
+    set(no_suite)
+    if(NOT coverage_suites)
+        set(no_suite --no-suite)
+    endif()
     add_test(NAME coverage_report
-        COMMAND Python3::Interpreter ${CMAKE_CURRENT_LIST_DIR}/host_coverage.py report
+        COMMAND Python3::Interpreter ${CMAKE_CURRENT_LIST_DIR}/host_coverage.py report ${no_suite}
                 --build-dir ${CMAKE_BINARY_DIR} --root ${TESTING_DIR}/.. --gcov ${CMSISDSP_TEST_GCOV}
                 --output ${CMAKE_BINARY_DIR}/coverage/coverage-${CMSISDSP_TEST_VARIANT}.json
                 --summary ${CMAKE_BINARY_DIR}/coverage/summary-${CMSISDSP_TEST_VARIANT}.json)
     set_tests_properties(coverage_reset PROPERTIES FIXTURES_SETUP dsp_coverage)
-    set_tests_properties(coverage_report PROPERTIES FIXTURES_CLEANUP dsp_coverage)
-    if(NOT test_target STREQUAL "host")
+    set_tests_properties(coverage_report PROPERTIES FIXTURES_CLEANUP dsp_coverage DEPENDS coverage_reset)
+    if(NOT test_target STREQUAL "host" AND coverage_suites)
         # Every suite's transcript must hold a complete stream. A failed decode merges nothing, and the report
         # that follows then fails for want of counters.
         get_property(transcripts GLOBAL PROPERTY dsp_coverage_transcripts)
@@ -443,7 +451,7 @@ elseif(test_target STREQUAL "host" OR NOT CMSISDSP_TEST_BUILD_ONLY)
             COMMAND Python3::Interpreter ${CMAKE_CURRENT_LIST_DIR}/decode_gcov.py
                     --gcov-tool ${CMSISDSP_TEST_GCOV_TOOL} --build-dir ${CMAKE_BINARY_DIR} ${transcripts})
         set_tests_properties(coverage_decode PROPERTIES FIXTURES_CLEANUP dsp_coverage)
-        set_tests_properties(coverage_report PROPERTIES DEPENDS coverage_decode)
+        set_property(TEST coverage_report APPEND PROPERTY DEPENDS coverage_decode)
     endif()
 endif()
 if(CMSISDSP_TEST_COVERAGE)
