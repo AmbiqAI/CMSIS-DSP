@@ -6,7 +6,7 @@
 
 /*
  * Ambiq: arm_vlog_f16 and arm_vexp_f16 at the inputs Arm's FastMathF16 patterns leave out (AMBIQ_PATCHES.md
- * #TBD): zeros, subnormals, negatives, infinities, NaN, the overflow threshold and the underflow range of the
+ * #137): zeros, subnormals, negatives, infinities, NaN, the overflow threshold and the underflow range of the
  * exponential. PatternGeneration/FastMathClassF16.py takes the inputs and the references (logf and expf rounded
  * to float16) from the model of Regression/run_mve_fast_math_f16_exact.py.
  *

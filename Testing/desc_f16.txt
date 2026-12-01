@@ -459,7 +459,7 @@ group Root {
               }
           }
 
-          // Ambiq: arm_vlog_f16 and arm_vexp_f16 at the special inputs (AMBIQ_PATCHES.md #TBD).
+          // Ambiq: arm_vlog_f16 and arm_vexp_f16 at the special inputs (AMBIQ_PATCHES.md #137).
           suite Fast Maths Class F16 {
               class = FastMathClassF16
               folder = FastMathClassF16
