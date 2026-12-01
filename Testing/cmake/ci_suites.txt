@@ -1,6 +1,7 @@
 # Suites the Ambiq pull-request CI runs (.github/workflows/ambiq-tests.yml), one class per line. The host
 # variants run all of them; the target variants run those the changed files map to (ci_plan.py). A suite
-# group joins here in the PR that enables it.
+# group joins here in the PR that enables it. A float16 suite (a class ending in F16) is skipped on the
+# variants that variants.cmake gives no float16.
 # E01: Basic Math
 BasicTestsF64
 BasicTestsF32
@@ -48,8 +49,10 @@ SupportTestsQ31
 SupportTestsQ15
 SupportTestsQ7
 SupportBarTestsF32
-# #131: arm_float_to_q7/q15/q31 against their scalar paths, bit for bit (truncated, or rounded on variant C)
+# #131: arm_float_to_q7/q15/q31 and arm_f16_to_q15 against their scalar paths, bit for bit (truncated, or
+# rounded on variant C)
 SupportExactF32
+SupportExactF16
 # E18: Matrix Unary
 UnaryTestsF64
 UnaryTestsF32
@@ -97,7 +100,13 @@ MFCCQ15
 # E25: Window
 WindowTestsF32
 WindowTestsF64
-# G19: Transform buffer sizes (the F16 suite joins with the other f16 suites)
+# G19: Transform buffer sizes
 TransformBufferSizes
-# G20: Matrix init (the F16 suite joins with the other f16 suites)
+TransformBufferSizesF16
+# G20: Matrix init
 MatInit
+MatInitF16
+# E17: Filtering float16 (FIR, biquad, correlate and levinson)
+FIRF16
+BIQUADF16
+MISCF16

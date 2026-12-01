@@ -10,45 +10,17 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 set(CMSISDSP_TEST_SUITES "BasicTestsF32" CACHE STRING
     "Test suite classes (desc.txt / desc_f16.txt) to build, one executable each")
+option(CMSISDSP_TEST_SKIP_UNSUPPORTED
+    "Skip the suites the variant cannot run (a float16 suite on a variant without float16) instead of refusing them" OFF)
 
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 
 set(TESTING_DIR ${CMAKE_CURRENT_LIST_DIR}/..)
 cmake_path(ABSOLUTE_PATH TESTING_DIR NORMALIZE)
 
-# Each variant compiles a different set of code paths. The variant sets the Source/ options itself, so a
-# build directory always matches its name.
-#   Host:        A: loop unrolling (the default)    B: no loop unrolling
-#                C: ARM_MATH_MATRIX_CHECK and ARM_MATH_ROUNDING    I: DISABLEFLOAT16
-#   MPS2 AN386 on QEMU (toolchains/arm-none-eabi-gcc.cmake):
-#                D: Cortex-M4F with the DSP extension, loop unrolling    E: the same without loop unrolling
-#   Corstone-300 (toolchains/arm-none-eabi-gcc.cmake):
-#                F: Cortex-M55, scalar code written for auto-vectorization (AUTOVECTORIZE), no MVE intrinsics
-#                G: Cortex-M55, Helium intrinsics (MVE-F and MVE-I)
-#                H: Cortex-M55 without MVE floating point (+nomve.fp): MVE-I intrinsics, scalar float code
+include(${CMAKE_CURRENT_LIST_DIR}/variants.cmake)
 set(CMSISDSP_TEST_VARIANT "A" CACHE STRING "Build variant: A, B, C, I (host), D, E (MPS2 AN386) or F, G, H (Corstone-300)")
-set_property(CACHE CMSISDSP_TEST_VARIANT PROPERTY STRINGS A B C I D E F G H)
-set(variant_A LOOPUNROLL=ON  MATRIXCHECK=OFF ROUNDING=OFF DISABLEFLOAT16=OFF AUTOVECTORIZE=OFF HELIUM=OFF MVEI=OFF)
-set(variant_B LOOPUNROLL=OFF MATRIXCHECK=OFF ROUNDING=OFF DISABLEFLOAT16=OFF AUTOVECTORIZE=OFF HELIUM=OFF MVEI=OFF)
-set(variant_C LOOPUNROLL=ON  MATRIXCHECK=ON  ROUNDING=ON  DISABLEFLOAT16=OFF AUTOVECTORIZE=OFF HELIUM=OFF MVEI=OFF)
-set(variant_I LOOPUNROLL=ON  MATRIXCHECK=OFF ROUNDING=OFF DISABLEFLOAT16=ON  AUTOVECTORIZE=OFF HELIUM=OFF MVEI=OFF)
-set(variant_D LOOPUNROLL=ON  MATRIXCHECK=OFF ROUNDING=OFF DISABLEFLOAT16=OFF AUTOVECTORIZE=OFF HELIUM=OFF MVEI=OFF)
-set(variant_E LOOPUNROLL=OFF MATRIXCHECK=OFF ROUNDING=OFF DISABLEFLOAT16=OFF AUTOVECTORIZE=OFF HELIUM=OFF MVEI=OFF)
-set(variant_F LOOPUNROLL=ON  MATRIXCHECK=OFF ROUNDING=OFF DISABLEFLOAT16=OFF AUTOVECTORIZE=ON  HELIUM=OFF MVEI=OFF)
-set(variant_G LOOPUNROLL=ON  MATRIXCHECK=OFF ROUNDING=OFF DISABLEFLOAT16=OFF AUTOVECTORIZE=OFF HELIUM=ON  MVEI=OFF)
-set(variant_H LOOPUNROLL=ON  MATRIXCHECK=OFF ROUNDING=OFF DISABLEFLOAT16=OFF AUTOVECTORIZE=OFF HELIUM=OFF MVEI=ON)
-foreach(v D E)
-    set(target_${v} mps2_an386)
-    set(cpu_flags_${v} -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard)
-    # GCC has no __fp16 for Cortex-M4, so the float16 kernels compile to nothing.
-    set(no_f16_${v} "Cortex-M4 has no __fp16")
-endforeach()
-foreach(v F G H)
-    set(target_${v} corstone300)
-endforeach()
-set(cpu_flags_F -mcpu=cortex-m55 -mfloat-abi=hard)
-set(cpu_flags_G -mcpu=cortex-m55 -mfloat-abi=hard)
-set(cpu_flags_H -mcpu=cortex-m55+nomve.fp -mfloat-abi=hard)
+set_property(CACHE CMSISDSP_TEST_VARIANT PROPERTY STRINGS ${dsp_test_variants})
 if(NOT DEFINED variant_${CMSISDSP_TEST_VARIANT})
     message(FATAL_ERROR "Unknown CMSISDSP_TEST_VARIANT '${CMSISDSP_TEST_VARIANT}': use A, B, C, D, E, F, G, H or I")
 endif()
@@ -70,6 +42,26 @@ foreach(setting IN LISTS variant_${CMSISDSP_TEST_VARIANT})
     set(${name} ${value} CACHE BOOL "" FORCE)
 endforeach()
 message(STATUS "CMSIS-DSP test variant ${CMSISDSP_TEST_VARIANT} (${test_target}): ${variant_${CMSISDSP_TEST_VARIANT}}")
+
+if(test_target STREQUAL "host" AND NOT DEFINED no_f16_${CMSISDSP_TEST_VARIANT})
+    # arm_math_types_f16.h defines float16_t only where the compiler has __fp16: on an Arm host, not on x86-64.
+    include(CheckCSourceCompiles)
+    set(CMAKE_REQUIRED_INCLUDES ${TESTING_DIR}/../Include)
+    set(CMAKE_REQUIRED_DEFINITIONS -D__GNUC_PYTHON__)
+    set(f16_header "#include \"arm_math_types_f16.h\"\n")
+    set(f16_main "int main(void) { return 0; }\n")
+    check_c_source_compiles("${f16_header}${f16_main}" CMSISDSP_TEST_F16_HEADER_COMPILES)
+    if(NOT CMSISDSP_TEST_F16_HEADER_COMPILES)
+        message(FATAL_ERROR "The host compiler cannot compile arm_math_types_f16.h, so whether it has float16 is unknown")
+    endif()
+    check_c_source_compiles("${f16_header}#if !defined(ARM_FLOAT16_SUPPORTED)\n#error no float16\n#endif\n${f16_main}"
+        CMSISDSP_TEST_HOST_FLOAT16)
+    unset(CMAKE_REQUIRED_INCLUDES)
+    unset(CMAKE_REQUIRED_DEFINITIONS)
+    if(NOT CMSISDSP_TEST_HOST_FLOAT16)
+        set(no_f16_${CMSISDSP_TEST_VARIANT} "${no_f16_host_compiler}")
+    endif()
+endif()
 
 # No -ffast-math on the host: it lets the compiler reorder float reductions, so results depend on the host
 # compiler. The Cortex-M targets use the flags that ship.
@@ -299,12 +291,11 @@ function(generate_suite_sources suite gen_var)
         return()
     endif()
     set_property(GLOBAL PROPERTY dsp_generated_${suite} TRUE)
+    dsp_test_suite_unsupported(${CMSISDSP_TEST_VARIANT} ${suite} unsupported)
+    if(NOT unsupported STREQUAL "")
+        message(FATAL_ERROR "Suite ${suite} needs float16: ${unsupported}")
+    endif()
     if(suite MATCHES "F16$")
-        if(DISABLEFLOAT16)
-            message(FATAL_ERROR "Suite ${suite} needs float16, which variant ${CMSISDSP_TEST_VARIANT} disables")
-        elseif(DEFINED no_f16_${CMSISDSP_TEST_VARIANT})
-            message(FATAL_ERROR "Suite ${suite} needs float16: ${no_f16_${CMSISDSP_TEST_VARIANT}}")
-        endif()
         set(pickle ${PICKLE_F16} dsp_pickle_f16)
     else()
         set(pickle ${PICKLE_F32} dsp_pickle_f32)
@@ -382,6 +373,7 @@ function(add_dsp_test_suite suite)
                     -- $<TARGET_FILE:${name}>)
         if(CMSISDSP_TEST_COVERAGE)
             set_tests_properties(${name} PROPERTIES FIXTURES_REQUIRED dsp_coverage)
+            set_property(GLOBAL APPEND PROPERTY dsp_coverage_suites ${name})
         endif()
     else()
         set_target_properties(${name} PROPERTIES SUFFIX .elf)
@@ -399,13 +391,27 @@ function(add_dsp_test_suite suite)
                         --timeout ${CMSISDSP_TEST_TIMEOUT} -- ${run_image} $<TARGET_FILE:${name}>)
             if(CMSISDSP_TEST_COVERAGE)
                 set_tests_properties(${name} PROPERTIES FIXTURES_REQUIRED dsp_coverage)
+                set_property(GLOBAL APPEND PROPERTY dsp_coverage_suites ${name})
             endif()
         endif()
     endif()
 endfunction()
 
-foreach(suite IN LISTS CMSISDSP_TEST_SUITES)
+dsp_test_select_suites(${CMSISDSP_TEST_VARIANT} "${CMSISDSP_TEST_SUITES}" ${CMSISDSP_TEST_SKIP_UNSUPPORTED}
+    run_suites skipped_suites)
+foreach(suite IN LISTS run_suites)
     add_dsp_test_suite(${suite})
+endforeach()
+# A skipped suite stays in the test list, where ctest reports it as skipped.
+foreach(suite IN LISTS skipped_suites)
+    if(NOT EXISTS ${TESTING_DIR}/Source/Tests/${suite}.cpp)
+        message(FATAL_ERROR "No test source for suite ${suite}: ${TESTING_DIR}/Source/Tests/${suite}.cpp")
+    endif()
+    dsp_test_suite_unsupported(${CMSISDSP_TEST_VARIANT} ${suite} reason)
+    message(STATUS "Suite ${suite} is skipped on variant ${CMSISDSP_TEST_VARIANT}: ${reason}")
+    add_test(NAME ${suite}
+        COMMAND ${CMAKE_COMMAND} -E echo "SKIPPED ${suite} on variant ${CMSISDSP_TEST_VARIANT}: ${reason}")
+    set_tests_properties(${suite} PROPERTIES SKIP_REGULAR_EXPRESSION "^SKIPPED ")
 endforeach()
 
 # Every build also runs a control that must fail, so a model, console or parser that loses failures is
@@ -424,14 +430,20 @@ elseif(test_target STREQUAL "host" OR NOT CMSISDSP_TEST_BUILD_ONLY)
     add_test(NAME coverage_reset
         COMMAND Python3::Interpreter ${CMAKE_CURRENT_LIST_DIR}/host_coverage.py reset --build-dir ${CMAKE_BINARY_DIR}
                 --transcripts ${transcript_dir})
+    # When every requested suite is skipped the variant still reports: the lines it compiled, none of them run.
+    get_property(coverage_suites GLOBAL PROPERTY dsp_coverage_suites)
+    set(no_suite)
+    if(NOT coverage_suites)
+        set(no_suite --no-suite)
+    endif()
     add_test(NAME coverage_report
-        COMMAND Python3::Interpreter ${CMAKE_CURRENT_LIST_DIR}/host_coverage.py report
+        COMMAND Python3::Interpreter ${CMAKE_CURRENT_LIST_DIR}/host_coverage.py report ${no_suite}
                 --build-dir ${CMAKE_BINARY_DIR} --root ${TESTING_DIR}/.. --gcov ${CMSISDSP_TEST_GCOV}
                 --output ${CMAKE_BINARY_DIR}/coverage/coverage-${CMSISDSP_TEST_VARIANT}.json
                 --summary ${CMAKE_BINARY_DIR}/coverage/summary-${CMSISDSP_TEST_VARIANT}.json)
     set_tests_properties(coverage_reset PROPERTIES FIXTURES_SETUP dsp_coverage)
-    set_tests_properties(coverage_report PROPERTIES FIXTURES_CLEANUP dsp_coverage)
-    if(NOT test_target STREQUAL "host")
+    set_tests_properties(coverage_report PROPERTIES FIXTURES_CLEANUP dsp_coverage DEPENDS coverage_reset)
+    if(NOT test_target STREQUAL "host" AND coverage_suites)
         # Every suite's transcript must hold a complete stream. A failed decode merges nothing, and the report
         # that follows then fails for want of counters.
         get_property(transcripts GLOBAL PROPERTY dsp_coverage_transcripts)
@@ -439,7 +451,7 @@ elseif(test_target STREQUAL "host" OR NOT CMSISDSP_TEST_BUILD_ONLY)
             COMMAND Python3::Interpreter ${CMAKE_CURRENT_LIST_DIR}/decode_gcov.py
                     --gcov-tool ${CMSISDSP_TEST_GCOV_TOOL} --build-dir ${CMAKE_BINARY_DIR} ${transcripts})
         set_tests_properties(coverage_decode PROPERTIES FIXTURES_CLEANUP dsp_coverage)
-        set_tests_properties(coverage_report PROPERTIES DEPENDS coverage_decode)
+        set_property(TEST coverage_report APPEND PROPERTY DEPENDS coverage_decode)
     endif()
 endif()
 if(CMSISDSP_TEST_COVERAGE)
@@ -492,8 +504,9 @@ endif()
 
 add_test(NAME suite_status_selftest
     COMMAND Python3::Interpreter -m unittest -v test_suite_status test_generate_suite test_host_coverage
-            test_decode_gcov
+            test_decode_gcov test_variants
     WORKING_DIRECTORY ${CMAKE_CURRENT_LIST_DIR})
+set_tests_properties(suite_status_selftest PROPERTIES ENVIRONMENT CMAKE_COMMAND=${CMAKE_COMMAND})
 
 # The inventory and the CI plan read the sources as text, so their tests need no coverage build.
 add_test(NAME coverage_inventory_selftest
