@@ -13,6 +13,8 @@ on:
       - 'Testing/Regression/**'
       - 'Testing/hct/host_reference/helium_order/**'
       - 'Scripts/genFixedRFFTTwiddleCoefs.py'
+      - 'Testing/Patterns/DSP/Filtering/BIQUAD/BIQUADF16/BiquadCoefs1_f16.txt'
+      - 'Testing/Patterns/DSP/Filtering/BIQUAD/BIQUADF16/AllBiquadCoefs2_f16.txt'
       - 'Testing/PatternGeneration/SupportExact*.py'
       - 'Testing/Patterns/DSP/Support/SupportExact*/**'
       - 'Testing/Source/Tests/mfccdata*.c'
