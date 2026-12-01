@@ -36,6 +36,9 @@ FastMathF32
 FastMathQ31
 FastMathQ15
 FastMathQ63
+FastMathF16
+# #TBD: arm_vlog_f16 and arm_vexp_f16 at zeros, subnormals, negatives, infinities, NaN, overflow and underflow
+FastMathClassF16
 # E05: Statistics
 StatsTestsF64
 StatsTestsF32

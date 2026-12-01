@@ -213,6 +213,16 @@ class Shipped(unittest.TestCase):
                 with self.subTest(path=path):
                     self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], [suite])
 
+    def test_float16_log_and_exp_kernels_run_the_fast_math_suites(self):
+        for kernel in ("arm_vlog_f16.c", "arm_vexp_f16.c"):
+            with self.subTest(kernel=kernel):
+                targets, _ = ci_plan.plan(self.inventory, self.enabled, [f"Source/FastMathFunctions/{kernel}"])
+                self.assertEqual(targets, ["FastMathF16", "FastMathClassF16"])
+        for path in ("Testing/Source/Tests/FastMathClassF16.cpp", "Testing/Include/Tests/FastMathClassF16.h",
+                     "Testing/Patterns/DSP/FastMath/FastMathClassF16/LogRefs1_f16.txt"):
+            with self.subTest(path=path):
+                self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], ["FastMathClassF16"])
+
     def test_change_outside_the_float16_kernels_runs_no_float16_suite(self):
         targets, _ = ci_plan.plan(self.inventory, self.enabled, ["Source/FilteringFunctions/arm_fir_f32.c"])
         self.assertTrue(targets)
