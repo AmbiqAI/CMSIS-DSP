@@ -12,8 +12,8 @@ case makes two calls on one instance, so the references cover the state carried 
 
 The configurations reach every Helium branch: each specialised FIR tap range (1-4 ... 29-32) and the generic
 loop (over 32 taps, or 29-32 taps with a blockSize under 32 or not a multiple of 4) with each remainder; the
-interpolator with L % 4 = 0..3 and phaseLength % 4 = 0..3; the biquad with blockSize % 4 = 0..3 and up to three
-stages.
+interpolator with L % 4 = 0..3 and phaseLength % 4 = 0..3; the biquad with blockSize 1-9, 17 and 33 and up to
+three stages.
 """
 import os
 import random
@@ -37,10 +37,9 @@ FIR_LONG_SIZES = (1, 3, 8, 31, 32, 33, 34, 35, 36, 40)
 INT_FACTORS = (1, 2, 3, 4, 5, 6, 7, 8)
 INT_PHASES = (1, 2, 3, 4, 5, 7, 8, 9)
 INT_SIZES = (1, 3)
-# The Helium biquad needs blockSize >= 2: (blockSize - 2) >> 2 wraps at 1.
 BIQ_STAGES = (1, 2, 3)
 BIQ_SHIFTS = (0, 1, 3)
-BIQ_SIZES = (2, 3, 4, 5, 6, 7, 8, 9, 17, 33)
+BIQ_SIZES = (1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 33)
 
 FOLDER = os.path.join("Patterns", "DSP", "Filtering", "EXACT", "FilterExactQ31")
 
