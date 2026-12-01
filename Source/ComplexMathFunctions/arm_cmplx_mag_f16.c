@@ -54,6 +54,9 @@
 
 #include "arm_helium_utils.h"
 
+/* Bits of the smallest normal float16, 2^-14. */
+#define CMPLX_MAG_F16_MIN_NORMAL 0x0400
+
 
 ARM_DSP_ATTRIBUTE void arm_cmplx_mag_f16(
   const float16_t * pSrc,
@@ -64,6 +67,7 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mag_f16(
     uint32_t  blkCnt;           /* loop counters */
     f16x8x2_t vecSrc;
     f16x8_t sum;
+    mve_pred16_t small;
 
     /* Compute 4 complex samples at a time */
     blkCnt = blockSize >> 3;
@@ -76,6 +80,15 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mag_f16(
         pSrc += 16;
         sum = vmulq(vecSrc.val[0], vecSrc.val[0]);
         sum = vfmaq(sum, vecSrc.val[1], vecSrc.val[1]);
+
+        /*
+         * The iteration squares its estimate of 1/sqrt(sum), which leaves
+         * the float16 range for a sum under 1.5e-5, and the start value
+         * needs a normalised sum. A subnormal sum is multiplied by 2^10
+         * and its root by 2^-5; both products are exact.
+         */
+        small = vcmpltq_n_s16((q15x8_t) sum, CMPLX_MAG_F16_MIN_NORMAL);
+        sum = vmulq_m_n_f16(sum, sum, (float16_t)1024.0f, small);
 
         /*
          * inlined Fast SQRT using inverse SQRT newton-raphson method
@@ -102,6 +115,7 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mag_f16(
          * sqrt(x) = x * invSqrt(x)
          */
         sum = vmulq(sum, invSqrt);
+        sum = vmulq_m_n_f16(sum, sum, (float16_t)0.03125f, small);
         vstrhq_f16(pDst, sum); 
         pDst += 8;
         /*
@@ -128,6 +142,10 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mag_f16(
         sum = vmulq(vecSrc.val[0], vecSrc.val[0]);
         sum = vfmaq(sum, vecSrc.val[1], vecSrc.val[1]);
 
+        /* a subnormal sum is scaled as in the loop above */
+        small = vcmpltq_n_s16((q15x8_t) sum, CMPLX_MAG_F16_MIN_NORMAL);
+        sum = vmulq_m_n_f16(sum, sum, (float16_t)1024.0f, small);
+
         /*
          * inlined Fast SQRT using inverse SQRT newton-raphson method
          */
@@ -148,6 +166,7 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mag_f16(
          * sqrt(x) = x * invSqrt(x)
          */
         sum = vmulq(sum, invSqrt);
+        sum = vmulq_m_n_f16(sum, sum, (float16_t)0.03125f, small);
         vstrhq_p_f16(pDst, sum, p0);
     }
 }
