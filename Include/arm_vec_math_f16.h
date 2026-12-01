@@ -166,7 +166,7 @@ __STATIC_INLINE float16x8_t vlogq_f16(float16x8_t vecIn)
 
     /*
      * extract exponent and mantissa from the bits; a subnormal input is
-     * normalised (vecNorm > 0) rather than flushed
+     * normalised (vecNorm > 0) rather than read as a normal
      */
     vecNorm = vqsubq_n_u16(vreinterpretq_u16_s16(vclzq_s16(vreinterpretq_s16_u16(vecBits))), 5);
     vecRes = vshlq_u16(vecBits, vreinterpretq_s16_u16(vecNorm));
@@ -220,10 +220,9 @@ __STATIC_INLINE float16x8_t vlogq_f16(float16x8_t vecIn)
     /*
      * IEEE special cases, one select: +inf and NaN return the input, a
      * negative input NaN (all ones) and a zero of either sign -inf. They
-     * are taken from the normalised bits (the input bits, except that +0 is
-     * 0 and a subnormal is nonzero), which clang cannot turn into float
-     * compares that Helium would flush, and no special value is a selected
-     * constant, which clang folds away under -ffinite-math-only.
+     * are taken from the bits, not from float compares, which a compiler
+     * may fold under -ffinite-math-only, and no special value is a
+     * selected constant, which clang folds away under that option.
      * vecNonZero is all ones unless the input is a zero.
      */
     vecNonZero = vqshlq_n_u16(vshlq_n_u16(vecRes, 1), 15);

@@ -124,7 +124,7 @@ static float16x8_t vlogq_lut_f16(float16x8_t vecIn)
     uint16x8_t vecNorm, vecRes, vecTmp, vecNonZero;
 
     /* exponent and mantissa from the bits; a subnormal input is normalised
-       (vecNorm > 0) rather than flushed */
+       (vecNorm > 0) rather than read as a normal */
     vecNorm = vqsubq_n_u16(vreinterpretq_u16_s16(vclzq_s16(vreinterpretq_s16_u16(vecBits))), 5);
     vecRes = vshlq_u16(vecBits, vreinterpretq_s16_u16(vecNorm));
     int16x8_t vecExpUnBiased = vsubq_n_s16(vreinterpretq_s16_u16(vshrq_n_u16(vecRes,10)), 15);
