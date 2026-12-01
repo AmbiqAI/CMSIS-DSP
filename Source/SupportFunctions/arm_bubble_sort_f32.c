@@ -84,7 +84,7 @@ ARM_DSP_ATTRIBUTE void arm_bubble_sort_f32(
     {
 	swapped=0;
 
-        for(i=0; i<blockSize-1; i++)
+        for(i=0; i+1<blockSize; i++) // blockSize-1 would wrap at blockSize 0
 	{
 	    if(dir==(pA[i]>pA[i+1]))
 	    {

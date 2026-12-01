@@ -80,7 +80,7 @@ ARM_DSP_ATTRIBUTE void arm_selection_sort_f32(
         pA = pSrc;
 
     /*  Move the boundary one element to the right */
-    for (i=0; i<blockSize-1; i++)
+    for (i=0; i+1<blockSize; i++) /* blockSize-1 would wrap at blockSize 0 */
     {
         /* Initialize the minimum/maximum as the first element */
         k = i;
