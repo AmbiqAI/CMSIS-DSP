@@ -1,0 +1,399 @@
+schema: hct/descriptor/1
+name: support_barycenter_f32_v1_d1_unit
+entry: arm_barycenter_f32
+params:
+  vectors: 1
+  dim: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v1_d3_unit
+entry: arm_barycenter_f32
+params:
+  vectors: 1
+  dim: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v1_d4_unit
+entry: arm_barycenter_f32
+params:
+  vectors: 1
+  dim: 4
+  values: unit
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v1_d5_unit
+entry: arm_barycenter_f32
+params:
+  vectors: 1
+  dim: 5
+  values: unit
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v1_d19_unit
+entry: arm_barycenter_f32
+params:
+  vectors: 1
+  dim: 19
+  values: unit
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v3_d1_unit
+entry: arm_barycenter_f32
+params:
+  vectors: 3
+  dim: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v3_d3_unit
+entry: arm_barycenter_f32
+params:
+  vectors: 3
+  dim: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v3_d4_unit
+entry: arm_barycenter_f32
+params:
+  vectors: 3
+  dim: 4
+  values: unit
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v3_d5_unit
+entry: arm_barycenter_f32
+params:
+  vectors: 3
+  dim: 5
+  values: unit
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v3_d19_unit
+entry: arm_barycenter_f32
+params:
+  vectors: 3
+  dim: 19
+  values: unit
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v4_d1_unit
+entry: arm_barycenter_f32
+params:
+  vectors: 4
+  dim: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v4_d3_unit
+entry: arm_barycenter_f32
+params:
+  vectors: 4
+  dim: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v4_d4_unit
+entry: arm_barycenter_f32
+params:
+  vectors: 4
+  dim: 4
+  values: unit
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v4_d5_unit
+entry: arm_barycenter_f32
+params:
+  vectors: 4
+  dim: 5
+  values: unit
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v4_d19_unit
+entry: arm_barycenter_f32
+params:
+  vectors: 4
+  dim: 19
+  values: unit
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v5_d1_unit
+entry: arm_barycenter_f32
+params:
+  vectors: 5
+  dim: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v5_d3_unit
+entry: arm_barycenter_f32
+params:
+  vectors: 5
+  dim: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v5_d4_unit
+entry: arm_barycenter_f32
+params:
+  vectors: 5
+  dim: 4
+  values: unit
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v5_d5_unit
+entry: arm_barycenter_f32
+params:
+  vectors: 5
+  dim: 5
+  values: unit
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v5_d19_unit
+entry: arm_barycenter_f32
+params:
+  vectors: 5
+  dim: 19
+  values: unit
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v9_d1_unit
+entry: arm_barycenter_f32
+params:
+  vectors: 9
+  dim: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v9_d3_unit
+entry: arm_barycenter_f32
+params:
+  vectors: 9
+  dim: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v9_d4_unit
+entry: arm_barycenter_f32
+params:
+  vectors: 9
+  dim: 4
+  values: unit
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v9_d5_unit
+entry: arm_barycenter_f32
+params:
+  vectors: 9
+  dim: 5
+  values: unit
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v9_d19_unit
+entry: arm_barycenter_f32
+params:
+  vectors: 9
+  dim: 19
+  values: unit
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v1_d1_wide
+entry: arm_barycenter_f32
+params:
+  vectors: 1
+  dim: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v1_d3_wide
+entry: arm_barycenter_f32
+params:
+  vectors: 1
+  dim: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v1_d4_wide
+entry: arm_barycenter_f32
+params:
+  vectors: 1
+  dim: 4
+  values: wide
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v1_d5_wide
+entry: arm_barycenter_f32
+params:
+  vectors: 1
+  dim: 5
+  values: wide
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v1_d19_wide
+entry: arm_barycenter_f32
+params:
+  vectors: 1
+  dim: 19
+  values: wide
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v3_d1_wide
+entry: arm_barycenter_f32
+params:
+  vectors: 3
+  dim: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v3_d3_wide
+entry: arm_barycenter_f32
+params:
+  vectors: 3
+  dim: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v3_d4_wide
+entry: arm_barycenter_f32
+params:
+  vectors: 3
+  dim: 4
+  values: wide
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v3_d5_wide
+entry: arm_barycenter_f32
+params:
+  vectors: 3
+  dim: 5
+  values: wide
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v3_d19_wide
+entry: arm_barycenter_f32
+params:
+  vectors: 3
+  dim: 19
+  values: wide
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v4_d1_wide
+entry: arm_barycenter_f32
+params:
+  vectors: 4
+  dim: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v4_d3_wide
+entry: arm_barycenter_f32
+params:
+  vectors: 4
+  dim: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v4_d4_wide
+entry: arm_barycenter_f32
+params:
+  vectors: 4
+  dim: 4
+  values: wide
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v4_d5_wide
+entry: arm_barycenter_f32
+params:
+  vectors: 4
+  dim: 5
+  values: wide
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v4_d19_wide
+entry: arm_barycenter_f32
+params:
+  vectors: 4
+  dim: 19
+  values: wide
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v5_d1_wide
+entry: arm_barycenter_f32
+params:
+  vectors: 5
+  dim: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v5_d3_wide
+entry: arm_barycenter_f32
+params:
+  vectors: 5
+  dim: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v5_d4_wide
+entry: arm_barycenter_f32
+params:
+  vectors: 5
+  dim: 4
+  values: wide
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v5_d5_wide
+entry: arm_barycenter_f32
+params:
+  vectors: 5
+  dim: 5
+  values: wide
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v5_d19_wide
+entry: arm_barycenter_f32
+params:
+  vectors: 5
+  dim: 19
+  values: wide
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v9_d1_wide
+entry: arm_barycenter_f32
+params:
+  vectors: 9
+  dim: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v9_d3_wide
+entry: arm_barycenter_f32
+params:
+  vectors: 9
+  dim: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v9_d4_wide
+entry: arm_barycenter_f32
+params:
+  vectors: 9
+  dim: 4
+  values: wide
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v9_d5_wide
+entry: arm_barycenter_f32
+params:
+  vectors: 9
+  dim: 5
+  values: wide
+---
+schema: hct/descriptor/1
+name: support_barycenter_f32_v9_d19_wide
+entry: arm_barycenter_f32
+params:
+  vectors: 9
+  dim: 19
+  values: wide

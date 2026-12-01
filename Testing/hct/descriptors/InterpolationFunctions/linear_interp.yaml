@@ -1,0 +1,2735 @@
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n2_unit_first
+entry: arm_linear_interp_f32
+params:
+  n: 2
+  x1: 0.0
+  spacing: 1.0
+  x: 0.0
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n2_unit_between0
+entry: arm_linear_interp_f32
+params:
+  n: 2
+  x1: 0.0
+  spacing: 1.0
+  x: 0.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n2_unit_quarter0
+entry: arm_linear_interp_f32
+params:
+  n: 2
+  x1: 0.0
+  spacing: 1.0
+  x: 0.25
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n2_unit_last
+entry: arm_linear_interp_f32
+params:
+  n: 2
+  x1: 0.0
+  spacing: 1.0
+  x: 1.0
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n2_unit_between_last
+entry: arm_linear_interp_f32
+params:
+  n: 2
+  x1: 0.0
+  spacing: 1.0
+  x: 0.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n2_unit_below_last
+entry: arm_linear_interp_f32
+params:
+  n: 2
+  x1: 0.0
+  spacing: 1.0
+  x: 0.9990234375
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n2_unit_above_last
+entry: arm_linear_interp_f32
+params:
+  n: 2
+  x1: 0.0
+  spacing: 1.0
+  x: 1.0009765625
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n2_unit_below_first
+entry: arm_linear_interp_f32
+params:
+  n: 2
+  x1: 0.0
+  spacing: 1.0
+  x: -0.0009765625
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n2_unit_far_below
+entry: arm_linear_interp_f32
+params:
+  n: 2
+  x1: 0.0
+  spacing: 1.0
+  x: -100.0
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n2_unit_far_above
+entry: arm_linear_interp_f32
+params:
+  n: 2
+  x1: 0.0
+  spacing: 1.0
+  x: 101.0
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n2_wide_first
+entry: arm_linear_interp_f32
+params:
+  n: 2
+  x1: 0.0
+  spacing: 1.0
+  x: 0.0
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n2_wide_between0
+entry: arm_linear_interp_f32
+params:
+  n: 2
+  x1: 0.0
+  spacing: 1.0
+  x: 0.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n2_wide_quarter0
+entry: arm_linear_interp_f32
+params:
+  n: 2
+  x1: 0.0
+  spacing: 1.0
+  x: 0.25
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n2_wide_last
+entry: arm_linear_interp_f32
+params:
+  n: 2
+  x1: 0.0
+  spacing: 1.0
+  x: 1.0
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n2_wide_between_last
+entry: arm_linear_interp_f32
+params:
+  n: 2
+  x1: 0.0
+  spacing: 1.0
+  x: 0.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n2_wide_below_last
+entry: arm_linear_interp_f32
+params:
+  n: 2
+  x1: 0.0
+  spacing: 1.0
+  x: 0.9990234375
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n2_wide_above_last
+entry: arm_linear_interp_f32
+params:
+  n: 2
+  x1: 0.0
+  spacing: 1.0
+  x: 1.0009765625
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n2_wide_below_first
+entry: arm_linear_interp_f32
+params:
+  n: 2
+  x1: 0.0
+  spacing: 1.0
+  x: -0.0009765625
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n2_wide_far_below
+entry: arm_linear_interp_f32
+params:
+  n: 2
+  x1: 0.0
+  spacing: 1.0
+  x: -100.0
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n2_wide_far_above
+entry: arm_linear_interp_f32
+params:
+  n: 2
+  x1: 0.0
+  spacing: 1.0
+  x: 101.0
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n9_unit_first
+entry: arm_linear_interp_f32
+params:
+  n: 9
+  x1: -1.0
+  spacing: 0.25
+  x: -1.0
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n9_unit_between0
+entry: arm_linear_interp_f32
+params:
+  n: 9
+  x1: -1.0
+  spacing: 0.25
+  x: -0.875
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n9_unit_quarter0
+entry: arm_linear_interp_f32
+params:
+  n: 9
+  x1: -1.0
+  spacing: 0.25
+  x: -0.9375
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n9_unit_last
+entry: arm_linear_interp_f32
+params:
+  n: 9
+  x1: -1.0
+  spacing: 0.25
+  x: 1.0
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n9_unit_between_last
+entry: arm_linear_interp_f32
+params:
+  n: 9
+  x1: -1.0
+  spacing: 0.25
+  x: 0.875
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n9_unit_below_last
+entry: arm_linear_interp_f32
+params:
+  n: 9
+  x1: -1.0
+  spacing: 0.25
+  x: 0.999755859375
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n9_unit_above_last
+entry: arm_linear_interp_f32
+params:
+  n: 9
+  x1: -1.0
+  spacing: 0.25
+  x: 1.000244140625
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n9_unit_below_first
+entry: arm_linear_interp_f32
+params:
+  n: 9
+  x1: -1.0
+  spacing: 0.25
+  x: -1.000244140625
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n9_unit_far_below
+entry: arm_linear_interp_f32
+params:
+  n: 9
+  x1: -1.0
+  spacing: 0.25
+  x: -26.0
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n9_unit_far_above
+entry: arm_linear_interp_f32
+params:
+  n: 9
+  x1: -1.0
+  spacing: 0.25
+  x: 26.0
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n9_unit_node1
+entry: arm_linear_interp_f32
+params:
+  n: 9
+  x1: -1.0
+  spacing: 0.25
+  x: -0.75
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n9_unit_mid_node
+entry: arm_linear_interp_f32
+params:
+  n: 9
+  x1: -1.0
+  spacing: 0.25
+  x: 0.0
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n9_unit_last_inner
+entry: arm_linear_interp_f32
+params:
+  n: 9
+  x1: -1.0
+  spacing: 0.25
+  x: 0.75
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n9_wide_first
+entry: arm_linear_interp_f32
+params:
+  n: 9
+  x1: -1.0
+  spacing: 0.25
+  x: -1.0
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n9_wide_between0
+entry: arm_linear_interp_f32
+params:
+  n: 9
+  x1: -1.0
+  spacing: 0.25
+  x: -0.875
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n9_wide_quarter0
+entry: arm_linear_interp_f32
+params:
+  n: 9
+  x1: -1.0
+  spacing: 0.25
+  x: -0.9375
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n9_wide_last
+entry: arm_linear_interp_f32
+params:
+  n: 9
+  x1: -1.0
+  spacing: 0.25
+  x: 1.0
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n9_wide_between_last
+entry: arm_linear_interp_f32
+params:
+  n: 9
+  x1: -1.0
+  spacing: 0.25
+  x: 0.875
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n9_wide_below_last
+entry: arm_linear_interp_f32
+params:
+  n: 9
+  x1: -1.0
+  spacing: 0.25
+  x: 0.999755859375
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n9_wide_above_last
+entry: arm_linear_interp_f32
+params:
+  n: 9
+  x1: -1.0
+  spacing: 0.25
+  x: 1.000244140625
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n9_wide_below_first
+entry: arm_linear_interp_f32
+params:
+  n: 9
+  x1: -1.0
+  spacing: 0.25
+  x: -1.000244140625
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n9_wide_far_below
+entry: arm_linear_interp_f32
+params:
+  n: 9
+  x1: -1.0
+  spacing: 0.25
+  x: -26.0
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n9_wide_far_above
+entry: arm_linear_interp_f32
+params:
+  n: 9
+  x1: -1.0
+  spacing: 0.25
+  x: 26.0
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n9_wide_node1
+entry: arm_linear_interp_f32
+params:
+  n: 9
+  x1: -1.0
+  spacing: 0.25
+  x: -0.75
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n9_wide_mid_node
+entry: arm_linear_interp_f32
+params:
+  n: 9
+  x1: -1.0
+  spacing: 0.25
+  x: 0.0
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n9_wide_last_inner
+entry: arm_linear_interp_f32
+params:
+  n: 9
+  x1: -1.0
+  spacing: 0.25
+  x: 0.75
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n33_unit_first
+entry: arm_linear_interp_f32
+params:
+  n: 33
+  x1: 0.5
+  spacing: 0.1
+  x: 0.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n33_unit_between0
+entry: arm_linear_interp_f32
+params:
+  n: 33
+  x1: 0.5
+  spacing: 0.1
+  x: 0.550000011920929
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n33_unit_quarter0
+entry: arm_linear_interp_f32
+params:
+  n: 33
+  x1: 0.5
+  spacing: 0.1
+  x: 0.5249999761581421
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n33_unit_last
+entry: arm_linear_interp_f32
+params:
+  n: 33
+  x1: 0.5
+  spacing: 0.1
+  x: 3.700000047683716
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n33_unit_between_last
+entry: arm_linear_interp_f32
+params:
+  n: 33
+  x1: 0.5
+  spacing: 0.1
+  x: 3.6500000953674316
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n33_unit_below_last
+entry: arm_linear_interp_f32
+params:
+  n: 33
+  x1: 0.5
+  spacing: 0.1
+  x: 3.699902296066284
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n33_unit_above_last
+entry: arm_linear_interp_f32
+params:
+  n: 33
+  x1: 0.5
+  spacing: 0.1
+  x: 3.7000977993011475
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n33_unit_below_first
+entry: arm_linear_interp_f32
+params:
+  n: 33
+  x1: 0.5
+  spacing: 0.1
+  x: 0.4999023377895355
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n33_unit_far_below
+entry: arm_linear_interp_f32
+params:
+  n: 33
+  x1: 0.5
+  spacing: 0.1
+  x: -9.5
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n33_unit_far_above
+entry: arm_linear_interp_f32
+params:
+  n: 33
+  x1: 0.5
+  spacing: 0.1
+  x: 13.699999809265137
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n33_unit_node1
+entry: arm_linear_interp_f32
+params:
+  n: 33
+  x1: 0.5
+  spacing: 0.1
+  x: 0.6000000238418579
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n33_unit_mid_node
+entry: arm_linear_interp_f32
+params:
+  n: 33
+  x1: 0.5
+  spacing: 0.1
+  x: 2.0999999046325684
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n33_unit_last_inner
+entry: arm_linear_interp_f32
+params:
+  n: 33
+  x1: 0.5
+  spacing: 0.1
+  x: 3.6000001430511475
+  values: unit
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n33_wide_first
+entry: arm_linear_interp_f32
+params:
+  n: 33
+  x1: 0.5
+  spacing: 0.1
+  x: 0.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n33_wide_between0
+entry: arm_linear_interp_f32
+params:
+  n: 33
+  x1: 0.5
+  spacing: 0.1
+  x: 0.550000011920929
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n33_wide_quarter0
+entry: arm_linear_interp_f32
+params:
+  n: 33
+  x1: 0.5
+  spacing: 0.1
+  x: 0.5249999761581421
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n33_wide_last
+entry: arm_linear_interp_f32
+params:
+  n: 33
+  x1: 0.5
+  spacing: 0.1
+  x: 3.700000047683716
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n33_wide_between_last
+entry: arm_linear_interp_f32
+params:
+  n: 33
+  x1: 0.5
+  spacing: 0.1
+  x: 3.6500000953674316
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n33_wide_below_last
+entry: arm_linear_interp_f32
+params:
+  n: 33
+  x1: 0.5
+  spacing: 0.1
+  x: 3.699902296066284
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n33_wide_above_last
+entry: arm_linear_interp_f32
+params:
+  n: 33
+  x1: 0.5
+  spacing: 0.1
+  x: 3.7000977993011475
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n33_wide_below_first
+entry: arm_linear_interp_f32
+params:
+  n: 33
+  x1: 0.5
+  spacing: 0.1
+  x: 0.4999023377895355
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n33_wide_far_below
+entry: arm_linear_interp_f32
+params:
+  n: 33
+  x1: 0.5
+  spacing: 0.1
+  x: -9.5
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n33_wide_far_above
+entry: arm_linear_interp_f32
+params:
+  n: 33
+  x1: 0.5
+  spacing: 0.1
+  x: 13.699999809265137
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n33_wide_node1
+entry: arm_linear_interp_f32
+params:
+  n: 33
+  x1: 0.5
+  spacing: 0.1
+  x: 0.6000000238418579
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n33_wide_mid_node
+entry: arm_linear_interp_f32
+params:
+  n: 33
+  x1: 0.5
+  spacing: 0.1
+  x: 2.0999999046325684
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_f32_n33_wide_last_inner
+entry: arm_linear_interp_f32
+params:
+  n: 33
+  x1: 0.5
+  spacing: 0.1
+  x: 3.6000001430511475
+  values: wide
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n2_full_first
+entry: arm_linear_interp_q31
+params:
+  n: 2
+  x: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n2_full_lsb0
+entry: arm_linear_interp_q31
+params:
+  n: 2
+  x: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n2_full_between0
+entry: arm_linear_interp_q31
+params:
+  n: 2
+  x: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n2_full_below_node1
+entry: arm_linear_interp_q31
+params:
+  n: 2
+  x: 1048575
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n2_full_last
+entry: arm_linear_interp_q31
+params:
+  n: 2
+  x: 1048576
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n2_full_between_last
+entry: arm_linear_interp_q31
+params:
+  n: 2
+  x: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n2_full_below_last
+entry: arm_linear_interp_q31
+params:
+  n: 2
+  x: 1048575
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n2_full_above_last
+entry: arm_linear_interp_q31
+params:
+  n: 2
+  x: 1048577
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n2_full_past_end
+entry: arm_linear_interp_q31
+params:
+  n: 2
+  x: 2097152
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n2_full_below_first
+entry: arm_linear_interp_q31
+params:
+  n: 2
+  x: -1
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n2_full_min
+entry: arm_linear_interp_q31
+params:
+  n: 2
+  x: -2147483648
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n2_full_max
+entry: arm_linear_interp_q31
+params:
+  n: 2
+  x: 2147483647
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n2_edges_first
+entry: arm_linear_interp_q31
+params:
+  n: 2
+  x: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n2_edges_lsb0
+entry: arm_linear_interp_q31
+params:
+  n: 2
+  x: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n2_edges_between0
+entry: arm_linear_interp_q31
+params:
+  n: 2
+  x: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n2_edges_below_node1
+entry: arm_linear_interp_q31
+params:
+  n: 2
+  x: 1048575
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n2_edges_last
+entry: arm_linear_interp_q31
+params:
+  n: 2
+  x: 1048576
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n2_edges_between_last
+entry: arm_linear_interp_q31
+params:
+  n: 2
+  x: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n2_edges_below_last
+entry: arm_linear_interp_q31
+params:
+  n: 2
+  x: 1048575
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n2_edges_above_last
+entry: arm_linear_interp_q31
+params:
+  n: 2
+  x: 1048577
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n2_edges_past_end
+entry: arm_linear_interp_q31
+params:
+  n: 2
+  x: 2097152
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n2_edges_below_first
+entry: arm_linear_interp_q31
+params:
+  n: 2
+  x: -1
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n2_edges_min
+entry: arm_linear_interp_q31
+params:
+  n: 2
+  x: -2147483648
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n2_edges_max
+entry: arm_linear_interp_q31
+params:
+  n: 2
+  x: 2147483647
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n9_full_first
+entry: arm_linear_interp_q31
+params:
+  n: 9
+  x: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n9_full_lsb0
+entry: arm_linear_interp_q31
+params:
+  n: 9
+  x: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n9_full_between0
+entry: arm_linear_interp_q31
+params:
+  n: 9
+  x: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n9_full_below_node1
+entry: arm_linear_interp_q31
+params:
+  n: 9
+  x: 1048575
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n9_full_last
+entry: arm_linear_interp_q31
+params:
+  n: 9
+  x: 8388608
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n9_full_between_last
+entry: arm_linear_interp_q31
+params:
+  n: 9
+  x: 7864320
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n9_full_below_last
+entry: arm_linear_interp_q31
+params:
+  n: 9
+  x: 8388607
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n9_full_above_last
+entry: arm_linear_interp_q31
+params:
+  n: 9
+  x: 8388609
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n9_full_past_end
+entry: arm_linear_interp_q31
+params:
+  n: 9
+  x: 9437184
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n9_full_below_first
+entry: arm_linear_interp_q31
+params:
+  n: 9
+  x: -1
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n9_full_min
+entry: arm_linear_interp_q31
+params:
+  n: 9
+  x: -2147483648
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n9_full_max
+entry: arm_linear_interp_q31
+params:
+  n: 9
+  x: 2147483647
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n9_full_node1
+entry: arm_linear_interp_q31
+params:
+  n: 9
+  x: 1048576
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n9_full_mid_node
+entry: arm_linear_interp_q31
+params:
+  n: 9
+  x: 4194304
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n9_full_last_inner
+entry: arm_linear_interp_q31
+params:
+  n: 9
+  x: 7340032
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n9_edges_first
+entry: arm_linear_interp_q31
+params:
+  n: 9
+  x: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n9_edges_lsb0
+entry: arm_linear_interp_q31
+params:
+  n: 9
+  x: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n9_edges_between0
+entry: arm_linear_interp_q31
+params:
+  n: 9
+  x: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n9_edges_below_node1
+entry: arm_linear_interp_q31
+params:
+  n: 9
+  x: 1048575
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n9_edges_last
+entry: arm_linear_interp_q31
+params:
+  n: 9
+  x: 8388608
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n9_edges_between_last
+entry: arm_linear_interp_q31
+params:
+  n: 9
+  x: 7864320
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n9_edges_below_last
+entry: arm_linear_interp_q31
+params:
+  n: 9
+  x: 8388607
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n9_edges_above_last
+entry: arm_linear_interp_q31
+params:
+  n: 9
+  x: 8388609
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n9_edges_past_end
+entry: arm_linear_interp_q31
+params:
+  n: 9
+  x: 9437184
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n9_edges_below_first
+entry: arm_linear_interp_q31
+params:
+  n: 9
+  x: -1
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n9_edges_min
+entry: arm_linear_interp_q31
+params:
+  n: 9
+  x: -2147483648
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n9_edges_max
+entry: arm_linear_interp_q31
+params:
+  n: 9
+  x: 2147483647
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n9_edges_node1
+entry: arm_linear_interp_q31
+params:
+  n: 9
+  x: 1048576
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n9_edges_mid_node
+entry: arm_linear_interp_q31
+params:
+  n: 9
+  x: 4194304
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n9_edges_last_inner
+entry: arm_linear_interp_q31
+params:
+  n: 9
+  x: 7340032
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n65_full_first
+entry: arm_linear_interp_q31
+params:
+  n: 65
+  x: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n65_full_lsb0
+entry: arm_linear_interp_q31
+params:
+  n: 65
+  x: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n65_full_between0
+entry: arm_linear_interp_q31
+params:
+  n: 65
+  x: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n65_full_below_node1
+entry: arm_linear_interp_q31
+params:
+  n: 65
+  x: 1048575
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n65_full_last
+entry: arm_linear_interp_q31
+params:
+  n: 65
+  x: 67108864
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n65_full_between_last
+entry: arm_linear_interp_q31
+params:
+  n: 65
+  x: 66584576
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n65_full_below_last
+entry: arm_linear_interp_q31
+params:
+  n: 65
+  x: 67108863
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n65_full_above_last
+entry: arm_linear_interp_q31
+params:
+  n: 65
+  x: 67108865
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n65_full_past_end
+entry: arm_linear_interp_q31
+params:
+  n: 65
+  x: 68157440
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n65_full_below_first
+entry: arm_linear_interp_q31
+params:
+  n: 65
+  x: -1
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n65_full_min
+entry: arm_linear_interp_q31
+params:
+  n: 65
+  x: -2147483648
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n65_full_max
+entry: arm_linear_interp_q31
+params:
+  n: 65
+  x: 2147483647
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n65_full_node1
+entry: arm_linear_interp_q31
+params:
+  n: 65
+  x: 1048576
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n65_full_mid_node
+entry: arm_linear_interp_q31
+params:
+  n: 65
+  x: 33554432
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n65_full_last_inner
+entry: arm_linear_interp_q31
+params:
+  n: 65
+  x: 66060288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n65_edges_first
+entry: arm_linear_interp_q31
+params:
+  n: 65
+  x: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n65_edges_lsb0
+entry: arm_linear_interp_q31
+params:
+  n: 65
+  x: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n65_edges_between0
+entry: arm_linear_interp_q31
+params:
+  n: 65
+  x: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n65_edges_below_node1
+entry: arm_linear_interp_q31
+params:
+  n: 65
+  x: 1048575
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n65_edges_last
+entry: arm_linear_interp_q31
+params:
+  n: 65
+  x: 67108864
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n65_edges_between_last
+entry: arm_linear_interp_q31
+params:
+  n: 65
+  x: 66584576
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n65_edges_below_last
+entry: arm_linear_interp_q31
+params:
+  n: 65
+  x: 67108863
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n65_edges_above_last
+entry: arm_linear_interp_q31
+params:
+  n: 65
+  x: 67108865
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n65_edges_past_end
+entry: arm_linear_interp_q31
+params:
+  n: 65
+  x: 68157440
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n65_edges_below_first
+entry: arm_linear_interp_q31
+params:
+  n: 65
+  x: -1
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n65_edges_min
+entry: arm_linear_interp_q31
+params:
+  n: 65
+  x: -2147483648
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n65_edges_max
+entry: arm_linear_interp_q31
+params:
+  n: 65
+  x: 2147483647
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n65_edges_node1
+entry: arm_linear_interp_q31
+params:
+  n: 65
+  x: 1048576
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n65_edges_mid_node
+entry: arm_linear_interp_q31
+params:
+  n: 65
+  x: 33554432
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q31_n65_edges_last_inner
+entry: arm_linear_interp_q31
+params:
+  n: 65
+  x: 66060288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n2_full_first
+entry: arm_linear_interp_q15
+params:
+  n: 2
+  x: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n2_full_lsb0
+entry: arm_linear_interp_q15
+params:
+  n: 2
+  x: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n2_full_between0
+entry: arm_linear_interp_q15
+params:
+  n: 2
+  x: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n2_full_below_node1
+entry: arm_linear_interp_q15
+params:
+  n: 2
+  x: 1048575
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n2_full_last
+entry: arm_linear_interp_q15
+params:
+  n: 2
+  x: 1048576
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n2_full_between_last
+entry: arm_linear_interp_q15
+params:
+  n: 2
+  x: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n2_full_below_last
+entry: arm_linear_interp_q15
+params:
+  n: 2
+  x: 1048575
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n2_full_above_last
+entry: arm_linear_interp_q15
+params:
+  n: 2
+  x: 1048577
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n2_full_past_end
+entry: arm_linear_interp_q15
+params:
+  n: 2
+  x: 2097152
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n2_full_below_first
+entry: arm_linear_interp_q15
+params:
+  n: 2
+  x: -1
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n2_full_min
+entry: arm_linear_interp_q15
+params:
+  n: 2
+  x: -2147483648
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n2_full_max
+entry: arm_linear_interp_q15
+params:
+  n: 2
+  x: 2147483647
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n2_edges_first
+entry: arm_linear_interp_q15
+params:
+  n: 2
+  x: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n2_edges_lsb0
+entry: arm_linear_interp_q15
+params:
+  n: 2
+  x: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n2_edges_between0
+entry: arm_linear_interp_q15
+params:
+  n: 2
+  x: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n2_edges_below_node1
+entry: arm_linear_interp_q15
+params:
+  n: 2
+  x: 1048575
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n2_edges_last
+entry: arm_linear_interp_q15
+params:
+  n: 2
+  x: 1048576
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n2_edges_between_last
+entry: arm_linear_interp_q15
+params:
+  n: 2
+  x: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n2_edges_below_last
+entry: arm_linear_interp_q15
+params:
+  n: 2
+  x: 1048575
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n2_edges_above_last
+entry: arm_linear_interp_q15
+params:
+  n: 2
+  x: 1048577
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n2_edges_past_end
+entry: arm_linear_interp_q15
+params:
+  n: 2
+  x: 2097152
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n2_edges_below_first
+entry: arm_linear_interp_q15
+params:
+  n: 2
+  x: -1
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n2_edges_min
+entry: arm_linear_interp_q15
+params:
+  n: 2
+  x: -2147483648
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n2_edges_max
+entry: arm_linear_interp_q15
+params:
+  n: 2
+  x: 2147483647
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n9_full_first
+entry: arm_linear_interp_q15
+params:
+  n: 9
+  x: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n9_full_lsb0
+entry: arm_linear_interp_q15
+params:
+  n: 9
+  x: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n9_full_between0
+entry: arm_linear_interp_q15
+params:
+  n: 9
+  x: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n9_full_below_node1
+entry: arm_linear_interp_q15
+params:
+  n: 9
+  x: 1048575
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n9_full_last
+entry: arm_linear_interp_q15
+params:
+  n: 9
+  x: 8388608
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n9_full_between_last
+entry: arm_linear_interp_q15
+params:
+  n: 9
+  x: 7864320
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n9_full_below_last
+entry: arm_linear_interp_q15
+params:
+  n: 9
+  x: 8388607
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n9_full_above_last
+entry: arm_linear_interp_q15
+params:
+  n: 9
+  x: 8388609
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n9_full_past_end
+entry: arm_linear_interp_q15
+params:
+  n: 9
+  x: 9437184
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n9_full_below_first
+entry: arm_linear_interp_q15
+params:
+  n: 9
+  x: -1
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n9_full_min
+entry: arm_linear_interp_q15
+params:
+  n: 9
+  x: -2147483648
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n9_full_max
+entry: arm_linear_interp_q15
+params:
+  n: 9
+  x: 2147483647
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n9_full_node1
+entry: arm_linear_interp_q15
+params:
+  n: 9
+  x: 1048576
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n9_full_mid_node
+entry: arm_linear_interp_q15
+params:
+  n: 9
+  x: 4194304
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n9_full_last_inner
+entry: arm_linear_interp_q15
+params:
+  n: 9
+  x: 7340032
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n9_edges_first
+entry: arm_linear_interp_q15
+params:
+  n: 9
+  x: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n9_edges_lsb0
+entry: arm_linear_interp_q15
+params:
+  n: 9
+  x: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n9_edges_between0
+entry: arm_linear_interp_q15
+params:
+  n: 9
+  x: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n9_edges_below_node1
+entry: arm_linear_interp_q15
+params:
+  n: 9
+  x: 1048575
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n9_edges_last
+entry: arm_linear_interp_q15
+params:
+  n: 9
+  x: 8388608
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n9_edges_between_last
+entry: arm_linear_interp_q15
+params:
+  n: 9
+  x: 7864320
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n9_edges_below_last
+entry: arm_linear_interp_q15
+params:
+  n: 9
+  x: 8388607
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n9_edges_above_last
+entry: arm_linear_interp_q15
+params:
+  n: 9
+  x: 8388609
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n9_edges_past_end
+entry: arm_linear_interp_q15
+params:
+  n: 9
+  x: 9437184
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n9_edges_below_first
+entry: arm_linear_interp_q15
+params:
+  n: 9
+  x: -1
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n9_edges_min
+entry: arm_linear_interp_q15
+params:
+  n: 9
+  x: -2147483648
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n9_edges_max
+entry: arm_linear_interp_q15
+params:
+  n: 9
+  x: 2147483647
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n9_edges_node1
+entry: arm_linear_interp_q15
+params:
+  n: 9
+  x: 1048576
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n9_edges_mid_node
+entry: arm_linear_interp_q15
+params:
+  n: 9
+  x: 4194304
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n9_edges_last_inner
+entry: arm_linear_interp_q15
+params:
+  n: 9
+  x: 7340032
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n65_full_first
+entry: arm_linear_interp_q15
+params:
+  n: 65
+  x: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n65_full_lsb0
+entry: arm_linear_interp_q15
+params:
+  n: 65
+  x: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n65_full_between0
+entry: arm_linear_interp_q15
+params:
+  n: 65
+  x: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n65_full_below_node1
+entry: arm_linear_interp_q15
+params:
+  n: 65
+  x: 1048575
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n65_full_last
+entry: arm_linear_interp_q15
+params:
+  n: 65
+  x: 67108864
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n65_full_between_last
+entry: arm_linear_interp_q15
+params:
+  n: 65
+  x: 66584576
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n65_full_below_last
+entry: arm_linear_interp_q15
+params:
+  n: 65
+  x: 67108863
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n65_full_above_last
+entry: arm_linear_interp_q15
+params:
+  n: 65
+  x: 67108865
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n65_full_past_end
+entry: arm_linear_interp_q15
+params:
+  n: 65
+  x: 68157440
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n65_full_below_first
+entry: arm_linear_interp_q15
+params:
+  n: 65
+  x: -1
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n65_full_min
+entry: arm_linear_interp_q15
+params:
+  n: 65
+  x: -2147483648
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n65_full_max
+entry: arm_linear_interp_q15
+params:
+  n: 65
+  x: 2147483647
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n65_full_node1
+entry: arm_linear_interp_q15
+params:
+  n: 65
+  x: 1048576
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n65_full_mid_node
+entry: arm_linear_interp_q15
+params:
+  n: 65
+  x: 33554432
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n65_full_last_inner
+entry: arm_linear_interp_q15
+params:
+  n: 65
+  x: 66060288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n65_edges_first
+entry: arm_linear_interp_q15
+params:
+  n: 65
+  x: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n65_edges_lsb0
+entry: arm_linear_interp_q15
+params:
+  n: 65
+  x: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n65_edges_between0
+entry: arm_linear_interp_q15
+params:
+  n: 65
+  x: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n65_edges_below_node1
+entry: arm_linear_interp_q15
+params:
+  n: 65
+  x: 1048575
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n65_edges_last
+entry: arm_linear_interp_q15
+params:
+  n: 65
+  x: 67108864
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n65_edges_between_last
+entry: arm_linear_interp_q15
+params:
+  n: 65
+  x: 66584576
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n65_edges_below_last
+entry: arm_linear_interp_q15
+params:
+  n: 65
+  x: 67108863
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n65_edges_above_last
+entry: arm_linear_interp_q15
+params:
+  n: 65
+  x: 67108865
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n65_edges_past_end
+entry: arm_linear_interp_q15
+params:
+  n: 65
+  x: 68157440
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n65_edges_below_first
+entry: arm_linear_interp_q15
+params:
+  n: 65
+  x: -1
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n65_edges_min
+entry: arm_linear_interp_q15
+params:
+  n: 65
+  x: -2147483648
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n65_edges_max
+entry: arm_linear_interp_q15
+params:
+  n: 65
+  x: 2147483647
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n65_edges_node1
+entry: arm_linear_interp_q15
+params:
+  n: 65
+  x: 1048576
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n65_edges_mid_node
+entry: arm_linear_interp_q15
+params:
+  n: 65
+  x: 33554432
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q15_n65_edges_last_inner
+entry: arm_linear_interp_q15
+params:
+  n: 65
+  x: 66060288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n2_full_first
+entry: arm_linear_interp_q7
+params:
+  n: 2
+  x: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n2_full_lsb0
+entry: arm_linear_interp_q7
+params:
+  n: 2
+  x: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n2_full_between0
+entry: arm_linear_interp_q7
+params:
+  n: 2
+  x: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n2_full_below_node1
+entry: arm_linear_interp_q7
+params:
+  n: 2
+  x: 1048575
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n2_full_last
+entry: arm_linear_interp_q7
+params:
+  n: 2
+  x: 1048576
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n2_full_between_last
+entry: arm_linear_interp_q7
+params:
+  n: 2
+  x: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n2_full_below_last
+entry: arm_linear_interp_q7
+params:
+  n: 2
+  x: 1048575
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n2_full_above_last
+entry: arm_linear_interp_q7
+params:
+  n: 2
+  x: 1048577
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n2_full_past_end
+entry: arm_linear_interp_q7
+params:
+  n: 2
+  x: 2097152
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n2_full_below_first
+entry: arm_linear_interp_q7
+params:
+  n: 2
+  x: -1
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n2_full_min
+entry: arm_linear_interp_q7
+params:
+  n: 2
+  x: -2147483648
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n2_full_max
+entry: arm_linear_interp_q7
+params:
+  n: 2
+  x: 2147483647
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n2_edges_first
+entry: arm_linear_interp_q7
+params:
+  n: 2
+  x: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n2_edges_lsb0
+entry: arm_linear_interp_q7
+params:
+  n: 2
+  x: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n2_edges_between0
+entry: arm_linear_interp_q7
+params:
+  n: 2
+  x: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n2_edges_below_node1
+entry: arm_linear_interp_q7
+params:
+  n: 2
+  x: 1048575
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n2_edges_last
+entry: arm_linear_interp_q7
+params:
+  n: 2
+  x: 1048576
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n2_edges_between_last
+entry: arm_linear_interp_q7
+params:
+  n: 2
+  x: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n2_edges_below_last
+entry: arm_linear_interp_q7
+params:
+  n: 2
+  x: 1048575
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n2_edges_above_last
+entry: arm_linear_interp_q7
+params:
+  n: 2
+  x: 1048577
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n2_edges_past_end
+entry: arm_linear_interp_q7
+params:
+  n: 2
+  x: 2097152
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n2_edges_below_first
+entry: arm_linear_interp_q7
+params:
+  n: 2
+  x: -1
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n2_edges_min
+entry: arm_linear_interp_q7
+params:
+  n: 2
+  x: -2147483648
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n2_edges_max
+entry: arm_linear_interp_q7
+params:
+  n: 2
+  x: 2147483647
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n9_full_first
+entry: arm_linear_interp_q7
+params:
+  n: 9
+  x: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n9_full_lsb0
+entry: arm_linear_interp_q7
+params:
+  n: 9
+  x: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n9_full_between0
+entry: arm_linear_interp_q7
+params:
+  n: 9
+  x: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n9_full_below_node1
+entry: arm_linear_interp_q7
+params:
+  n: 9
+  x: 1048575
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n9_full_last
+entry: arm_linear_interp_q7
+params:
+  n: 9
+  x: 8388608
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n9_full_between_last
+entry: arm_linear_interp_q7
+params:
+  n: 9
+  x: 7864320
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n9_full_below_last
+entry: arm_linear_interp_q7
+params:
+  n: 9
+  x: 8388607
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n9_full_above_last
+entry: arm_linear_interp_q7
+params:
+  n: 9
+  x: 8388609
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n9_full_past_end
+entry: arm_linear_interp_q7
+params:
+  n: 9
+  x: 9437184
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n9_full_below_first
+entry: arm_linear_interp_q7
+params:
+  n: 9
+  x: -1
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n9_full_min
+entry: arm_linear_interp_q7
+params:
+  n: 9
+  x: -2147483648
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n9_full_max
+entry: arm_linear_interp_q7
+params:
+  n: 9
+  x: 2147483647
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n9_full_node1
+entry: arm_linear_interp_q7
+params:
+  n: 9
+  x: 1048576
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n9_full_mid_node
+entry: arm_linear_interp_q7
+params:
+  n: 9
+  x: 4194304
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n9_full_last_inner
+entry: arm_linear_interp_q7
+params:
+  n: 9
+  x: 7340032
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n9_edges_first
+entry: arm_linear_interp_q7
+params:
+  n: 9
+  x: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n9_edges_lsb0
+entry: arm_linear_interp_q7
+params:
+  n: 9
+  x: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n9_edges_between0
+entry: arm_linear_interp_q7
+params:
+  n: 9
+  x: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n9_edges_below_node1
+entry: arm_linear_interp_q7
+params:
+  n: 9
+  x: 1048575
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n9_edges_last
+entry: arm_linear_interp_q7
+params:
+  n: 9
+  x: 8388608
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n9_edges_between_last
+entry: arm_linear_interp_q7
+params:
+  n: 9
+  x: 7864320
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n9_edges_below_last
+entry: arm_linear_interp_q7
+params:
+  n: 9
+  x: 8388607
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n9_edges_above_last
+entry: arm_linear_interp_q7
+params:
+  n: 9
+  x: 8388609
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n9_edges_past_end
+entry: arm_linear_interp_q7
+params:
+  n: 9
+  x: 9437184
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n9_edges_below_first
+entry: arm_linear_interp_q7
+params:
+  n: 9
+  x: -1
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n9_edges_min
+entry: arm_linear_interp_q7
+params:
+  n: 9
+  x: -2147483648
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n9_edges_max
+entry: arm_linear_interp_q7
+params:
+  n: 9
+  x: 2147483647
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n9_edges_node1
+entry: arm_linear_interp_q7
+params:
+  n: 9
+  x: 1048576
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n9_edges_mid_node
+entry: arm_linear_interp_q7
+params:
+  n: 9
+  x: 4194304
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n9_edges_last_inner
+entry: arm_linear_interp_q7
+params:
+  n: 9
+  x: 7340032
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n65_full_first
+entry: arm_linear_interp_q7
+params:
+  n: 65
+  x: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n65_full_lsb0
+entry: arm_linear_interp_q7
+params:
+  n: 65
+  x: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n65_full_between0
+entry: arm_linear_interp_q7
+params:
+  n: 65
+  x: 524288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n65_full_below_node1
+entry: arm_linear_interp_q7
+params:
+  n: 65
+  x: 1048575
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n65_full_last
+entry: arm_linear_interp_q7
+params:
+  n: 65
+  x: 67108864
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n65_full_between_last
+entry: arm_linear_interp_q7
+params:
+  n: 65
+  x: 66584576
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n65_full_below_last
+entry: arm_linear_interp_q7
+params:
+  n: 65
+  x: 67108863
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n65_full_above_last
+entry: arm_linear_interp_q7
+params:
+  n: 65
+  x: 67108865
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n65_full_past_end
+entry: arm_linear_interp_q7
+params:
+  n: 65
+  x: 68157440
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n65_full_below_first
+entry: arm_linear_interp_q7
+params:
+  n: 65
+  x: -1
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n65_full_min
+entry: arm_linear_interp_q7
+params:
+  n: 65
+  x: -2147483648
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n65_full_max
+entry: arm_linear_interp_q7
+params:
+  n: 65
+  x: 2147483647
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n65_full_node1
+entry: arm_linear_interp_q7
+params:
+  n: 65
+  x: 1048576
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n65_full_mid_node
+entry: arm_linear_interp_q7
+params:
+  n: 65
+  x: 33554432
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n65_full_last_inner
+entry: arm_linear_interp_q7
+params:
+  n: 65
+  x: 66060288
+  values: full
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n65_edges_first
+entry: arm_linear_interp_q7
+params:
+  n: 65
+  x: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n65_edges_lsb0
+entry: arm_linear_interp_q7
+params:
+  n: 65
+  x: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n65_edges_between0
+entry: arm_linear_interp_q7
+params:
+  n: 65
+  x: 524288
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n65_edges_below_node1
+entry: arm_linear_interp_q7
+params:
+  n: 65
+  x: 1048575
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n65_edges_last
+entry: arm_linear_interp_q7
+params:
+  n: 65
+  x: 67108864
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n65_edges_between_last
+entry: arm_linear_interp_q7
+params:
+  n: 65
+  x: 66584576
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n65_edges_below_last
+entry: arm_linear_interp_q7
+params:
+  n: 65
+  x: 67108863
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n65_edges_above_last
+entry: arm_linear_interp_q7
+params:
+  n: 65
+  x: 67108865
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n65_edges_past_end
+entry: arm_linear_interp_q7
+params:
+  n: 65
+  x: 68157440
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n65_edges_below_first
+entry: arm_linear_interp_q7
+params:
+  n: 65
+  x: -1
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n65_edges_min
+entry: arm_linear_interp_q7
+params:
+  n: 65
+  x: -2147483648
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n65_edges_max
+entry: arm_linear_interp_q7
+params:
+  n: 65
+  x: 2147483647
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n65_edges_node1
+entry: arm_linear_interp_q7
+params:
+  n: 65
+  x: 1048576
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n65_edges_mid_node
+entry: arm_linear_interp_q7
+params:
+  n: 65
+  x: 33554432
+  values: edges
+---
+schema: hct/descriptor/1
+name: interp_linear_interp_q7_n65_edges_last_inner
+entry: arm_linear_interp_q7
+params:
+  n: 65
+  x: 66060288
+  values: edges
