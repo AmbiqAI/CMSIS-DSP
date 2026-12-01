@@ -23,6 +23,8 @@ alignas(16) static q31_t coefBuf[MAX_COEFS];
 alignas(16) static q31_t stateBuf[MAX_STATE];
 alignas(16) static q31_t inBuf[GUARD + MAX_IO + GUARD];
 alignas(16) static q31_t outBuf[GUARD + MAX_IO + GUARD];
+static q31_t outSnap[GUARD + MAX_IO + GUARD];
+static q31_t stateSnap[MAX_STATE];
 
 static void fill(q31_t *p, uint32_t n, q31_t v)
 {
@@ -135,8 +137,12 @@ static void collect(q31_t *out, unsigned long nbOut, unsigned long *pos, uint32_
 
             arm_biquad_cascade_df1_init_q31(&S, (uint8_t)stages, coefBuf, stateBuf, (int8_t)postShift);
             arm_biquad_cascade_df1_q31(&S, &inBuf[GUARD], &outBuf[GUARD], n);
-            /* A call with blockSize 0 changes neither the state nor the output. */
+            /* A call with blockSize 0 changes neither the state nor the output buffer. */
+            memcpy(outSnap, outBuf, sizeof(outBuf));
+            memcpy(stateSnap, stateBuf, sizeof(stateBuf));
             arm_biquad_cascade_df1_q31(&S, &inBuf[GUARD + n], &outBuf[GUARD + n], 0U);
+            ASSERT_TRUE(memcmp(outSnap, outBuf, sizeof(outBuf)) == 0);
+            ASSERT_TRUE(memcmp(stateSnap, stateBuf, sizeof(stateBuf)) == 0);
             arm_biquad_cascade_df1_q31(&S, &inBuf[GUARD + n], &outBuf[GUARD + n], n);
 
             collect(output.ptr(), output.nbSamples(), &pos, 2U * n);
