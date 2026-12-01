@@ -8,9 +8,11 @@ whose estimate it squares. For a magnitude under 3.7e-3 that square left the flo
 or +inf. The image runs every float16 magnitude whose square stays finite, with a zero imaginary part and with
 two equal parts, in whole vectors and through the predicated tail, and 28 edge and remainder cases.
 
-The expected values are computed here in exact arithmetic (bounds): a result is right when it is, within the
+The expected values are computed here in exact arithmetic (intervals): a result is right when it is, within the
 relative error of Arm's ComplexTestsF16 suite (REL), the square root of a float16 sum of the two squares, in any
-of the orders a path may round them (sums). They are float16 bit patterns, so the image compares integers.
+of the orders a path may round them (sums). Each such sum gives an interval of float16 bit patterns, and the image
+accepts an output only inside one of them: where the sum is a few units of the smallest subnormal the intervals
+of two sums do not meet, and a value between them is wrong. The image compares integers.
 
 Two images are built and run, Helium (-mcpu=cortex-m55) and scalar (-mcpu=cortex-m55+nomve, the kernel's plain C
 path); each must pass. The regression compiles with the given compiler (Arm GNU or an ATfE clang) and the
@@ -87,15 +89,13 @@ def sums(re_bits, im_bits):
     return None if INFINITY in found else sorted(found)
 
 
-def bounds(re_bits, im_bits):
-    """(lowest, highest) float16 bits of a right result, or None when a sum of squares leaves the float16 range.
+def interval(sum_bits):
+    """(lowest, highest) float16 bits within REL of the square root of the float16 sum, or None when there is
+    none.
 
     r is within REL of sqrt(s) when sqrt(s) * (2 - REL) / (2 + REL) <= r <= sqrt(s) * (2 + REL) / (2 - REL)."""
-    candidates = sums(re_bits, im_bits)
-    if candidates is None:
-        return None
-    low = exact(candidates[0]) * ((2 - REL) / (2 + REL)) ** 2
-    high = exact(candidates[-1]) * ((2 + REL) / (2 - REL)) ** 2
+    low = exact(sum_bits) * ((2 - REL) / (2 + REL)) ** 2
+    high = exact(sum_bits) * ((2 + REL) / (2 - REL)) ** 2
 
     def first(holds):
         lo, hi = 0, MAX_FINITE + 1
@@ -112,6 +112,28 @@ def bounds(re_bits, im_bits):
     return (lowest, highest) if lowest <= highest <= MAX_FINITE else None
 
 
+def intervals(re_bits, im_bits):
+    """The intervals of float16 bits of a right result, ascending and apart: one for each sum of squares a path
+    may form, those that overlap or touch joined. None when a sum of squares leaves the float16 range."""
+    candidates = sums(re_bits, im_bits)
+    if candidates is None:
+        return None
+    out = []
+    for found in (interval(s) for s in candidates):
+        if found is None:
+            return None
+        if out and found[0] <= out[-1][1] + 1:
+            out[-1] = (out[-1][0], max(out[-1][1], found[1]))
+        else:
+            out.append(found)
+    return out
+
+
+def accepted(found, value):
+    """Whether the image accepts the output bits: inside one of the intervals."""
+    return any(low <= value <= high for low, high in found)
+
+
 def sweep_limit(imaginary):
     """The number of real-part bit patterns, from 0, whose sum of squares stays in the float16 range."""
     lo, hi = 0, INFINITY
@@ -124,20 +146,24 @@ def sweep_limit(imaginary):
     return lo
 
 
-def sweep_bounds(imaginary):
-    return [bounds(bits, imaginary(bits)) for bits in range(sweep_limit(imaginary))]
+def sweep_intervals(imaginary):
+    return [intervals(bits, imaginary(bits)) for bits in range(sweep_limit(imaginary))]
 
 
 def edges():
     """(real, imaginary) bits: zeros, subnormals, the magnitudes where the iteration left the float16 range (under
-    3.7e-3), the smallest normal sum of squares (2^-7 squared), ordinary values and the largest squares."""
+    3.7e-3), the smallest normal sum of squares (2^-7 squared), ordinary values, the largest squares, and pairs
+    with two intervals."""
     values = [0x0000, 0x8000, 0x0001, 0x0200, 0x03FF, 0x0400, 0x09A9, 0x0C00, 0x0CE7, 0x1000, 0x1400, 0x183B,
               0x1BA3, 0x1BA4, 0x1FFF, 0x2000, 0x2001, 0x2400, 0x3000, 0x3C00, 0xBC00, 0x4900, 0x5640, 0x5A80,
               0x5BFF]
     pairs = [(v, 0) for v in values] + [(0, v) for v in values[2:]]
     pairs += [(a, b) for a in (0x0CE7, 0x1400, 0x1BA4, 0x2000, 0x9000) for b in (0x0001, 0x0C00, 0x1800, 0x9C00)]
     pairs += [(0x3C00, 0x3C00), (0x5640, 0x5640), (0x4200, 0xC400), (0x0C00, 0x3C00)]
-    return [p for p in pairs if bounds(*p) is not None]
+    # Two equal squares of about half a unit of the smallest subnormal: their sum is that unit or two of them, or
+    # zero or one, by the order of the roundings, and the intervals of the two roots are apart.
+    pairs += [(0x0A00, 0x0A00), (0x0A00, 0x8A00), (0x0801, 0x0801), (0x09A8, 0x89A8)]
+    return [p for p in pairs if intervals(*p) is not None]
 
 
 def vector_lanes(values):
@@ -157,7 +183,7 @@ def cases():
             return rng.choice(pool)
         while True:
             pair = tuple(rng.randrange(0x0001, 0x5800) | rng.choice((0, 0x8000)) for _ in range(2))
-            if bounds(*pair) is not None:
+            if intervals(*pair) is not None:
                 return pair
 
     out = [('edges', vector_lanes(pool))]
@@ -166,31 +192,65 @@ def cases():
     return out[:1] + [c for c in out[1:] if c[1] or c[0] == 'n0a']
 
 
-def table(name, pairs):
-    lines = [', '.join(f'{{0x{lo:04X}U, 0x{hi:04X}U}}' for lo, hi in pairs[i:i + 6]) for i in range(0, len(pairs), 6)]
-    return f'static const cm16_bounds_t {name}[{len(pairs)}] = {{\n    ' + ',\n    '.join(lines) + '\n};'
+def probes(tables):
+    """[(table, index, output bits, accepted)] for the image to try on its own check before it trusts it: the
+    ends of every interval of an input, the values one outside them, and the middle of each gap between two."""
+    out = []
+    for t, rows in enumerate(tables):
+        several = [i for i, found in enumerate(rows) if len(found) > 1]
+        chosen = sorted(set(several[:3] + several[-2:] + [0, len(rows) // 2, len(rows) - 1]))
+        for index in chosen:
+            found = rows[index]
+            values = {v for low, high in found for v in (low, high, low - 1, high + 1)}
+            values |= {(found[k][1] + found[k + 1][0]) // 2 for k in range(len(found) - 1)}
+            out += [(t, index, v, int(accepted(found, v))) for v in sorted(values) if 0 <= v <= 0xFFFF]
+    return out
+
+
+def table(name, rows):
+    """The first interval of every row, and the further intervals as (row, low, high) sorted by row."""
+    first = [found[0] for found in rows]
+    extra = [(i, low, high) for i, found in enumerate(rows) for low, high in found[1:]]
+    lines = [', '.join(f'{{0x{lo:04X}U, 0x{hi:04X}U}}' for lo, hi in first[i:i + 6]) for i in range(0, len(first), 6)]
+    more = [', '.join(f'{{{i}U, 0x{lo:04X}U, 0x{hi:04X}U}}' for i, lo, hi in extra[k:k + 5])
+            for k in range(0, len(extra), 5)] or ['{0U, 0U, 0U}']
+    return [f'static const cm16_bounds_t {name}[{max(1, len(first))}] = {{\n    '
+            + (',\n    '.join(lines) or '{0U, 0U}') + '\n};',
+            f'static const cm16_extra_t {name}_EXTRA[{max(1, len(extra))}] = {{\n    ' + ',\n    '.join(more) + '\n};',
+            f'{{{name}, {name}_EXTRA, {len(first)}U, {len(extra)}U}}']
 
 
 def header(plan, sweeps):
-    data, expected, rows = [], [], []
+    """sweeps: the intervals of every input of each sweep. Table 0 of the image is the cases', then the sweeps'."""
+    data, rows = [], []
     for name, pairs in plan:
         rows.append(f'    {{"{name}", {len(data)}U, {len(pairs)}U}}')
         data += pairs
-        expected += [bounds(*p) for p in pairs]
+    tables = [[intervals(*p) for p in data]] + list(sweeps)
+    if any(len(t) > 0xFFFF for t in tables):
+        raise ValueError('a table has more rows than its 16-bit row numbers hold')
     text = [f'#define CM16_MAX_N {max(248, max(len(p) for _, p in plan))}U',
             f'#define CM16_CASE_COUNT {len(plan)}U',
             f'#define CM16_SWEEP_COUNT {len(sweeps)}U',
             'typedef struct {\n    uint16_t low;\n    uint16_t high;\n} cm16_bounds_t;',
+            'typedef struct {\n    uint16_t row;\n    uint16_t low;\n    uint16_t high;\n} cm16_extra_t;',
+            'typedef struct {\n    const cm16_bounds_t *first;\n    const cm16_extra_t *extra;\n    uint32_t rows;\n'
+            '    uint32_t extras;\n} cm16_table_t;',
+            'typedef struct {\n    uint16_t table;\n    uint16_t row;\n    uint16_t value;\n    uint16_t accepted;\n'
+            '} cm16_probe_t;',
             'typedef struct {\n    const char *name;\n    uint32_t offset;\n    uint32_t n;\n} cm16_case_t;',
             f'static const uint16_t CM16_IN[{2 * len(data)}] = {{\n'
             + ',\n'.join(f'    0x{a:04X}U, 0x{b:04X}U' for a, b in data) + '\n};',
-            table('CM16_EXPECTED', expected),
             'static const cm16_case_t CM16_CASES[] = {\n' + ',\n'.join(rows) + '\n};']
-    for k, pairs in enumerate(sweeps):
-        text.append(table(f'CM16_SWEEP_{k}', pairs))
-    text.append('static const cm16_bounds_t *const CM16_SWEEP[] = {'
-                + ', '.join(f'CM16_SWEEP_{k}' for k in range(len(sweeps))) + '};')
-    text.append('static const uint32_t CM16_SWEEP_N[] = {' + ', '.join(f'{len(p)}U' for p in sweeps) + '};')
+    entries = []
+    for k, found in enumerate(tables):
+        first, extra, entry = table('CM16_EXPECTED' if k == 0 else f'CM16_SWEEP_{k - 1}', found)
+        text += [first, extra]
+        entries.append(entry)
+    text.append('static const cm16_table_t CM16_TABLES[] = {\n    ' + ',\n    '.join(entries) + '\n};')
+    tried = probes(tables)
+    text.append(f'static const cm16_probe_t CM16_PROBES[{len(tried)}] = {{\n'
+                + ',\n'.join(f'    {{{t}U, {i}U, 0x{v:04X}U, {a}U}}' for t, i, v, a in tried) + '\n};')
     return '\n'.join(text) + '\n'
 
 
@@ -255,7 +315,7 @@ def main():
     control = args.source is not None
     kernel = args.source.resolve() if control else repo / 'Source/ComplexMathFunctions' / KERNEL
     plan = cases()
-    sweeps = [sweep_bounds(imaginary) for _, imaginary in SWEEPS]
+    sweeps = [sweep_intervals(imaginary) for _, imaginary in SWEEPS]
     build_root = args.build_dir.resolve()
     build_root.mkdir(parents=True, exist_ok=True)
     (build_root / 'cmplx_mag_f16_cases.h').write_text(header(plan, sweeps))

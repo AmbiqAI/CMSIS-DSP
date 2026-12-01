@@ -4,6 +4,7 @@
 """Unit tests for the model, the case plan and the control verdict of run_mve_cmplx_mag_f16_small.py:
 python3 -m unittest Testing/Regression/test_run_mve_cmplx_mag_f16_small.py"""
 from fractions import Fraction
+import functools
 import math
 from pathlib import Path
 import random
@@ -18,6 +19,12 @@ import run_mve_cmplx_mag_f16_small as cm  # noqa: E402
 TEST_C = (HERE / 'mve_cmplx_mag_f16_small.c').read_text()
 ARM_SUITE_CPP = (HERE.parent / 'Source/Tests/ComplexTestsF16.cpp').read_text()
 ONE = 0x3C00
+
+
+@functools.lru_cache(maxsize=None)
+def sweep(k):
+    """The intervals of every input of sweep k."""
+    return cm.sweep_intervals(cm.SWEEPS[k][1])
 
 
 def value(bits):
@@ -61,45 +68,89 @@ class Model(unittest.TestCase):
             self.assertIn(cm.round_f16(exact), found)
             self.assertLessEqual(found[-1] - found[0], 2)
 
-    def test_an_overflowing_square_has_no_bounds(self):
+    def test_an_overflowing_square_has_no_intervals(self):
         self.assertIsNone(cm.sums(0x5C00, 0))          # 256 squared is 65536
         self.assertIsNotNone(cm.sums(0x5BFF, 0))
-        self.assertIsNone(cm.bounds(0x5C00, 0))
-        self.assertIsNone(cm.bounds(0x5A80, 0x5A80))   # 208 squared, twice
+        self.assertIsNone(cm.intervals(0x5C00, 0))
+        self.assertIsNone(cm.intervals(0x5A80, 0x5A80))   # 208 squared, twice
         for special in (0x7C00, 0xFC00, 0x7E00, 0xFFFF):
-            self.assertIsNone(cm.bounds(special, 0))
-            self.assertIsNone(cm.bounds(0x3C00, special))
+            self.assertIsNone(cm.intervals(special, 0))
+            self.assertIsNone(cm.intervals(0x3C00, special))
 
-    def test_bounds_are_the_relative_error_of_arms_suite(self):
+    def test_an_interval_is_the_relative_error_of_arms_suite(self):
         self.assertEqual(float(re.search(r'#define REL_ERROR \((.*?)\)', ARM_SUITE_CPP).group(1)), float(cm.REL))
         self.assertIn('ASSERT_REL_ERROR(output,ref,REL_ERROR);', ARM_SUITE_CPP)
         rng = random.Random(5)
-        pairs = [(0x3C00, 0), (0x0CE7, 0), (0x1BA4, 0), (0x2000, 0x2000), (0x4900, 0x3C00)]
-        pairs += [(rng.randrange(0x0C00, 0x5000), rng.randrange(0x0C00, 0x5000)) for _ in range(40)]
+        sums = [0x0001, 0x0002, 0x0003, 0x03FF, 0x0400, 0x3C00, 0x7BFF]
+        sums += [rng.randrange(0x0001, 0x7C00) for _ in range(60)]
+        for s in sums:
+            low, high = cm.interval(s)
+            root = math.sqrt(value(s))
+            self.assertLessEqual(relative_error(value(low), root), cm.REL, hex(s))
+            self.assertLessEqual(relative_error(value(high), root), cm.REL, hex(s))
+            self.assertGreater(relative_error(value(low - 1), root), cm.REL, hex(s))
+            if high < cm.MAX_FINITE:
+                self.assertGreater(relative_error(value(high + 1), root), cm.REL, hex(s))
+        self.assertEqual(cm.interval(0x0000), (0, 0))
+
+    def test_every_accepted_value_is_within_the_error_of_one_root(self):
+        rng = random.Random(7)
+        pairs = [(0x0A00, 0x0A00), (0x0801, 0x0801), (0x0CE7, 0x0C00), (0x1400, 0x1800), (0x3C00, 0x3C00)]
+        pairs += [(rng.randrange(0x0800, 0x2400), rng.randrange(0x0800, 0x2400)) for _ in range(40)]
         for pair in pairs:
-            low, high = cm.bounds(*pair)
-            candidates = [math.sqrt(value(s)) for s in cm.sums(*pair)]
-            self.assertTrue(any(relative_error(value(low), c) <= cm.REL for c in candidates), pair)
-            self.assertTrue(any(relative_error(value(high), c) <= cm.REL for c in candidates), pair)
-            self.assertTrue(all(relative_error(value(low - 1), c) > cm.REL for c in candidates), pair)
-            self.assertTrue(all(relative_error(value(high + 1), c) > cm.REL for c in candidates), pair)
+            found = cm.intervals(*pair)
+            roots = [math.sqrt(value(s)) for s in cm.sums(*pair)]
+            self.assertEqual(found, sorted(found))
+            self.assertTrue(all(a[1] + 1 < b[0] for a, b in zip(found, found[1:])), pair)
+            low, high = found[0][0], found[-1][1]
+            for v in range(max(low - 3, 0), high + 4):
+                within = any(r == 0 and v == 0 or r and relative_error(value(v), r) <= cm.REL for r in roots)
+                self.assertEqual(cm.accepted(found, v), within, (pair, hex(v)))
+
+    def test_a_value_between_two_roots_is_refused(self):
+        # Two squares of 0.56 units of the smallest subnormal: the sum is one unit or two, by the rounding order.
+        pair = (0x0A00, 0x0A00)
+        self.assertEqual(cm.sums(*pair), [0x0001, 0x0002])
+        found = cm.intervals(*pair)
+        self.assertEqual(found, [(0x0B89, 0x0C3F), (0x0D54, 0x0E01)])
+        # 0x0CC0 is 17 % from either root.
+        roots = [math.sqrt(value(s)) for s in cm.sums(*pair)]
+        self.assertTrue(all(relative_error(value(0x0CC0), r) > 0.17 for r in roots))
+        self.assertFalse(cm.accepted(found, 0x0CC0))
+        for low, high in found:
+            self.assertTrue(cm.accepted(found, low) and cm.accepted(found, high))
+            self.assertFalse(cm.accepted(found, low - 1) or cm.accepted(found, high + 1))
+        for v in range(0x0C40, 0x0D54):
+            self.assertFalse(cm.accepted(found, v), hex(v))
+        # A sum of zero or of one unit: zero, or the root of the unit, and nothing between.
+        self.assertEqual(cm.intervals(0x0801, 0x0801), [(0, 0), (0x0B89, 0x0C3F)])
+        self.assertFalse(cm.accepted(cm.intervals(0x0801, 0x0801), 0x0001))
+        self.assertFalse(cm.accepted(cm.intervals(0x0801, 0x0801), 0x0B88))
+
+    def test_intervals_that_meet_are_joined(self):
+        # Normal sums one unit apart: their intervals overlap.
+        self.assertEqual(len(cm.sums(0x2ABC, 0x2DEF)), 2)
+        self.assertEqual(len(cm.intervals(0x2ABC, 0x2DEF)), 1)
+        low, high = cm.intervals(0x2ABC, 0x2DEF)[0]
+        ends = [cm.interval(s) for s in cm.sums(0x2ABC, 0x2DEF)]
+        self.assertEqual((low, high), (ends[0][0], ends[-1][1]))
 
     def test_a_zero_sum_needs_a_zero(self):
-        self.assertEqual(cm.bounds(0, 0), (0, 0))
-        self.assertEqual(cm.bounds(0x8000, 0), (0, 0))
+        self.assertEqual(cm.intervals(0, 0), [(0, 0)])
+        self.assertEqual(cm.intervals(0x8000, 0), [(0, 0)])
         # A square under half the smallest subnormal rounds to zero.
-        self.assertEqual(cm.bounds(0x09A8, 0), (0, 0))
-        self.assertGreater(cm.bounds(0x09A9, 0)[0], 0)
+        self.assertEqual(cm.intervals(0x09A8, 0), [(0, 0)])
+        self.assertGreater(cm.intervals(0x09A9, 0)[0][0], 0)
 
     def test_the_defect_range_expects_the_magnitude(self):
         # Upstream returned +inf from 3.0e-4 and 0 from 2.07e-3 to 3.73e-3.
         for bits in (0x0CE7, 0x1000, 0x1400, 0x183B, 0x1BA3):
-            low, high = cm.bounds(bits, 0)
+            (low, high), = cm.intervals(bits, 0)
             root = math.sqrt(value(cm.sums(bits, 0)[0]))
             self.assertTrue(0 < value(low) <= root <= value(high) < 2 * value(bits), hex(bits))
-        # From 2^-7 the sum of squares is normal and the bounds hold the magnitude itself.
+        # From 2^-7 the sum of squares is normal and the interval holds the magnitude itself.
         for bits in (0x2000, 0x2001, 0x3C00, 0x5BFF):
-            low, high = cm.bounds(bits, 0)
+            (low, high), = cm.intervals(bits, 0)
             self.assertTrue(low < bits < high, hex(bits))
 
 
@@ -113,7 +164,7 @@ class CasePlan(unittest.TestCase):
         sizes = [len(pairs) for _, pairs in self.PLAN[1:]]
         self.assertEqual(sorted(sizes), sorted(cm.SIZES + [n for n in cm.SIZES if n]))
         self.assertTrue({n % cm.LANES for n in cm.SIZES} >= set(range(cm.LANES)))
-        self.assertTrue(all(cm.bounds(*pair) is not None for _, pairs in self.PLAN for pair in pairs))
+        self.assertTrue(all(cm.intervals(*pair) for _, pairs in self.PLAN for pair in pairs))
 
     def test_edges_cover_the_defect_and_both_parts(self):
         pairs = set(cm.edges())
@@ -125,6 +176,9 @@ class CasePlan(unittest.TestCase):
         # Subnormal and normal sums of squares.
         kinds = {cm.sums(*p)[0] < 0x0400 for p in pairs}
         self.assertEqual(kinds, {True, False})
+        # One interval and two.
+        self.assertEqual({len(cm.intervals(*p)) for p in pairs}, {1, 2})
+        self.assertIn((0x0A00, 0x0A00), pairs)
 
     def test_sweeps_end_where_the_square_overflows(self):
         zero, equal = (cm.sweep_limit(imaginary) for _, imaginary in cm.SWEEPS)
@@ -134,8 +188,15 @@ class CasePlan(unittest.TestCase):
         self.assertEqual(cm.pass_line(28, 2 * (zero + equal), 'helium'),
                          'PASS: 28 complex magnitude cases, 93008 sweep inputs (helium)')
 
+    def test_sweeps_hold_inputs_with_two_intervals(self):
+        equal = sweep(1)
+        self.assertEqual(equal[0x0A00], [(0x0B89, 0x0C3F), (0x0D54, 0x0E01)])
+        self.assertEqual(sum(len(found) == 2 for found in equal), 959)
+        self.assertTrue(all(1 <= len(found) <= 2 for found in equal))
+        self.assertTrue(all(len(found) == 1 for found in sweep(0)))
+
     def test_header(self):
-        sweeps = [[(0, 0), (1, 2)], [(3, 4)]]
+        sweeps = [[[(0, 0)], [(1, 2)]], [[(3, 4), (7, 9)], [(5, 6)], [(8, 8), (10, 11), (13, 13)]]]
         text = cm.header(self.PLAN, sweeps)
         total = sum(len(pairs) for _, pairs in self.PLAN)
         self.assertIn('#define CM16_CASE_COUNT 28U', text)
@@ -144,12 +205,44 @@ class CasePlan(unittest.TestCase):
         self.assertIn(f'static const cm16_bounds_t CM16_EXPECTED[{total}]', text)
         self.assertIn('static const cm16_bounds_t CM16_SWEEP_0[2] = {\n    {0x0000U, 0x0000U}, {0x0001U, 0x0002U}\n};',
                       text)
-        self.assertIn('static const uint32_t CM16_SWEEP_N[] = {2U, 1U};', text)
+        # A table without further intervals gets one unused entry: C has no empty array.
+        self.assertIn('static const cm16_extra_t CM16_SWEEP_0_EXTRA[1] = {\n    {0U, 0U, 0U}\n};', text)
+        self.assertIn('static const cm16_bounds_t CM16_SWEEP_1[3] = {\n'
+                      '    {0x0003U, 0x0004U}, {0x0005U, 0x0006U}, {0x0008U, 0x0008U}\n};', text)
+        self.assertIn('static const cm16_extra_t CM16_SWEEP_1_EXTRA[3] = {\n'
+                      '    {0U, 0x0007U, 0x0009U}, {2U, 0x000AU, 0x000BU}, {2U, 0x000DU, 0x000DU}\n};', text)
+        extras = sum(len(cm.intervals(*p)) - 1 for _, pairs in self.PLAN for p in pairs)
+        self.assertGreater(extras, 0)
+        self.assertIn(f'    {{CM16_EXPECTED, CM16_EXPECTED_EXTRA, {total}U, {extras}U}},\n'
+                      '    {CM16_SWEEP_0, CM16_SWEEP_0_EXTRA, 2U, 0U},\n'
+                      '    {CM16_SWEEP_1, CM16_SWEEP_1_EXTRA, 3U, 3U}\n};', text)
         self.assertIn('{"n0a", ', text)
+        self.assertIn('static const cm16_probe_t CM16_PROBES[', text)
+
+    def test_probes_try_ends_neighbours_and_gaps(self):
+        rows = [[(3, 4), (7, 9)], [(5, 6)], [(0, 0), (10, 11)]]
+        tried = cm.probes([rows])
+        verdicts = {(index, v): a for _, index, v, a in tried}
+        self.assertEqual({k: verdicts[k] for k in ((0, 2), (0, 3), (0, 4), (0, 5), (0, 6), (0, 7), (0, 9), (0, 10))},
+                         {(0, 2): 0, (0, 3): 1, (0, 4): 1, (0, 5): 0, (0, 6): 0, (0, 7): 1, (0, 9): 1, (0, 10): 0})
+        self.assertEqual((verdicts[(2, 0)], verdicts[(2, 1)], verdicts[(2, 5)], verdicts[(2, 12)]), (1, 0, 0, 0))
+        self.assertNotIn((2, -1), verdicts)
+        self.assertTrue(all(a == int(cm.accepted(rows[index], v)) for _, index, v, a in tried))
+        # The real tables: the gap of the reviewer's example is probed, and both verdicts occur in every table.
+        tables = [[cm.intervals(*p) for _, pairs in self.PLAN for p in pairs]]
+        tables += [sweep(k) for k in range(len(cm.SWEEPS))]
+        tried = cm.probes(tables)
+        self.assertEqual(len(tried), 108)
+        for t in range(len(tables)):
+            self.assertEqual({a for table, _, _, a in tried if table == t}, {0, 1})
+        gaps = [(t, i, v) for t, i, v, a in tried
+                if not a and len(tables[t][i]) == 2 and tables[t][i][0][1] < v < tables[t][i][1][0]]
+        self.assertTrue(any(t == 0 for t, _, _ in gaps) and any(t == 2 for t, _, _ in gaps))
+        self.assertIn('if (accepted(&CM16_TABLES[p->table], p->row, p->value) != (int)p->accepted) {', TEST_C)
 
 
 class Control(unittest.TestCase):
-    FAIL = 'FAIL: arm_cmplx_mag_f16 18 of 28 cases (69 elements), 17101 of 93008 sweep inputs'
+    FAIL = 'FAIL: arm_cmplx_mag_f16 21 of 28 cases (68 elements), 17101 of 93008 sweep inputs'
     HELIUM = cm.pass_line(28, 93008, 'helium')
     SCALAR = cm.pass_line(28, 93008, 'scalar')
 
@@ -164,7 +257,9 @@ class Control(unittest.TestCase):
         self.assertEqual(cm.control_verdict('helium', self.HELIUM + '\n', self.HELIUM), 'reported PASS')
         self.assertEqual(cm.control_verdict('helium', self.FAIL + '\n' + self.HELIUM + '\n', self.HELIUM),
                          'reported PASS')
-        for stray in ('FAIL: target reported a HardFault', 'FAIL:', 'FAIL: arm_cmplx_mag_f16 18 of 28 cases'):
+        self.assertIn('"FAIL: the check gives the wrong verdict on %u of %u probes\\n"', TEST_C)
+        for stray in ('FAIL: target reported a HardFault', 'FAIL:', 'FAIL: arm_cmplx_mag_f16 21 of 28 cases',
+                      'FAIL: the check gives the wrong verdict on 3 of 108 probes'):
             self.assertEqual(cm.control_verdict('helium', self.FAIL + '\n' + stray + '\n', self.HELIUM),
                              f'unexpected FAIL lines: {[stray]}')
         self.assertIsNotNone(cm.control_verdict('helium', self.FAIL + '\n' + self.FAIL + '\n', self.HELIUM))
@@ -173,7 +268,7 @@ class Control(unittest.TestCase):
 
     def test_helium_must_fail_in_the_cases_and_in_the_sweeps(self):
         for line in ('FAIL: arm_cmplx_mag_f16 0 of 28 cases (0 elements), 17101 of 93008 sweep inputs',
-                     'FAIL: arm_cmplx_mag_f16 18 of 28 cases (69 elements), 0 of 93008 sweep inputs'):
+                     'FAIL: arm_cmplx_mag_f16 21 of 28 cases (68 elements), 0 of 93008 sweep inputs'):
             self.assertEqual(cm.control_verdict('helium', line + '\n', self.HELIUM),
                              'the cases or the sweeps did not fail')
 
