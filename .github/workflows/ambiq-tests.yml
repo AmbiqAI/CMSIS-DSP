@@ -3,6 +3,8 @@ name: Ambiq tests
 # Every pull request to ambiq/integration, with no path filter: the host variants run every suite in
 # Testing/cmake/ci_suites.txt, the target variants run those the changed files map to, and the coverage
 # gate judges the lines the pull request changed against the merged report of all of them.
+# A variant without float16 (Testing/cmake/variants.cmake) skips the float16 suites: ctest lists them as
+# skipped, and a variant left with no suite reports the lines it compiled as not run.
 #
 # A full run (nightly, a tag, a manual run, or a pull request labelled ci-full) runs every listed suite on
 # all nine variants, both instrumented at -O0 and at the shipped flags, and gates the whole merged report; a
@@ -94,7 +96,7 @@ jobs:
           -DCMAKE_C_COMPILER=gcc-14 -DCMAKE_CXX_COMPILER=g++-14
           -DCMSISDSP_TEST_VARIANT=${{ matrix.variant }}
           -DCMSISDSP_TEST_COVERAGE=${{ matrix.build == 'coverage' && 'ON' || 'OFF' }}
-          "-DCMSISDSP_TEST_SUITES=${{ needs.plan.outputs.host_suites }}"
+          "-DCMSISDSP_TEST_SUITES=${{ needs.plan.outputs.host_suites }}" -DCMSISDSP_TEST_SKIP_UNSUPPORTED=ON
       - name: Build
         run: cmake --build build -j "$(nproc)"
       - name: Test
@@ -167,7 +169,7 @@ jobs:
             -DCMAKE_TOOLCHAIN_FILE="$PWD/Testing/cmake/toolchains/arm-none-eabi-gcc.cmake" \
             -DCMSISDSP_TEST_VARIANT=${{ matrix.variant }} \
             -DCMSISDSP_TEST_COVERAGE=${{ matrix.build == 'coverage' && 'ON' || 'OFF' }} \
-            "-DCMSISDSP_TEST_SUITES=${{ needs.plan.outputs.target_suites }}" \
+            "-DCMSISDSP_TEST_SUITES=${{ needs.plan.outputs.target_suites }}" -DCMSISDSP_TEST_SKIP_UNSUPPORTED=ON \
             -DCMSIS_CORE="$PWD/ci-deps/CMSIS_6/CMSIS/Core" -DCORTEX_DFP="$PWD/ci-deps/Cortex_DFP" "${model[@]}"
       - name: Build
         run: cmake --build build -j "$(nproc)"
