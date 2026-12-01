@@ -3,6 +3,7 @@ import re
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 import host_coverage
 
@@ -44,10 +45,11 @@ class Coverage(unittest.TestCase):
     def test_reset_of_missing_directory_fails(self):
         self.assertEqual(host_coverage.main(["reset", "--build-dir", os.path.join(self.dir.name, "none")]), 1)
 
-    def report(self):
+    def report(self, *options):
         out = os.path.join(self.dir.name, "out")
-        return host_coverage.main(["report", "--build-dir", self.build, "--root", self.dir.name, "--gcov", "gcov",
-                              "--output", os.path.join(out, "c.json"), "--summary", os.path.join(out, "s.json")])
+        return host_coverage.main(["report", *options, "--build-dir", self.build, "--root", self.dir.name,
+                                   "--gcov", "gcov",
+                                   "--output", os.path.join(out, "c.json"), "--summary", os.path.join(out, "s.json")])
 
     def test_report_without_counters_fails_before_running_gcovr(self):
         self.touch("dsp", "obj", "b.gcno")
@@ -66,6 +68,48 @@ class Coverage(unittest.TestCase):
     def test_gcovr_failure_propagates(self):
         self.touch("a.gcda")
         self.assertNotEqual(self.report(), 0)
+
+    def gcovr_writing(self, *names):
+        """Stands in for gcovr: records each command and writes the named reports."""
+        commands = []
+
+        def run(command, **_):
+            commands.append(command)
+            for option in names:
+                open(command[command.index(option) + 1], "w").close()
+            return mock.Mock(returncode=0)
+
+        patch = mock.patch.object(host_coverage.subprocess, "run", run)
+        patch.start()
+        self.addCleanup(patch.stop)
+        return commands
+
+    def test_no_suite_reports_the_compiled_lines_without_counters(self):
+        self.touch("dsp", "obj", "b.gcno")
+        commands = self.gcovr_writing("--json", "--json-summary")
+        self.assertEqual(self.report("--no-suite"), 0)
+        self.assertEqual(commands, [host_coverage.gcovr_command(
+            self.build, self.dir.name, "gcov", os.path.join(self.dir.name, "out", "c.json"),
+            os.path.join(self.dir.name, "out", "s.json"))])
+
+    def test_no_suite_refuses_counters(self):
+        self.touch("dsp", "obj", "b.gcno")
+        self.touch("dsp", "obj", "b.gcda")
+        commands = self.gcovr_writing("--json", "--json-summary")
+        self.assertEqual(self.report("--no-suite"), 1)
+        self.assertEqual(commands, [])
+        self.assertFalse(os.path.exists(os.path.join(self.dir.name, "out", "c.json")))
+
+    def test_no_suite_still_needs_gcovr_to_write_the_report(self):
+        self.touch("dsp", "obj", "b.gcno")
+        self.gcovr_writing("--json-summary")
+        self.assertEqual(self.report("--no-suite"), 1)
+
+    def test_counters_are_needed_without_no_suite(self):
+        self.touch("dsp", "obj", "b.gcno")
+        commands = self.gcovr_writing("--json", "--json-summary")
+        self.assertEqual(self.report(), 1)
+        self.assertEqual(commands, [])
 
     def test_gcovr_command_scope(self):
         command = host_coverage.gcovr_command(self.build, self.dir.name, "xcrun llvm-cov gcov", "c.json", "s.json")

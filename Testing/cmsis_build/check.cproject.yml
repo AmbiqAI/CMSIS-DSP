@@ -74,6 +74,9 @@ project:
         - file: ../Source/Tests/FIRQ15.cpp
         - file: ../Source/Tests/FIRQ31.cpp
         - file: ../Source/Tests/FilterExactQ31.cpp
+        - file: ../Source/Tests/FilterExactQ15.cpp
+        - file: ../Source/Tests/FirExactQ15.cpp
+        - file: ../Source/Tests/FirExactQ7.cpp
         - file: ../Source/Tests/InterpolationTestsF16.cpp
         - file: ../Source/Tests/InterpolationTestsF32.cpp
         - file: ../Source/Tests/InterpolationTestsQ7.cpp
@@ -94,6 +97,7 @@ project:
         - file: ../Source/Tests/MISCQ15.cpp
         - file: ../Source/Tests/MISCQ31.cpp
         - file: ../Source/Tests/QuaternionTestsF32.cpp
+        - file: ../Source/Tests/SortExactF32.cpp
         - file: ../Source/Tests/StatsTestsF16.cpp
         - file: ../Source/Tests/StatsTestsF32.cpp
         - file: ../Source/Tests/StatsTestsF64.cpp
@@ -101,7 +105,9 @@ project:
         - file: ../Source/Tests/StatsTestsQ15.cpp
         - file: ../Source/Tests/StatsTestsQ31.cpp
         - file: ../Source/Tests/SupportBarTestsF16.cpp
+        - file: ../Source/Tests/SupportExactF16.cpp
         - file: ../Source/Tests/SupportBarTestsF32.cpp
+        - file: ../Source/Tests/SupportExactF32.cpp
         - file: ../Source/Tests/SupportTestsF16.cpp
         - file: ../Source/Tests/SupportTestsF32.cpp
         - file: ../Source/Tests/SupportTestsF64.cpp
