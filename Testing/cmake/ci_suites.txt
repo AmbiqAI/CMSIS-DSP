@@ -72,6 +72,8 @@ BIQUADQ31
 BIQUADQ15
 # #109: the Helium q31 FIR, interpolator and biquad against their scalar paths, bit for bit
 FilterExactQ31
+# #130: arm_biquad_cascade_df1_q15 against its plain C path, bit for bit, at every blockSize
+FilterExactQ15
 # E14: Filtering misc (conv, correlate, levinson and others)
 MISCF64
 MISCF32
