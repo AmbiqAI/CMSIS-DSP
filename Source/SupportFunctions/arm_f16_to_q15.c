@@ -60,7 +60,7 @@
                    Results outside of the allowable Q15 range [0x8000 0x7FFF] are saturated.
 
   @note
-                   In order to apply rounding in scalar version, the library should be rebuilt with the ROUNDING macro
+                   In order to apply rounding, the library should be rebuilt with the ROUNDING macro
                    defined in the preprocessor section of project options.
  */
 
@@ -83,8 +83,14 @@ ARM_DSP_ATTRIBUTE void arm_f16_to_q15(
         /* convert from float to Q15 and then store the results in the destination buffer */
         vecDst = vmulq_m(vuninitializedq_f16(), vecDst, maxQ, p);
 
+        /* VCVT rounds toward zero as the scalar path's cast does; with ARM_MATH_ROUNDING the scalar path
+           adds +-0.5 in float16 first (not the same as VCVTA: 1025 + 0.5 is 1026). */
+#ifdef ARM_MATH_ROUNDING
+        vecDst = vaddq_m(vuninitializedq_f16(), vecDst,
+            vpselq(vdupq_n_f16(0.5f16), vdupq_n_f16(-0.5f16), vcmpgtq(vecDst, 0.0f16)), p);
+#endif
         vstrhq_p_s16(pDst,
-            vcvtaq_m(vuninitializedq_s16(), vecDst, p), p);
+            vcvtq_m(vuninitializedq_s16(), vecDst, p), p);
         /*
          * Decrement the blockSize loop counter
          * Advance vector source and destination pointers

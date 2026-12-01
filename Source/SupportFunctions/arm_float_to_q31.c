@@ -72,6 +72,16 @@
  */
 
 #if defined(ARM_MATH_MVEF) && !defined(ARM_MATH_AUTOVECTORIZE)
+/* VCVT rounds toward zero as the scalar path's cast does; with ARM_MATH_ROUNDING the scalar path adds +-0.5
+   in float first (not the same as VCVTA: 0x1.fffffep-2f + 0.5f is 1.0f). */
+__STATIC_FORCEINLINE q31x4_t arm_float_to_q31_cvt_mve(f32x4_t in)
+{
+#ifdef ARM_MATH_ROUNDING
+    in = vaddq(in, vpselq(vdupq_n_f32(0.5f), vdupq_n_f32(-0.5f), vcmpgtq(in, 0.0f)));
+#endif
+    return vcvtq_s32_f32(in);
+}
+
 ARM_DSP_ATTRIBUTE void arm_float_to_q31(
   const float32_t * pSrc,
   q31_t * pDst,
@@ -80,9 +90,6 @@ ARM_DSP_ATTRIBUTE void arm_float_to_q31(
     uint32_t         blkCnt;
     float32_t       maxQ = (float32_t) (Q31_MAX) + 1.0f;
     f32x4_t         vecDst;
-#ifdef ARM_MATH_ROUNDING
-    float32_t in;
-#endif
 
 
     blkCnt = blockSize >> 2U;
@@ -96,7 +103,7 @@ ARM_DSP_ATTRIBUTE void arm_float_to_q31(
         /* convert from float to Q31 and then store the results in the destination buffer */
         vecDst = vmulq(vecDst, maxQ);
 
-        vstrwq_s32(pDst, vcvtaq_s32_f32(vecDst));
+        vstrwq_s32(pDst, arm_float_to_q31_cvt_mve(vecDst));
         /*
          * Decrement the blockSize loop counter
          * Advance vector source and destination pointers
@@ -106,30 +113,15 @@ ARM_DSP_ATTRIBUTE void arm_float_to_q31(
         blkCnt --;
     }
 
+    /* The tail goes through the same conversion under a tail predicate. */
     blkCnt = blockSize & 3;
-
-    while (blkCnt > 0U)
+    if (blkCnt > 0U)
     {
-       /* C = A * 2147483648 */
-   
-       /* convert from float to Q31 and store result in destination buffer */
-#ifdef ARM_MATH_ROUNDING
+        mve_pred16_t    p0 = vctp32q(blkCnt);
 
-       in = (*pSrc++ * 2147483648.0f);
-       in += in > 0.0f ? 0.5f : -0.5f;
-       *pDst++ = clip_q63_to_q31((q63_t) (in));
-
-#else
-
-       /* C = A * 2147483648 */
-       /* Convert from float to Q31 and then store the results in the destination buffer */
-       *pDst++ = clip_q63_to_q31((q63_t) (*pSrc++ * 2147483648.0f));
-
-#endif /* #ifdef ARM_MATH_ROUNDING */
-
-       /* Decrement loop counter */
-       blkCnt--;
-  }
+        vecDst = vmulq(vldrwq_z_f32(pSrc, p0), maxQ);
+        vstrwq_p_s32(pDst, arm_float_to_q31_cvt_mve(vecDst), p0);
+    }
 }
 #else
 #if defined(ARM_MATH_NEON)

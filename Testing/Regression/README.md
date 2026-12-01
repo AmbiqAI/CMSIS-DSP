@@ -715,3 +715,67 @@ check the same outputs in the pull-request CI, where the coverage gate needs the
 patterns come from `Testing/PatternGeneration/FirExactQ15Q7.py`, which imports this runner's model and input pools:
 660 Q15 cases (even tap counts, as `arm_fir_init_q15` refuses an odd one with `ARM_MATH_LOOPUNROLL`) and 792 Q7
 cases. They compare outputs and guard words only; reads outside a buffer are this regression's part.
+
+## MVE float-to-Q conversion regression
+
+`mve_float_to_q_exact.c` checks the Helium `arm_float_to_q7`, `arm_float_to_q15`, `arm_float_to_q31` and
+`arm_f16_to_q15` bit for bit against their scalar paths, without and with `ARM_MATH_ROUNDING`. The scalar paths
+multiply by 2^7, 2^15 or 2^31 in the input's format, add 0.5 (−0.5 unless the product is greater than zero) in
+that format when `ARM_MATH_ROUNDING` is defined, truncate toward zero with a C cast and saturate.
+`run_mve_float_to_q_exact.py` models that in Python: a Python float is a binary64, in which the product by a power
+of two and the sum with 0.5 of a binary32 or binary16 value are exact below 2^52, so packing the exact value once
+with `struct`'s `f` or `e` format (to nearest even, overflow to infinity) is the target's one binary32 or binary16
+operation; `test_run_mve_float_to_q_exact.py` pins the model, the inputs and the case plan. Adding 0.5 in the
+input's format is not rounding to nearest: the largest float below 0.5 gives 1, and an odd integer of 24 bits
+(11 bits in float16, so 1025 gives 1026) gives the next even one; the Helium paths reproduce that.
+
+The 4262 float32 inputs are the values either side of every integer and every .5 tie of Q7 up to ±130.5, of
+selected ones of Q15 and Q31 (around powers of two, full scale, random), ±full scale and their neighbours, the
+limits of the casts (2^15, 2^31 and 2^63 after scaling) and of the float product, ±0, subnormals, infinities, NaNs,
+and 1152 random values (any bit pattern, [−1, 1) and [−2.5, 2.5)); `arm_f16_to_q15` takes all 65536 float16 bit
+patterns. Each kernel converts its inputs in blocks of 0–9, 15–17, 31–33 and 255 elements, placed so that every
+float32 input meets both the vector loop and the tail of every kernel; the 16 elements after each output must stay
+untouched. That is 251719 calls: 15857 for each float32 kernel and 204148 for `arm_f16_to_q15`.
+
+The C cast is undefined for a NaN and for a value outside the integer type it casts to: `q31_t` for Q7 and Q15,
+`q15_t` for Q7 with `ARM_MATH_ROUNDING`, `q63_t` for Q31, `q31_t` for float16 (where the product overflows to
+infinity from an input of 2.0). The Helium kernels convert every element with `VCVT`, which gives 0 for a NaN and
+saturates; the expected value of such an input is that result, checked in the Helium images. The scalar images
+count those elements and report what they return on `INFO:` lines without checking it. Compiled with Arm GNU
+14.3.1 the scalar `arm_float_to_q31` returns `INT32_MIN` for a scaled value in [2^63, 2^64), −1 from 2^64 up and
+for +∞ (mirrored for negative inputs: `INT32_MAX`, then 1), which is libgcc's `__aeabi_f2lz`, and the scalar
+`arm_float_to_q7` with `ARM_MATH_ROUNDING` wraps the rounded value to 16 bits before saturating it, so 256.0 gives
+−128; every other undefined input gives the `VCVT` result there, and compiled with ATfE 20.1.0 all of them do.
+
+It builds and runs four images, Helium (`-mcpu=cortex-m55`) and scalar (`-mcpu=cortex-m55+nomve`), each without
+and with `-DARM_MATH_ROUNDING`, which must report `PASS: 251719 float-to-Q cases (helium)`, `(helium-rounding)`,
+`(scalar)` and `(scalar-rounding)`. In the scalar images `arm_f16_to_q15.c` alone is compiled with
+`-mcpu=cortex-m55 -DARM_MATH_AUTOVECTORIZE` (its plain C path as the test framework's variant F builds it): under
+`+nomve` Arm GNU 14.3.1 loads a float16 into a VFP register with the Advanced SIMD `VLD1`, which is undefined on
+the M55. It takes the options of the min/max runner (`--compiler`, `--linker`, `--opt`, `--source`). The negative
+control passes the earlier kernels through `--source` and runs all four images. The earlier Helium kernels
+converted with `VCVTA` (to nearest, ties away from zero) whatever the macro said, and only the float32 kernels'
+scalar tails followed it, so both Helium images must report `FAIL: <kernel> <n> of <m> cases (<e> elements)` for
+every replaced kernel and nothing may report `PASS:` there, while both scalar images must still pass. Without the
+macro the first failure printed is `FAIL: arm_float_to_q7 n=16 start=0 i=7 in=0x3B800000 got 1 expected 0`
+(0.00390625 × 128 = 0.5); with it the loops differ from the scalar path only where adding 0.5 is not rounding to
+nearest (`FAIL: arm_float_to_q15 n=8 start=1576 i=2 in=0x377FFFFF got 0 expected 1`, and for float16
+`in=0x00002801 got 1025 expected 1026`), and, compiled with Arm GNU, the scalar tails of the Q7 and Q31 kernels
+fail on the undefined inputs above. With Arm GNU 14.3.1 at `-O3` the Helium image reports 2312, 4143 and 2556 of
+15857 cases for Q7, Q15 and Q31 and 38708 of 204148 for float16, and the Helium image with the macro 1762, 33,
+1611 and 5373.
+
+The suite `SupportExactF32` runs the same arithmetic in the Arm test framework (`Testing/desc.txt`; its patterns
+come from `PatternGeneration/SupportExactF32.py`, which imports this runner's model), so the pull-request CI and
+its coverage gate reach the three float32 kernels: no other suite in `Testing/cmake/ci_suites.txt` calls them.
+It compares 1300 calls per kernel exactly (8883 outputs) at block sizes 0, 1, 3, 4, 7, 8, 15, 16, 17 and 33,
+placed so that each of its 512 inputs meets the vector loop and the tail of every kernel; the outputs are preset
+to the complement of their references, and the 16 elements after them must stay untouched. As it also runs where
+only the plain C path exists, every input has a defined C cast in all three kernels and both builds (no NaN or
+infinity, below 2^15 after the Q7 scaling). `ARM_MATH_ROUNDING` is private to the library, so the suite holds
+references for both builds and asks the library which it is through `arm_f64_to_q15`, a plain C kernel that
+follows the same macro: variant C checks the rounded references, the other variants the truncated ones, and a
+library that answers neither way fails every test. `SupportExactF16` is the float16 companion for
+`arm_f16_to_q15` (`Testing/desc_f16.txt`, 370 inputs below 2.0 in magnitude, 6373 outputs); it runs on the
+variants that have float16 (F, G and H in CI).
+`test_run_mve_float_to_q_exact.py` checks that the committed pattern files are the ones the model generates.

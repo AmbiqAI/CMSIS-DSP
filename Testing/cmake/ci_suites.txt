@@ -49,6 +49,10 @@ SupportTestsQ31
 SupportTestsQ15
 SupportTestsQ7
 SupportBarTestsF32
+# #131: arm_float_to_q7/q15/q31 and arm_f16_to_q15 against their scalar paths, bit for bit (truncated, or
+# rounded on variant C)
+SupportExactF32
+SupportExactF16
 # E18: Matrix Unary
 UnaryTestsF64
 UnaryTestsF32
