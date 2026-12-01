@@ -82,6 +82,10 @@ RUNNERS = [
                for i in ('', '_init')],
      'control': [a for k in ('fir', 'fir_decimate', 'fir_interpolate', 'biquad_cascade_df1')
                  for a in ('--source', '@' + FI + f'arm_{k}_q31.c')]},
+    {'name': 'mve_biquad_q15_exact', 'script': 'run_mve_biquad_q15_exact.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [FI + 'arm_biquad_cascade_df1_q15.c', FI + 'arm_biquad_cascade_df1_init_q15.c'],
+     'control': ['--source', '@' + FI + 'arm_biquad_cascade_df1_q15.c']},
     {'name': 'mve_cmplx_q31_q15_exact', 'script': 'run_mve_cmplx_q31_q15_exact.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH,
      'paths': [CM + f for f in CMPLX_EXACT],
@@ -127,6 +131,11 @@ RUNNERS = [
     {'name': 'mve_fir_f32_state_bound', 'script': 'run_mve_fir_f32_state_bound.py', 'args': [],
      'opts': FIXED, 'compilers': GCC, 'paths': [FI + 'arm_fir_f32.c', FI + 'arm_fir_init_f32.c'],
      'control': ['--fir-source', '@' + FI + 'arm_fir_f32.c']},
+    # The expected outputs come from the integer model in run_mve_q31_filter_exact.py.
+    {'name': 'mve_fir_q31_state_bound', 'script': 'run_mve_fir_q31_state_bound.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [FI + 'arm_fir_q31.c', FI + 'arm_fir_init_q31.c', 'Testing/Regression/run_mve_q31_filter_exact.py'],
+     'control': ['--source', '@' + FI + 'arm_fir_q31.c']},
     {'name': 'mve_fir_decimate_f32_state', 'script': 'run_mve_fir_decimate_f32_state.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH, 'paths': [FI + 'arm_fir_decimate_f32.c', FI + 'arm_fir_decimate_init_f32.c'],
      'control': ['--decimate-source', '@' + FI + 'arm_fir_decimate_f32.c']},
