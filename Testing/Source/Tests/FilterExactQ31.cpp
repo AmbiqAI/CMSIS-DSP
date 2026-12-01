@@ -23,6 +23,8 @@ alignas(16) static q31_t coefBuf[MAX_COEFS];
 alignas(16) static q31_t stateBuf[MAX_STATE];
 alignas(16) static q31_t inBuf[GUARD + MAX_IO + GUARD];
 alignas(16) static q31_t outBuf[GUARD + MAX_IO + GUARD];
+static q31_t outSnap[GUARD + MAX_IO + GUARD];
+static q31_t stateSnap[MAX_STATE];
 
 static void fill(q31_t *p, uint32_t n, q31_t v)
 {
@@ -129,13 +131,18 @@ static void collect(q31_t *out, unsigned long nbOut, unsigned long *pos, uint32_
             const uint32_t stages = cfg[0], postShift = cfg[1], n = cfg[2], xo = cfg[3], co = cfg[4];
             arm_biquad_casd_df1_inst_q31 S;
 
-            /* The Helium kernel needs blockSize >= 2: (blockSize - 2) >> 2 wraps at 1. */
             ASSERT_TRUE(stages >= 1U && 4U * stages <= MAX_STATE && postShift <= 31U);
-            ASSERT_TRUE(n >= 2U && n <= MAX_IO / 2U);
+            ASSERT_TRUE(n >= 1U && n <= MAX_IO / 2U);
             prepare(inputs.ptr(), inputs.nbSamples(), xo, 2U * n, coefs.ptr(), coefs.nbSamples(), co, 5U * stages);
 
             arm_biquad_cascade_df1_init_q31(&S, (uint8_t)stages, coefBuf, stateBuf, (int8_t)postShift);
             arm_biquad_cascade_df1_q31(&S, &inBuf[GUARD], &outBuf[GUARD], n);
+            /* A call with blockSize 0 changes neither the state nor the output buffer. */
+            memcpy(outSnap, outBuf, sizeof(outBuf));
+            memcpy(stateSnap, stateBuf, sizeof(stateBuf));
+            arm_biquad_cascade_df1_q31(&S, &inBuf[GUARD + n], &outBuf[GUARD + n], 0U);
+            ASSERT_TRUE(memcmp(outSnap, outBuf, sizeof(outBuf)) == 0);
+            ASSERT_TRUE(memcmp(stateSnap, stateBuf, sizeof(stateBuf)) == 0);
             arm_biquad_cascade_df1_q31(&S, &inBuf[GUARD + n], &outBuf[GUARD + n], n);
 
             collect(output.ptr(), output.nbSamples(), &pos, 2U * n);

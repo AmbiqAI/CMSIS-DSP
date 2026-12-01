@@ -73,6 +73,9 @@
                  The first 8*ceil(blockSize/8) samples are temporary data.
                  The remaining samples are the state of the FIR filter.
                  So the state buffer has size <code> numTaps + 8*ceil(blockSize/8) + blockSize - 1 </code>
+                 The temporary data comes first, so where the state starts depends on blockSize.
+                 With Helium, every call to <code>arm_fir_f16()</code> on an instance must therefore
+                 pass the <code>blockSize</code> given here.
 
  */
 

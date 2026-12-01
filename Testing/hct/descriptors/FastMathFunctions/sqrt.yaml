@@ -41,6 +41,46 @@ params:
   in: 3.4028234663852886e+38
 ---
 schema: hct/descriptor/1
+name: fastmath_sqrt_f32_edge_m1
+entry: arm_sqrt_f32
+params:
+  in: -1.0
+expected_status: ARM_MATH_ARGUMENT_ERROR
+status_outputs: compared
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_f32_edge_m0p25
+entry: arm_sqrt_f32
+params:
+  in: -0.25
+expected_status: ARM_MATH_ARGUMENT_ERROR
+status_outputs: compared
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_f32_edge_m1p17549em38
+entry: arm_sqrt_f32
+params:
+  in: -1.1754943508222875e-38
+expected_status: ARM_MATH_ARGUMENT_ERROR
+status_outputs: compared
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_f32_edge_m2p93874em39
+entry: arm_sqrt_f32
+params:
+  in: -2.938735877055719e-39
+expected_status: ARM_MATH_ARGUMENT_ERROR
+status_outputs: compared
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_f32_edge_m3p40282e38
+entry: arm_sqrt_f32
+params:
+  in: -3.4028234663852886e+38
+expected_status: ARM_MATH_ARGUMENT_ERROR
+status_outputs: compared
+---
+schema: hct/descriptor/1
 name: fastmath_sqrt_f32_unit0
 entry: arm_sqrt_f32
 params:
@@ -195,6 +235,38 @@ params:
   in: 1073741824
 ---
 schema: hct/descriptor/1
+name: fastmath_sqrt_q31_edge_m2147483648
+entry: arm_sqrt_q31
+params:
+  in: -2147483648
+expected_status: ARM_MATH_ARGUMENT_ERROR
+status_outputs: compared
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_q31_edge_m2147483647
+entry: arm_sqrt_q31
+params:
+  in: -2147483647
+expected_status: ARM_MATH_ARGUMENT_ERROR
+status_outputs: compared
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_q31_edge_m1
+entry: arm_sqrt_q31
+params:
+  in: -1
+expected_status: ARM_MATH_ARGUMENT_ERROR
+status_outputs: compared
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_q31_edge_m1073741824
+entry: arm_sqrt_q31
+params:
+  in: -1073741824
+expected_status: ARM_MATH_ARGUMENT_ERROR
+status_outputs: compared
+---
+schema: hct/descriptor/1
 name: fastmath_sqrt_q31_full0
 entry: arm_sqrt_q31
 params:
@@ -291,6 +363,38 @@ name: fastmath_sqrt_q15_edge_p16384
 entry: arm_sqrt_q15
 params:
   in: 16384
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_q15_edge_m32768
+entry: arm_sqrt_q15
+params:
+  in: -32768
+expected_status: ARM_MATH_ARGUMENT_ERROR
+status_outputs: compared
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_q15_edge_m32767
+entry: arm_sqrt_q15
+params:
+  in: -32767
+expected_status: ARM_MATH_ARGUMENT_ERROR
+status_outputs: compared
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_q15_edge_m1
+entry: arm_sqrt_q15
+params:
+  in: -1
+expected_status: ARM_MATH_ARGUMENT_ERROR
+status_outputs: compared
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_q15_edge_m16384
+entry: arm_sqrt_q15
+params:
+  in: -16384
+expected_status: ARM_MATH_ARGUMENT_ERROR
+status_outputs: compared
 ---
 schema: hct/descriptor/1
 name: fastmath_sqrt_q15_full0
