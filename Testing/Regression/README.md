@@ -544,6 +544,39 @@ and the upstream header through `--vec-math-header`; with Arm GNU both images mu
 Helium image must report `FAIL:` and the `+nomve` image must pass as usual, since clang keeps the `signbit(y)` test
 that GCC drops under `-fno-signed-zeros`.
 
+## MVE FIR q31 state-bound regression
+
+`mve_fir_q31_state_bound.c` runs `arm_fir_q31` with each documented buffer ending at an MPU-inaccessible guard: the
+state buffer of exactly the documented length (Helium: `numTaps + blockSize − 1` samples after `8·⌈blockSize/4⌉`
+words of temporary data; scalar: `numTaps + blockSize − 1` samples), the `blockSize` input samples of each call, and
+the coefficients (padded with zeros to a multiple of four for Helium). Eight words before the state and around the
+output are canaries. The 1440 cases are 1–40 taps (the 1–4, 5–8, …, 25–28 and 29–32 tap paths and the general one)
+at block sizes 0–9, 15–17 and 31–35, each with the two input pools of `run_mve_q31_filter_exact.py`; a case
+initializes an instance and makes two calls with the init `blockSize`. `run_mve_fir_q31_state_bound.py` takes the
+expected outputs from that runner's integer model, so they are compared bit for bit, and after each call the state
+must hold the last `numTaps − 1` input samples. The initializer must clear the whole documented length and write
+nothing past it.
+
+A MemManage fault is recovered and the case runs again with one more word between the faulting buffer and its
+guard, until nothing faults, so a failing kernel is measured instead of stopped at its first access: for each tap
+range the image reports how many words past the state were touched, how many of them were written, and how many
+words past the input were read. Before the cases it checks that a read of the first and of the last word of each
+guard faults and is attributed to that guard. The guards use `REGRESSION_GUARD_BYTES` of `regression_checks.h`.
+
+It builds and runs two images, Helium (`-mcpu=cortex-m55`) and scalar (`-mcpu=cortex-m55+nomve`), which must report
+`PASS: 1440 FIR q31 state-bound cases (helium)` and `(scalar)`. It takes the options of the min/max runner
+(`--compiler`, `--linker`, `--opt`, `--source`). The negative control passes the upstream `arm_fir_q31.c` through
+`--source` and builds only the Helium image. That kernel loads four state words for the last block of taps of every
+output, so it reads up to three words past the state whenever `numTaps` is not a multiple of four; with 1–4 taps or
+with the general path it also copies a whole vector for the last 1–3 input samples of a block, reading up to three
+words past the input and writing them past the state, and loads a whole vector for the last 1–3 words of the final
+state copy. The runner accepts the control only on the line
+`FAIL: arm_fir_q31 <n> of 1440 cases touch memory outside the documented buffers` with no `PASS:`; with Arm GNU
+14.3.1 at `-O3` n is 1160, the first case printed is
+`FAIL: arm_fir_q31 numTaps=1 blockSize=1 touches 3 state words past the documented 9 (3 written) and 3 input words past the block`,
+and the kernel also reports `FAIL: arm_fir_q31 264 of 1440 cases give a wrong output or state` (the rounding
+`run_mve_q31_filter_exact.py` covers). `test_run_mve_fir_q31_state_bound.py` pins the case plan and the verdict.
+
 ## Float biquad DF1 state regression
 
 `mve_biquad_df1_float_state.c` checks the state that `arm_biquad_cascade_df1_f32` and `arm_biquad_cascade_df1_f16`
