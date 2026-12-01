@@ -22,13 +22,18 @@ ROOT = PROJECT.parents[2]
 MANIFEST = "cmsis_dsp_host_reference.json"
 GENERATOR = ["-G", "Ninja"] if shutil.which("ninja") else []
 REFUSAL = "CMSIS-DSP host reference:"
-FP_OPTIONS = ["-O2", "-ffp-contract=off", "-fno-fast-math"]
+X86 = platform.machine().lower() in ("x86_64", "amd64", "i386", "i686")
+# a*b + c fused, as the Cortex-M targets' VFMA does, in scalar code as theirs; x86 needs -mfma for it.
+FP_OPTIONS = ["-O2", "-fno-fast-math", "-ffp-contract=fast", "-fno-tree-vectorize", "-fno-tree-slp-vectorize",
+              *(["-mfma"] if X86 else [])]
+# GCC only: generic x86-64 tuning in GCC 13 and later leaves a loop-carried sum += a*b unfused.
+GCC_OPTIONS = ["--param=avoid-fma-max-bits=0"]
 OFF_OPTIONS = ["HELIUM", "HELIUMEXPERIMENTAL", "MVEF", "MVEI", "MVEFLOAT16", "NEON", "NEONEXPERIMENTAL",
                "AUTOVECTORIZE", "LOOPUNROLL", "DISABLEFLOAT16", "ARMAC5", "FASTBUILD", "ROUNDING", "MATRIXCHECK"]
-# The option pinning float16 evaluation, and what 2048 + (1 + 2^-10)(1 - 2^-11) gives with it, by float16_t:
-# 2048 when the product is rounded to half on its own, 2050 when it is kept in float.
+# The option pinning float16 evaluation, and what 2048 + (1055/1024)(994/1024) = 2049 + 94 * 2^-20 gives with it,
+# by float16_t: 2050 when rounded to half once (a fused half FMA), 2048 when first rounded to float (2049, a tie).
 F16_OPTION = "-fexcess-precision=standard"
-F16_PRODUCT_SUM = {"__fp16": 2048, "_Float16": 2050}
+F16_PRODUCT_SUM = {"__fp16": 2050, "_Float16": 2048}
 PATH_MACROS = ["ARM_MATH_DSP", "ARM_MATH_MVEI", "ARM_MATH_MVEF", "ARM_MATH_HELIUM", "ARM_MATH_MVE_FLOAT16",
                "ARM_MATH_AUTOVECTORIZE", "ARM_MATH_NEON", "ARM_MATH_NEON_EXPERIMENTAL", "ARM_MATH_NEON_FLOAT16",
                "ARM_MATH_LOOPUNROLL", "ARM_MATH_ROUNDING", "ARM_MATH_MATRIX_CHECK", "__ARM_FEATURE_DSP",
@@ -88,7 +93,8 @@ class HostReferenceBuildTest(unittest.TestCase):
         self.assertTrue(Path(manifest["archive"]).is_file())
         self.assertEqual([Path(d).resolve() for d in manifest["include_dirs"]],
                          [ROOT / "Include", ROOT / "dsppp" / "Include"])
-        self.assertEqual(manifest["library_compile_options"], FP_OPTIONS + [F16_OPTION])
+        gcc = GCC_OPTIONS if manifest["c_compiler"]["id"] == "GNU" else []
+        self.assertEqual(manifest["library_compile_options"], FP_OPTIONS + gcc + [F16_OPTION])
         self.assertEqual(manifest["link_libraries"], ["m"])
         self.assertTrue(Path(manifest["c_compiler"]["path"]).is_file())
         self.assertIn(manifest["c_compiler"]["id"], ("GNU", "Clang", "AppleClang"))
@@ -111,7 +117,7 @@ class HostReferenceBuildTest(unittest.TestCase):
                 text = command["command"]
                 for option in self.manifest["library_compile_options"]:
                     self.assertIn(option, text)
-                for forbidden in ("-Ofast", "-ffast-math", "ARM_MATH_LOOPUNROLL", "ARM_MATH_HELIUM", "ARM_MATH_MVE",
+                for forbidden in ("-Ofast", "-ffast-math", "-ffp-contract=off", "ARM_MATH_LOOPUNROLL", "ARM_MATH_HELIUM", "ARM_MATH_MVE",
                                   "ARM_MATH_NEON", "ARM_MATH_AUTOVECTORIZE", "DISABLEFLOAT16", "ARM_MATH_ROUNDING",
                                   "ARM_MATH_MATRIX_CHECK"):
                     self.assertNotIn(forbidden, text)
@@ -184,7 +190,7 @@ class HostReferenceRefusalTest(unittest.TestCase):
         self.refuses(["-DCMSISDSP_HOST_REFERENCE=OFF"], "this project only builds the host reference")
 
     def test_unsafe_floating_point_flags(self):
-        for flag in ("-ffast-math", "-Ofast", "-ffp-contract=fast", "-ffp-contract=on", "-funsafe-math-optimizations",
+        for flag in ("-ffast-math", "-Ofast", "-funsafe-math-optimizations",
                      "-fassociative-math", "-freciprocal-math", "-ffinite-math-only", "-fno-signed-zeros",
                      "-fno-honor-nans", "-fno-honor-infinities", "-fexcess-precision=fast", "-fcx-limited-range",
                      "-fcx-fortran-rules", "-fapprox-func", "-ffp-model=fast", "-ffp-model=aggressive", "-mrecip",
@@ -199,6 +205,42 @@ class HostReferenceRefusalTest(unittest.TestCase):
                         self.assertNotEqual(configure(Path(tmp) / "build", f"-DCMAKE_C_FLAGS={flag}").returncode, 0)
         self.refuses(["-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_C_FLAGS_RELEASE=-O3 -ffast-math"],
                      "CMAKE_C_FLAGS_RELEASE contains '-ffast-math'")
+
+    def test_contraction_is_not_an_unsafe_flag(self):
+        text = (PROJECT / "CMakeLists.txt").read_text()
+        unsafe = re.search(r'set\(HOST_REFERENCE_UNSAFE_FP\s+"([^"]*)"', text).group(1)
+        self.assertNotIn("fp-contract", unsafe)
+        # Every other unsafe flag still is; the build's own -ffp-contract=fast comes after CMAKE_C_FLAGS.
+        result = configure(Path(self._tmp()) / "build", "-DCMAKE_C_FLAGS=-ffp-contract=off")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def _tmp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        return tmp.name
+
+    def test_a_build_that_does_not_fuse(self):
+        # Appended past the build's own -ffp-contract=fast, so only the probe can see it.
+        with tempfile.TemporaryDirectory() as tmp:
+            self.refuses([f"-DCMAKE_C_COMPILER_LAUNCHER={launcher(tmp, '-ffp-contract=off')}"],
+                         "a*b + c is not fused into one rounding")
+
+    def test_a_gcc_build_that_avoids_fma_chains(self):
+        # What GCC 13+ does for generic x86-64: a loop-carried sum += a*b left unfused. The probe's dot product
+        # must see it; elsewhere the parameter changes nothing and the configure passes.
+        compiler = os.environ.get("CC", "cc")
+        version = run(compiler, "--version").stdout
+        if "Free Software Foundation" not in version or not X86:
+            self.skipTest("only GCC on x86 avoids FMA chains")
+        with tempfile.TemporaryDirectory() as tmp:
+            self.refuses([f"-DCMAKE_C_COMPILER_LAUNCHER={launcher(tmp, '--param=avoid-fma-max-bits=128')}"],
+                         "a*b + c is not fused into one rounding")
+
+    @unittest.skipUnless(X86, "only x86 needs -mfma to fuse")
+    def test_an_x86_build_without_fma(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.refuses([f"-DCMAKE_C_COMPILER_LAUNCHER={launcher(tmp, '-mno-fma')}"],
+                         "a*b + c is not fused into one rounding")
 
     def test_an_unsafe_flag_in_cc(self):
         compiler = os.environ.get("CC", "cc")

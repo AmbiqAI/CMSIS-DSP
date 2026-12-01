@@ -1,5 +1,6 @@
 /* Calls a few families of the host reference, compiled and linked only from what its manifest says.
    Exits 0 when every result is the exact expected value. */
+#include <math.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -7,7 +8,7 @@
 #include "arm_math_f16.h"
 
 #ifndef HOST_REFERENCE_F16_PRODUCT_SUM
-#error "define HOST_REFERENCE_F16_PRODUCT_SUM as the manifest's float16_type gives it (2048 or 2050)"
+#error "define HOST_REFERENCE_F16_PRODUCT_SUM as the manifest's float16_type gives it (2050 or 2048)"
 #endif
 
 static int failures;
@@ -42,13 +43,21 @@ static void basic_math(void)
     arm_add_f16(ha, hb, hout, 2);
     expect((float)hout[0] == 2.0f && (float)hout[1] == 0.0f, "arm_add_f16");
 
-    /* 2048 + (1 + 2^-10)(1 - 2^-11): the product rounds to 1 in half, so the evaluation the manifest's
-       float16_type pins decides between 2048 and 2050. */
-    const float16_t da[2] = {(float16_t)2048.0f, (float16_t)1.0009765625f};
-    const float16_t db[2] = {(float16_t)1.0f, (float16_t)0.99951171875f};
+    /* 2048 + (1055/1024)(994/1024) = 2049 + 94 * 2^-20: rounded to half once (fused) it is 2050; rounded to
+       float first it is 2049, a tie, and then 2048. The evaluation the manifest's float16_type pins decides. */
+    const float16_t da[2] = {(float16_t)2048.0f, (float16_t)1.0302734375f};
+    const float16_t db[2] = {(float16_t)1.0f, (float16_t)0.970703125f};
     float16_t dot;
     arm_dot_prod_f16(da, db, 2, &dot);
     expect((float)dot == (float)HOST_REFERENCE_F16_PRODUCT_SUM, "arm_dot_prod_f16 evaluation");
+
+    /* -(1 + 2^-22) + (1 + 2^-23)^2 is 2^-46 when the product and the sum are rounded once, as the Cortex-M
+       targets' VFMA does, and 0 when the product is rounded first. */
+    const float32_t fa[2] = {1.0f, 0x1.000002p0f};
+    const float32_t fb[2] = {-0x1.000004p0f, 0x1.000002p0f};
+    float32_t fdot;
+    arm_dot_prod_f32(fa, fb, 2, &fdot);
+    expect(fdot == 0x1p-46f, "arm_dot_prod_f32 fuses a*b + c");
 }
 
 static void matrix(void)
@@ -63,6 +72,27 @@ static void matrix(void)
     arm_mat_init_f32(&c, 2, 2, c_data);
     expect(arm_mat_mult_f32(&a, &b, &c) == ARM_MATH_SUCCESS, "arm_mat_mult_f32 status");
     expect(memcmp(c_data, product, sizeof c_data) == 0, "arm_mat_mult_f32");
+
+    /* A 1x3 by 3x1 complex product, every multiply-add fused in source order as on the targets. A vectorized
+       build paired them as one fused and one rounded product, and missed the real part by 0.0625. */
+    float32_t x_data[6] = {-21.085138321f, -265.506317139f, -39.420627594f, 216.988510132f, -983.17956543f,
+                           614.381591797f};
+    float32_t y_data[6] = {-679.41125488f, 243.38092041f, 509.467803955f, 699.698791504f, 464.595245361f,
+                           -835.859069824f};
+    float32_t z_data[2];
+    float32_t re = 0.0f, im = 0.0f;
+    for (int k = 0; k < 3; k++) {
+        re = fmaf(x_data[2 * k], y_data[2 * k], re);
+        im = fmaf(x_data[2 * k + 1], y_data[2 * k], im);
+        re = fmaf(-x_data[2 * k + 1], y_data[2 * k + 1], re);
+        im = fmaf(x_data[2 * k], y_data[2 * k + 1], im);
+    }
+    arm_matrix_instance_f32 x, y, z;
+    arm_mat_init_f32(&x, 1, 3, x_data);
+    arm_mat_init_f32(&y, 3, 1, y_data);
+    arm_mat_init_f32(&z, 1, 1, z_data);
+    expect(arm_mat_cmplx_mult_f32(&x, &y, &z) == ARM_MATH_SUCCESS, "arm_mat_cmplx_mult_f32 status");
+    expect(z_data[0] == re && z_data[1] == im, "arm_mat_cmplx_mult_f32 fuses each product in source order");
 }
 
 static void filtering(void)
