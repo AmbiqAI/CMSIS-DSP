@@ -226,6 +226,13 @@ class Shipped(unittest.TestCase):
                               ("arm_biquad_cascade_df1_q15.c", "FilterExactQ15")):
             targets, _ = ci_plan.plan(inventory, enabled, ["Source/FilteringFunctions/" + kernel])
             self.assertIn(suite, targets)
+    def test_float_to_q_kernels_run_their_exact_suite(self):
+        root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        inventory = ci_plan.Inventory(root)
+        enabled = ci_plan.read_suites(os.path.join(root, "Testing", "cmake", "ci_suites.txt"), inventory)
+        for kernel in ("q7", "q15", "q31"):
+            targets, _ = ci_plan.plan(inventory, enabled, [f"Source/SupportFunctions/arm_float_to_{kernel}.c"])
+            self.assertEqual(targets, ["SupportExactF32"])
 
     def test_sort_and_spline_kernels_run_a_ci_suite(self):
         root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

@@ -35,6 +35,7 @@ CFFT_TYPES = ['f32', 'q31', 'q15', 'f16']
 CMPLX_MAG_EXACT = ['mult_real_q31', 'mag_squared_q15', 'mag_squared_q31', 'mag_fast_q15']
 CMPLX_EXACT = ['arm_cmplx_mult_cmplx_q15.c', 'arm_cmplx_mult_cmplx_q31.c', 'arm_cmplx_dot_prod_q31.c']
 FAST_MATH = ['arm_vlog_q15.c', 'arm_vlog_q31.c', 'arm_vlog_f32.c', 'arm_vexp_f32.c', 'arm_atan2_f32.c']
+FLOAT_TO_Q = ['arm_float_to_q7.c', 'arm_float_to_q15.c', 'arm_float_to_q31.c', 'arm_f16_to_q15.c']
 SPLINE_SORT = [IN + 'arm_spline_interp_f32.c'] + [SU + f'arm_{k}_sort_f32.c' for k in ('bubble', 'selection',
                                                                                      'bitonic')]
 
@@ -86,6 +87,14 @@ RUNNERS = [
      'opts': O2_O3, 'compilers': BOTH,
      'paths': [FI + 'arm_biquad_cascade_df1_q15.c', FI + 'arm_biquad_cascade_df1_init_q15.c'],
      'control': ['--source', '@' + FI + 'arm_biquad_cascade_df1_q15.c']},
+    {'name': 'mve_biquad_df1_float_state', 'script': 'run_mve_biquad_df1_float_state.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [FI + f'arm_biquad_cascade_df1{i}_{t}.c' for t in ('f32', 'f16') for i in ('', '_init')],
+     'control': [a for t in ('f32', 'f16') for a in ('--source', '@' + FI + f'arm_biquad_cascade_df1_{t}.c')]},
+    {'name': 'mve_fir_q15_q7_exact', 'script': 'run_mve_fir_q15_q7_exact.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [FI + f'arm_fir{i}_{t}.c' for t in ('q15', 'q7') for i in ('', '_init')],
+     'control': [a for t in ('q15', 'q7') for a in ('--source', '@' + FI + f'arm_fir_{t}.c')]},
     {'name': 'mve_cmplx_q31_q15_exact', 'script': 'run_mve_cmplx_q31_q15_exact.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH,
      'paths': [CM + f for f in CMPLX_EXACT],
@@ -99,6 +108,9 @@ RUNNERS = [
      'paths': [FM + f for f in FAST_MATH] + ['Include/arm_vec_math.h', CT + 'arm_common_tables.c'],
      'control': [a for f in FAST_MATH for a in ('--source', '@' + FM + f)]
      + ['--vec-math-header', '@Include/arm_vec_math.h']},
+    {'name': 'mve_float_to_q_exact', 'script': 'run_mve_float_to_q_exact.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH, 'paths': [SU + f for f in FLOAT_TO_Q],
+     'control': [a for f in FLOAT_TO_Q for a in ('--source', '@' + SU + f)]},
     {'name': 'spline_sort_bounds', 'script': 'run_spline_sort_bounds.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH,
      'paths': [IN + 'arm_spline_interp_f32.c', IN + 'arm_spline_interp_init_f32.c', SU + 'arm_*sort*_f32.c'],

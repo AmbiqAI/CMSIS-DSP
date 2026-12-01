@@ -189,6 +189,24 @@ group Root {
 
            }
 
+           // Ambiq: arm_f16_to_q15 against its scalar path, bit for bit (AMBIQ_PATCHES.md #131).
+           suite Support Exact F16 {
+              class = SupportExactF16
+              folder = SupportExactF16
+
+              Pattern INPUTS_F16_ID : Inputs1_f16.txt
+              Pattern CONFIGS_U32_ID : Configs1_u32.txt
+              Pattern REF_Q15_ID : Ref1_q15.txt
+              Pattern REF_ROUNDING_Q15_ID : RefRounding1_q15.txt
+
+              Output  OUT_ID : Output
+
+              Functions {
+                arm_f16_to_q15:test_f16_to_q15
+              }
+
+           }
+
         }
 
         suite Support Bar Tests F16 {

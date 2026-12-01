@@ -73,6 +73,8 @@ project:
         - file: ../Source/Tests/FIRQ31.cpp
         - file: ../Source/Tests/FilterExactQ31.cpp
         - file: ../Source/Tests/FilterExactQ15.cpp
+        - file: ../Source/Tests/FirExactQ15.cpp
+        - file: ../Source/Tests/FirExactQ7.cpp
         - file: ../Source/Tests/InterpolationTestsF16.cpp
         - file: ../Source/Tests/InterpolationTestsF32.cpp
         - file: ../Source/Tests/InterpolationTestsQ7.cpp
@@ -101,7 +103,9 @@ project:
         - file: ../Source/Tests/StatsTestsQ15.cpp
         - file: ../Source/Tests/StatsTestsQ31.cpp
         - file: ../Source/Tests/SupportBarTestsF16.cpp
+        - file: ../Source/Tests/SupportExactF16.cpp
         - file: ../Source/Tests/SupportBarTestsF32.cpp
+        - file: ../Source/Tests/SupportExactF32.cpp
         - file: ../Source/Tests/SupportTestsF16.cpp
         - file: ../Source/Tests/SupportTestsF32.cpp
         - file: ../Source/Tests/SupportTestsF64.cpp

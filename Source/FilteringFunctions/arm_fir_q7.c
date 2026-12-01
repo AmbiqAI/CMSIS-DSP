@@ -58,16 +58,23 @@
 
 #if defined(ARM_MATH_MVEI) && !defined(ARM_MATH_AUTOVECTORIZE)
 
+/*
+ * The last coefficient vector holds 1 to 16 of the numTaps coefficients. Its
+ * samples are loaded under tapsTail, so that nothing is read past the
+ * numTaps + blockSize - 1 samples of the state.
+ */
 #define FIR_Q7_CORE(pOutput, nbAcc, nbVecTaps, pSample, vecCoeffs)         \
         for (int j = 0; j < nbAcc; j++) {                                  \
             const q7_t     *pSmp = &pSample[j];                            \
             q31_t           acc[4];                                        \
                                                                            \
             acc[j] = 0;                                                    \
-            for (int i = 0; i < nbVecTaps; i++) {                          \
+            for (int i = 0; i < nbVecTaps - 1; i++) {                      \
                 vecIn0 = vld1q(pSmp + 16 * i);                   \
                 acc[j] = vmladavaq(acc[j], vecIn0, vecCoeffs[i]);          \
             }                                                              \
+            vecIn0 = vldrbq_z_s8(pSmp + 16 * (nbVecTaps - 1), tapsTail);   \
+            acc[j] = vmladavaq(acc[j], vecIn0, vecCoeffs[nbVecTaps - 1]);  \
             *pOutput++ = (q7_t) __SSAT((acc[j] >> 7U), 8);                 \
         }
 
@@ -83,6 +90,7 @@
     uint32_t       numTaps = S->numTaps;   /* Number of filter coefficients in the filter */\
     int32_t        blkCnt;                                                                  \
     q7x16_t        vecIn0;                                                                  \
+    const mve_pred16_t tapsTail = vctp8q(numTaps - 16U * (NBVECTAPS - 1U));                 \
                                                                                             \
     /*                                                                                      \
      * load coefs                                                                           \
@@ -204,6 +212,7 @@ ARM_DSP_ATTRIBUTE void arm_fir_q7(
     q7_t     *pTempDest;        /* Temporary pointer to the destination buffer */
     uint32_t  numTaps = S->numTaps; /* Number of filter coefficients in the filter */
     uint32_t  blkCnt;
+    int32_t   stateCnt;
     q7x16_t  vecIn0;
     uint32_t  tapsBlkCnt = (numTaps + 15) / 16;
     q31_t     acc0, acc1, acc2, acc3;
@@ -243,6 +252,13 @@ ARM_DSP_ATTRIBUTE void arm_fir_q7(
     }
 
     /*
+     * The last of the tapsBlkCnt coefficient vectors holds 1 to 16 of the numTaps
+     * coefficients. Its samples are loaded under tapsTail, so that nothing is read
+     * past the numTaps + blockSize - 1 samples of the state.
+     */
+    const mve_pred16_t tapsTail = vctp8q(numTaps - 16U * (tapsBlkCnt - 1U));
+
+    /*
      * pState points to state array which contains previous frame (numTaps - 1) samples
      * pStateCur points to the location where the new input data should be written
      */
@@ -265,16 +281,16 @@ ARM_DSP_ATTRIBUTE void arm_fir_q7(
         acc2 = 0;
         acc3 = 0;
         /*
-         * Save 16 input samples in the history buffer
+         * Save 4 input samples in the history buffer
          */
-        vst1q(pStateCur, vld1q(pTempSrc));
-        pStateCur += 16;
-        pTempSrc += 16;
+        vstrbq_s32(pStateCur, vldrbq_s32(pTempSrc));
+        pStateCur += 4;
+        pTempSrc += 4;
 
         /*
          * inner coefficients loop
          */
-        int       i = tapsBlkCnt;
+        int       i = (int) tapsBlkCnt - 1;
         while (i > 0)
         {
             /*
@@ -301,6 +317,14 @@ ARM_DSP_ATTRIBUTE void arm_fir_q7(
              */
             i--;
         }
+
+        vecCoeffs = vld1q(pCoeffsTmp);
+
+        acc0 = vmladavaq(acc0, vldrbq_z_s8(pSamplesTmp, tapsTail), vecCoeffs);
+        acc1 = vmladavaq(acc1, vldrbq_z_s8(&pSamplesTmp[1], tapsTail), vecCoeffs);
+        acc2 = vmladavaq(acc2, vldrbq_z_s8(&pSamplesTmp[2], tapsTail), vecCoeffs);
+        acc3 = vmladavaq(acc3, vldrbq_z_s8(&pSamplesTmp[3], tapsTail), vecCoeffs);
+
         /*
          * Store the 1.7 format filter output in destination buffer
          */
@@ -316,133 +340,52 @@ ARM_DSP_ATTRIBUTE void arm_fir_q7(
         blkCnt--;
     }
 
-    uint32_t  residual = blockSize & 3;
-    switch (residual)
+    /*
+     * The last blockSize % 4 samples, one output each
+     */
+    blkCnt = blockSize & 3;
+    while (blkCnt > 0U)
     {
-    case 3:
+        const q7_t     *pCoeffsTmp = pCoeffs;
+        const q7_t     *pSamplesTmp = pSamples;
+
+        acc0 = 0;
+
+        *pStateCur++ = *pTempSrc++;
+
+        int       i = (int) tapsBlkCnt - 1;
+        while (i > 0)
         {
-            const q7_t     *pCoeffsTmp = pCoeffs;
-            const q7_t     *pSamplesTmp = pSamples;
+            acc0 = vmladavaq(acc0, vld1q(pSamplesTmp), vld1q(pCoeffsTmp));
 
-            acc0 = 0;
-            acc1 = 0;
-            acc2 = 0;
-            /*
-             * Save 16 input samples in the history buffer
-             */
-            vst1q(pStateCur, vld1q(pTempSrc));
-            pStateCur += 16;
-            pTempSrc += 16;
-
-            int       i = tapsBlkCnt;
-            while (i > 0)
-            {
-                vecCoeffs = *(q7x16_t *) pCoeffsTmp;
-
-                vecIn0 = vld1q(pSamplesTmp);
-                acc0 = vmladavaq(acc0, vecIn0, vecCoeffs);
-
-                vecIn0 = vld1q(&pSamplesTmp[4]);
-                acc1 = vmladavaq(acc1, vecIn0, vecCoeffs);
-
-                vecIn0 = vld1q(&pSamplesTmp[8]);
-                acc2 = vmladavaq(acc2, vecIn0, vecCoeffs);
-
-                pSamplesTmp += 16;
-                pCoeffsTmp += 16;
-                i--;
-            }
-
-            *pOutput++ = (q7_t) __SSAT((acc0 >> 7U), 8);
-            *pOutput++ = (q7_t) __SSAT((acc1 >> 7U), 8);
-            *pOutput++ = (q7_t) __SSAT((acc2 >> 7U), 8);
+            pSamplesTmp += 16;
+            pCoeffsTmp += 16;
+            i--;
         }
-        break;
 
-    case 2:
-        {
-            const q7_t     *pCoeffsTmp = pCoeffs;
-            const q7_t     *pSamplesTmp = pSamples;
+        acc0 = vmladavaq(acc0, vldrbq_z_s8(pSamplesTmp, tapsTail), vld1q(pCoeffsTmp));
 
-            acc0 = 0;
-            acc1 = 0;
-            /*
-             * Save 16 input samples in the history buffer
-             */
-            vst1q(pStateCur, vld1q(pTempSrc));
-            pStateCur += 16;
-            pTempSrc += 16;
+        *pOutput++ = (q7_t) __SSAT((acc0 >> 7U), 8);
 
-            int       i = tapsBlkCnt;
-            while (i > 0)
-            {
-                vecCoeffs = *(q7x16_t *) pCoeffsTmp;
-
-                vecIn0 = vld1q(pSamplesTmp);
-                acc0 = vmladavaq(acc0, vecIn0, vecCoeffs);
-
-                vecIn0 = vld1q(&pSamplesTmp[4]);
-                acc1 = vmladavaq(acc1, vecIn0, vecCoeffs);
-
-                pSamplesTmp += 16;
-                pCoeffsTmp += 16;
-                i--;
-            }
-
-            *pOutput++ = (q7_t) __SSAT((acc0 >> 7U), 8);
-            *pOutput++ = (q7_t) __SSAT((acc1 >> 7U), 8);
-        }
-        break;
-
-    case 1:
-        {
-            const q7_t     *pCoeffsTmp = pCoeffs;
-            const q7_t     *pSamplesTmp = pSamples;
-
-            acc0 = 0;
-            /*
-             * Save 16 input samples in the history buffer
-             */
-            vst1q(pStateCur, vld1q(pTempSrc));
-            pStateCur += 16;
-            pTempSrc += 16;
-
-            int       i = tapsBlkCnt;
-            while (i > 0)
-            {
-                vecCoeffs = *(q7x16_t *) pCoeffsTmp;
-
-                vecIn0 = vld1q(pSamplesTmp);
-                acc0 = vmladavaq(acc0, vecIn0, vecCoeffs);
-
-                pSamplesTmp += 16;
-                pCoeffsTmp += 16;
-                i--;
-            }
-            *pOutput++ = (q7_t) __SSAT((acc0 >> 7U), 8);
-        }
-        break;
+        pSamples++;
+        blkCnt--;
     }
 
     /*
-     * Copy the samples back into the history buffer start
+     * Copy the last numTaps - 1 samples back into the history buffer start
      */
     pTempSrc = &pState[blockSize];
     pTempDest = pState;
 
-    blkCnt = numTaps >> 4;
-    while (blkCnt > 0U)
+    stateCnt = (int32_t) numTaps - 1;
+    while (stateCnt > 0)
     {
-        vst1q(pTempDest, vld1q(pTempSrc));
+        mve_pred16_t p0 = vctp8q((uint32_t) stateCnt);
+
+        vstrbq_p_s8(pTempDest, vldrbq_z_s8(pTempSrc, p0), p0);
         pTempSrc += 16;
         pTempDest += 16;
-        blkCnt--;
-    }
-    blkCnt = numTaps & 0xF;
-    if (blkCnt > 0U)
-    {
-        mve_pred16_t p0 = vctp8q(blkCnt);
-        vstrbq_p_s8(pTempDest, vld1q(pTempSrc), p0);
+        stateCnt -= 16;
     }
 }
 #else

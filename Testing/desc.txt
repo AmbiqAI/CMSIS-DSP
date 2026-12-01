@@ -818,6 +818,31 @@ group Root {
 
            }
 
+           // Ambiq: the float to fixed-point conversions against their scalar paths, bit for bit
+           // (AMBIQ_PATCHES.md #131).
+           suite Support Exact F32 {
+              class = SupportExactF32
+              folder = SupportExactF32
+
+              Pattern INPUTS_F32_ID : Inputs1_f32.txt
+              Pattern CONFIGS_U32_ID : Configs1_u32.txt
+              Pattern REF_Q7_ID : Ref1_q7.txt
+              Pattern REF_ROUNDING_Q7_ID : RefRounding1_q7.txt
+              Pattern REF_Q15_ID : Ref1_q15.txt
+              Pattern REF_ROUNDING_Q15_ID : RefRounding1_q15.txt
+              Pattern REF_Q31_ID : Ref1_q31.txt
+              Pattern REF_ROUNDING_Q31_ID : RefRounding1_q31.txt
+
+              Output  OUT_ID : Output
+
+              Functions {
+                arm_float_to_q7:test_float_to_q7
+                arm_float_to_q15:test_float_to_q15
+                arm_float_to_q31:test_float_to_q31
+              }
+
+           }
+
            suite Support Tests Q31 {
               class = SupportTestsQ31
               folder = SupportQ31
@@ -3521,6 +3546,40 @@ group Root {
 
                 Functions {
                   arm_biquad_cascade_df1_q15:test_biquad_cascade_df1_q15
+                }
+             }
+
+             // Ambiq: the Q15 and Q7 FIR against their plain C paths, bit for bit (AMBIQ_PATCHES.md).
+             suite FIR exact Q15 {
+                class = FirExactQ15
+                folder = FirExactQ15
+
+                Pattern INPUTS_Q15_ID : Inputs1_q15.txt
+                Pattern COEFS_Q15_ID : Coefs1_q15.txt
+                Pattern FIRCONFIGS_U32_ID : FirConfigs1_u32.txt
+                Pattern FIRREFS_Q15_ID : FirRefs1_q15.txt
+
+                Output  OUT_Q15_ID : Output
+
+                Functions {
+                  arm_fir_q15:test_fir_q15
+                }
+             }
+
+             // Ambiq: the Q15 and Q7 FIR against their plain C paths, bit for bit (AMBIQ_PATCHES.md).
+             suite FIR exact Q7 {
+                class = FirExactQ7
+                folder = FirExactQ7
+
+                Pattern INPUTS_Q7_ID : Inputs1_q7.txt
+                Pattern COEFS_Q7_ID : Coefs1_q7.txt
+                Pattern FIRCONFIGS_U32_ID : FirConfigs1_u32.txt
+                Pattern FIRREFS_Q7_ID : FirRefs1_q7.txt
+
+                Output  OUT_Q7_ID : Output
+
+                Functions {
+                  arm_fir_q7:test_fir_q7
                 }
              }
            }

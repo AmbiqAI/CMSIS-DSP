@@ -101,6 +101,19 @@ class Plan(unittest.TestCase):
             self.assertEqual(run_changed(['Source/' + kernel]), ['spline_sort_bounds'], kernel)
         self.assertEqual(run_changed(['Testing/Regression/spline_sort_bounds.c']), ['spline_sort_bounds'])
         self.assertEqual(run_changed(['Testing/Regression/mve_tail_loads_f16.c']), ['mve_tail_loads_f16'])
+        for t in ('f32', 'f16'):
+            for i in ('', '_init'):
+                self.assertEqual(run_changed([f'Source/FilteringFunctions/arm_biquad_cascade_df1{i}_{t}.c']),
+                                 ['mve_biquad_df1_float_state'])
+        self.assertEqual(run_changed(['Testing/Regression/mve_biquad_df1_float_state.c']),
+                         ['mve_biquad_df1_float_state'])
+        for changed in ('Source/FilteringFunctions/arm_fir_q15.c', 'Source/FilteringFunctions/arm_fir_q7.c',
+                        'Source/FilteringFunctions/arm_fir_init_q15.c', 'Source/FilteringFunctions/arm_fir_init_q7.c',
+                        'Testing/Regression/mve_fir_q15_q7_exact.c'):
+            self.assertEqual(run_changed([changed]), ['mve_fir_q15_q7_exact'])
+        for kernel in ('arm_float_to_q7.c', 'arm_float_to_q15.c', 'arm_float_to_q31.c', 'arm_f16_to_q15.c'):
+            self.assertEqual(run_changed(['Source/SupportFunctions/' + kernel]), ['mve_float_to_q_exact'])
+        self.assertEqual(run_changed(['Testing/Regression/mve_float_to_q_exact.c']), ['mve_float_to_q_exact'])
 
     def test_unrelated_change_selects_nothing(self):
         self.assertEqual(run_changed(['README.md', 'Source/SVMFunctions/arm_svm_linear_predict_f32.c']), [])
