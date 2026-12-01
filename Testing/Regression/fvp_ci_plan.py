@@ -120,6 +120,11 @@ RUNNERS = [
     {'name': 'mve_fir_f32_state_bound', 'script': 'run_mve_fir_f32_state_bound.py', 'args': [],
      'opts': FIXED, 'compilers': GCC, 'paths': [FI + 'arm_fir_f32.c', FI + 'arm_fir_init_f32.c'],
      'control': ['--fir-source', '@' + FI + 'arm_fir_f32.c']},
+    # The expected outputs come from the integer model in run_mve_q31_filter_exact.py.
+    {'name': 'mve_fir_q31_state_bound', 'script': 'run_mve_fir_q31_state_bound.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [FI + 'arm_fir_q31.c', FI + 'arm_fir_init_q31.c', 'Testing/Regression/run_mve_q31_filter_exact.py'],
+     'control': ['--source', '@' + FI + 'arm_fir_q31.c']},
     {'name': 'mve_fir_decimate_f32_state', 'script': 'run_mve_fir_decimate_f32_state.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH, 'paths': [FI + 'arm_fir_decimate_f32.c', FI + 'arm_fir_decimate_init_f32.c'],
      'control': ['--decimate-source', '@' + FI + 'arm_fir_decimate_f32.c']},
