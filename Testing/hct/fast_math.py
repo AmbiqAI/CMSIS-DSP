@@ -13,7 +13,9 @@ their own ("edges"), and seeded draws over the documented domain are the rest ("
   ARM_MATH_ARGUMENT_ERROR and sets the output to 0, so its edge cases compare the output under that status
   (status_outputs: compared). NaN and -inf would take the same path, but hct takes finite scalars only.
 - atan2 returns ARM_MATH_NANINF for (0, 0) and writes nothing; every other finite pair succeeds, signed zeros
-  included for f32. A NaN operand of atan2_f32 takes the same error path, but hct takes finite scalars only.
+  included for f32. NaN operands of atan2_f32 are not covered, as hct takes finite scalars only, and they do
+  not share one path: a NaN x, or a NaN y with a zero x, returns ARM_MATH_NANINF and writes nothing, but a NaN y
+  with a nonzero x writes a result and returns ARM_MATH_SUCCESS.
 - divide returns the quotient normalised to [-1, 1) and the left shift that undoes it, so an |n| > |d| pair
   is the overflow case. Dividing by zero returns ARM_MATH_NANINF with shift 0 and the quotient saturated to
   the sign of the numerator (0 / 0 gives the positive one); those cases compare both outputs under that status.
