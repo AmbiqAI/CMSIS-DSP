@@ -62,6 +62,16 @@
  */
 
 #if defined(ARM_MATH_MVEF) && !defined(ARM_MATH_AUTOVECTORIZE)
+/* VCVT rounds toward zero as the scalar path's cast does; with ARM_MATH_ROUNDING the scalar path adds +-0.5
+   in float first (not the same as VCVTA: 0x1.fffffep-2f + 0.5f is 1.0f). */
+__STATIC_FORCEINLINE q31x4_t arm_float_to_q15_cvt_mve(f32x4_t in)
+{
+#ifdef ARM_MATH_ROUNDING
+    in = vaddq(in, vpselq(vdupq_n_f32(0.5f), vdupq_n_f32(-0.5f), vcmpgtq(in, 0.0f)));
+#endif
+    return vcvtq_s32_f32(in);
+}
+
 ARM_DSP_ATTRIBUTE void arm_float_to_q15(
   const float32_t * pSrc,
   q15_t * pDst,
@@ -71,9 +81,6 @@ ARM_DSP_ATTRIBUTE void arm_float_to_q15(
     float32_t       maxQ = (float32_t) (Q15_MAX) + 1.0f;
     f32x4x2_t       tmp;
     q15x8_t         vecDst = { 0 };
-#ifdef ARM_MATH_ROUNDING
-    float32_t in;
-#endif
 
 
     blkCnt = blockSize >> 3;
@@ -86,8 +93,8 @@ ARM_DSP_ATTRIBUTE void arm_float_to_q15(
         tmp.val[0] = vmulq(tmp.val[0], maxQ);
         tmp.val[1] = vmulq(tmp.val[1], maxQ);
 
-        vecDst = vqmovnbq(vecDst, vcvtaq_s32_f32(tmp.val[0]));
-        vecDst = vqmovntq(vecDst, vcvtaq_s32_f32(tmp.val[1]));
+        vecDst = vqmovnbq(vecDst, arm_float_to_q15_cvt_mve(tmp.val[0]));
+        vecDst = vqmovntq(vecDst, arm_float_to_q15_cvt_mve(tmp.val[1]));
         vst1q(pDst, vecDst);
         /*
          * Decrement the blockSize loop counter
@@ -97,28 +104,19 @@ ARM_DSP_ATTRIBUTE void arm_float_to_q15(
         pSrc += 8;
     }
 
+    /* The tail goes through the same conversion, four elements at a time under a tail predicate. */
     blkCnt = blockSize & 7;
     while (blkCnt > 0U)
     {
-      /* C = A * 32768 */
+        mve_pred16_t    p0 = vctp32q(blkCnt);
+        q31x4_t         vecTail;
 
-      /* convert from float to Q15 and store result in destination buffer */
-#ifdef ARM_MATH_ROUNDING
-
-      in = (*pSrc++ * 32768.0f);
-      in += in > 0.0f ? 0.5f : -0.5f;
-      *pDst++ = (q15_t) (__SSAT((q31_t) (in), 16));
-
-#else
-
-      /* C = A * 32768 */
-      /* Convert from float to q15 and then store the results in the destination buffer */
-      *pDst++ = (q15_t) __SSAT((q31_t) (*pSrc++ * 32768.0f), 16);
-
-#endif /* #ifdef ARM_MATH_ROUNDING */
-
-      /* Decrement loop counter */
-      blkCnt--;
+        vecTail = arm_float_to_q15_cvt_mve(vmulq(vldrwq_z_f32(pSrc, p0), maxQ));
+        vecTail = vmaxq(vminq(vecTail, vdupq_n_s32(Q15_MAX)), vdupq_n_s32(Q15_MIN));
+        vstrhq_p_s32(pDst, vecTail, p0);
+        pSrc += 4;
+        pDst += 4;
+        blkCnt = (blkCnt > 4U) ? (blkCnt - 4U) : 0U;
     }
 }
 
