@@ -5,7 +5,7 @@
 
 /*
  * Ambiq: arm_sort_f32 with each of its six algorithms and arm_merge_sort_f32 at every blockSize from 0, in place
- * and out of place, in both directions (AMBIQ_PATCHES.md #TBD). A sort only moves its inputs, so the references of
+ * and out of place, in both directions (AMBIQ_PATCHES.md #135). A sort only moves its inputs, so the references of
  * PatternGeneration/SortExactF32.py are exact on every variant. They come from the model of
  * Regression/run_spline_sort_bounds.py, which runs the same cases on Corstone-300 against MPU guards.
  *

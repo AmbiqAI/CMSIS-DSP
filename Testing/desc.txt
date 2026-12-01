@@ -931,7 +931,7 @@ group Root {
 
            }
 
-           // Ambiq: every sort algorithm at each blockSize from 0, exactly (AMBIQ_PATCHES.md #TBD).
+           // Ambiq: every sort algorithm at each blockSize from 0, exactly (AMBIQ_PATCHES.md #135).
            suite Sort exact F32 {
               class = SortExactF32
               folder = SortExactF32
