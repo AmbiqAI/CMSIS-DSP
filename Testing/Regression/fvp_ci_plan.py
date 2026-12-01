@@ -125,6 +125,15 @@ RUNNERS = [
      'opts': O2_O3, 'compilers': BOTH,
      'paths': [FI + 'arm_fir_q31.c', FI + 'arm_fir_init_q31.c', 'Testing/Regression/run_mve_q31_filter_exact.py'],
      'control': ['--source', '@' + FI + 'arm_fir_q31.c']},
+    # The kernel's Nyquist block is sized for the vector lengths of arm_cmplx_mag_f32 and arm_cmplx_mag_f16.
+    {'name': 'mve_mfcc_tmp_buffer', 'script': 'run_mve_mfcc_tmp_buffer.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [TR + f'arm_mfcc_{i}{t}.c' for t in ('f32', 'f16', 'q31', 'q15') for i in ('', 'init_')]
+     + [TR + 'arm_rfft_fast_f32.c', TR + 'arm_rfft_fast_f16.c', CM + 'arm_cmplx_mag_f32.c',
+        CM + 'arm_cmplx_mag_f16.c', TR + 'arm_transform_buffer_sizes.c', 'Testing/Source/Tests/mfccdata.c',
+        'Testing/Source/Tests/mfccdata_f16.c', 'Testing/Include/Tests/mfccdata.h',
+        'Testing/Include/Tests/mfccdata_f16.h'],
+     'control': ['--source', '@' + TR + 'arm_mfcc_f32.c', '--source', '@' + TR + 'arm_mfcc_f16.c']},
     {'name': 'mve_fir_decimate_f32_state', 'script': 'run_mve_fir_decimate_f32_state.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH, 'paths': [FI + 'arm_fir_decimate_f32.c', FI + 'arm_fir_decimate_init_f32.c'],
      'control': ['--decimate-source', '@' + FI + 'arm_fir_decimate_f32.c']},

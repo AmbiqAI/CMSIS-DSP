@@ -87,6 +87,13 @@ class Plan(unittest.TestCase):
         self.assertEqual(run_changed(['Source/FilteringFunctions/arm_biquad_cascade_df1_init_q31.c']),
                          ['mve_q31_filter_exact'])
         self.assertEqual(run_changed(['Testing/Regression/mve_tail_loads_f16.c']), ['mve_tail_loads_f16'])
+        for kernel in ('arm_mfcc_f32.c', 'arm_mfcc_f16.c', 'arm_mfcc_q31.c', 'arm_mfcc_init_q15.c',
+                       'arm_rfft_fast_f32.c', 'arm_transform_buffer_sizes.c'):
+            self.assertEqual(run_changed(['Source/TransformFunctions/' + kernel]), ['mve_mfcc_tmp_buffer'])
+        self.assertEqual(run_changed(['Source/ComplexMathFunctions/arm_cmplx_mag_f32.c']), ['mve_mfcc_tmp_buffer'])
+        self.assertEqual(run_changed(['Source/ComplexMathFunctions/arm_cmplx_mag_f16.c']),
+                         ['mve_mfcc_tmp_buffer', 'mve_tail_loads_remainder'])
+        self.assertEqual(run_changed(['Testing/Source/Tests/mfccdata_f16.c']), ['mve_mfcc_tmp_buffer'])
 
     def test_unrelated_change_selects_nothing(self):
         self.assertEqual(run_changed(['README.md', 'Source/SVMFunctions/arm_svm_linear_predict_f32.c']), [])
