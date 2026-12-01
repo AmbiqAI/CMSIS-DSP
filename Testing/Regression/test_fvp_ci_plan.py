@@ -118,8 +118,10 @@ class Plan(unittest.TestCase):
             self.assertEqual(run_changed(['Source/SupportFunctions/' + kernel]), ['mve_float_to_q_exact'])
         self.assertEqual(run_changed(['Testing/Regression/mve_float_to_q_exact.c']), ['mve_float_to_q_exact'])
         for kernel in ('arm_mfcc_f32.c', 'arm_mfcc_f16.c', 'arm_mfcc_q31.c', 'arm_mfcc_init_q15.c',
-                       'arm_rfft_fast_f32.c', 'arm_transform_buffer_sizes.c'):
+                       'arm_rfft_fast_f32.c'):
             self.assertEqual(run_changed(['Source/TransformFunctions/' + kernel]), ['mve_mfcc_tmp_buffer'])
+        self.assertEqual(run_changed(['Source/TransformFunctions/arm_transform_buffer_sizes.c']),
+                         ['mve_mfcc_tmp_buffer', 'mve_rfft_input_bound'])
         self.assertEqual(run_changed(['Source/ComplexMathFunctions/arm_cmplx_mag_f32.c']), ['mve_mfcc_tmp_buffer'])
         self.assertEqual(run_changed(['Source/ComplexMathFunctions/arm_cmplx_mag_f16.c']),
                          ['mve_cmplx_mag_f16_small', 'mve_mfcc_tmp_buffer', 'mve_tail_loads_remainder'])
@@ -154,6 +156,21 @@ class Plan(unittest.TestCase):
                              ['mve_mat_mult_tail', f'mve_tail_loads_{kind}'])
         self.assertEqual(run_changed(['Testing/Regression/mve_mat_mult_tail.c']), ['mve_mat_mult_tail'])
         self.assertEqual(run_changed(['Testing/Regression/run_mve_mat_mult_tail.py']), ['mve_mat_mult_tail'])
+        # The fixed-point MFCC hands its pSrc, which ends at a guard, to arm_rfft_q31 and arm_rfft_q15.
+        for kind in ('q31', 'q15'):
+            self.assertEqual(run_changed([f'Source/TransformFunctions/arm_rfft_{kind}.c']),
+                             ['mve_mfcc_tmp_buffer', 'mve_rfft_input_bound', 'mve_rfft_table_guards'])
+            self.assertEqual(run_changed([f'Source/TransformFunctions/arm_rfft_init_{kind}.c']),
+                             ['mve_rfft_input_bound'])
+            for n in (32, 8192):
+                self.assertEqual(run_changed([f'Source/TransformFunctions/RFFTFixedTables/arm_rfft_init_{n}_{kind}.c']),
+                                 ['mve_rfft_input_bound'])
+        self.assertEqual(run_changed(['Source/CommonTables/arm_common_tables.c']),
+                         ['cmplx_mag_mult_real_exact', 'mve_cmplx_mag_q31_exact', 'mve_fast_math_exact',
+                          'mve_cfft_q31_guard', 'mve_cfft_overread', 'mve_rfft_input_bound', 'mve_rfft_table_guards'])
+        for own in ('Scripts/genFixedRFFTTwiddleCoefs.py', 'Testing/Regression/mve_rfft_input_bound.c',
+                    'Testing/Regression/run_mve_rfft_input_bound.py'):
+            self.assertEqual(run_changed([own]), ['mve_rfft_input_bound'])
 
     def test_unrelated_change_selects_nothing(self):
         self.assertEqual(run_changed(['README.md', 'Source/SVMFunctions/arm_svm_linear_predict_f32.c']), [])
