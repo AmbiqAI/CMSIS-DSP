@@ -121,6 +121,50 @@ Under a correct compiler the upstream kernel reads one element past the
 buffer for the 16-point transform, which is why the upper side is padding
 rather than a second guard.
 
+## Q15 CFFT alignment regression
+
+`arm_cfft_q15` documents no alignment requirement beyond the q15 element, so
+a buffer at 2 mod 4 is a valid argument (and reaches the kernel through
+`arm_rfft_q15` and `arm_mfcc_q15`, which run it on caller buffers). The
+upstream Helium kernel loaded complex pairs as words — the final radix-4
+stage with `vldrwq_gather_base_s32`/`vstrwq_scatter_base_s32`, the in-place
+bit reversal (`arm_bitreversal_16_inpl_mve`) with 32-bit gathers through a
+`(uint32_t *)` cast — which takes an UNALIGNED UsageFault on such a buffer
+on Cortex-M55. The kernel and the bit reversal now use 16-bit gathers and
+scatters with interleaved halfword offsets, which load the same register
+contents from any halfword-aligned buffer, so the results are bit-identical
+to the word gathers on aligned buffers.
+
+`mve_cfft_q15_unaligned.c` runs every length 16 to 4096, forward and
+inverse, `bitReverseFlag` 0 and 1, on a word-aligned buffer and on the same
+data at offset 2 (72 calls), and requires the two outputs to be
+bit-identical. The buffer ends at an MPU-inaccessible guard and canary bytes
+fill the rest of its slot; the natural-order outputs are checked against a
+double-precision FFT (the worst case measured on the FVP is 5.5 LSB at
+length 4096, checked against a 32 LSB bound), and an FNV-1a hash of every
+aligned output is printed so logs of different kernels or compilers can be
+compared for aligned bit-identity. `run_mve_cfft_q15_unaligned.py` builds a
+Helium image and a DSP-extension image (`-mcpu=cortex-m55+nomve`), and each
+must print its `PASS: 72 CFFT Q15 alignment calls (helium)` or `(dsp)` line:
+
+```sh
+python3 Testing/Regression/run_mve_cfft_q15_unaligned.py <dependency options> \
+  --compiler arm-none-eabi-gcc --opt O3 --build-dir /path/to/build
+```
+
+An UNALIGNED UsageFault inside a call is recovered by rewriting the stacked
+return address and counted, so a faulting kernel reports every faulting call
+instead of dying on the first one (the FVP raises the fault like hardware).
+A guard hit by an armed call is recovered and counted the same way; outside
+a call it still ends the run. For the negative control, pass the upstream
+`arm_cfft_q15.c` through `--source` and the upstream `arm_vec_fft.h` through
+`--vec-fft-header`; only the Helium image is then built, and it must report
+one `FAULT: CFFT Q15 ... offset 2 UFSR 0x0100 PC ...` line per unaligned
+call and a `FAIL: ... of 72 CFFT Q15 calls faulted (helium)` summary (the
+upstream kernel also reads past the end of every aligned buffer into the
+guard — the over-read this fork fixed separately — so it reports a
+`... offset 0 guard MMFAR ...` line per aligned call too, 72 faults in all).
+
 ## Predicated tail loads, f32 and u32 kernels
 
 `mve_tail_loads_f32.c` runs sixteen f32/u32 vector kernels whose final partial
