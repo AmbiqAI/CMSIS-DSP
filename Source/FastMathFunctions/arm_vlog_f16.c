@@ -79,6 +79,13 @@ static float16_t logf16_scalar(float16_t x)
 {
     int16_t i =  arm_typecast_s16_f16(x);
 
+    /* The table arithmetic holds for a positive normal input. Zero, subnormal,
+       negative, infinite and NaN inputs, told from the bits, take logf. */
+    if ((uint16_t)((uint16_t)i - 0x0400U) >= 0x7800U)
+    {
+        return((_Float16)logf((float32_t)x));
+    }
+
     int32_t vecExpUnBiased = (i >> 10) - 15;
     i = i - (vecExpUnBiased << 10);
     float16_t vecTmpFlt1 = arm_typecast_f16_s16(i);
@@ -113,11 +120,17 @@ static float16_t logf16_scalar(float16_t x)
 
 static float16x8_t vlogq_lut_f16(float16x8_t vecIn)
 {
-    int16x8_t i =  vreinterpretq_s16_f16(vecIn);
+    uint16x8_t vecBits = vreinterpretq_u16_f16(vecIn);
+    uint16x8_t vecNorm, vecRes, vecTmp, vecNonZero;
 
-    int16x8_t vecExpUnBiased = vsubq_n_s16(vshrq_n_s16(i,10), 15);
-    i = vsubq_s16(i,vshlq_n_s16(vecExpUnBiased,10));
+    /* exponent and mantissa from the bits; a subnormal input is normalised
+       (vecNorm > 0) rather than flushed */
+    vecNorm = vqsubq_n_u16(vreinterpretq_u16_s16(vclzq_s16(vreinterpretq_s16_u16(vecBits))), 5);
+    vecRes = vshlq_u16(vecBits, vreinterpretq_s16_u16(vecNorm));
+    int16x8_t vecExpUnBiased = vsubq_n_s16(vreinterpretq_s16_u16(vshrq_n_u16(vecRes,10)), 15);
+    int16x8_t i = vreinterpretq_s16_u16(vsubq_u16(vecRes,vreinterpretq_u16_s16(vshlq_n_s16(vecExpUnBiased,10))));
     float16x8_t vecTmpFlt1 = vreinterpretq_f16_s16(i);
+    vecExpUnBiased = vsubq_s16(vecExpUnBiased, vreinterpretq_s16_u16(vecNorm));
 
 
     float16x8_t lutV;
@@ -148,8 +161,15 @@ static float16x8_t vlogq_lut_f16(float16x8_t vecIn)
 
     res = vfmaq_n_f16(res,vcvtq_f16_s16(vecExpUnBiased),0.693147f16);
 
+    /* IEEE special cases as in vlogq_f16 (arm_vec_math_f16.h), from the
+       normalised bits: +inf and NaN return the input, a negative input NaN
+       (all ones), a zero of either sign -inf */
+    vecNonZero = vqshlq_n_u16(vshlq_n_u16(vecRes, 1), 15);
+    vecTmp = vorrq_u16(vecRes, vreinterpretq_u16_s16(vshrq_n_s16(vreinterpretq_s16_u16(vecRes), 15)));
+    vecTmp = vorrq_u16(vandq_u16(vecTmp, vecNonZero), vbicq_u16(vdupq_n_u16(0xFC00), vecNonZero));
+    vecRes = vpselq_u16(vecTmp, vreinterpretq_u16_f16(res), vcmpcsq_n_u16(vsubq_n_u16(vecRes, 1), 0x7BFF));
 
-    return(res);
+    return(vreinterpretq_f16_u16(vecRes));
 
 }
 

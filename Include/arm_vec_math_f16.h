@@ -161,11 +161,18 @@ __STATIC_INLINE float16x8_t vlogq_f16(float16x8_t vecIn)
     float16x8_t         vecTmpFlt0, vecTmpFlt1;
     float16x8_t         vecAcc0, vecAcc1, vecAcc2, vecAcc3;
     float16x8_t         vecExpUnBiasedFlt;
+    uint16x8_t          vecBits = vreinterpretq_u16_f16(vecIn);
+    uint16x8_t          vecNorm, vecRes, vecTmp, vecNonZero;
 
     /*
-     * extract exponent
+     * extract exponent and mantissa from the bits; a subnormal input is
+     * normalised (vecNorm > 0) rather than flushed
      */
-    VMANT_EXP_F16(vecIn);
+    vecNorm = vqsubq_n_u16(vreinterpretq_u16_s16(vclzq_s16(vreinterpretq_s16_u16(vecBits))), 5);
+    vecRes = vshlq_u16(vecBits, vreinterpretq_s16_u16(vecNorm));
+    vecExpUnBiased = vsubq_n_s16(vreinterpretq_s16_u16(vshrq_n_u16(vecRes, 10)), 15);
+    vecTmpFlt1 = vreinterpretq_f16_u16(vsubq_u16(vecRes, vreinterpretq_u16_s16(vshlq_n_s16(vecExpUnBiased, 10))));
+    vecExpUnBiased = vsubq_s16(vecExpUnBiased, vreinterpretq_s16_u16(vecNorm));
 
     vecTmpFlt0 = vecTmpFlt1 * vecTmpFlt1;
     /*
@@ -210,9 +217,20 @@ __STATIC_INLINE float16x8_t vlogq_f16(float16x8_t vecIn)
      * r.f = r.f + ((float32_t) m) * __logf_rng_f16;
      */
     vecAcc0 = vfmaq(vecAcc0, vecExpUnBiasedFlt, __logf_rng_f16);
-    // set log0 down to -inf
-    vecAcc0 = vdupq_m_n_f16(vecAcc0, F16_MIN, vcmpeqq_n_f16(vecIn, 0.0f));
-    return vecAcc0;
+    /*
+     * IEEE special cases, one select: +inf and NaN return the input, a
+     * negative input NaN (all ones) and a zero of either sign -inf. They
+     * are taken from the normalised bits (the input bits, except that +0 is
+     * 0 and a subnormal is nonzero), which clang cannot turn into float
+     * compares that Helium would flush, and no special value is a selected
+     * constant, which clang folds away under -ffinite-math-only.
+     * vecNonZero is all ones unless the input is a zero.
+     */
+    vecNonZero = vqshlq_n_u16(vshlq_n_u16(vecRes, 1), 15);
+    vecTmp = vorrq_u16(vecRes, vreinterpretq_u16_s16(vshrq_n_s16(vreinterpretq_s16_u16(vecRes), 15)));
+    vecTmp = vorrq_u16(vandq_u16(vecTmp, vecNonZero), vbicq_u16(vdupq_n_u16(0xFC00), vecNonZero));
+    vecRes = vpselq_u16(vecTmp, vreinterpretq_u16_f16(vecAcc0), vcmpcsq_n_u16(vsubq_n_u16(vecRes, 1), 0x7BFF));
+    return vreinterpretq_f16_u16(vecRes);
 }
 
 __STATIC_INLINE float16x8_t vexpq_f16(
@@ -224,11 +242,20 @@ __STATIC_INLINE float16x8_t vexpq_f16(
 
     // Polynomial Approximation
     float16x8_t         poly = vtaylor_polyq_f16(val, exp_tab_f16);
+    uint16x8_t          special;
 
     // Reconstruct
     poly = (float16x8_t) (vqaddq_s16((int16x8_t) (poly), vqshlq_n_s16(m, 10)));
 
-    poly = vdupq_m_n_f16(poly, 0.0f16, vcmpltq_n_s16(m, -14));
+    /*
+     * m outside [-14, 15]: 0 below, +inf above (the sum saturates to a
+     * NaN pattern). +inf is masked in rather than a selected constant,
+     * which clang folds away under -ffinite-math-only.
+     */
+    special = vbicq_u16(vdupq_n_u16(0x7C00),
+                        vreinterpretq_u16_s16(vshrq_n_s16(vqsubq_n_s16(m, 16), 15)));
+    poly = vreinterpretq_f16_u16(vpselq_u16(special, vreinterpretq_u16_f16(poly),
+                                            vcmphiq_n_u16(vreinterpretq_u16_s16(vaddq_n_s16(m, 14)), 29)));
     return poly;
 }
 
