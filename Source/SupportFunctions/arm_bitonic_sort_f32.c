@@ -70,7 +70,7 @@ static void arm_bitonic_sort_core_f32(float32_t *pSrc, uint32_t n, uint8_t dir)
 
 	    for(k=0; k<step; k++)
 	    {
-		if(*leftPtr > *rightPtr)
+		if(dir == (*leftPtr > *rightPtr))
 		{
 		    // Swap
 	    	    temp=*leftPtr;
