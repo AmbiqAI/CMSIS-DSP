@@ -14,8 +14,8 @@ lane count of the element type as basic_math does.
 - weighted_average and barycenter: positive weights, so the sum they divide by is never zero; their
   documentation names no empty input and an empty one divides zero by zero, so no size is 0.
 - sort: every arm_sort_alg in both directions, on inputs with duplicates (signed zeros among them), wide
-  draws, and already ascending and descending ones. Bitonic sort sorts power-of-two lengths only (any other
-  length is copied unsorted), so it is given those. Bubble and selection sort compute blockSize - 1 in
+  draws, and already ascending and descending ones. Bitonic sort is given power-of-two lengths only (until
+  #144 it copied any other length unsorted). Bubble and selection sort compute blockSize - 1 in
   uint32_t and read past the input when blockSize is 0, so they are not given 0.
 - merge_sort: both directions on the same inputs; its work buffer holds blockSize values, and pSrc, which
   the contract marks in,out, is compared too.
@@ -203,7 +203,7 @@ def sort(case):
     if n == 0 and alg in NO_EMPTY:
         raise PackError(f"{case.name}: {alg} reads past an empty input")
     if alg == "ARM_SORT_BITONIC" and n & (n - 1):
-        raise PackError(f"{case.name}: bitonic sort sorts power-of-two lengths only, not {n}")
+        raise PackError(f"{case.name}: bitonic sort is given power-of-two lengths only, not {n}")
     return CaseSpec(arrays={"pSrc": _sort_values(case, n)}, output="pDst", output_count=n,
                     scalars={"blockSize": n},
                     instances={"S": Instance(init="arm_sort_init_f32", args={"alg": alg, "dir": direction})})

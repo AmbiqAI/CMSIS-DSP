@@ -5,14 +5,12 @@
 
 /*
  * Ambiq: arm_sort_f32 with each of its six algorithms and arm_merge_sort_f32 at every blockSize from 0, in place
- * and out of place, in both directions (AMBIQ_PATCHES.md #135). A sort only moves its inputs, so the references of
- * PatternGeneration/SortExactF32.py are exact on every variant. They come from the model of
+ * and out of place, in both directions (AMBIQ_PATCHES.md #135, #144). A sort only moves its inputs, so the
+ * references of PatternGeneration/SortExactF32.py are exact on every variant. They come from the model of
  * Regression/run_spline_sort_bounds.py, which runs the same cases on Corstone-300 against MPU guards.
  *
- * A configuration row is (direction, in place, blockSize, input offset, mode). Mode 1 marks a case whose output
- * is only a permutation of its input (the bitonic sort outside ascending powers of two): it is sorted here before
- * the comparison. The words around every buffer must keep their canary, and arm_sort_f32 must not change its input
- * in an out-of-place call.
+ * A configuration row is (direction, in place, blockSize, input offset). The words around every buffer must keep
+ * their canary, and arm_sort_f32 must not change its input in an out-of-place call.
  */
 
 #define GUARD 8U
@@ -48,18 +46,18 @@ static void checkRest(const float32_t *buf, uint32_t len)
     {
         const uint32_t *cfg = configs.ptr();
         const float32_t *x = inputs.ptr();
-        const unsigned long nbRows = configs.nbSamples() / 5;
+        const unsigned long nbRows = configs.nbSamples() / 4;
         float32_t *out = output.ptr();
         unsigned long pos = 0;
 
-        ASSERT_TRUE(nbRows > 0 && configs.nbSamples() % 5 == 0);
-        for (unsigned long r = 0; r < nbRows; r++, cfg += 5)
+        ASSERT_TRUE(nbRows > 0 && configs.nbSamples() % 4 == 0);
+        for (unsigned long r = 0; r < nbRows; r++, cfg += 4)
         {
-            const uint32_t dir = cfg[0], inPlace = cfg[1], n = cfg[2], xo = cfg[3], mode = cfg[4];
+            const uint32_t dir = cfg[0], inPlace = cfg[1], n = cfg[2], xo = cfg[3];
             float32_t *src = &srcBuf[GUARD];
             float32_t *dst = inPlace ? src : &dstBuf[GUARD];
 
-            ASSERT_TRUE(dir <= 1U && inPlace <= 1U && mode <= 1U && n <= MAX_N);
+            ASSERT_TRUE(dir <= 1U && inPlace <= 1U && n <= MAX_N);
             ASSERT_TRUE(xo <= inputs.nbSamples() && n <= inputs.nbSamples() - xo);
             fill(srcBuf, GUARD + MAX_N + GUARD, CANARY);
             fill(dstBuf, GUARD + MAX_N + GUARD, CANARY);
@@ -78,20 +76,6 @@ static void checkRest(const float32_t *buf, uint32_t len)
 
             ASSERT_TRUE(pos <= output.nbSamples() && n <= output.nbSamples() - pos);
             memcpy(&out[pos], dst, n * sizeof(float32_t));
-            if (mode == 1U)
-            {
-                for (uint32_t i = 1; i < n; i++)
-                {
-                    const float32_t v = out[pos + i];
-                    uint32_t j = i;
-
-                    for (; j > 0U && out[pos + j - 1U] > v; j--)
-                    {
-                        out[pos + j] = out[pos + j - 1U];
-                    }
-                    out[pos + j] = v;
-                }
-            }
             pos += n;
         }
         ASSERT_TRUE(pos == ref.nbSamples());
@@ -177,32 +161,32 @@ static void checkRest(const float32_t *buf, uint32_t len)
         }, false);
     }
 
-    /* The configuration is the multiplier of the input permutation, then the sizes; the output holds, for each
-       size, how many elements are not at their sorted position. */
+    /* The configuration is the multiplier of the input permutation, then a (size, direction) pair per sort; the
+       output holds, for each sort, how many elements are not at their sorted position. */
     void SortExactF32::test_bitonic_sort_large_f32()
     {
         const uint32_t *cfg = configs.ptr();
-        const unsigned long nbSizes = configs.nbSamples() - 1;
+        const unsigned long nbSorts = (configs.nbSamples() - 1) / 2;
         float32_t *out = output.ptr();
 
-        ASSERT_TRUE(configs.nbSamples() >= 2 && output.nbSamples() == nbSizes);
-        for (unsigned long r = 0; r < nbSizes; r++)
+        ASSERT_TRUE(configs.nbSamples() >= 3 && configs.nbSamples() % 2 == 1 && output.nbSamples() == nbSorts);
+        for (unsigned long r = 0; r < nbSorts; r++)
         {
-            const uint32_t multiplier = cfg[0], n = cfg[1 + r];
+            const uint32_t multiplier = cfg[0], n = cfg[1 + 2 * r], dir = cfg[2 + 2 * r];
             arm_sort_instance_f32 S;
             uint32_t wrong = 0;
 
-            ASSERT_TRUE(n >= 1U && n <= LARGE_MAX && (n & (n - 1U)) == 0U && (multiplier & 1U) == 1U);
+            ASSERT_TRUE(n >= 1U && n <= LARGE_MAX && dir <= 1U);
             ASSERT_TRUE(multiplier <= 0xFFFFFFFFU / n);
             for (uint32_t i = 0; i < n; i++)
             {
                 largeBuf[i] = (float32_t)((i * multiplier) % n);
             }
-            arm_sort_init_f32(&S, ARM_SORT_BITONIC, ARM_SORT_ASCENDING);
+            arm_sort_init_f32(&S, ARM_SORT_BITONIC, (arm_sort_dir)dir);
             arm_sort_f32(&S, largeBuf, largeBuf, n);
             for (uint32_t i = 0; i < n; i++)
             {
-                wrong += (largeBuf[i] != (float32_t)i) ? 1U : 0U;
+                wrong += (largeBuf[i] != (float32_t)(dir != 0U ? i : n - 1U - i)) ? 1U : 0U;
             }
             out[r] = (float32_t)wrong;
             ASSERT_TRUE(wrong == 0U);
@@ -215,16 +199,9 @@ static void checkRest(const float32_t *buf, uint32_t len)
        (void)params;
        switch(id)
        {
-        case SortExactF32::TEST_BITONIC_SORT_F32_1:
-          inputs.reload(SortExactF32::INPUTS_F32_ID,mgr);
-          configs.reload(SortExactF32::BITONICCONFIGS_U32_ID,mgr);
-          ref.reload(SortExactF32::BITONICREFS_F32_ID,mgr);
-          output.create(ref.nbSamples(),SortExactF32::OUT_F32_ID,mgr);
-        break;
-
         case SortExactF32::TEST_BITONIC_SORT_LARGE_F32_8:
           configs.reload(SortExactF32::BITONICLARGE_U32_ID,mgr);
-          output.create(configs.nbSamples() - 1,SortExactF32::OUT_F32_ID,mgr);
+          output.create((configs.nbSamples() - 1) / 2,SortExactF32::OUT_F32_ID,mgr);
         break;
 
         default:
