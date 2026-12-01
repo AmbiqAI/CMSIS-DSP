@@ -59,6 +59,7 @@ project:
         - file: ../Source/Tests/ExampleCategoryQ7.cpp
         - file: ../Source/Tests/ExampleCategoryQ15.cpp
         - file: ../Source/Tests/ExampleCategoryQ31.cpp
+        - file: ../Source/Tests/FastMathClassF16.cpp
         - file: ../Source/Tests/FastMathF16.cpp
         - file: ../Source/Tests/FastMathF32.cpp
         - file: ../Source/Tests/FastMathF64.cpp

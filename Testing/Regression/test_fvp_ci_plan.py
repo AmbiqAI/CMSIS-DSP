@@ -69,6 +69,9 @@ class Plan(unittest.TestCase):
                          ['mve_cmplx_mag_q31_exact'])
         self.assertEqual(run_changed(['Source/FastMathFunctions/arm_vlog_q31.c']), ['mve_fast_math_exact'])
         self.assertEqual(run_changed(['Source/FastMathFunctions/arm_atan2_f32.c']), ['mve_fast_math_exact'])
+        self.assertEqual(run_changed(['Source/FastMathFunctions/arm_vlog_f16.c']), ['mve_fast_math_f16_exact'])
+        self.assertEqual(run_changed(['Source/FastMathFunctions/arm_vexp_f16.c']), ['mve_fast_math_f16_exact'])
+        self.assertEqual(run_changed(['Testing/Regression/mve_fast_math_f16_exact.c']), ['mve_fast_math_f16_exact'])
         self.assertEqual(run_changed(['Testing/Regression/run_mve_matvec_tail.py']), ['mve_matvec_tail'])
         self.assertEqual(run_changed(['Source/FilteringFunctions/arm_fir_interpolate_q31.c']), ['mve_q31_filter_exact'])
         self.assertEqual(run_changed(['Source/FilteringFunctions/arm_fir_decimate_q31.c']),

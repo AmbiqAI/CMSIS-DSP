@@ -458,6 +458,26 @@ group Root {
                 test_atan2_scalar_f16:test_atan2_scalar_f16
               }
           }
+
+          // Ambiq: arm_vlog_f16 and arm_vexp_f16 at the special inputs (AMBIQ_PATCHES.md #137).
+          suite Fast Maths Class F16 {
+              class = FastMathClassF16
+              folder = FastMathClassF16
+
+              Pattern LOGINPUTS_F16_ID : LogInputs1_f16.txt
+              Pattern LOGCONFIGS_U32_ID : LogConfigs1_u32.txt
+              Pattern LOGREFS_F16_ID : LogRefs1_f16.txt
+              Pattern EXPINPUTS_F16_ID : ExpInputs1_f16.txt
+              Pattern EXPCONFIGS_U32_ID : ExpConfigs1_u32.txt
+              Pattern EXPREFS_F16_ID : ExpRefs1_f16.txt
+
+              Output  OUT_F16_ID : Output
+
+              Functions {
+                arm_vlog_f16:test_vlog_class_f16
+                arm_vexp_f16:test_vexp_class_f16
+              }
+          }
         }
 
         group SVM Tests {

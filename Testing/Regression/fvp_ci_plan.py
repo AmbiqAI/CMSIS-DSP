@@ -38,6 +38,7 @@ FAST_MATH = ['arm_vlog_q15.c', 'arm_vlog_q31.c', 'arm_vlog_f32.c', 'arm_vexp_f32
 FLOAT_TO_Q = ['arm_float_to_q7.c', 'arm_float_to_q15.c', 'arm_float_to_q31.c', 'arm_f16_to_q15.c']
 SPLINE_SORT = [IN + 'arm_spline_interp_f32.c'] + [SU + f'arm_{k}_sort_f32.c' for k in ('bubble', 'selection',
                                                                                      'bitonic')]
+FAST_MATH_F16 = ['arm_vlog_f16.c', 'arm_vexp_f16.c']
 
 
 def mve_tail_loads(group, sources, control):
@@ -118,6 +119,11 @@ RUNNERS = [
      'opts': O2_O3, 'compilers': BOTH,
      'paths': [IN + 'arm_spline_interp_f32.c', IN + 'arm_spline_interp_init_f32.c', SU + 'arm_*sort*_f32.c'],
      'control': [a for f in SPLINE_SORT for a in ('--source', '@' + f)]},
+    {'name': 'mve_fast_math_f16_exact', 'script': 'run_mve_fast_math_f16_exact.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [FM + f for f in FAST_MATH_F16] + ['Include/arm_vec_math_f16.h', CT + 'arm_common_tables_f16.c'],
+     'control': [a for f in FAST_MATH_F16 for a in ('--source', '@' + FM + f)]
+     + ['--vec-math-header', '@Include/arm_vec_math_f16.h']},
     # The upstream arm_cfft_q31.c passes this guard test with Arm GNU 14.3.1 (it fails only under 15.2.1).
     {'name': 'mve_cfft_q31_guard', 'script': 'run_mve_cfft_q31_guard.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH,
