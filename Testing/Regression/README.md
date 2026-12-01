@@ -513,3 +513,44 @@ the options of the min/max runner (`--compiler`, `--linker`, `--opt`, `--source`
 their `vqdmlsdh`/`vqdmladhx` saturate the doubled sum before the shift by 2, and their `vrmlsldavh`/`vrmlaldavhx`
 round the dot-product sum at bit 8. It must report `FAIL: 144 of 174 complex q15/q31 cases`, including
 `FAIL: arm_cmplx_mult_cmplx_q31 extreme_re_pos_n1 n=1 element 0 got 536870911 expected 1073741824`.
+
+## Float biquad DF1 state regression
+
+`mve_biquad_df1_float_state.c` checks the state that `arm_biquad_cascade_df1_f32` and `arm_biquad_cascade_df1_f16`
+carry from one call to the next. For a remainder of one sample the Helium kernels store the sample before it as
+the new x[n−2]; they took it from the last input of the vector loop, a variable that is still 0 when the loop did
+not run. Every call with blockSize 1 therefore stored 0 as x[n−2] in each stage, and a stream fed one sample per
+call was filtered without its b2 terms. `run_mve_biquad_df1_float_state.py` sends one 48-sample stream per type
+(values in [2, 4)) through 1–3 stages of two stable coefficient sets with b2 ≠ 0, cut into calls in 15 ways: one
+block, blocks of 1–9 and of 17, a leading and a trailing 1-sample call, mixed sizes with a 1-sample call between
+the others, and a sequence with zero-length calls; 180 cases. After every call the image checks bit for bit that
+stage 0 holds the last two inputs given so far, that a 1-sample call moved each stage's x[n−1] to x[n−2] and
+y[n−1] to y[n−2], that every later stage's x history is the previous stage's y history, that the last stage's y
+history is the last two outputs written, that a zero-length call changed no state word, and that nothing but the
+call's outputs and the 4 × `numStages` state words was written (guard words around both). At the end of the
+stream the output must agree with a double-precision reference computed by the runner, and with the image's own
+one-block output, within the bounds of Arm's suites: BIQUADF32's relative error of 2·10⁻⁴ and 94 dB SNR, and
+BIQUADF16's |a − b| ≤ 0.1 + 0.05·|b| and 27 dB. The Helium paths sum in another order with look-ahead
+coefficients, so their outputs are not compared bit for bit; in the Helium image the largest error is 0.23 % of
+the f32 bound and 4.0 % of the f16 bound, with an SNR of at least 135.8 dB and 56.8 dB.
+
+The runner builds and runs two images, Helium (`-mcpu=cortex-m55`) and scalar (`-mcpu=cortex-m55+nomve`), and
+takes the options of the min/max runner (`--compiler`, `--linker`, `--opt`, `--source`). They must report
+`PASS: 180 biquad DF1 float state cases (helium)` and `(scalar)`. Built with Arm GNU, the scalar image leaves the
+f16 kernel out and reports `PASS: 90 biquad DF1 float state cases (scalar)`: for a CPU with FP16 and without MVE,
+Arm GNU 14.3.1 loads and stores `__fp16` with `vld1.16`/`vst1.16`, Advanced SIMD instructions the Cortex-M55 does
+not have, and any float16 code raises a UsageFault (UNDEFINSTR). ATfE uses `vldr.16`/`vstr.16`, and its scalar
+image runs both kernels.
+
+The negative control passes the earlier kernels through `--source`. The runner accepts it only when the Helium
+image fails the state check in exactly the cases that make a 1-sample call after the first sample (the splits
+`ones`, `rest_then_one`, `mixed` and `zeros`; `FAIL: arm_biquad_cascade_df1_f32 24 of 90 cases` and the same for
+f16), fails the stream check in every `ones` case and in none that passes the state check, reports no other
+failure, and the scalar image still passes. A 1-sample call on the zeroed state (`one_then_rest`) and a remainder
+of one after a vector loop (`fives`, `nines`, `seventeens`) are right upstream and must pass. The first lines are
+`FAIL: arm_biquad_cascade_df1_f32 set=0 stages=1 split=ones state: call 1 (blockSize 1 at sample 1) stage 0 x[n-2]
+is 0x00000000, expected 0x400D651C` and `FAIL: arm_biquad_cascade_df1_f32 set=0 stages=1 split=ones stream: output
+32 is 2.18466473, the reference gives 3.81659371, 2.72e+03 times the error bound; SNR 9.6 dB, bound 94.0 dB`. The
+36 streams the upstream kernels get wrong are between 1810 and 8280 times the f32 error bound and between 4.3 and
+17.6 times the f16 one, with an SNR of 4.9–22.9 dB. `test_run_mve_biquad_df1_float_state.py` pins the case plan,
+the bounds, which cases the control must fail, and that a model of the defect leaves both bounds.
