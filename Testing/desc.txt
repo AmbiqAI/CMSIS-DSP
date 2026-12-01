@@ -3480,6 +3480,40 @@ group Root {
                   arm_biquad_cascade_df1_q31:test_biquad_cascade_df1_q31
                 }
              }
+
+             // Ambiq: the Q15 and Q7 FIR against their plain C paths, bit for bit (AMBIQ_PATCHES.md).
+             suite FIR exact Q15 {
+                class = FirExactQ15
+                folder = FirExactQ15
+
+                Pattern INPUTS_Q15_ID : Inputs1_q15.txt
+                Pattern COEFS_Q15_ID : Coefs1_q15.txt
+                Pattern FIRCONFIGS_U32_ID : FirConfigs1_u32.txt
+                Pattern FIRREFS_Q15_ID : FirRefs1_q15.txt
+
+                Output  OUT_Q15_ID : Output
+
+                Functions {
+                  arm_fir_q15:test_fir_q15
+                }
+             }
+
+             // Ambiq: the Q15 and Q7 FIR against their plain C paths, bit for bit (AMBIQ_PATCHES.md).
+             suite FIR exact Q7 {
+                class = FirExactQ7
+                folder = FirExactQ7
+
+                Pattern INPUTS_Q7_ID : Inputs1_q7.txt
+                Pattern COEFS_Q7_ID : Coefs1_q7.txt
+                Pattern FIRCONFIGS_U32_ID : FirConfigs1_u32.txt
+                Pattern FIRREFS_Q7_ID : FirRefs1_q7.txt
+
+                Output  OUT_Q7_ID : Output
+
+                Functions {
+                  arm_fir_q7:test_fir_q7
+                }
+             }
            }
 
         }

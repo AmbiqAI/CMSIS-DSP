@@ -587,3 +587,9 @@ and the same three for `arm_fir_q7` at 1, 65 and 65 taps, then `FAIL: arm_fir_q1
 `FAIL: arm_fir_q7 3298 of 3502 cases`: all but the specialised-path cases whose `numTaps` is a multiple of 8 or
 16. Of these, 1258 and 1904 (every general-path case) write outside the state, and 590 and 892 give a wrong
 output. `test_run_mve_fir_q15_q7_exact.py` pins the model and the case plan.
+
+The suites `FirExactQ15` and `FirExactQ7` of the Arm test framework (`Testing/desc.txt`, `Testing/cmake/ci_suites.txt`)
+check the same outputs in the pull-request CI, where the coverage gate needs the general paths to run. Their
+patterns come from `Testing/PatternGeneration/FirExactQ15Q7.py`, which imports this runner's model and input pools:
+660 Q15 cases (even tap counts, as `arm_fir_init_q15` refuses an odd one with `ARM_MATH_LOOPUNROLL`) and 792 Q7
+cases. They compare outputs and guard words only; reads outside a buffer are this regression's part.
