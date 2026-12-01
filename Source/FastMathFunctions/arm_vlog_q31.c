@@ -166,11 +166,11 @@ static q31x4_t vlogq_q31(q31x4_t src)
    */
    for(i = 0; i < LOG_Q31_ACCURACY ; i++)
    {
+      /* x < 2^(32-1), so (2x * 2x) >> 32 is the scalar (x * x) >> (32-2) */
+      x = vshlq_n_u32(x,1);
       x = vmulhq_u32(x,x);
-      x = vshlq_n_u32(x,2);
 
-
-      p = vcmphiq_u32(x,vdupq_n_u32(LOQ_Q31_THRESHOLD));
+      p = vcmpcsq_n_u32(x,LOQ_Q31_THRESHOLD);
       y = vaddq_m_n_u32(y, y,inc,p);
       x = vshrq_m_n_u32(x,x,1,p);
 

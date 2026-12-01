@@ -514,6 +514,36 @@ their `vqdmlsdh`/`vqdmladhx` saturate the doubled sum before the shift by 2, and
 round the dot-product sum at bit 8. It must report `FAIL: 144 of 174 complex q15/q31 cases`, including
 `FAIL: arm_cmplx_mult_cmplx_q31 extreme_re_pos_n1 n=1 element 0 got 536870911 expected 1073741824`.
 
+## FastMath vlog, vexp and atan2 regression
+
+`mve_fast_math_exact.c` checks `arm_vlog_q15`, `arm_vlog_q31`, `arm_vlog_f32`, `arm_vexp_f32` and `arm_atan2_f32`.
+`run_mve_fast_math_exact.py` builds it twice, for Helium (`-mcpu=cortex-m55`) and for the DSP-extension path
+(`-mcpu=cortex-m55+nomve`), with the library's `-ffast-math`; each image must report `PASS: 108 fast math cases`.
+
+- `vlog_q15` and `vlog_q31` compare bit for bit with the scalar path. The runner computes the expected values of
+  58 cases with a Python port of `arm_scalar_log_q15`/`q31` (edges, the extremes, every 2^k and 2^k ± 1, random
+  full-range and exponent-spread inputs at n = 0–9, 15, 16, 17, 35 and 255; for q31 also 14 inputs whose squaring
+  lands exactly on the `>=` threshold; the edge list is padded to whole vectors so each edge takes the Helium path).
+  The image then checks every q15 input, in blocks of multiples of 8 so each takes the Helium path, and
+  `--random-blocks` (default 4096) blocks of up to 255 random q31 inputs over every exponent against the scalar
+  path of the same source, compiled a second time with `ARM_MATH_AUTOVECTORIZE`.
+- `vlog_f32` and `vexp_f32` compare with the target's `logf`/`expf`: an infinite reference needs the same infinity,
+  a NaN reference a NaN, and a finite one a finite result within the hct FastMath tolerance (1e-5 + 1.3e-6·|ref|).
+  The inputs are the edges (±0, every subnormal power of two and other subnormals, negatives, ±inf, NaN, the
+  overflow threshold 0x42B17216/0x42B17217, the underflow range), random bit patterns, uniform values in
+  [-110, 110), subnormal-only blocks of either sign, and every float in [88, 89] for `vexp_f32`, in blocks of
+  multiples of 4 (the last padded, the padding not compared) so each takes the Helium path. The edge lists are
+  padded to whole vectors in the same way.
+- `atan2_f32`: (±0, x < 0) gives ±pi exactly, (±0, ±0) returns `ARM_MATH_NANINF` and leaves the output untouched,
+  and (±1.25, ±0) gives ±pi/2.
+
+Every output block is followed by a canary. It takes the options of the min/max runner (`--compiler`, `--linker`,
+`--opt`, `--source`) and `--vec-math-header`, an `arm_vec_math.h` put ahead of `Include/` (the Helium float log
+and exp are inline functions of that header). The negative control passes the upstream kernels through `--source`
+and the upstream header through `--vec-math-header`; with Arm GNU both images must report `FAIL:`. With LLVM the
+Helium image must report `FAIL:` and the `+nomve` image must pass as usual, since clang keeps the `signbit(y)` test
+that GCC drops under `-fno-signed-zeros`.
+
 ## Q15 biquad exactness and bounds regression
 
 `mve_biquad_q15_exact.c` checks `arm_biquad_cascade_df1_q15` bit for bit against its plain C path, and that it
