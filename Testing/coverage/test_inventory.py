@@ -154,6 +154,20 @@ class Analysis(Tree):
         self.assertEqual(found.file_suites(ADD), ["BasicTestsF32"])
         self.assertEqual(found.file_suites(ORPHAN), ["BasicTestsF32"])
 
+    def test_indented_definition(self):
+        self.write(ADD, "  void arm_add_f32(\n  const float32_t *a)\n  {\n    arm_orphan_f32(a, 1);\n  }\n")
+        found = self.inventory()
+        self.assertEqual(found.functions[ADD], {"arm_add_f32"})
+        self.assertEqual(found.file_suites(ADD), ["BasicTestsF32"])
+        self.assertEqual(found.file_suites(ORPHAN), ["BasicTestsF32"])
+
+    def test_indented_call_before_a_block_is_not_a_definition(self):
+        self.write(ADD, kernel("arm_add_f32", ["arm_helper_f32"], "    {\n        arm_orphan_f32(pSrc, n);\n    }"))
+        found = self.inventory()
+        self.assertEqual(found.functions[ADD], {"arm_add_f32"})
+        self.assertNotIn(ADD, found.defined["arm_helper_f32"])
+        self.assertNotIn(ADD, found.defined["arm_orphan_f32"])
+
     def test_unclosed_kernel_body(self):
         self.write(ADD, "void arm_add_f32(void)\n{\n    arm_orphan_f32(x);\n")
         self.assertEqual(self.inventory().file_suites(ORPHAN), ["BasicTestsF32"])
@@ -295,6 +309,13 @@ class Shipped(unittest.TestCase):
                          ["MFCCF32", "TransformBufferSizes"])
         self.assertEqual(found.file_suites("Source/TransformFunctions/arm_mfcc_f16.c"),
                          ["MFCCF16", "TransformBufferSizesF16"])
+        # These definitions are indented.
+        self.assertEqual(found.file_suites("Source/InterpolationFunctions/arm_linear_interp_f32.c"),
+                         ["InterpolationTestsF32"])
+        self.assertEqual(found.file_suites("Source/MatrixFunctions/arm_mat_solve_upper_triangular_f32.c"),
+                         ["UnaryTestsF32"])
+        self.assertEqual([path for path in found.kernels if not found.functions[path]],
+                         ["Source/DistanceFunctions/arm_boolean_distance.c"])
         words = set()
         for path in (root / "Testing/Source/Tests").glob("*.cpp"):
             words.update(re.findall(r"\w+", re.sub(r"/\*.*?\*/|//[^\n]*", " ", path.read_text(errors="replace"),
