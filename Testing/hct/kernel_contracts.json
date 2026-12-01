@@ -4114,7 +4114,7 @@
     {
       "name": "arm_fir_init_f32",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 297,
+      "line": 302,
       "guards": [],
       "returns": "void",
       "params": [
@@ -4148,7 +4148,7 @@
     {
       "name": "arm_fir_init_f64",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 312,
+      "line": 317,
       "guards": [],
       "returns": "void",
       "params": [
@@ -4182,7 +4182,7 @@
     {
       "name": "arm_biquad_cascade_df1_q15",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 368,
+      "line": 373,
       "guards": [],
       "returns": "void",
       "params": [
@@ -4211,7 +4211,7 @@
     {
       "name": "arm_biquad_cascade_df1_init_q15",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 382,
+      "line": 387,
       "guards": [],
       "returns": "void",
       "params": [
@@ -4245,7 +4245,7 @@
     {
       "name": "arm_biquad_cascade_df1_fast_q15",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 396,
+      "line": 401,
       "guards": [],
       "returns": "void",
       "params": [
@@ -4274,7 +4274,7 @@
     {
       "name": "arm_biquad_cascade_df1_q31",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 409,
+      "line": 414,
       "guards": [],
       "returns": "void",
       "params": [
@@ -4303,7 +4303,7 @@
     {
       "name": "arm_biquad_cascade_df1_fast_q31",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 422,
+      "line": 427,
       "guards": [],
       "returns": "void",
       "params": [
@@ -4332,7 +4332,7 @@
     {
       "name": "arm_biquad_cascade_df1_init_q31",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 436,
+      "line": 441,
       "guards": [],
       "returns": "void",
       "params": [
@@ -4366,7 +4366,7 @@
     {
       "name": "arm_biquad_cascade_df1_f32",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 450,
+      "line": 455,
       "guards": [],
       "returns": "void",
       "params": [
@@ -4395,7 +4395,7 @@
     {
       "name": "arm_biquad_cascade_df1_mve_init_f32",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 465,
+      "line": 470,
       "guards": [
         "defined(ARM_MATH_MVEF) && !defined(ARM_MATH_AUTOVECTORIZE)"
       ],
@@ -4431,7 +4431,7 @@
     {
       "name": "arm_biquad_cascade_df1_init_f32",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 488,
+      "line": 493,
       "guards": [],
       "returns": "void",
       "params": [
@@ -4460,7 +4460,7 @@
     {
       "name": "arm_conv_f32",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 503,
+      "line": 508,
       "guards": [],
       "returns": "void",
       "params": [
@@ -4494,7 +4494,7 @@
     {
       "name": "arm_conv_opt_q15",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 521,
+      "line": 526,
       "guards": [],
       "returns": "void",
       "params": [
@@ -4538,7 +4538,7 @@
     {
       "name": "arm_conv_q15",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 539,
+      "line": 544,
       "guards": [],
       "returns": "void",
       "params": [
@@ -4572,7 +4572,7 @@
     {
       "name": "arm_conv_fast_q15",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 555,
+      "line": 560,
       "guards": [],
       "returns": "void",
       "params": [
@@ -4606,7 +4606,7 @@
     {
       "name": "arm_conv_fast_opt_q15",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 573,
+      "line": 578,
       "guards": [],
       "returns": "void",
       "params": [
@@ -4650,7 +4650,7 @@
     {
       "name": "arm_conv_q31",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 591,
+      "line": 596,
       "guards": [],
       "returns": "void",
       "params": [
@@ -4684,7 +4684,7 @@
     {
       "name": "arm_conv_fast_q31",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 607,
+      "line": 612,
       "guards": [],
       "returns": "void",
       "params": [
@@ -4718,7 +4718,7 @@
     {
       "name": "arm_conv_opt_q7",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 625,
+      "line": 630,
       "guards": [],
       "returns": "void",
       "params": [
@@ -4762,7 +4762,7 @@
     {
       "name": "arm_conv_q7",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 643,
+      "line": 648,
       "guards": [],
       "returns": "void",
       "params": [
@@ -4796,7 +4796,7 @@
     {
       "name": "arm_conv_partial_f32",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 662,
+      "line": 667,
       "guards": [],
       "returns": "arm_status",
       "params": [
@@ -4840,7 +4840,7 @@
     {
       "name": "arm_conv_partial_opt_q15",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 685,
+      "line": 690,
       "guards": [],
       "returns": "arm_status",
       "params": [
@@ -4894,7 +4894,7 @@
     {
       "name": "arm_conv_partial_q15",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 708,
+      "line": 713,
       "guards": [],
       "returns": "arm_status",
       "params": [
@@ -4938,7 +4938,7 @@
     {
       "name": "arm_conv_partial_fast_q15",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 729,
+      "line": 734,
       "guards": [],
       "returns": "arm_status",
       "params": [
@@ -4982,7 +4982,7 @@
     {
       "name": "arm_conv_partial_fast_opt_q15",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 752,
+      "line": 757,
       "guards": [],
       "returns": "arm_status",
       "params": [
@@ -5036,7 +5036,7 @@
     {
       "name": "arm_conv_partial_q31",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 775,
+      "line": 780,
       "guards": [],
       "returns": "arm_status",
       "params": [
@@ -5080,7 +5080,7 @@
     {
       "name": "arm_conv_partial_fast_q31",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 796,
+      "line": 801,
       "guards": [],
       "returns": "arm_status",
       "params": [
@@ -5124,7 +5124,7 @@
     {
       "name": "arm_conv_partial_opt_q7",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 819,
+      "line": 824,
       "guards": [],
       "returns": "arm_status",
       "params": [
@@ -5178,7 +5178,7 @@
     {
       "name": "arm_conv_partial_q7",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 842,
+      "line": 847,
       "guards": [],
       "returns": "arm_status",
       "params": [
@@ -5222,7 +5222,7 @@
     {
       "name": "arm_fir_decimate_f64",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 903,
+      "line": 908,
       "guards": [],
       "returns": "void",
       "params": [
@@ -5251,7 +5251,7 @@
     {
       "name": "arm_fir_decimate_init_f64",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 922,
+      "line": 927,
       "guards": [],
       "returns": "arm_status",
       "params": [
@@ -5290,7 +5290,7 @@
     {
       "name": "arm_fir_decimate_f32",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 938,
+      "line": 943,
       "guards": [],
       "returns": "void",
       "params": [
@@ -5319,7 +5319,7 @@
     {
       "name": "arm_fir_decimate_init_f32",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 957,
+      "line": 962,
       "guards": [],
       "returns": "arm_status",
       "params": [
@@ -5358,7 +5358,7 @@
     {
       "name": "arm_fir_decimate_q15",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 973,
+      "line": 978,
       "guards": [],
       "returns": "void",
       "params": [
@@ -5387,7 +5387,7 @@
     {
       "name": "arm_fir_decimate_fast_q15",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 987,
+      "line": 992,
       "guards": [],
       "returns": "void",
       "params": [
@@ -5416,7 +5416,7 @@
     {
       "name": "arm_fir_decimate_init_q15",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1005,
+      "line": 1010,
       "guards": [],
       "returns": "arm_status",
       "params": [
@@ -5455,7 +5455,7 @@
     {
       "name": "arm_fir_decimate_q31",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1021,
+      "line": 1026,
       "guards": [],
       "returns": "void",
       "params": [
@@ -5484,7 +5484,7 @@
     {
       "name": "arm_fir_decimate_fast_q31",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1034,
+      "line": 1039,
       "guards": [],
       "returns": "void",
       "params": [
@@ -5513,7 +5513,7 @@
     {
       "name": "arm_fir_decimate_init_q31",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1052,
+      "line": 1057,
       "guards": [],
       "returns": "arm_status",
       "params": [
@@ -5552,7 +5552,7 @@
     {
       "name": "arm_fir_interpolate_q15",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1102,
+      "line": 1107,
       "guards": [],
       "returns": "void",
       "params": [
@@ -5581,7 +5581,7 @@
     {
       "name": "arm_fir_interpolate_init_q15",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1120,
+      "line": 1125,
       "guards": [],
       "returns": "arm_status",
       "params": [
@@ -5620,7 +5620,7 @@
     {
       "name": "arm_fir_interpolate_q31",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1136,
+      "line": 1141,
       "guards": [],
       "returns": "void",
       "params": [
@@ -5649,7 +5649,7 @@
     {
       "name": "arm_fir_interpolate_init_q31",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1154,
+      "line": 1159,
       "guards": [],
       "returns": "arm_status",
       "params": [
@@ -5688,7 +5688,7 @@
     {
       "name": "arm_fir_interpolate_f32",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1170,
+      "line": 1175,
       "guards": [],
       "returns": "void",
       "params": [
@@ -5717,7 +5717,7 @@
     {
       "name": "arm_fir_interpolate_init_f32",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1188,
+      "line": 1193,
       "guards": [],
       "returns": "arm_status",
       "params": [
@@ -5756,7 +5756,7 @@
     {
       "name": "arm_biquad_cas_df1_32x64_q31",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1215,
+      "line": 1220,
       "guards": [],
       "returns": "void",
       "params": [
@@ -5785,7 +5785,7 @@
     {
       "name": "arm_biquad_cas_df1_32x64_init_q31",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1229,
+      "line": 1234,
       "guards": [],
       "returns": "void",
       "params": [
@@ -5819,7 +5819,7 @@
     {
       "name": "arm_biquad_cascade_df2T_f32",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1275,
+      "line": 1280,
       "guards": [],
       "returns": "void",
       "params": [
@@ -5848,7 +5848,7 @@
     {
       "name": "arm_biquad_cascade_stereo_df2T_f32",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1289,
+      "line": 1294,
       "guards": [],
       "returns": "void",
       "params": [
@@ -5877,7 +5877,7 @@
     {
       "name": "arm_biquad_cascade_df2T_f64",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1303,
+      "line": 1308,
       "guards": [],
       "returns": "void",
       "params": [
@@ -5906,7 +5906,7 @@
     {
       "name": "arm_biquad_cascade_df2T_init_f32",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1329,
+      "line": 1334,
       "guards": [],
       "returns": "void",
       "params": [
@@ -5935,7 +5935,7 @@
     {
       "name": "arm_biquad_cascade_stereo_df2T_init_f32",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1343,
+      "line": 1348,
       "guards": [],
       "returns": "void",
       "params": [
@@ -5964,7 +5964,7 @@
     {
       "name": "arm_biquad_cascade_df2T_init_f64",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1357,
+      "line": 1362,
       "guards": [],
       "returns": "void",
       "params": [
@@ -5993,7 +5993,7 @@
     {
       "name": "arm_fir_lattice_init_q15",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1402,
+      "line": 1407,
       "guards": [],
       "returns": "void",
       "params": [
@@ -6022,7 +6022,7 @@
     {
       "name": "arm_fir_lattice_q15",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1416,
+      "line": 1421,
       "guards": [],
       "returns": "void",
       "params": [
@@ -6051,7 +6051,7 @@
     {
       "name": "arm_fir_lattice_init_q31",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1430,
+      "line": 1435,
       "guards": [],
       "returns": "void",
       "params": [
@@ -6080,7 +6080,7 @@
     {
       "name": "arm_fir_lattice_q31",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1444,
+      "line": 1449,
       "guards": [],
       "returns": "void",
       "params": [
@@ -6109,7 +6109,7 @@
     {
       "name": "arm_fir_lattice_init_f32",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1458,
+      "line": 1463,
       "guards": [],
       "returns": "void",
       "params": [
@@ -6138,7 +6138,7 @@
     {
       "name": "arm_fir_lattice_f32",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1472,
+      "line": 1477,
       "guards": [],
       "returns": "void",
       "params": [
@@ -6167,7 +6167,7 @@
     {
       "name": "arm_iir_lattice_f32",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1520,
+      "line": 1525,
       "guards": [],
       "returns": "void",
       "params": [
@@ -6196,7 +6196,7 @@
     {
       "name": "arm_iir_lattice_init_f32",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1536,
+      "line": 1541,
       "guards": [],
       "returns": "void",
       "params": [
@@ -6235,7 +6235,7 @@
     {
       "name": "arm_iir_lattice_q31",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1552,
+      "line": 1557,
       "guards": [],
       "returns": "void",
       "params": [
@@ -6264,7 +6264,7 @@
     {
       "name": "arm_iir_lattice_init_q31",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1568,
+      "line": 1573,
       "guards": [],
       "returns": "void",
       "params": [
@@ -6303,7 +6303,7 @@
     {
       "name": "arm_iir_lattice_q15",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1584,
+      "line": 1589,
       "guards": [],
       "returns": "void",
       "params": [
@@ -6332,7 +6332,7 @@
     {
       "name": "arm_iir_lattice_init_q15",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1600,
+      "line": 1605,
       "guards": [],
       "returns": "void",
       "params": [
@@ -6371,7 +6371,7 @@
     {
       "name": "arm_lms_f32",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1630,
+      "line": 1635,
       "guards": [],
       "returns": "void",
       "params": [
@@ -6410,7 +6410,7 @@
     {
       "name": "arm_lms_init_f32",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1648,
+      "line": 1653,
       "guards": [],
       "returns": "void",
       "params": [
@@ -6449,7 +6449,7 @@
     {
       "name": "arm_lms_init_q15",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1680,
+      "line": 1685,
       "guards": [],
       "returns": "void",
       "params": [
@@ -6493,7 +6493,7 @@
     {
       "name": "arm_lms_q15",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1699,
+      "line": 1704,
       "guards": [],
       "returns": "void",
       "params": [
@@ -6532,7 +6532,7 @@
     {
       "name": "arm_lms_q31",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1730,
+      "line": 1735,
       "guards": [],
       "returns": "void",
       "params": [
@@ -6571,7 +6571,7 @@
     {
       "name": "arm_lms_init_q31",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1749,
+      "line": 1754,
       "guards": [],
       "returns": "void",
       "params": [
@@ -6615,7 +6615,7 @@
     {
       "name": "arm_lms_norm_f32",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1782,
+      "line": 1787,
       "guards": [],
       "returns": "void",
       "params": [
@@ -6654,7 +6654,7 @@
     {
       "name": "arm_lms_norm_init_f32",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1800,
+      "line": 1805,
       "guards": [],
       "returns": "void",
       "params": [
@@ -6693,7 +6693,7 @@
     {
       "name": "arm_lms_norm_q31",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1834,
+      "line": 1839,
       "guards": [],
       "returns": "void",
       "params": [
@@ -6732,7 +6732,7 @@
     {
       "name": "arm_lms_norm_init_q31",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1853,
+      "line": 1858,
       "guards": [],
       "returns": "void",
       "params": [
@@ -6776,7 +6776,7 @@
     {
       "name": "arm_lms_norm_q15",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1888,
+      "line": 1893,
       "guards": [],
       "returns": "void",
       "params": [
@@ -6815,7 +6815,7 @@
     {
       "name": "arm_lms_norm_init_q15",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1907,
+      "line": 1912,
       "guards": [],
       "returns": "void",
       "params": [
@@ -6859,7 +6859,7 @@
     {
       "name": "arm_correlate_f32",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1925,
+      "line": 1930,
       "guards": [],
       "returns": "void",
       "params": [
@@ -6893,7 +6893,7 @@
     {
       "name": "arm_correlate_f64",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1941,
+      "line": 1946,
       "guards": [],
       "returns": "void",
       "params": [
@@ -6927,7 +6927,7 @@
     {
       "name": "arm_correlate_opt_q15",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1958,
+      "line": 1963,
       "guards": [],
       "returns": "void",
       "params": [
@@ -6966,7 +6966,7 @@
     {
       "name": "arm_correlate_q15",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1975,
+      "line": 1980,
       "guards": [],
       "returns": "void",
       "params": [
@@ -7000,7 +7000,7 @@
     {
       "name": "arm_correlate_fast_q15",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 1991,
+      "line": 1996,
       "guards": [],
       "returns": "void",
       "params": [
@@ -7034,7 +7034,7 @@
     {
       "name": "arm_correlate_fast_opt_q15",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 2008,
+      "line": 2013,
       "guards": [],
       "returns": "void",
       "params": [
@@ -7073,7 +7073,7 @@
     {
       "name": "arm_correlate_q31",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 2025,
+      "line": 2030,
       "guards": [],
       "returns": "void",
       "params": [
@@ -7107,7 +7107,7 @@
     {
       "name": "arm_correlate_fast_q31",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 2041,
+      "line": 2046,
       "guards": [],
       "returns": "void",
       "params": [
@@ -7141,7 +7141,7 @@
     {
       "name": "arm_correlate_opt_q7",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 2059,
+      "line": 2064,
       "guards": [],
       "returns": "void",
       "params": [
@@ -7185,7 +7185,7 @@
     {
       "name": "arm_correlate_q7",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 2077,
+      "line": 2082,
       "guards": [],
       "returns": "void",
       "params": [
@@ -7219,7 +7219,7 @@
     {
       "name": "arm_fir_sparse_f32",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 2146,
+      "line": 2151,
       "guards": [],
       "returns": "void",
       "params": [
@@ -7253,7 +7253,7 @@
     {
       "name": "arm_fir_sparse_init_f32",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 2164,
+      "line": 2169,
       "guards": [],
       "returns": "void",
       "params": [
@@ -7297,7 +7297,7 @@
     {
       "name": "arm_fir_sparse_q31",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 2182,
+      "line": 2187,
       "guards": [],
       "returns": "void",
       "params": [
@@ -7331,7 +7331,7 @@
     {
       "name": "arm_fir_sparse_init_q31",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 2200,
+      "line": 2205,
       "guards": [],
       "returns": "void",
       "params": [
@@ -7375,7 +7375,7 @@
     {
       "name": "arm_fir_sparse_q15",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 2219,
+      "line": 2224,
       "guards": [],
       "returns": "void",
       "params": [
@@ -7414,7 +7414,7 @@
     {
       "name": "arm_fir_sparse_init_q15",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 2238,
+      "line": 2243,
       "guards": [],
       "returns": "void",
       "params": [
@@ -7458,7 +7458,7 @@
     {
       "name": "arm_fir_sparse_q7",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 2257,
+      "line": 2262,
       "guards": [],
       "returns": "void",
       "params": [
@@ -7497,7 +7497,7 @@
     {
       "name": "arm_fir_sparse_init_q7",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 2276,
+      "line": 2281,
       "guards": [],
       "returns": "void",
       "params": [
@@ -7541,7 +7541,7 @@
     {
       "name": "arm_circularWrite_f32",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 2293,
+      "line": 2298,
       "guards": [],
       "returns": "void",
       "params": [
@@ -7585,7 +7585,7 @@
     {
       "name": "arm_circularRead_f32",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 2338,
+      "line": 2343,
       "guards": [],
       "returns": "void",
       "params": [
@@ -7639,7 +7639,7 @@
     {
       "name": "arm_circularWrite_q15",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 2394,
+      "line": 2399,
       "guards": [],
       "returns": "void",
       "params": [
@@ -7683,7 +7683,7 @@
     {
       "name": "arm_circularRead_q15",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 2438,
+      "line": 2443,
       "guards": [],
       "returns": "void",
       "params": [
@@ -7737,7 +7737,7 @@
     {
       "name": "arm_circularWrite_q7",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 2495,
+      "line": 2500,
       "guards": [],
       "returns": "void",
       "params": [
@@ -7781,7 +7781,7 @@
     {
       "name": "arm_circularRead_q7",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 2539,
+      "line": 2544,
       "guards": [],
       "returns": "void",
       "params": [
@@ -7835,7 +7835,7 @@
     {
       "name": "arm_levinson_durbin_f32",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 2600,
+      "line": 2605,
       "guards": [],
       "returns": "void",
       "params": [
@@ -7864,7 +7864,7 @@
     {
       "name": "arm_levinson_durbin_q31",
       "header": "Include/dsp/filtering_functions.h",
-      "line": 2613,
+      "line": 2618,
       "guards": [],
       "returns": "void",
       "params": [
