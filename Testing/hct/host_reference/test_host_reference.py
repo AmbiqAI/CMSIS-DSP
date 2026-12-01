@@ -34,6 +34,8 @@ OFF_OPTIONS = ["HELIUM", "HELIUMEXPERIMENTAL", "MVEF", "MVEI", "MVEFLOAT16", "NE
 # by float16_t: 2050 when rounded to half once (a fused half FMA), 2048 when first rounded to float (2049, a tie).
 F16_OPTION = "-fexcess-precision=standard"
 F16_PRODUCT_SUM = {"__fp16": 2050, "_Float16": 2048}
+# The kernels whose Helium paths the helium-order build stands for (HOST_REFERENCE_HELIUM_ORDER_KERNELS).
+HELIUM_ORDER_KERNELS = ["arm_cmplx_mult_cmplx_f32", "arm_mat_cmplx_mult_f32", "arm_mat_vec_mult_f32"]
 PATH_MACROS = ["ARM_MATH_DSP", "ARM_MATH_MVEI", "ARM_MATH_MVEF", "ARM_MATH_HELIUM", "ARM_MATH_MVE_FLOAT16",
                "ARM_MATH_AUTOVECTORIZE", "ARM_MATH_NEON", "ARM_MATH_NEON_EXPERIMENTAL", "ARM_MATH_NEON_FLOAT16",
                "ARM_MATH_LOOPUNROLL", "ARM_MATH_ROUNDING", "ARM_MATH_MATRIX_CHECK", "__ARM_FEATURE_DSP",
@@ -56,6 +58,19 @@ def launcher(directory, *flags):
 
 def run(*cmd):
     return subprocess.run([str(c) for c in cmd], text=True, capture_output=True, check=False)
+
+
+def smoke(manifest, executable, *definitions):
+    """Builds smoke.c from what the manifest says alone and runs it."""
+    flags = [f"-D{d}" for d in manifest["compile_definitions"]] + list(definitions)
+    flags.append(f"-DHOST_REFERENCE_F16_PRODUCT_SUM={F16_PRODUCT_SUM[manifest['float16_type']]}")
+    for directory in manifest["include_dirs"]:
+        flags += ["-I", directory]
+    compiled = run(manifest["c_compiler"]["path"], *flags, *manifest["library_compile_options"], PROJECT / "smoke.c",
+                   manifest["archive"], *[f"-l{lib}" for lib in manifest["link_libraries"]], "-o", executable)
+    if compiled.returncode != 0:
+        raise AssertionError(compiled.stderr)
+    return run(executable)
 
 
 def accepts(flag):
@@ -87,6 +102,7 @@ class HostReferenceBuildTest(unittest.TestCase):
 
     def test_manifest(self):
         manifest = self.manifest
+        self.assertEqual(manifest["reference_definitions"], {})
         self.assertEqual(manifest["schema"], "hct/host-reference/1")
         self.assertEqual(manifest["library"], "cmsis-dsp")
         self.assertEqual(Path(manifest["source_dir"]), ROOT)
@@ -133,21 +149,21 @@ class HostReferenceBuildTest(unittest.TestCase):
             self.assertIn(name, defined)
         # Declared only for the MVE build, so its absence shows no MVE path was compiled.
         self.assertNotIn("arm_biquad_cascade_df1_mve_init_f32", defined)
+        # Only the helium-order build keeps a kernel under a second name.
+        self.assertEqual([s for s in defined if s.endswith("_source_order")], [])
         self.assertGreater(len([s for s in defined if s.startswith("arm_")]), 700)
 
     def test_a_caller_built_from_the_manifest_alone_gets_exact_results(self):
-        manifest = self.manifest
-        executable = self.build_dir / "smoke"
-        flags = [f"-D{d}" for d in manifest["compile_definitions"]]
-        flags.append(f"-DHOST_REFERENCE_F16_PRODUCT_SUM={F16_PRODUCT_SUM[manifest['float16_type']]}")
-        for directory in manifest["include_dirs"]:
-            flags += ["-I", directory]
-        compiled = run(manifest["c_compiler"]["path"], *flags, *manifest["library_compile_options"], PROJECT / "smoke.c",
-                       manifest["archive"], *[f"-l{lib}" for lib in manifest["link_libraries"]], "-o", executable)
-        self.assertEqual(compiled.returncode, 0, compiled.stderr)
-        result = run(executable)
+        result = smoke(self.manifest, self.build_dir / "smoke")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("PASS: 0 failure(s)", result.stdout)
+
+    def test_a_caller_that_expects_the_helium_order_is_told_apart(self):
+        result = smoke(self.manifest, self.build_dir / "smoke-helium", "-DHOST_REFERENCE_ORDER_HELIUM")
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertEqual(sorted(line for line in result.stdout.splitlines() if line.startswith("FAIL: arm_")),
+                         ["FAIL: arm_mat_cmplx_mult_f32 sums in helium order",
+                          "FAIL: arm_mat_vec_mult_f32 sums in helium order"])
 
     def test_hct_reads_the_manifest(self):
         hct = os.environ.get("HCT_ROOT")
@@ -164,6 +180,85 @@ class HostReferenceBuildTest(unittest.TestCase):
         self.assertIn(f"cmsis-dsp {self.manifest['float16_type']}", result.stdout)
 
 
+class HeliumOrderBuildTest(unittest.TestCase):
+    """The build the cortex-m55 goldens are recorded from: CMSISDSP_HOST_REFERENCE_ORDER=helium."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls._tmp = tempfile.TemporaryDirectory()
+        cls.build_dir = Path(cls._tmp.name) / "host-ref-helium"
+        cls.configured = configure(cls.build_dir, "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+                                   "-DCMSISDSP_HOST_REFERENCE_ORDER=helium")
+        cls.built = (run("cmake", "--build", cls.build_dir, "--parallel", os.cpu_count() or 4)
+                     if cls.configured.returncode == 0 else None)
+        cls.manifest = (json.loads((cls.build_dir / MANIFEST).read_text())
+                        if cls.built is not None and cls.built.returncode == 0 else None)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls._tmp.cleanup()
+
+    def setUp(self):
+        self.assertEqual(self.configured.returncode, 0, self.configured.stdout + self.configured.stderr)
+        self.assertEqual(self.built.returncode, 0, self.built.stdout[-4000:] + self.built.stderr[-4000:])
+
+    def test_the_manifest_names_the_definition_it_took(self):
+        # helia-core-tester refuses a variant build whose manifest does not repeat its definitions.
+        self.assertEqual(self.manifest["reference_definitions"], {"CMSISDSP_HOST_REFERENCE_ORDER": "helium"})
+        gcc = GCC_OPTIONS if self.manifest["c_compiler"]["id"] == "GNU" else []
+        self.assertEqual(self.manifest["library_compile_options"], FP_OPTIONS + gcc + [F16_OPTION])
+        self.assertIn("float sums in helium order", self.configured.stdout)
+
+    def test_every_replaced_kernel_is_in_the_archive_once_under_each_name(self):
+        symbols = run("nm", self.manifest["archive"]).stdout
+        defined = [line.split()[-1].lstrip("_") for line in symbols.splitlines()
+                   if len(line.split()) >= 2 and line.split()[-2] == "T"]
+        for kernel in HELIUM_ORDER_KERNELS:
+            self.assertEqual(defined.count(kernel), 1, kernel)
+            self.assertEqual(defined.count(kernel + "_source_order"), 1, kernel)
+        self.assertEqual(sorted(s for s in defined if s.endswith("_source_order")),
+                         sorted(k + "_source_order" for k in HELIUM_ORDER_KERNELS))
+
+    def test_only_the_three_kernels_are_built_otherwise(self):
+        commands = json.loads((self.build_dir / "compile_commands.json").read_text())
+        renamed, helium = {}, {}
+        for command in commands:
+            path = Path(command["file"])
+            if "_source_order" in command["command"]:
+                renamed[path.stem] = command["command"]
+            if path.parent.name == "helium_order":
+                helium[path.stem] = command["command"]
+        self.assertEqual(sorted(renamed), sorted(HELIUM_ORDER_KERNELS))
+        self.assertEqual(sorted(helium), sorted(HELIUM_ORDER_KERNELS))
+        for kernel in HELIUM_ORDER_KERNELS:
+            self.assertIn(f"-D{kernel}={kernel}_source_order", renamed[kernel])
+            self.assertIn("/Source/", renamed[kernel])
+            self.assertIn("-DCMSISDSP_HOST_REFERENCE_ORDER_HELIUM", helium[kernel])
+            for option in self.manifest["library_compile_options"]:
+                self.assertIn(option, helium[kernel])
+            for forbidden in ("-Ofast", "-ffast-math", "-ffp-contract=off"):
+                self.assertNotIn(forbidden, helium[kernel])
+        # A helium-order source outside this build would define its kernel a second time.
+        for kernel in HELIUM_ORDER_KERNELS:
+            with tempfile.TemporaryDirectory() as tmp:
+                alone = run(self.manifest["c_compiler"]["path"], "-I", ROOT / "Include", "-c",
+                            PROJECT / "helium_order" / f"{kernel}.c", "-o", Path(tmp) / "alone.o")
+            self.assertNotEqual(alone.returncode, 0, kernel)
+            self.assertIn("helium-order host reference only", alone.stderr)
+
+    def test_a_caller_gets_the_helium_order(self):
+        result = smoke(self.manifest, self.build_dir / "smoke", "-DHOST_REFERENCE_ORDER_HELIUM")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("PASS: 0 failure(s)", result.stdout)
+
+    def test_a_caller_that_expects_the_source_order_is_told_apart(self):
+        result = smoke(self.manifest, self.build_dir / "smoke-source")
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertEqual(sorted(line for line in result.stdout.splitlines() if line.startswith("FAIL: arm_")),
+                         ["FAIL: arm_mat_cmplx_mult_f32 fuses each product in source order",
+                          "FAIL: arm_mat_vec_mult_f32 sums in source order"])
+
+
 class HostReferenceRefusalTest(unittest.TestCase):
     """Each configuration that would change the reference fails the configure, naming the cause."""
 
@@ -175,6 +270,17 @@ class HostReferenceRefusalTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0, output)
         self.assertIn(REFUSAL, output)
         self.assertIn(message, " ".join(output.split()))
+
+    def test_every_helium_order_kernel_is_tested(self):
+        text = (PROJECT / "CMakeLists.txt").read_text()
+        listed = re.search(r"set\(HOST_REFERENCE_HELIUM_ORDER_KERNELS([^)]*)\)", text).group(1).split()
+        self.assertEqual(sorted(Path(k).name for k in listed), sorted(HELIUM_ORDER_KERNELS))
+
+    def test_an_order_it_does_not_build(self):
+        for order in ("neon", "Helium", "", "source;helium"):
+            with self.subTest(order=order):
+                self.refuses([f"-DCMSISDSP_HOST_REFERENCE_ORDER={order}"],
+                             "CMSISDSP_HOST_REFERENCE_ORDER names no order this project builds (source or helium)")
 
     def test_every_refused_option_is_tested(self):
         text = (PROJECT / "CMakeLists.txt").read_text()
