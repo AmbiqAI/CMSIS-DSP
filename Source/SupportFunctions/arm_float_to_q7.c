@@ -61,6 +61,16 @@
  * defined in the preprocessor section of project options.
  */
 #if defined(ARM_MATH_MVEF) && !defined(ARM_MATH_AUTOVECTORIZE)
+/* VCVT rounds toward zero as the scalar path's cast does; with ARM_MATH_ROUNDING the scalar path adds +-0.5
+   in float first (not the same as VCVTA: 0x1.fffffep-2f + 0.5f is 1.0f). */
+__STATIC_FORCEINLINE q31x4_t arm_float_to_q7_cvt_mve(f32x4_t in)
+{
+#ifdef ARM_MATH_ROUNDING
+    in = vaddq(in, vpselq(vdupq_n_f32(0.5f), vdupq_n_f32(-0.5f), vcmpgtq(in, 0.0f)));
+#endif
+    return vcvtq_s32_f32(in);
+}
+
 ARM_DSP_ATTRIBUTE void arm_float_to_q7(
   const float32_t * pSrc,
   q7_t * pDst,
@@ -72,9 +82,6 @@ ARM_DSP_ATTRIBUTE void arm_float_to_q7(
     q15x8_t         evVec = { 0 }, oddVec = { 0 };
     q7x16_t         vecDst = { 0 };
     float32_t const *pSrcVec;
-#ifdef ARM_MATH_ROUNDING
-    float32_t in;
-#endif
 
     pSrcVec = (float32_t const *) pSrc;
     blkCnt = blockSize >> 4;
@@ -93,13 +100,13 @@ ARM_DSP_ATTRIBUTE void arm_float_to_q7(
         /*
          * convert and pack evens
          */
-        evVec = vqmovnbq(evVec, vcvtaq_s32_f32(tmp.val[0]));
-        evVec = vqmovntq(evVec, vcvtaq_s32_f32(tmp.val[2]));
+        evVec = vqmovnbq(evVec, arm_float_to_q7_cvt_mve(tmp.val[0]));
+        evVec = vqmovntq(evVec, arm_float_to_q7_cvt_mve(tmp.val[2]));
         /*
          * convert and pack odds
          */
-        oddVec = vqmovnbq(oddVec, vcvtaq_s32_f32(tmp.val[1]));
-        oddVec = vqmovntq(oddVec, vcvtaq_s32_f32(tmp.val[3]));
+        oddVec = vqmovnbq(oddVec, arm_float_to_q7_cvt_mve(tmp.val[1]));
+        oddVec = vqmovntq(oddVec, arm_float_to_q7_cvt_mve(tmp.val[3]));
         /*
          * merge
          */
@@ -114,29 +121,22 @@ ARM_DSP_ATTRIBUTE void arm_float_to_q7(
         blkCnt--;
     }
 
-  blkCnt = blockSize & 0xF;
-  while (blkCnt > 0U)
-  {
-    /* C = A * 128 */
+    /* The tail goes through the same conversion, four elements at a time under a tail predicate. */
+    blkCnt = blockSize & 0xF;
+    while (blkCnt > 0U)
+    {
+        mve_pred16_t    p0 = vctp32q(blkCnt);
+        q31x4_t         vecTail;
 
-    /* Convert from float to q7 and store result in destination buffer */
-#ifdef ARM_MATH_ROUNDING
-
-    in = (*pSrcVec++ * 128);
-    in += in > 0.0f ? 0.5f : -0.5f;
-    *pDst++ = (q7_t) (__SSAT((q15_t) (in), 8));
-
-#else
-
-    *pDst++ = (q7_t) __SSAT((q31_t) (*pSrcVec++ * 128.0f), 8);
-
-#endif /* #ifdef ARM_MATH_ROUNDING */
-
-    /* Decrement loop counter */
-    blkCnt--;
-  }
-
+        vecTail = arm_float_to_q7_cvt_mve(vmulq(vldrwq_z_f32(pSrcVec, p0), maxQ));
+        vecTail = vmaxq(vminq(vecTail, vdupq_n_s32(Q7_MAX)), vdupq_n_s32(Q7_MIN));
+        vstrbq_p_s32(pDst, vecTail, p0);
+        pSrcVec += 4;
+        pDst += 4;
+        blkCnt = (blkCnt > 4U) ? (blkCnt - 4U) : 0U;
+    }
 }
+
 #else
 #if defined(ARM_MATH_NEON)
 ARM_DSP_ATTRIBUTE void arm_float_to_q7(

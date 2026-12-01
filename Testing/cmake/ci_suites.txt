@@ -49,6 +49,12 @@ SupportTestsQ31
 SupportTestsQ15
 SupportTestsQ7
 SupportBarTestsF32
+# #131: arm_float_to_q7/q15/q31 and arm_f16_to_q15 against their scalar paths, bit for bit (truncated, or
+# rounded on variant C)
+SupportExactF32
+SupportExactF16
+# #135: every sort algorithm at each blockSize from 0, exactly
+SortExactF32
 # E18: Matrix Unary
 UnaryTestsF64
 UnaryTestsF32
@@ -73,6 +79,11 @@ BIQUADQ31
 BIQUADQ15
 # #109: the Helium q31 FIR, interpolator and biquad against their scalar paths, bit for bit
 FilterExactQ31
+# #130: arm_biquad_cascade_df1_q15 against its plain C path, bit for bit, at every blockSize
+FilterExactQ15
+# The Helium Q15 and Q7 FIR against their plain C paths, bit for bit: over 32 and 64 taps too
+FirExactQ15
+FirExactQ7
 # E14: Filtering misc (conv, correlate, levinson and others)
 MISCF64
 MISCF32
