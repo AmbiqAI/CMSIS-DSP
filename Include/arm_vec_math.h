@@ -163,11 +163,18 @@ __STATIC_INLINE f32x4_t vlogq_f32(f32x4_t vecIn)
     f32x4_t         vecTmpFlt0, vecTmpFlt1;
     f32x4_t         vecAcc0, vecAcc1, vecAcc2, vecAcc3;
     f32x4_t         vecExpUnBiasedFlt;
+    uint32x4_t      vecBits = vreinterpretq_u32_f32(vecIn);
+    uint32x4_t      vecNorm, vecRes, vecTmp, vecNonZero;
 
     /*
-     * extract exponent
+     * extract exponent and mantissa from the bits; a subnormal input is
+     * normalised (vecNorm > 0) rather than flushed
      */
-    vecTmpFlt1 = vmant_exp_f32(vecIn, &vecExpUnBiased);
+    vecNorm = vqsubq_n_u32(vreinterpretq_u32_s32(vclzq_s32(vreinterpretq_s32_u32(vecBits))), 8);
+    vecRes = vshlq_u32(vecBits, vreinterpretq_s32_u32(vecNorm));
+    vecExpUnBiased = vsubq_n_s32(vreinterpretq_s32_u32(vshrq_n_u32(vecRes, 23)), 127);
+    vecTmpFlt1 = vreinterpretq_f32_u32(vsubq_u32(vecRes, vreinterpretq_u32_s32(vshlq_n_s32(vecExpUnBiased, 23))));
+    vecExpUnBiased = vsubq_s32(vecExpUnBiased, vreinterpretq_s32_u32(vecNorm));
 
     vecTmpFlt0 = vecTmpFlt1 * vecTmpFlt1;
     /*
@@ -212,9 +219,20 @@ __STATIC_INLINE f32x4_t vlogq_f32(f32x4_t vecIn)
      * r.f = r.f + ((float32_t) m) * __logf_rng_f32;
      */
     vecAcc0 = vfmaq_n_f32(vecAcc0, vecExpUnBiasedFlt, __logf_rng_f32);
-    // set log0 down to -inf
-    vecAcc0 = vdupq_m(vecAcc0, -F32_MAX, vcmpeqq(vecIn, 0.0f));
-    return vecAcc0;
+    /*
+     * IEEE special cases, one select: +inf and NaN return the input, a
+     * negative input NaN (all ones) and a zero of either sign -inf. They
+     * are taken from the normalised bits (the input bits, except that +0 is
+     * 0 and a subnormal is nonzero), which clang cannot turn into float
+     * compares that Helium would flush, and no special value is a selected
+     * constant, which clang folds away under -ffinite-math-only.
+     * vecNonZero is all ones unless the input is a zero.
+     */
+    vecNonZero = vqshlq_n_u32(vshlq_n_u32(vecRes, 1), 31);
+    vecTmp = vorrq_u32(vecRes, vreinterpretq_u32_s32(vshrq_n_s32(vreinterpretq_s32_u32(vecRes), 31)));
+    vecTmp = vorrq_u32(vandq_u32(vecTmp, vecNonZero), vbicq_u32(vdupq_n_u32(0xFF800000), vecNonZero));
+    vecRes = vpselq_u32(vecTmp, vreinterpretq_u32_f32(vecAcc0), vcmpcsq_n_u32(vsubq_n_u32(vecRes, 1), 0x7F7FFFFF));
+    return vreinterpretq_f32_u32(vecRes);
 }
 
 __STATIC_INLINE f32x4_t vexpq_f32(
@@ -226,11 +244,20 @@ __STATIC_INLINE f32x4_t vexpq_f32(
 
     // Polynomial Approximation
     f32x4_t         poly = vtaylor_polyq_f32(val, exp_tab);
+    uint32x4_t      special;
 
     // Reconstruct
     poly = (f32x4_t) (vqaddq_s32((q31x4_t) (poly), vqshlq_n_s32(m, 23)));
 
-    poly = vdupq_m(poly, 0.0f, vcmpltq_n_s32(m, -126));
+    /*
+     * m outside [-126, 127]: 0 below, +inf above (the sum saturates to a
+     * NaN pattern). +inf is masked in rather than a selected constant,
+     * which clang folds away under -ffinite-math-only.
+     */
+    special = vbicq_u32(vdupq_n_u32(0x7F800000),
+                        vreinterpretq_u32_s32(vshrq_n_s32(vqsubq_n_s32(m, 128), 31)));
+    poly = vreinterpretq_f32_u32(vpselq_u32(special, vreinterpretq_u32_f32(poly),
+                                            vcmphiq_n_u32(vreinterpretq_u32_s32(vaddq_n_s32(m, 126)), 253)));
     return poly;
 }
 

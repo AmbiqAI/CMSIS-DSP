@@ -33,6 +33,7 @@ MIN_MAX = ['min', 'max', 'absmin', 'absmax']
 CFFT_TYPES = ['f32', 'q31', 'q15', 'f16']
 CMPLX_MAG_EXACT = ['mult_real_q31', 'mag_squared_q15', 'mag_squared_q31', 'mag_fast_q15']
 CMPLX_EXACT = ['arm_cmplx_mult_cmplx_q15.c', 'arm_cmplx_mult_cmplx_q31.c', 'arm_cmplx_dot_prod_q31.c']
+FAST_MATH = ['arm_vlog_q15.c', 'arm_vlog_q31.c', 'arm_vlog_f32.c', 'arm_vexp_f32.c', 'arm_atan2_f32.c']
 FLOAT_TO_Q = ['arm_float_to_q7.c', 'arm_float_to_q15.c', 'arm_float_to_q31.c', 'arm_f16_to_q15.c']
 
 
@@ -87,6 +88,11 @@ RUNNERS = [
      'opts': O2_O3, 'compilers': BOTH,
      'paths': [CM + 'arm_cmplx_mag_q31.c', FM + 'arm_sqrt_q31.c', CT + 'arm_common_tables.c'],
      'control': ['--source', '@' + CM + 'arm_cmplx_mag_q31.c']},
+    {'name': 'mve_fast_math_exact', 'script': 'run_mve_fast_math_exact.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [FM + f for f in FAST_MATH] + ['Include/arm_vec_math.h', CT + 'arm_common_tables.c'],
+     'control': [a for f in FAST_MATH for a in ('--source', '@' + FM + f)]
+     + ['--vec-math-header', '@Include/arm_vec_math.h']},
     {'name': 'mve_float_to_q_exact', 'script': 'run_mve_float_to_q_exact.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH, 'paths': [SU + f for f in FLOAT_TO_Q],
      'control': [a for f in FLOAT_TO_Q for a in ('--source', '@' + SU + f)]},
