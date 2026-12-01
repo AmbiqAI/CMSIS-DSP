@@ -98,6 +98,10 @@ class Plan(unittest.TestCase):
                                  ['mve_biquad_df1_float_state'])
         self.assertEqual(run_changed(['Testing/Regression/mve_biquad_df1_float_state.c']),
                          ['mve_biquad_df1_float_state'])
+        for changed in ('Source/FilteringFunctions/arm_fir_q15.c', 'Source/FilteringFunctions/arm_fir_q7.c',
+                        'Source/FilteringFunctions/arm_fir_init_q15.c', 'Source/FilteringFunctions/arm_fir_init_q7.c',
+                        'Testing/Regression/mve_fir_q15_q7_exact.c'):
+            self.assertEqual(run_changed([changed]), ['mve_fir_q15_q7_exact'])
 
     def test_unrelated_change_selects_nothing(self):
         self.assertEqual(run_changed(['README.md', 'Source/SVMFunctions/arm_svm_linear_predict_f32.c']), [])

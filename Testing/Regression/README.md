@@ -665,3 +665,53 @@ is 0x00000000, expected 0x400D651C` and `FAIL: arm_biquad_cascade_df1_f32 set=0 
 36 streams the upstream kernels get wrong are between 1810 and 8280 times the f32 error bound and between 4.3 and
 17.6 times the f16 one, with an SNR of 4.9–22.9 dB. `test_run_mve_biquad_df1_float_state.py` pins the case plan,
 the bounds, which cases the control must fail, and that a model of the defect leaves both bounds.
+
+## MVE Q15 and Q7 FIR exactness regression
+
+`mve_fir_q15_q7_exact.c` checks `arm_fir_q15` and `arm_fir_q7` bit for bit against their plain C paths, and that
+they stay inside their buffers. `run_mve_fir_q15_q7_exact.py` computes the expected outputs in Python integers:
+the exact sum of the `numTaps` products, shifted right by 15 (Q15) or 7 (Q7) and saturated to the output type. The
+5814 cases run every tap count from 1 to 82 (Q15) and from 1 to 146 (Q7) at block sizes 1–9, 15–17 and 31–35 with
+full-range samples and small coefficients, so that a sample taken from the wrong place shows, and 27 (Q15) and 30
+(Q7) of those tap counts again with full-range coefficients and with values whose sums sit at the saturation
+limits. That reaches every specialised Helium path and the general paths (more than 32 or 64 taps) with five to
+eleven (Q15) or ten (Q7) coefficient vectors, every number of coefficients in the last vector and every
+`blockSize % 4`. Each case makes two calls on one instance with a zero-length call between them, then compares the
+outputs and the `numTaps − 1` samples the kernel keeps at the start of the state.
+
+The state (`numTaps + blockSize − 1` samples; `numTaps + blockSize` for Q15 with `ARM_MATH_LOOPUNROLL`, as
+documented), the input, the coefficients (padded with zeros to a multiple of 8 or 16, the Helium contract) and
+the output lie in four areas separated by MPU regions without access. A case runs three times: with each buffer
+in the middle of its area, ending at the region above it, and starting right after the region below it. An access
+to a guard region is caught, reported and the case abandoned; the 128 bytes on each mapped side of a buffer must
+keep the fill of their area, and the input and the coefficients their values. Before the cases, a read at both
+ends of every guard region must fault, or the run fails. `arm_fir_q15` documents an even `numTaps`, and its plain
+C path leaves out the last coefficient of an odd count; the odd Q15 cases have a zero there, and with
+`ARM_MATH_LOOPUNROLL` `arm_fir_init_q15` must refuse them with `ARM_MATH_ARGUMENT_ERROR` and leave the state alone.
+
+The runner builds and runs three images, Helium (`-mcpu=cortex-m55`), plain C (`-mcpu=cortex-m55+nomve`) and the
+unrolled DSP-extension path (`+nomve` with `ARM_MATH_LOOPUNROLL`), which must report
+`PASS: 5814 FIR q15/q7 exactness cases (helium)`, `(scalar)` and `(unrolled)`. It takes the options of the min/max
+runner (`--compiler`, `--linker`, `--opt`, `--source`). The negative control passes the earlier kernels through
+`--source` and builds only the Helium image. The runner accepts the control only when every replaced kernel
+reports its own `FAIL: <kernel> <n> of <m> cases` line and nothing reports `PASS:`. The image prints the first
+failure of each kind for each kernel and goes on, so the upstream kernels report
+
+- `FAIL: arm_fir_q15 taps=1 n=1 fine high: access past the end of the state` (every Helium path read whole
+  vectors of samples, up to 7 or 15 past the state, when `numTaps` is not a multiple of 8 or 16);
+- `FAIL: arm_fir_q15 taps=33 n=1 fine middle: wrote outside the state` (the general path copied 8 or 16 input
+  samples for every 4 outputs, reading past the input and writing past the state);
+- `FAIL: arm_fir_q15 taps=33 n=2 fine middle: output 1 got -635 expected -304` (the general path computed the
+  last `blockSize % 4` outputs, when 2 or 3, from samples 2 (Q15) or 4 (Q7) apart, and shifted the Q15 ones twice
+  when 3);
+
+and the same three for `arm_fir_q7` at 1, 65 and 65 taps, then `FAIL: arm_fir_q15 2108 of 2312 cases` and
+`FAIL: arm_fir_q7 3298 of 3502 cases`: all but the specialised-path cases whose `numTaps` is a multiple of 8 or
+16. Of these, 1258 and 1904 (every general-path case) write outside the state, and 590 and 892 give a wrong
+output. `test_run_mve_fir_q15_q7_exact.py` pins the model and the case plan.
+
+The suites `FirExactQ15` and `FirExactQ7` of the Arm test framework (`Testing/desc.txt`, `Testing/cmake/ci_suites.txt`)
+check the same outputs in the pull-request CI, where the coverage gate needs the general paths to run. Their
+patterns come from `Testing/PatternGeneration/FirExactQ15Q7.py`, which imports this runner's model and input pools:
+660 Q15 cases (even tap counts, as `arm_fir_init_q15` refuses an odd one with `ARM_MATH_LOOPUNROLL`) and 792 Q7
+cases. They compare outputs and guard words only; reads outside a buffer are this regression's part.
