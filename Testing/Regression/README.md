@@ -1330,3 +1330,80 @@ The first case printed is
 
 The coverage gate reads the framework suites only: Arm's `TransformRQ31` and `TransformRQ15`, both in
 `Testing/cmake/ci_suites.txt`, run every changed line of the two kernels on the Helium variants.
+
+## Kullback-Leibler special-input regression
+
+`mve_kullback_leibler_special.c` checks `arm_kullback_leibler_f16` and `arm_kullback_leibler_f32` at the inputs
+their Helium loops took off the plain C path. The plain C path sums pA·logf(pB / pA) and returns the negated sum:
+a zero in the first vector gives NaN (0·logf(+inf)), a zero in the second +inf. The Helium loops multiply pB by a
+Newton reciprocal of pA (`vrecip_hiprec_f16`, `vrecip_hiprec_f32`), which returns the largest float for a zero, so
+the term of a zero pA was 0 times a finite logarithm and the result finite. The same reciprocal reads a float16
+subnormal as a normal (a float32 one is flushed to zero), starts from a subnormal or negative estimate for a pA
+from 2^14 (2^126) up and is NaN for an infinite one; the float16 quotient overflows where the float32 division of
+the plain C path does not (65504 / 0.25); and a float32 subnormal pB is flushed, which made the result +inf. The
+loops now note, from the bits, a lane whose pA is not a normal below 2^14 (2^126) or whose quotient is not a
+positive normal (below 2^127 in float32, where the reciprocal's rounding decides whether pB / pA overflows), and
+a block with such a lane is computed again as the plain C path computes it.
+
+`run_mve_kullback_leibler_special.py` builds the image twice, for Helium (`-mcpu=cortex-m55`) and for the plain C
+paths (`-mcpu=cortex-m55+nomve`), with the library's `-ffast-math`; the images must report
+`PASS: 6311 Kullback-Leibler cases, 589824 sweep vectors (helium)` and `(scalar)`. The reference is the plain C
+expression in IEEE arithmetic, rounded as the kernel's type rounds (the float16 kernel divides in float32 and
+rounds the logarithm to float16): a NaN reference needs a NaN, an infinite one the same infinity, a finite one a
+finite result. The runner's model gives the reference of each case; the image has the same model in C, built
+without `-ffast-math`, takes the references of its sweeps from it, and reports a case on which the two models
+differ in class as `FAIL: <n> cases where the model here and the runner's differ in class`.
+
+The cases (3988 float16, 2323 float32):
+- 208 pairs of special values for each type (16 pA by 13 pB: zeros of either sign, the smallest, a middle and the
+  largest subnormal, the smallest normal, 0.25 and 1, 2^13 and 2^14 (2^125 and 2^126) either side of the
+  reciprocal's range, the largest finite value, negatives, both infinities and NaN), each among ordinary
+  probabilities in every lane of a vector and every element of the longest tail after it (blockSize 15 or 7, one
+  case per position), in the one-element call, in a lane of a second vector and in the tail after two vectors;
+- 160 calls per type with two special pairs at random positions, blockSize 2 to 17 (2 to 9), of which one
+  float32 call is left out (see below);
+- 84 probability vectors per type, four at each blockSize from 0 to 17 and at 23, 32 and 33, half of them with
+  most of their mass in a few elements.
+A case is left out when its class is not the same in every arithmetic a path may use: a product beyond the type's
+range is an infinity, which meets the opposite infinity as NaN, but added to that infinity before it is rounded (a
+fused multiply-add, which the compiler may form in the plain C loop) it leaves it; and a finite sum beyond half
+the range (3e4, or 1.5e38) could overflow in one order of its terms only. Each input is followed by eight NaN elements, so a path that reads past
+blockSize does not return a finite result.
+
+The sweeps put each pattern into one lane of a vector of ordinary probabilities, as pA and as pB, against a zero,
+a subnormal, 0.25 and the largest finite value in the other vector: every float16 bit pattern (in the lane its
+bits choose; 8 × 65 536 calls) and each float32 sign and exponent with four mantissas, in each of the four lanes
+(8 × 8192 calls). A sweep vector whose finite reference is beyond the same half of the type's range is skipped
+and counted: 2967 float16 and 32 float32 ones.
+
+A finite result is also held to the bound of Arm's suite for the type, |result − reference| ≤ abs + rel·|reference|
+with abs 1e-2 and rel 5e-3 for float16 (`ABS_KULLBACK_ERROR`, `REL_KULLBACK_ERROR` of `StatsTestsF16`) and rel 1e-5
+for float32 (`REL_ERROR` of `StatsTestsF32`; abs 4e-6, the rounding of 33 terms below 1, for a reference at zero).
+That bound is one for probabilities, and the float16 loop, whose logarithm is float16 arithmetic, does not meet it
+everywhere: with a pA above 1 (−17200 for 8192·logf(65504 / 8192) = −17024) and, by up to 3.9 times, with a pA
+near its pB. So a float16 case with a pA above 1 in the loop's range is not held to it (253 cases), and a float16
+sweep vector only when the pA of its swept lane is outside the loop's range, where the kernel computes the
+block as plain C does whatever the quotient. The image counts the finite results outside the bound on inputs that are not held to
+it, and prints the result farthest from its reference among those that are:
+`INFO: arm_kullback_leibler_f16: farthest finite result at 883 thousandths of the bound, 767 outside it on inputs
+not held to it, 2967 sweep vectors skipped` (Helium, Arm GNU 14.3.1 at `-O3`; 0 outside it in the scalar image and
+for float32).
+
+The scalar image builds the float16 kernel for `-mcpu=cortex-m55` with `ARM_MATH_AUTOVECTORIZE`, its plain C path
+as the test framework's variant F builds it, and the object that calls it (the kernel returns a float16) with the
+same flags: under `-mcpu=cortex-m55+nomve` Arm GNU 14.3.1 loads a float16 with the Advanced SIMD `VLD1`, which is
+undefined on the M55. The rest of the test handles float16 values as bits. A fault ends the run with
+`FAIL: HardFault (<image>)`. It takes the options of the min/max runner (`--compiler`, `--linker`, `--opt`,
+`--source`). The negative control passes the upstream `arm_kullback_leibler_f16.c` and
+`arm_kullback_leibler_f32.c` through `--source`; the runner accepts it only when the Helium image prints one
+`FAIL: <kernel> <n> of <cases> cases, <k> of <vectors> sweep vectors` line for each replaced kernel, with n and k
+above zero, no other `FAIL:` line and no `PASS:`, and the scalar image passes. With Arm GNU 14.3.1 at `-O3` the
+lines are `FAIL: arm_kullback_leibler_f16 580 of 3988 cases, 126450 of 524288 sweep vectors` and
+`FAIL: arm_kullback_leibler_f32 461 of 2323 cases, 17324 of 65536 sweep vectors` (ATfE 20.1.0: 126455 sweep vectors for float16, the rest the same).
+`test_run_mve_kullback_leibler_special.py` pins the model, the case plan and the verdict.
+
+The coverage gate reads the framework suites only. `StatsClassF16` and `StatsClassF32`
+(`Testing/Source/Tests`, patterns from `PatternGeneration/StatsClass.py`, which imports the model here) call each
+kernel with every special pair in a lane of a vector, in the tail after a vector, alone, and in a lane of a second
+vector (780 and 832 calls); both are in `Testing/cmake/ci_suites.txt` and, with Arm's `StatsTestsF16` and
+`StatsTestsF32`, run every changed line of the two kernels on the Helium variant.
