@@ -70,6 +70,30 @@ jobs:
           uv run --frozen -p 3.12 helia_core_tester full --library "$GITHUB_WORKSPACE/Testing/hct"
           --cpu ${{ matrix.cpu }} --suite ${{ matrix.suite }} --float-precision f32 --skip-generation
           --no-fail-fast --report-formats json,junit --run-jobs 0
+      # The run's own exit status is not the only check: one report, at least one case, every case passed,
+      # and no generation failure.
+      - name: Check the report
+        working-directory: .hct/artifacts/reports
+        env:
+          CPU: ${{ matrix.cpu }}
+          SUITE: ${{ matrix.suite }}
+        shell: python
+        run: |
+          import glob, json, os, sys
+          cpu, suite = os.environ["CPU"], os.environ["SUITE"]
+          reports = glob.glob(f"tests/{suite}/{cpu}/test_report_{cpu}_*.json")
+          if len(reports) != 1:
+              sys.exit(f"expected one report for {suite}/{cpu}, found {reports}")
+          r = json.load(open(reports[0]))
+          bad = {k: r.get(k) for k in ("failed", "skipped", "timed_out", "errors", "not_run", "build_failed",
+                                       "generation_failed", "conversion_failed") if r.get(k) != 0}
+          total, passed = r.get("total_tests"), r.get("passed")
+          if not isinstance(total, int) or total <= 0 or passed != total or bad:
+              sys.exit(f"{suite}/{cpu}: total {total}, passed {passed}, other counts {bad}")
+          failures = json.load(open(f"generation/{suite}/{cpu}/generation_failures.json"))
+          if failures:
+              sys.exit(f"{suite}/{cpu}: {len(failures)} generation failure(s)")
+          print(f"{suite}/{cpu}: {passed} of {total} cases passed")
       - name: Upload the report
         if: always()
         uses: actions/upload-artifact@v4
