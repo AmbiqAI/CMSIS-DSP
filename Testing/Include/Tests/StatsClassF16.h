@@ -18,6 +18,6 @@ class StatsClassF16:public Client::Suite
             Client::Pattern<uint32_t> configs;
 
             Client::LocalPattern<float16_t> output;
-            // Reference patterns are not loaded when we are in dump mode
-            Client::RefPattern<float16_t> ref;
+            // Loaded in dump mode too: each row is checked against it and the output is sized from it
+            Client::Pattern<float16_t> ref;
     };
