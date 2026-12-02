@@ -71,6 +71,7 @@ ARM_DSP_ATTRIBUTE float32_t arm_kullback_leibler_f32(const float32_t * pSrcA,con
     accum = 0.0f;
 
     f32x4_t         vSum = vdupq_n_f32(0.0f);
+    uint32x4_t      vWorst = vdupq_n_u32(0U);
     blkCnt = blockSize >> 2;
     while(blkCnt > 0)
     {
@@ -80,6 +81,18 @@ ARM_DSP_ATTRIBUTE float32_t arm_kullback_leibler_f32(const float32_t * pSrcA,con
 
         vRatio = vdiv_f32(vecB, vecA);
         vSum = vaddq_f32(vSum, vmulq(vecA, vlogq_f32(vRatio)));
+        /*
+         * Ambiq: the vector arithmetic holds for a normal pA below 2^126
+         * (vrecip_hiprec_f32 returns F32_MAX for a zero or a subnormal,
+         * which Helium flushes, and starts from a subnormal or negative
+         * estimate from 2^126 up) whose quotient is a positive normal
+         * below 2^127: in the last binade the reciprocal's rounding
+         * decides whether pB / pA overflows. vWorst reaches 0x7E800000
+         * at any other lane. It is taken from the bits, which -ffast-math
+         * cannot fold.
+         */
+        vWorst = vmaxq_u32(vWorst, vqaddq_n_u32(vsubq_n_u32(vreinterpretq_u32_f32(vecA), 0x00800000), 0x00800000));
+        vWorst = vmaxq_u32(vWorst, vsubq_n_u32(vreinterpretq_u32_f32(vRatio), 0x00800000));
 
         /*
          * Decrement the blockSize loop counter
@@ -90,9 +103,22 @@ ARM_DSP_ATTRIBUTE float32_t arm_kullback_leibler_f32(const float32_t * pSrcA,con
         blkCnt --;
     }
 
-    accum = vecAddAcrossF32Mve(vSum);
-
     blkCnt = blockSize & 3;
+    if (vmaxvq_u32(0U, vWorst) < 0x7E800000U)
+    {
+        accum = vecAddAcrossF32Mve(vSum);
+    }
+    else
+    {
+        /*
+         * Ambiq: the whole block as the plain C path computes it: NaN for
+         * a zero pA.
+         */
+        pSrcA -= blockSize - blkCnt;
+        pSrcB -= blockSize - blkCnt;
+        blkCnt = blockSize;
+    }
+
     while(blkCnt > 0)
     {
        pA = *pSrcA++;
