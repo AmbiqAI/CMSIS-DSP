@@ -130,6 +130,8 @@ project:
         - file: ../Source/Tests/TransformRF64.cpp
         - file: ../Source/Tests/TransformRQ15.cpp
         - file: ../Source/Tests/TransformRQ31.cpp
+        - file: ../Source/Tests/TransformRFFTFixedQ15.cpp
+        - file: ../Source/Tests/TransformRFFTFixedQ31.cpp
         - file: ../Source/Tests/TransformBufferSizes.cpp
         - file: ../Source/Tests/TransformBufferSizesF16.cpp
         - file: ../Source/Tests/UnaryTestsF16.cpp

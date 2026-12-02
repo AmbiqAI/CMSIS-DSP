@@ -428,6 +428,20 @@ class Shipped(unittest.TestCase):
                 self.assertTrue(os.path.isfile(os.path.join(self.root, path)), path)
                 self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], [f"SVMExact{kind}"], path)
 
+    def test_fixed_rfft_initialisers_run_their_suites(self):
+        # TransformBufferSizes calls some of the initialisers too, so it may run alongside.
+        for kind in ("Q15", "Q31"):
+            suite = f"TransformRFFTFixed{kind}"
+            for n in (32, 64, 128, 256, 512, 1024, 2048, 4096, 8192):
+                path = f"Source/TransformFunctions/RFFTFixedTables/arm_rfft_init_{n}_{kind.lower()}.c"
+                self.assertTrue(os.path.isfile(os.path.join(self.root, path)), path)
+                self.assertIn(suite, ci_plan.plan(self.inventory, self.enabled, [path])[0], path)
+            for path in (f"Testing/Source/Tests/{suite}.cpp", f"Testing/Include/Tests/{suite}.h",
+                         f"Testing/Patterns/DSP/Transform/{suite}/InitRefs1_s32.txt",
+                         f"Testing/Patterns/DSP/Transform/{suite}/Inputs1_{kind.lower()}.txt"):
+                self.assertTrue(os.path.isfile(os.path.join(self.root, path)), path)
+                self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], [suite], path)
+
 
 if __name__ == "__main__":
     unittest.main()
