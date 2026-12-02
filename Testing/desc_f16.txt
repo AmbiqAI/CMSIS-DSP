@@ -134,6 +134,24 @@ group Root {
                 Test combined arm_accumulate_f16:test_accumulate_f16
               }
            }
+
+           // Ambiq: arm_kullback_leibler_f16 at the special inputs (AMBIQ_PATCHES.md #TBD).
+           suite Statistics Class F16 {
+              class = StatsClassF16
+              folder = StatsClassF16
+
+              Pattern BASEA_F16_ID : BaseA1_f16.txt
+              Pattern BASEB_F16_ID : BaseB1_f16.txt
+              Pattern PAIRS_F16_ID : Pairs1_f16.txt
+              Pattern CONFIGS_U32_ID : Configs1_u32.txt
+              Pattern REFS_F16_ID : Refs1_f16.txt
+
+              Output  OUT_F16_ID : Output
+
+              Functions {
+                arm_kullback_leibler_f16:test_kullback_leibler_class_f16
+              }
+           }
         }
 
         group Support Tests {

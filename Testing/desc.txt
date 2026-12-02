@@ -378,6 +378,24 @@ group Root {
 
            }
 
+           // Ambiq: arm_kullback_leibler_f32 at the special inputs (AMBIQ_PATCHES.md #TBD).
+           suite Statistics Class F32 {
+              class = StatsClassF32
+              folder = StatsClassF32
+
+              Pattern BASEA_F32_ID : BaseA1_f32.txt
+              Pattern BASEB_F32_ID : BaseB1_f32.txt
+              Pattern PAIRS_F32_ID : Pairs1_f32.txt
+              Pattern CONFIGS_U32_ID : Configs1_u32.txt
+              Pattern REFS_F32_ID : Refs1_f32.txt
+
+              Output  OUT_F32_ID : Output
+
+              Functions {
+                arm_kullback_leibler_f32:test_kullback_leibler_class_f32
+              }
+           }
+
 
 
            suite Statistics Tests Q31 {
