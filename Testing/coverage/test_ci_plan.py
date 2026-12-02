@@ -288,6 +288,17 @@ class Shipped(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], ["FastMathClassF16"])
 
+    def test_kullback_leibler_kernels_run_the_stats_class_suites(self):
+        for kind, suites in (("f16", ["StatsClassF16", "StatsTestsF16"]), ("f32", ["StatsTestsF32", "StatsClassF32"])):
+            with self.subTest(kind=kind):
+                path = f"Source/StatisticsFunctions/arm_kullback_leibler_{kind}.c"
+                self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], suites)
+        for suite, kind in (("StatsClassF16", "f16"), ("StatsClassF32", "f32")):
+            for path in (f"Testing/Source/Tests/{suite}.cpp", f"Testing/Include/Tests/{suite}.h",
+                         f"Testing/Patterns/DSP/Stats/{suite}/Refs1_{kind}.txt"):
+                with self.subTest(path=path):
+                    self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], [suite])
+
     def test_change_outside_the_float16_kernels_runs_no_float16_suite(self):
         targets, _ = ci_plan.plan(self.inventory, self.enabled, ["Source/FilteringFunctions/arm_fir_f32.c"])
         self.assertTrue(targets)
