@@ -8,6 +8,8 @@ BasicTestsF32
 BasicTestsQ31
 BasicTestsQ15
 BasicTestsQ7
+ControllerSinCosF32 # G02: degree inputs, table nodes and neighbors against NumPy
+ControllerSinCosQ31 # G02: scaled angles against NumPy and plain C q31 arithmetic, exactly
 # E03: Complex Math
 ComplexTestsF64
 ComplexTestsF32

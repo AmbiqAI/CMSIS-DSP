@@ -414,6 +414,19 @@ class Shipped(unittest.TestCase):
                      "Testing/Patterns/DSP/Matrix/Binary/BinaryExactF16/Refs1_f16.txt"):
             self.assertEqual(ci_plan.plan(inventory, enabled, [path])[0], ["BinaryExactF16"], path)
 
+    def test_controller_sin_cos_kernels_run_their_suites(self):
+        for kind in ("f32", "q31"):
+            suite = f"ControllerSinCos{kind.upper()}"
+            for path in (f"Source/ControllerFunctions/arm_sin_cos_{kind}.c",
+                         f"Testing/Source/Tests/{suite}.cpp", f"Testing/Include/Tests/{suite}.h",
+                         f"Testing/Patterns/DSP/Controller/{suite}/Inputs1_{kind}.txt",
+                         f"Testing/Patterns/DSP/Controller/{suite}/Refs1_f64.txt"):
+                with self.subTest(path=path):
+                    self.assertTrue(os.path.isfile(os.path.join(self.root, path)), path)
+                    self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], [suite])
+        path = "Testing/Patterns/DSP/Controller/ControllerSinCosQ31/Exact1_q31.txt"
+        self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], ["ControllerSinCosQ31"])
+
     def test_svm_kernels_run_their_exact_suites(self):
         # SVMF32 is not enabled, so the float32 kernels run the exact suite alone.
         for kernel in ("linear", "polynomial", "rbf", "sigmoid"):
