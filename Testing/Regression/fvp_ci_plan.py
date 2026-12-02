@@ -146,6 +146,13 @@ RUNNERS = [
                                 'arm_bitreversal2.c')]
      + [CT + f for f in ('arm_common_tables.c', 'arm_const_structs.c', 'arm_mve_tables.c')],
      'control': None},
+    # arm_cfft_q15 documents no alignment requirement beyond the q15 element: a buffer at 2 mod 4 must work.
+    {'name': 'mve_cfft_q15_unaligned', 'script': 'run_mve_cfft_q15_unaligned.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [TR + f for f in ('arm_cfft_q15.c', 'arm_cfft_init_q15.c', 'arm_cfft_radix4_q15.c',
+                                'arm_bitreversal2.c')]
+     + [CT + f for f in ('arm_common_tables.c', 'arm_const_structs.c', 'arm_mve_tables.c')],
+     'control': ['--source', '@' + TR + 'arm_cfft_q15.c', '--vec-fft-header', '@PrivateInclude/arm_vec_fft.h']},
     {'name': 'mve_cfft_overread', 'script': 'run_mve_cfft_overread.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH,
      'paths': [TR + f'arm_cfft_{t}.c' for t in CFFT_TYPES] + [TR + f'arm_cfft_init_{t}.c' for t in CFFT_TYPES]

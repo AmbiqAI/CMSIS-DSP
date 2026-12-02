@@ -198,13 +198,19 @@ class Plan(unittest.TestCase):
                                  ['mve_rfft_input_bound'])
         self.assertEqual(run_changed(['Source/CommonTables/arm_common_tables.c']),
                          ['cmplx_mag_mult_real_exact', 'mve_cmplx_mag_q31_exact', 'mve_fast_math_exact',
-                          'mve_cfft_q31_guard', 'mve_cfft_overread', 'mve_rfft_input_bound', 'mve_svm_predict_exact',
+                          'mve_cfft_q31_guard', 'mve_cfft_q15_unaligned', 'mve_cfft_overread',
+                          'mve_rfft_input_bound', 'mve_svm_predict_exact',
                           'mve_rfft_table_guards'])
         self.assertEqual(run_changed(['Source/CommonTables/arm_common_tables_f16.c']),
                          ['mve_fast_math_f16_exact', 'mve_cfft_overread', 'mve_svm_predict_exact'])
         for own in ('Scripts/genFixedRFFTTwiddleCoefs.py', 'Testing/Regression/mve_rfft_input_bound.c',
                     'Testing/Regression/run_mve_rfft_input_bound.py'):
             self.assertEqual(run_changed([own]), ['mve_rfft_input_bound'])
+        self.assertEqual(run_changed(['Source/TransformFunctions/arm_cfft_q15.c']),
+                         ['mve_cfft_q15_unaligned', 'mve_cfft_overread'])
+        for own in ('Testing/Regression/mve_cfft_q15_unaligned.c',
+                    'Testing/Regression/run_mve_cfft_q15_unaligned.py'):
+            self.assertEqual(run_changed([own]), ['mve_cfft_q15_unaligned'])
 
     def test_unrelated_change_selects_nothing(self):
         self.assertEqual(run_changed(['README.md', 'Source/BayesFunctions/arm_gaussian_naive_bayes_predict_f32.c']), [])
