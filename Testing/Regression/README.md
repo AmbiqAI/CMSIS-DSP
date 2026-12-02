@@ -121,6 +121,50 @@ Under a correct compiler the upstream kernel reads one element past the
 buffer for the 16-point transform, which is why the upper side is padding
 rather than a second guard.
 
+## Q15 CFFT alignment regression
+
+`arm_cfft_q15` documents no alignment requirement beyond the q15 element, so
+a buffer at 2 mod 4 is a valid argument (and reaches the kernel through
+`arm_rfft_q15` and `arm_mfcc_q15`, which run it on caller buffers). The
+upstream Helium kernel loaded complex pairs as words — the final radix-4
+stage with `vldrwq_gather_base_s32`/`vstrwq_scatter_base_s32`, the in-place
+bit reversal (`arm_bitreversal_16_inpl_mve`) with 32-bit gathers through a
+`(uint32_t *)` cast — which takes an UNALIGNED UsageFault on such a buffer
+on Cortex-M55. The kernel and the bit reversal now use 16-bit gathers and
+scatters with interleaved halfword offsets, which load the same register
+contents from any halfword-aligned buffer, so the results are bit-identical
+to the word gathers on aligned buffers.
+
+`mve_cfft_q15_unaligned.c` runs every length 16 to 4096, forward and
+inverse, `bitReverseFlag` 0 and 1, on a word-aligned buffer and on the same
+data at offset 2 (72 calls), and requires the two outputs to be
+bit-identical. The buffer ends at an MPU-inaccessible guard and canary bytes
+fill the rest of its slot; the natural-order outputs are checked against a
+double-precision FFT (the worst case measured on the FVP is 5.5 LSB at
+length 4096, checked against a 32 LSB bound), and an FNV-1a hash of every
+aligned output is printed so logs of different kernels or compilers can be
+compared for aligned bit-identity. `run_mve_cfft_q15_unaligned.py` builds a
+Helium image and a DSP-extension image (`-mcpu=cortex-m55+nomve`), and each
+must print its `PASS: 72 CFFT Q15 alignment calls (helium)` or `(dsp)` line:
+
+```sh
+python3 Testing/Regression/run_mve_cfft_q15_unaligned.py <dependency options> \
+  --compiler arm-none-eabi-gcc --opt O3 --build-dir /path/to/build
+```
+
+An UNALIGNED UsageFault inside a call is recovered by rewriting the stacked
+return address and counted, so a faulting kernel reports every faulting call
+instead of dying on the first one (the FVP raises the fault like hardware).
+A guard hit by an armed call is recovered and counted the same way; outside
+a call it still ends the run. For the negative control, pass the upstream
+`arm_cfft_q15.c` through `--source` and the upstream `arm_vec_fft.h` through
+`--vec-fft-header`; only the Helium image is then built, and it must report
+one `FAULT: CFFT Q15 ... offset 2 UFSR 0x0100 PC ...` line per unaligned
+call and a `FAIL: ... of 72 CFFT Q15 calls faulted (helium)` summary (the
+upstream kernel also reads past the end of every aligned buffer into the
+guard — the over-read this fork fixed separately — so it reports a
+`... offset 0 guard MMFAR ...` line per aligned call too, 72 faults in all).
+
 ## Predicated tail loads, f32 and u32 kernels
 
 `mve_tail_loads_f32.c` runs sixteen f32/u32 vector kernels whose final partial
@@ -1330,6 +1374,90 @@ The first case printed is
 
 The coverage gate reads the framework suites only: Arm's `TransformRQ31` and `TransformRQ15`, both in
 `Testing/cmake/ci_suites.txt`, run every changed line of the two kernels on the Helium variants.
+
+## SVM prediction regression
+
+`mve_svm_predict_exact.c` runs the eight SVM predictions (`arm_svm_linear_predict`, `arm_svm_polynomial_predict`,
+`arm_svm_rbf_predict` and `arm_svm_sigmoid_predict`, `_f32` and `_f16`) with the dual coefficients, the support
+vectors and the input vector each ending at an MPU-inaccessible guard. The Helium kernels take the support vectors
+four at a time, then two, then one, and two things were wrong in them:
+
+- `arm_svm_sigmoid_predict_f32` and `_f16` did not advance the coefficient pointer past their two-row block, as
+  the polynomial and rbf kernels do. With 4n + 3 support vectors the last one was weighted with the coefficient
+  of the vector two before it, and the class could be wrong: with 3 or 7 support vectors of which only the last
+  has a coefficient, the kernel returned the class of the intercept.
+- The polynomial, rbf and sigmoid kernels loaded a whole vector of dual coefficients for each block (`vld1q`) and
+  masked the sum to the block's rows. The float32 kernels read up to three coefficients past the array wherever
+  the count is not a multiple of four; the float16 kernels, whose vector holds eight, read four to seven past it
+  at every count. What was read met lanes the merging multiply-add leaves alone, so no sum depended on it, an
+  infinity or a NaN after the array included.
+
+The sigmoid kernels now advance, and the loads are predicated to the rows of their block (`vldrwq_z_f32`,
+`vldrhq_z_f16`). Not changed: the linear kernels take the coefficients one at a time, and all eight kernels load
+the last partial vector of a support vector and of the input under the tail predicate.
+
+A case is one prediction. Each kernel runs at every number of support vectors from 0 to 17 and at the dimensions
+1 to 9, 15, 16 and 17 (every remainder of the vectors of four and of eight columns, after no, one and two whole
+vectors). `run_mve_svm_predict_exact.py` generates the inputs as small integers and computes the class in
+integers; they are chosen so that the class depends neither on the order of the sums nor on the accuracy of exp
+and tanh:
+
+- linear and polynomial (degrees 1 to 3): every product, power and partial sum is an integer below 2048, exact
+  in float16 too and with or without fused multiply-add. Three intercepts put the decision value at 1, 0 and −1,
+  so a sum that is off by any integer changes a class; at 0 the class must be `classes[0]`.
+- rbf: a support vector is the input (the kernel is 1) or differs from it by 4 in one element (exp(−16) or
+  less). The dual coefficients are 1 or −1 and two intercepts put the decision value at 1/2 and −1/2.
+- sigmoid: the argument of tanh is −16, 0 or 16 (the kernel is −1, 0 or 1), with the coefficients and intercepts
+  of rbf. In both, kernel values within 1/64 of the ideal ones keep the class.
+
+These are the dense cases, 648 for the linear and the polynomial kernel and 432 for the other two. In a
+one-coefficient case a single support vector has a coefficient, each position in turn at every count and at the
+dimensions 3, 8 and 17, with either sign, and the intercept is one that coefficient must overcome: the class is
+wrong when the kernel value of that vector is weighted with any other coefficient. That is 918 cases per kernel,
+5832 cases in all, each run in float32 and in float16.
+
+A MemManage fault is recovered: the case is counted as reading past that array and runs again without that one
+guard, so one run reports every array a kernel reads past and the class it gives. The memory of the guards holds
+NaN, which the second run reads where the first faulted. Before the cases the image checks, for each of the eight
+sets of guards, that a read of the first and of the last word of a guard faults and is attributed to it exactly
+when the guard is on. The result lies between two canary words. Any other fault ends the run with
+`FAIL: HardFault`. The guards use `REGRESSION_GUARD_BYTES` of `regression_checks.h`.
+
+It builds and runs two images, Helium (`-mcpu=cortex-m55`) and scalar (`-mcpu=cortex-m55+nomve`), which must report
+`PASS: 11664 SVM prediction cases (helium)` and `(scalar)`. Built with Arm GNU the scalar image leaves the float16
+kernels out and reports `PASS: 5832 SVM prediction cases (scalar)`: for a CPU with FP16 and without MVE, Arm GNU
+14.3.1 loads and stores a float16 with `vld1.16`/`vst1.16`, Advanced SIMD instructions the Cortex-M55 does not
+have (ATfE uses `vldr.16`/`vstr.16`). It takes the options of the min/max runner (`--compiler`, `--linker`,
+`--opt`, `--source`). The negative control passes the six upstream polynomial, rbf and sigmoid kernels through
+`--source` (the linear kernels are the upstream ones). The runner accepts it only if the scalar image passes (the
+plain C paths index the coefficients by the support vector) and the Helium image reports, for what was replaced,
+exactly the cases the runner's `upstream_reads_past` and `coefficient_row` give, and nothing past the support
+vectors or the input:
+
+| Kernel | past `pDualCoef` | wrong class | of |
+| --- | --- | --- | --- |
+| `arm_svm_polynomial_predict_f32` | 1146 (count not a multiple of four) | | 1566 |
+| `arm_svm_rbf_predict_f32` | 990 | | 1350 |
+| `arm_svm_sigmoid_predict_f32` | 990 | 58 | 1350 |
+| `arm_svm_polynomial_predict_f16` | 1530 (every count but 0) | | 1566 |
+| `arm_svm_rbf_predict_f16` | 1326 | | 1350 |
+| `arm_svm_sigmoid_predict_f16` | 1326 | 58 | 1350 |
+
+as `FAIL: arm_svm_sigmoid_predict_f32 990 of 1350 cases read past pDualCoef`,
+`FAIL: arm_svm_sigmoid_predict_f32 58 of 1350 cases give a wrong class` and so on; the first cases printed are
+`FAIL: arm_svm_polynomial_predict_f32 1 vectors of 1, dense, intercept 110/2: reads past pDualCoef, ...` and
+`FAIL: arm_svm_sigmoid_predict_f32 3 vectors of 3, dense, intercept 5/2: class 22, expected 11`. The 58 wrong
+classes are all at 3, 7, 11 and 15 support vectors: the 24 cases whose one coefficient is the last vector's, 16
+whose one coefficient is used a second time for the last vector, and 18 dense ones. The other classes are right
+with NaN after the coefficients. `test_run_mve_svm_predict_exact.py` pins the model, the case plan and the
+verdict.
+
+The coverage gate reads the framework suites only. Arm's `SVMF16` gives the polynomial, rbf and sigmoid kernels
+10 support vectors of dimension 10 and never runs a one-row block, and `SVMF32` is not in
+`Testing/cmake/ci_suites.txt`. `SVMExactF32` and `SVMExactF16`
+(`Testing/PatternGeneration/SVMExact.py`) run the model's cases at 0 to 9 support vectors and the dimensions 3, 8
+and 17, 660 predictions each, on every variant that has the type; the unit test holds their patterns to the
+generator.
 
 ## Kullback-Leibler special-input regression
 

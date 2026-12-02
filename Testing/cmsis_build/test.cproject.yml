@@ -116,6 +116,8 @@ project:
         - file: ../Source/Tests/SupportTestsQ7.cpp
         - file: ../Source/Tests/SupportTestsQ15.cpp
         - file: ../Source/Tests/SupportTestsQ31.cpp
+        - file: ../Source/Tests/SVMExactF16.cpp
+        - file: ../Source/Tests/SVMExactF32.cpp
         - file: ../Source/Tests/SVMF16.cpp
         - file: ../Source/Tests/SVMF32.cpp
         - file: ../Source/Tests/TransformCF16.cpp

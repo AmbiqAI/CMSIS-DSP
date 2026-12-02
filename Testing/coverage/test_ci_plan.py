@@ -414,6 +414,20 @@ class Shipped(unittest.TestCase):
                      "Testing/Patterns/DSP/Matrix/Binary/BinaryExactF16/Refs1_f16.txt"):
             self.assertEqual(ci_plan.plan(inventory, enabled, [path])[0], ["BinaryExactF16"], path)
 
+    def test_svm_kernels_run_their_exact_suites(self):
+        # SVMF32 is not enabled, so the float32 kernels run the exact suite alone.
+        for kernel in ("linear", "polynomial", "rbf", "sigmoid"):
+            for step in ("init", "predict"):
+                for kind, suites in (("f32", ["SVMExactF32"]), ("f16", ["SVMExactF16", "SVMF16"])):
+                    path = f"Source/SVMFunctions/arm_svm_{kernel}_{step}_{kind}.c"
+                    self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], suites, path)
+        for kind in ("F32", "F16"):
+            for path in (f"Testing/Source/Tests/SVMExact{kind}.cpp", f"Testing/Include/Tests/SVMExact{kind}.h",
+                         f"Testing/Patterns/DSP/SVM/SVMExact{kind}/RefsSigmoid1_s32.txt",
+                         f"Testing/Patterns/DSP/SVM/SVMExact{kind}/InputsLinear1_{kind.lower()}.txt"):
+                self.assertTrue(os.path.isfile(os.path.join(self.root, path)), path)
+                self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], [f"SVMExact{kind}"], path)
+
 
 if __name__ == "__main__":
     unittest.main()

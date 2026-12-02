@@ -138,13 +138,23 @@ __STATIC_INLINE void arm_bitreversal_16_inpl_mve(
   const uint16_t *pBitRevTab)
 
 {
-    uint32_t       *src = (uint32_t *) pSrc;
     int32_t         blkCnt;     /* loop counters */
     uint16x8_t      bitRevTabOff;
     uint16x8_t      one = vdupq_n_u16(1);
     uint32x4_t      bitRevOff1Low, bitRevOff0Low;
     uint32x4_t      bitRevOff1High, bitRevOff0High;
-    uint32x4_t      inLow, inHigh;
+    uint16x8_t      hwOff1Low, hwOff0Low;
+    uint16x8_t      hwOff1High, hwOff0High;
+    uint16x8_t      inLow, inHigh;
+
+    /*
+     * The complex pairs are exchanged as pairs of halfwords: the buffer is
+     * only guaranteed halfword alignment, and a 32-bit gather or scatter
+     * faults with UNALIGNED on a buffer at 2 mod 4. For a word index w the
+     * halfword offsets are {2w, 2w + 1}, interleaved below as
+     * w * 0x00020002 + 0x00010000 (2w is at most 8190, so the halves of the
+     * multiply cannot carry into each other).
+     */
 
     /* load scheduling to increase gather load idx update / gather load distance */
     bitRevTabOff = vldrhq_u16(pBitRevTab);
@@ -154,6 +164,8 @@ __STATIC_INLINE void arm_bitreversal_16_inpl_mve(
     bitRevOff0High = vmulltq_int_u16((uint16x8_t)bitRevTabOff, one);
     bitRevOff0Low = (uint32x4_t)vshrq_n_u16((uint16x8_t)bitRevOff0Low, 3);
     bitRevOff0High = (uint32x4_t)vshrq_n_u16((uint16x8_t)bitRevOff0High, 3);
+    hwOff0Low = (uint16x8_t)vaddq_n_u32(vmulq_n_u32(bitRevOff0Low, 0x00020002U), 0x00010000U);
+    hwOff0High = (uint16x8_t)vaddq_n_u32(vmulq_n_u32(bitRevOff0High, 0x00020002U), 0x00010000U);
 
     blkCnt = (bitRevLen / 16);
     while (blkCnt > 0) {
@@ -164,12 +176,14 @@ __STATIC_INLINE void arm_bitreversal_16_inpl_mve(
         bitRevOff1High = vmulltq_int_u16((uint16x8_t)bitRevTabOff, one);
         bitRevOff1Low = (uint32x4_t)vshrq_n_u16((uint16x8_t)bitRevOff1Low, 3);
         bitRevOff1High = (uint32x4_t)vshrq_n_u16((uint16x8_t)bitRevOff1High, 3);
+        hwOff1Low = (uint16x8_t)vaddq_n_u32(vmulq_n_u32(bitRevOff1Low, 0x00020002U), 0x00010000U);
+        hwOff1High = (uint16x8_t)vaddq_n_u32(vmulq_n_u32(bitRevOff1High, 0x00020002U), 0x00010000U);
 
-        inLow = vldrwq_gather_shifted_offset_u32(src, bitRevOff0Low);
-        inHigh = vldrwq_gather_shifted_offset_u32(src, bitRevOff0High);
+        inLow = vldrhq_gather_shifted_offset_u16(pSrc, hwOff0Low);
+        inHigh = vldrhq_gather_shifted_offset_u16(pSrc, hwOff0High);
 
-        vstrwq_scatter_shifted_offset_u32(src, bitRevOff0Low, inHigh);
-        vstrwq_scatter_shifted_offset_u32(src, bitRevOff0High, inLow);
+        vstrhq_scatter_shifted_offset_u16(pSrc, hwOff0Low, inHigh);
+        vstrhq_scatter_shifted_offset_u16(pSrc, hwOff0High, inLow);
 
         /* loop unrolling */
         bitRevTabOff = vldrhq_u16(pBitRevTab);
@@ -179,12 +193,14 @@ __STATIC_INLINE void arm_bitreversal_16_inpl_mve(
         bitRevOff0High = vmulltq_int_u16((uint16x8_t)bitRevTabOff, one);
         bitRevOff0Low = (uint32x4_t)vshrq_n_u16((uint16x8_t)bitRevOff0Low, 3);
         bitRevOff0High = (uint32x4_t)vshrq_n_u16((uint16x8_t)bitRevOff0High, 3);
+        hwOff0Low = (uint16x8_t)vaddq_n_u32(vmulq_n_u32(bitRevOff0Low, 0x00020002U), 0x00010000U);
+        hwOff0High = (uint16x8_t)vaddq_n_u32(vmulq_n_u32(bitRevOff0High, 0x00020002U), 0x00010000U);
 
-        inLow = vldrwq_gather_shifted_offset_u32(src, bitRevOff1Low);
-        inHigh = vldrwq_gather_shifted_offset_u32(src, bitRevOff1High);
+        inLow = vldrhq_gather_shifted_offset_u16(pSrc, hwOff1Low);
+        inHigh = vldrhq_gather_shifted_offset_u16(pSrc, hwOff1High);
 
-        vstrwq_scatter_shifted_offset_u32(src, bitRevOff1Low, inHigh);
-        vstrwq_scatter_shifted_offset_u32(src, bitRevOff1High, inLow);
+        vstrhq_scatter_shifted_offset_u16(pSrc, hwOff1Low, inHigh);
+        vstrhq_scatter_shifted_offset_u16(pSrc, hwOff1High, inLow);
 
         blkCnt--;
     }
@@ -192,33 +208,36 @@ __STATIC_INLINE void arm_bitreversal_16_inpl_mve(
     /* tail handling */
     blkCnt = bitRevLen & 0xf;
     if (blkCnt == 8) {
-        inLow = vldrwq_gather_shifted_offset_u32(src, bitRevOff0Low);
-        inHigh = vldrwq_gather_shifted_offset_u32(src, bitRevOff0High);
+        inLow = vldrhq_gather_shifted_offset_u16(pSrc, hwOff0Low);
+        inHigh = vldrhq_gather_shifted_offset_u16(pSrc, hwOff0High);
 
-        vstrwq_scatter_shifted_offset_u32(src, bitRevOff0Low, inHigh);
-        vstrwq_scatter_shifted_offset_u32(src, bitRevOff0High, inLow);
+        vstrhq_scatter_shifted_offset_u16(pSrc, hwOff0Low, inHigh);
+        vstrhq_scatter_shifted_offset_u16(pSrc, hwOff0High, inLow);
     } else if (blkCnt == 12) {
         /* FFT 16 special case */
         mve_pred16_t    p = vctp16q(4);
 
         bitRevTabOff = vldrhq_z_u16(pBitRevTab, p);
 
-        inLow = vldrwq_gather_shifted_offset_u32(src, bitRevOff0Low);
-        inHigh = vldrwq_gather_shifted_offset_u32(src, bitRevOff0High);
+        inLow = vldrhq_gather_shifted_offset_u16(pSrc, hwOff0Low);
+        inHigh = vldrhq_gather_shifted_offset_u16(pSrc, hwOff0High);
 
-        vstrwq_scatter_shifted_offset_u32(src, bitRevOff0Low, inHigh);
-        vstrwq_scatter_shifted_offset_u32(src, bitRevOff0High, inLow);
+        vstrhq_scatter_shifted_offset_u16(pSrc, hwOff0Low, inHigh);
+        vstrhq_scatter_shifted_offset_u16(pSrc, hwOff0High, inLow);
 
         bitRevOff0Low = vmullbq_int_u16((uint16x8_t)bitRevTabOff, one);
         bitRevOff0High = vmulltq_int_u16((uint16x8_t)bitRevTabOff, one);
         bitRevOff0Low = (uint32x4_t)vshrq_n_u16((uint16x8_t)bitRevOff0Low, 3);
         bitRevOff0High = (uint32x4_t)vshrq_n_u16((uint16x8_t)bitRevOff0High, 3);
+        hwOff0Low = (uint16x8_t)vaddq_n_u32(vmulq_n_u32(bitRevOff0Low, 0x00020002U), 0x00010000U);
+        hwOff0High = (uint16x8_t)vaddq_n_u32(vmulq_n_u32(bitRevOff0High, 0x00020002U), 0x00010000U);
 
-        inLow = vldrwq_gather_shifted_offset_z_u32(src, bitRevOff0Low, p);
-        inHigh = vldrwq_gather_shifted_offset_z_u32(src, bitRevOff0High, p);
+        /* vctp16q(4) covers halfword lanes 0 to 3: the two remaining pairs */
+        inLow = vldrhq_gather_shifted_offset_z_u16(pSrc, hwOff0Low, p);
+        inHigh = vldrhq_gather_shifted_offset_z_u16(pSrc, hwOff0High, p);
 
-        vstrwq_scatter_shifted_offset_p_u32(src, bitRevOff0Low, inHigh, p);
-        vstrwq_scatter_shifted_offset_p_u32(src, bitRevOff0High, inLow, p);
+        vstrhq_scatter_shifted_offset_p_u16(pSrc, hwOff0Low, inHigh, p);
+        vstrhq_scatter_shifted_offset_p_u16(pSrc, hwOff0High, inLow, p);
     }
 }
 
