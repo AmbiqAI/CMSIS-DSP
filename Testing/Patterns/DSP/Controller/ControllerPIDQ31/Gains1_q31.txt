@@ -1,0 +1,110 @@
+W
+54
+// random 0: Kp -49420341
+0xFD0DE7CB
+// random 0: Ki 471770967
+0x1C1EA757
+// random 0: Kd -250862139
+0xF10C25C5
+// random 1: Kp 75466325
+0x047F8655
+// random 1: Ki -310809492
+0xED796C6C
+// random 1: Kd -504697017
+0xE1EAEF47
+// random 2: Kp 180663282
+0x0AC4B3F2
+// random 2: Ki -387202205
+0xE8EBC363
+// random 2: Kd 360509991
+0x157CF227
+// random 3: Kp 438267342
+0x1A1F6DCE
+// random 3: Ki -337441296
+0xEBE30DF0
+// random 3: Kd -362558638
+0xEA63CB52
+// random 4: Kp 474593052
+0x1C49B71C
+// random 4: Ki 9839764
+0x00962494
+// random 4: Kd 277367878
+0x10884C46
+// random 5: Kp 256628459
+0x0F4BD6EB
+// random 5: Ki 421189933
+0x191AD92D
+// random 5: Kd -207468794
+0xF3A24706
+// zero: Kp 0
+0x00000000
+// zero: Ki 0
+0x00000000
+// zero: Kd 0
+0x00000000
+// A0 saturates high: Kp 1288490189
+0x4CCCCCCD
+// A0 saturates high: Ki 1288490189
+0x4CCCCCCD
+// A0 saturates high: Kd 214748365
+0x0CCCCCCD
+// A0 saturates low: Kp -1288490189
+0xB3333333
+// A0 saturates low: Ki -1288490189
+0xB3333333
+// A0 saturates low: Kd -214748365
+0xF3333333
+// A1 = largest value: Kp 1
+0x00000001
+// A1 = largest value: Ki 0
+0x00000000
+// A1 = largest value: Kd -1073741824
+0xC0000000
+// all largest: Kp 2147483647
+0x7FFFFFFF
+// all largest: Ki 2147483647
+0x7FFFFFFF
+// all largest: Kd 2147483647
+0x7FFFFFFF
+// all smallest: Kp -2147483648
+0x80000000
+// all smallest: Ki -2147483648
+0x80000000
+// all smallest: Kd -2147483648
+0x80000000
+// A0 in range after Kp + Ki saturates: Kp 1610612736
+0x60000000
+// A0 in range after Kp + Ki saturates: Ki 1610612736
+0x60000000
+// A0 in range after Kp + Ki saturates: Kd -1610612736
+0xA0000000
+// A1 in range after 2 Kd saturates: Kp -1932735283
+0x8CCCCCCD
+// A1 in range after 2 Kd saturates: Ki 0
+0x00000000
+// A1 in range after 2 Kd saturates: Kd 1610612736
+0x60000000
+// A1 = -smallest saturates: Kp 0
+0x00000000
+// A1 = -smallest saturates: Ki 0
+0x00000000
+// A1 = -smallest saturates: Kd -1073741824
+0xC0000000
+// saturating output: Kp 1073741824
+0x40000000
+// saturating output: Ki 536870912
+0x20000000
+// saturating output: Kd 0
+0x00000000
+// A0 = -1: Kp -1
+0xFFFFFFFF
+// A0 = -1: Ki 0
+0x00000000
+// A0 = -1: Kd 0
+0x00000000
+// accumulator wraps: Kp -21474836
+0xFEB851EC
+// accumulator wraps: Ki -1052266988
+0xC147AE14
+// accumulator wraps: Kd -1052266988
+0xC147AE14
