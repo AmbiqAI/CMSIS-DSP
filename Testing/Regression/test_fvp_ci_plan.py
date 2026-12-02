@@ -96,6 +96,15 @@ class Plan(unittest.TestCase):
         for own in ('Testing/Regression/mve_svm_predict_exact.c', 'Testing/Regression/run_mve_svm_predict_exact.py'):
             self.assertEqual(run_changed([own]), ['mve_svm_predict_exact'])
         self.assertEqual(run_changed(['Source/SVMFunctions/SVMFunctions.c']), [])
+        for kind in ('f16', 'f32'):
+            self.assertEqual(run_changed([f'Source/StatisticsFunctions/arm_kullback_leibler_{kind}.c']),
+                             ['mve_kullback_leibler_special', f'mve_tail_loads_{kind}'])
+            self.assertEqual(run_changed([f'Source/StatisticsFunctions/arm_entropy_{kind}.c']),
+                             [f'mve_tail_loads_{kind}'])
+        self.assertEqual(run_changed(['Source/StatisticsFunctions/arm_kullback_leibler_f64.c']), [])
+        for own in ('Testing/Regression/mve_kullback_leibler_special.c',
+                    'Testing/Regression/run_mve_kullback_leibler_special.py'):
+            self.assertEqual(run_changed([own]), ['mve_kullback_leibler_special'])
         self.assertEqual(run_changed(['Testing/Regression/run_mve_matvec_tail.py']), ['mve_matvec_tail'])
         self.assertEqual(run_changed(['Source/FilteringFunctions/arm_fir_interpolate_q31.c']), ['mve_q31_filter_exact'])
         self.assertEqual(run_changed(['Source/FilteringFunctions/arm_fir_decimate_q31.c']),
@@ -198,11 +207,12 @@ class Plan(unittest.TestCase):
                                  ['mve_rfft_input_bound'])
         self.assertEqual(run_changed(['Source/CommonTables/arm_common_tables.c']),
                          ['cmplx_mag_mult_real_exact', 'mve_cmplx_mag_q31_exact', 'mve_fast_math_exact',
-                          'mve_cfft_q31_guard', 'mve_cfft_q15_unaligned', 'mve_cfft_overread',
-                          'mve_rfft_input_bound', 'mve_svm_predict_exact',
+                          'mve_kullback_leibler_special', 'mve_cfft_q31_guard', 'mve_cfft_q15_unaligned',
+                          'mve_cfft_overread', 'mve_rfft_input_bound', 'mve_svm_predict_exact',
                           'mve_rfft_table_guards'])
         self.assertEqual(run_changed(['Source/CommonTables/arm_common_tables_f16.c']),
-                         ['mve_fast_math_f16_exact', 'mve_cfft_overread', 'mve_svm_predict_exact'])
+                         ['mve_fast_math_f16_exact', 'mve_kullback_leibler_special', 'mve_cfft_overread',
+                          'mve_svm_predict_exact'])
         for own in ('Scripts/genFixedRFFTTwiddleCoefs.py', 'Testing/Regression/mve_rfft_input_bound.c',
                     'Testing/Regression/run_mve_rfft_input_bound.py'):
             self.assertEqual(run_changed([own]), ['mve_rfft_input_bound'])

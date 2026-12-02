@@ -46,6 +46,9 @@ StatsTestsF32
 StatsTestsQ31
 StatsTestsQ15
 StatsTestsQ7
+# #150: arm_kullback_leibler_f32 and _f16 at zeros, subnormals, the largest values, negatives, infinities and NaN
+StatsClassF32
+StatsClassF16
 # E07: Support
 # SupportTestsF32 is left out: on targets its float_to_q15/q7 tests fail by 1 LSB (truncating kernel, rounded goldens).
 SupportTestsF64
