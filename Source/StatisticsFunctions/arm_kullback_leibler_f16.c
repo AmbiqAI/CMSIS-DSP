@@ -85,6 +85,7 @@ ARM_DSP_ATTRIBUTE float16_t arm_kullback_leibler_f16(const float16_t * pSrcA,con
     accum = 0.0f16;
 
     f16x8_t         vSum = vdupq_n_f16(0.0f16);
+    uint16x8_t      vWorst = vdupq_n_u16(0U);
     blkCnt = blockSize >> 3;
     while(blkCnt > 0)
     {
@@ -94,6 +95,16 @@ ARM_DSP_ATTRIBUTE float16_t arm_kullback_leibler_f16(const float16_t * pSrcA,con
 
         vRatio = vdiv_f16(vecB, vecA);
         vSum = vaddq_f16(vSum, vmulq(vecA, vlogq_f16(vRatio)));
+        /*
+         * Ambiq: the vector arithmetic holds for a normal pA below 2^14
+         * (vrecip_hiprec_f16 returns F16_MAX for a zero, reads a subnormal
+         * as a normal and starts from a subnormal or negative estimate
+         * from 2^14 up) whose quotient is a positive normal. vWorst
+         * reaches 0x7800 at any other lane. It is taken from the bits,
+         * which -ffast-math cannot fold.
+         */
+        vWorst = vmaxq_u16(vWorst, vqaddq_n_u16(vsubq_n_u16(vreinterpretq_u16_f16(vecA), 0x0400), 0x0800));
+        vWorst = vmaxq_u16(vWorst, vsubq_n_u16(vreinterpretq_u16_f16(vRatio), 0x0400));
 
         /*
          * Decrement the blockSize loop counter
@@ -104,9 +115,22 @@ ARM_DSP_ATTRIBUTE float16_t arm_kullback_leibler_f16(const float16_t * pSrcA,con
         blkCnt --;
     }
 
-    accum = vecAddAcrossF16Mve(vSum);
-
     blkCnt = blockSize & 7;
+    if (vmaxvq_u16(0U, vWorst) < 0x7800U)
+    {
+        accum = vecAddAcrossF16Mve(vSum);
+    }
+    else
+    {
+        /*
+         * Ambiq: the whole block as the plain C path computes it: NaN for
+         * a zero pA.
+         */
+        pSrcA -= blockSize - blkCnt;
+        pSrcB -= blockSize - blkCnt;
+        blkCnt = blockSize;
+    }
+
     while(blkCnt > 0)
     {
        pA = *pSrcA++;
