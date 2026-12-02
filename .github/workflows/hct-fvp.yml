@@ -1,0 +1,103 @@
+name: hct FVP replay
+
+# Replays every helia-core-tester pack case on the Corstone-300 FVP. For each CPU and suite, the goldens are
+# recorded from the host reference (Testing/hct/host_reference; cortex-m55 from its helium_order variant), and the
+# cases are built against this checkout through Testing/hct/target and run on the model. Any failing case fails
+# the job. Only changes that can move a kernel's bits or the pack start it; a manual run replays everything.
+on:
+  pull_request:
+    branches: [ambiq/integration]
+    paths:
+      - 'Source/**'
+      - 'Include/**'
+      - 'PrivateInclude/**'
+      - 'Testing/hct/**'
+      - '.github/workflows/hct-fvp.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hct-fvp-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The same helia-core-tester commit as hct-contracts.yml and hct-host-reference.yml.
+  HCT_REF: 044e62affb7a4f9f5752ee59e1eca02402915046
+  CC: gcc-14
+
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        cpu: [cortex-m55, cortex-m55-dsp, cortex-m4]
+        suite: [int, float]
+    runs-on: ubuntu-24.04
+    name: hct FVP (${{ matrix.cpu }}, ${{ matrix.suite }})
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: AmbiqAI/helia-core-tester
+          ref: ${{ env.HCT_REF }}
+          path: .hct
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@v6
+      - name: Install Ninja and the host compiler
+        run: sudo apt-get update && sudo apt-get install -y ninja-build gcc-14
+      # Arm GNU Toolchain and the Corstone-300 FVP, as helia-core-tester's own CI installs them.
+      - name: Cache helia-core-tester downloads
+        uses: actions/cache@v4
+        with:
+          path: .hct/artifacts/downloads
+          key: hct-downloads-${{ runner.os }}-${{ env.HCT_REF }}
+      - name: Install the toolchain and the FVP
+        working-directory: .hct
+        run: ./scripts/setup_ci.sh
+      - name: Generate the cases with recorded goldens
+        working-directory: .hct
+        run: >-
+          uv run --frozen -p 3.12 helia_core_tester generate --library "$GITHUB_WORKSPACE/Testing/hct"
+          --golden record --cpu ${{ matrix.cpu }} --suite ${{ matrix.suite }} --float-precision f32 --seed 7
+      - name: Build and run on the FVP
+        working-directory: .hct
+        run: >-
+          uv run --frozen -p 3.12 helia_core_tester full --library "$GITHUB_WORKSPACE/Testing/hct"
+          --cpu ${{ matrix.cpu }} --suite ${{ matrix.suite }} --float-precision f32 --skip-generation
+          --no-fail-fast --report-formats json,junit --run-jobs 0
+      # The run's own exit status is not the only check: one report, at least one case, every case passed,
+      # and no generation failure.
+      - name: Check the report
+        working-directory: .hct/artifacts/reports
+        env:
+          CPU: ${{ matrix.cpu }}
+          SUITE: ${{ matrix.suite }}
+        shell: python
+        run: |
+          import glob, json, os, sys
+          cpu, suite = os.environ["CPU"], os.environ["SUITE"]
+          reports = glob.glob(f"tests/{suite}/{cpu}/test_report_{cpu}_*.json")
+          if len(reports) != 1:
+              sys.exit(f"expected one report for {suite}/{cpu}, found {reports}")
+          r = json.load(open(reports[0]))
+          bad = {k: r.get(k) for k in ("failed", "skipped", "timed_out", "errors", "not_run", "build_failed",
+                                       "generation_failed", "conversion_failed") if r.get(k) != 0}
+          total, passed = r.get("total_tests"), r.get("passed")
+          if not isinstance(total, int) or total <= 0 or passed != total or bad:
+              sys.exit(f"{suite}/{cpu}: total {total}, passed {passed}, other counts {bad}")
+          failures = json.load(open(f"generation/{suite}/{cpu}/generation_failures.json"))
+          if failures:
+              sys.exit(f"{suite}/{cpu}: {len(failures)} generation failure(s)")
+          print(f"{suite}/{cpu}: {passed} of {total} cases passed")
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hct-fvp-${{ matrix.cpu }}-${{ matrix.suite }}
+          path: .hct/artifacts/reports
+          if-no-files-found: warn
