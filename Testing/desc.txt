@@ -378,7 +378,7 @@ group Root {
 
            }
 
-           // Ambiq: arm_kullback_leibler_f32 at the special inputs (AMBIQ_PATCHES.md #TBD).
+           // Ambiq: arm_kullback_leibler_f32 at the special inputs (AMBIQ_PATCHES.md #150).
            suite Statistics Class F32 {
               class = StatsClassF32
               folder = StatsClassF32

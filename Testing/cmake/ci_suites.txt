@@ -46,7 +46,7 @@ StatsTestsF32
 StatsTestsQ31
 StatsTestsQ15
 StatsTestsQ7
-# #TBD: arm_kullback_leibler_f32 and _f16 at zeros, subnormals, the largest values, negatives, infinities and NaN
+# #150: arm_kullback_leibler_f32 and _f16 at zeros, subnormals, the largest values, negatives, infinities and NaN
 StatsClassF32
 StatsClassF16
 # E07: Support

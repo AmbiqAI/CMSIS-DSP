@@ -6,7 +6,7 @@
 
 /*
  * Ambiq: arm_kullback_leibler_f16 at the inputs Arm's StatsTestsF16 patterns leave out (AMBIQ_PATCHES.md
- * #TBD): zeros, subnormals, the largest values, negatives, infinities and NaN in either vector.
+ * #150): zeros, subnormals, the largest values, negatives, infinities and NaN in either vector.
  * PatternGeneration/StatsClass.py takes the values and the references from the model of
  * Regression/run_mve_kullback_leibler_special.py: the plain C expression, pA * logf(pB / pA) summed and
  * negated, in IEEE arithmetic.
