@@ -19,10 +19,13 @@ links with an Arm GNU toolchain, so that one runner serves both compiler
 families. For the negative control, pass the upstream arm_cfft_q15.c through
 --source and the upstream arm_vec_fft.h through --vec-fft-header; only the
 Helium image is then built, and the run succeeds only if the image reports
-one recovered UNALIGNED UsageFault per unaligned call (the upstream kernel
-also hits the guard after every aligned buffer, through a read past its end
-that this fork fixed separately; those faults are recovered and counted the
-same way) and fails.
+exactly one recovered UNALIGNED UsageFault (UFSR 0x0100) for every unaligned
+call the overridden code faults on, and nothing else, and fails: all 36 with
+--source, the 18 bitReverseFlag 1 calls with --vec-fft-header alone (only the
+bit reversal is then the faulting code). With --source, a guard fault at
+offset 0 is also accepted, at most one per configuration: the upstream kernel
+reads past the end of every aligned buffer, a defect this fork fixed
+separately. The image's fault count must equal the faults it printed.
 """
 import argparse
 import os
@@ -38,6 +41,50 @@ BUILDS = (('helium', 'cortex-m55', 'helium'),
           ('dsp', 'cortex-m55+nomve', 'dsp'))
 FAULT_LINE = (r'FAULT: CFFT Q15 (forward|inverse) len \d+ brev [01] offset 2 '
               r'(UFSR 0x[0-9a-f]{4}|guard MMFAR 0x[0-9a-f]{8}) PC 0x[0-9a-f]{8}')
+ANY_FAULT = re.compile(r'FAULT: CFFT Q15 (forward|inverse) len (\d+) brev ([01]) offset ([02]) '
+                       r'(?:UFSR 0x(?P<ufsr>[0-9a-f]{4})|(?P<guard>guard) MMFAR 0x[0-9a-f]{8}) PC 0x[0-9a-f]{8}')
+UNALIGNED_UFSR = '0100'
+
+
+def expected_unaligned(source_override):
+    """(direction, length, bitReverseFlag) of every unaligned call the overridden code faults on."""
+    return {(d, n, b) for d in ('forward', 'inverse') for n in LENGTHS for b in (0, 1)
+            if source_override or b == 1}
+
+
+def control_verdict(lines, source_override):
+    """None if the log shows exactly the expected negative-control faults, else the reason."""
+    unaligned, aligned = set(), set()
+    for line in lines:
+        if not line.startswith('FAULT:'):
+            continue
+        m = ANY_FAULT.fullmatch(line)
+        if not m or int(m.group(2)) not in LENGTHS:
+            return f'unexpected fault line: {line}'
+        key = (m.group(1), int(m.group(2)), int(m.group(3)))
+        if m.group(4) == '2':
+            if m.group('ufsr') != UNALIGNED_UFSR:
+                return f'an unaligned call faulted other than with UNALIGNED: {line}'
+            if key in unaligned:
+                return f'duplicate fault: {line}'
+            unaligned.add(key)
+        else:
+            if not source_override or not m.group('guard'):
+                return f'unexpected fault on an aligned buffer: {line}'
+            if key in aligned:
+                return f'duplicate fault: {line}'
+            aligned.add(key)
+    expected = expected_unaligned(source_override)
+    if unaligned != expected:
+        return (f'{len(expected - unaligned)} expected UNALIGNED faults missing, '
+                f'{len(unaligned - expected)} unexpected')
+    count = len(unaligned) + len(aligned)
+    if any(line.startswith('PASS:') for line in lines):
+        return 'the image reported PASS'
+    fails = [line for line in lines if line.startswith('FAIL:')]
+    if fails != [f'FAIL: {count} of {CALLS} CFFT Q15 calls faulted (helium)']:
+        return f'the FAIL lines do not state the {count} faults printed: {fails}'
+    return None
 
 
 def main(argv=None):
@@ -134,12 +181,12 @@ def main(argv=None):
         lines = [line.strip() for line in log.splitlines()]
         # The UART shutdown path returns zero even when the test reports failure.
         if control:
-            faults = [line for line in lines if re.fullmatch(FAULT_LINE, line)]
-            summary = rf'FAIL: \d+ of {CALLS} CFFT Q15 calls faulted \(helium\)'
-            if 'PASS:' in log or not faults or not any(re.fullmatch(summary, line) for line in lines):
-                print('negative control did not fail as expected')
+            reason = control_verdict(lines, bool(args.source))
+            if reason:
+                print(f'negative control did not fail as expected: {reason}')
                 raise SystemExit(1)
-            print(f'negative control failed as expected ({len(faults)} recovered unaligned faults)')
+            print(f'negative control failed as expected '
+                  f'({len(expected_unaligned(bool(args.source)))} recovered unaligned faults)')
         elif (result.returncode or 'FAIL:' in log or 'FAULT:' in log
               or f'PASS: {CALLS} CFFT Q15 alignment calls ({path_name})' not in lines):
             raise SystemExit(1)
