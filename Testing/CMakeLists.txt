@@ -127,6 +127,8 @@ add_executable(test main.cpp
     Source/Tests/TransformCQ31.cpp
     Source/Tests/TransformRF32.cpp
     Source/Tests/TransformRF64.cpp
+    Source/Tests/TransformRFFTFixedQ15.cpp
+    Source/Tests/TransformRFFTFixedQ31.cpp
     Source/Tests/TransformRQ15.cpp
     Source/Tests/TransformRQ31.cpp
     Source/Tests/UnaryTestsF32.cpp

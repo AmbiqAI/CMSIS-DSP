@@ -112,6 +112,9 @@ TransformRF64
 TransformRF32
 TransformRQ31
 TransformRQ15
+# G18: per-size fixed-point RFFT initialisers against the generic ones
+TransformRFFTFixedQ15
+TransformRFFTFixedQ31
 # E23: MFCC
 MFCCF32
 MFCCQ31
