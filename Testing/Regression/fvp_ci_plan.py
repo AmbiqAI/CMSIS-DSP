@@ -58,6 +58,17 @@ def mve_tail_loads(group, sources, control):
 
 
 RUNNERS = [
+    {'name': 'mve_sin_cos_q31', 'script': 'run_mve_sin_cos_q31.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [S + 'ControllerFunctions/arm_sin_cos_q31.c', CT + 'arm_common_tables.c'],
+     'control': ['--source', '@' + S + 'ControllerFunctions/arm_sin_cos_q31.c']},
+    {'name': 'pid_init_single_saturation', 'script': 'run_pid_init_single_saturation.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [S + f'ControllerFunctions/arm_pid_init_{t}.c' for t in ('q31', 'q15')],
+     'control': ['--source', '@' + S + 'ControllerFunctions/arm_pid_init_q31.c']},
+    {'name': 'clarke_park_q31_saturation', 'script': 'run_clarke_park_q31_saturation.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH, 'paths': ['Include/dsp/controller_functions.h'],
+     'control': ['--source', '@Include/dsp/controller_functions.h']},
     {'name': 'dsp_pid_q15_exact', 'script': 'run_dsp_pid_q15_exact.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH, 'paths': [S + 'ControllerFunctions/arm_pid_reset_q15.c'],
      'control': ['--source', '@Include/dsp/controller_functions.h']},

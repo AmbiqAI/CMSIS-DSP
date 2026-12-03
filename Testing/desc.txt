@@ -5,6 +5,136 @@ group Root {
         class = DSPTests
         folder = DSP
 
+        group Controller Tests {
+           class = ControllerTests
+           folder = Controller
+
+           suite Controller sine cosine F32 {
+              class = ControllerSinCosF32
+              folder = ControllerSinCosF32
+              Pattern INPUTS_F32_ID : Inputs1_f32.txt
+              Pattern REFS_F64_ID : Refs1_f64.txt
+              Output OUT_F32_ID : Output
+              Functions {
+                arm_sin_cos_f32:test_sin_cos_f32
+              }
+           }
+
+           suite Controller sine cosine Q31 {
+              class = ControllerSinCosQ31
+              folder = ControllerSinCosQ31
+              Pattern INPUTS_Q31_ID : Inputs1_q31.txt
+              Pattern REFS_F64_ID : Refs1_f64.txt
+              Pattern EXACT_Q31_ID : Exact1_q31.txt
+              Output OUT_Q31_ID : Output
+              Functions {
+                arm_sin_cos_q31:test_sin_cos_q31
+              }
+           }
+
+           // Ambiq: arm_pid_init, arm_pid_reset and arm_pid (PatternGeneration/ControllerPID.py).
+           suite Controller PID F32 {
+              class = ControllerPIDF32
+              folder = ControllerPIDF32
+              Pattern GAINS_F32_ID : Gains1_f32.txt
+              Pattern INITREFS_F32_ID : InitRefs1_f32.txt
+              Pattern INPUTS_F32_ID : Inputs1_f32.txt
+              Pattern CONFIGS_U32_ID : Configs1_u32.txt
+              Pattern REFS_F32_ID : Refs1_f32.txt
+              Output  OUT_F32_ID : Output
+              Functions {
+                arm_pid_init_f32:test_pid_init_f32
+                arm_pid_f32:test_pid_f32
+              }
+           }
+
+           suite Controller PID Q31 {
+              class = ControllerPIDQ31
+              folder = ControllerPIDQ31
+              Pattern GAINS_Q31_ID : Gains1_q31.txt
+              Pattern INITREFS_Q31_ID : InitRefs1_q31.txt
+              Pattern INPUTS_Q31_ID : Inputs1_q31.txt
+              Pattern CONFIGS_U32_ID : Configs1_u32.txt
+              Pattern REFS_Q31_ID : Refs1_q31.txt
+              Output  OUT_Q31_ID : Output
+              Functions {
+                arm_pid_init_q31:test_pid_init_q31
+                arm_pid_q31:test_pid_q31
+              }
+           }
+
+           suite Controller PID Q15 {
+              class = ControllerPIDQ15
+              folder = ControllerPIDQ15
+              Pattern GAINS_Q15_ID : Gains1_q15.txt
+              Pattern INITREFS_Q15_ID : InitRefs1_q15.txt
+              Pattern INPUTS_Q15_ID : Inputs1_q15.txt
+              Pattern CONFIGS_U32_ID : Configs1_u32.txt
+              Pattern REFS_Q15_ID : Refs1_q15.txt
+              Output  OUT_Q15_ID : Output
+              Functions {
+                arm_pid_init_q15:test_pid_init_q15
+                arm_pid_q15:test_pid_q15
+              }
+           }
+
+           suite Clarke Park F32 {
+              class = ControllerClarkeParkF32
+              folder = ControllerClarkeParkF32
+
+              Pattern PAIRS_F32_ID : Pairs1_f32.txt
+              Pattern QUADS_F32_ID : Quads1_f32.txt
+              Pattern CLARKEREFS_F64_ID : ClarkeRefs1_f64.txt
+              Pattern CLARKEBOUNDS_F64_ID : ClarkeBounds1_f64.txt
+              Pattern INVCLARKEREFS_F64_ID : InvClarkeRefs1_f64.txt
+              Pattern INVCLARKEBOUNDS_F64_ID : InvClarkeBounds1_f64.txt
+              Pattern PARKREFS_F64_ID : ParkRefs1_f64.txt
+              Pattern PARKBOUNDS_F64_ID : ParkBounds1_f64.txt
+              Pattern INVPARKREFS_F64_ID : InvParkRefs1_f64.txt
+              Pattern INVPARKBOUNDS_F64_ID : InvParkBounds1_f64.txt
+              Pattern CLARKEROUNDBOUNDS_F64_ID : ClarkeRoundBounds1_f64.txt
+              Pattern PARKROUNDBOUNDS_F64_ID : ParkRoundBounds1_f64.txt
+
+              Output  OUT_F32_ID : Output
+
+              Functions {
+                arm_clarke_f32:test_clarke_f32
+                arm_inv_clarke_f32:test_inv_clarke_f32
+                arm_park_f32:test_park_f32
+                arm_inv_park_f32:test_inv_park_f32
+                arm_clarke_f32:test_clarke_round_trip_f32
+                arm_park_f32:test_park_round_trip_f32
+              }
+           }
+
+           suite Clarke Park Q31 {
+              class = ControllerClarkeParkQ31
+              folder = ControllerClarkeParkQ31
+
+              Pattern PAIRS_Q31_ID : Pairs1_q31.txt
+              Pattern QUADS_Q31_ID : Quads1_q31.txt
+              Pattern CLARKEREFS_Q31_ID : ClarkeRefs1_q31.txt
+              Pattern INVCLARKEREFS_Q31_ID : InvClarkeRefs1_q31.txt
+              Pattern PARKREFS_Q31_ID : ParkRefs1_q31.txt
+              Pattern INVPARKREFS_Q31_ID : InvParkRefs1_q31.txt
+              Pattern ROUNDPAIRS_Q31_ID : RoundPairs1_q31.txt
+              Pattern ROUNDQUADS_Q31_ID : RoundQuads1_q31.txt
+              Pattern CLARKEROUNDBOUNDS_U32_ID : ClarkeRoundBounds1_u32.txt
+              Pattern PARKROUNDBOUNDS_U32_ID : ParkRoundBounds1_u32.txt
+
+              Output  OUT_Q31_ID : Output
+
+              Functions {
+                arm_clarke_q31:test_clarke_q31
+                arm_inv_clarke_q31:test_inv_clarke_q31
+                arm_park_q31:test_park_q31
+                arm_inv_park_q31:test_inv_park_q31
+                arm_clarke_q31:test_clarke_round_trip_q31
+                arm_park_q31:test_park_round_trip_q31
+              }
+           }
+        }
+
         group Dsp Operators Tests {
            class = DspOp
            folder = DspOps
@@ -5177,6 +5307,44 @@ group Root {
                  mfcc_nyquist_bin_f32:test_mfcc_nyquist_bin_f32
               }
             }
+
+           // Ambiq: per-size arm_rfft_init_N_q15 against the generic one; patterns from PatternGeneration/RFFTFixedInit.py
+           suite Transform RFFT Fixed Q15 {
+              class = TransformRFFTFixedQ15
+              folder = TransformRFFTFixedQ15
+
+              Pattern INITCONFIGS_U32_ID : InitConfigs1_u32.txt
+              Pattern INITREFS_S32_ID : InitRefs1_s32.txt
+              Pattern INPUTS_Q15_ID : Inputs1_q15.txt
+              Pattern CONFIGS_U32_ID : Configs1_u32.txt
+              Pattern REFS_S32_ID : Refs1_s32.txt
+
+              Output  OUT_S32_ID : Output
+
+              Functions {
+                arm_rfft_init_N_q15 against arm_rfft_init_q15:test_rfft_fixed_init_q15
+                arm_rfft_q15 with per size and generic instances:test_rfft_fixed_q15
+              }
+            }
+
+           // Ambiq: per-size arm_rfft_init_N_q31 against the generic one; patterns from PatternGeneration/RFFTFixedInit.py
+           suite Transform RFFT Fixed Q31 {
+              class = TransformRFFTFixedQ31
+              folder = TransformRFFTFixedQ31
+
+              Pattern INITCONFIGS_U32_ID : InitConfigs1_u32.txt
+              Pattern INITREFS_S32_ID : InitRefs1_s32.txt
+              Pattern INPUTS_Q31_ID : Inputs1_q31.txt
+              Pattern CONFIGS_U32_ID : Configs1_u32.txt
+              Pattern REFS_S32_ID : Refs1_s32.txt
+
+              Output  OUT_S32_ID : Output
+
+              Functions {
+                arm_rfft_init_N_q31 against arm_rfft_init_q31:test_rfft_fixed_init_q31
+                arm_rfft_q31 with per size and generic instances:test_rfft_fixed_q31
+              }
+            }
         }
 
         group Window Tests {
@@ -5292,6 +5460,8 @@ group Root {
            }
         }
 
+        // Ambiq: the Clarke and Park transforms of Include/dsp/controller_functions.h and their inverses, with
+        // sin and cos as inputs (PatternGeneration/ControllerClarkePark.py).
     }
 
     group Example Tests {
