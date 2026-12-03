@@ -1535,3 +1535,18 @@ The coverage gate reads the framework suites only. `StatsClassF16` and `StatsCla
 kernel with every special pair in a lane of a vector, in the tail after a vector, alone, and in a lane of a second
 vector (780 and 832 calls); both are in `Testing/cmake/ci_suites.txt` and, with Arm's `StatsTestsF16` and
 `StatsTestsF32`, run every changed line of the two kernels on the Helium variant.
+
+## Q31 Clarke and Park product saturation
+
+`clarke_park_q31_saturation.c` checks both outputs of the four Q31 Clarke and Park transforms against the
+Python integer model in `run_clarke_park_q31_saturation.py`. The model shifts each product as the kernel does,
+saturates it to 1.31, then saturates the addition or subtraction. The 7639 input quadruples include the Cartesian
+product of nine full-scale and small values for each input and sine/cosine, both signs of the first forward Clarke
+product wrap and their immediate neighbors, and 1024 seeded quadruples. Each image checks 30556 calls.
+
+The runner takes the common Corstone-300 options, `--compiler`, `--linker`, `--opt`, and `--source`. It builds
+two Cortex-M55 `+nomve` images: one with DSP intrinsics, and one using the plain C implementations. Both must
+pass. With an unmodified upstream `controller_functions.h` passed through `--source`, both images must report
+the first full-scale case failing for forward Clarke and both Park transforms, and no other failure. Inverse
+Clarke's products cannot exceed the Q31 range. `test_run_clarke_park_q31_saturation.py` pins the model, case
+plan, boundary thresholds, and control verdict.

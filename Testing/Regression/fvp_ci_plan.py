@@ -58,6 +58,9 @@ def mve_tail_loads(group, sources, control):
 
 
 RUNNERS = [
+    {'name': 'clarke_park_q31_saturation', 'script': 'run_clarke_park_q31_saturation.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH, 'paths': ['Include/dsp/controller_functions.h'],
+     'control': ['--source', '@Include/dsp/controller_functions.h']},
     {'name': 'mve_q31_product_truncation', 'script': 'run_mve_q31_product_truncation.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH, 'paths': [BM + 'arm_dot_prod_q31.c', ST + 'arm_power_q31.c'],
      'control': ['--source', '@' + BM + 'arm_dot_prod_q31.c', '--source', '@' + ST + 'arm_power_q31.c']},
