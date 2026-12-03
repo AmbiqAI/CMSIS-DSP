@@ -75,6 +75,7 @@ project:
         - file: ../Source/Tests/FIRQ31.cpp
         - file: ../Source/Tests/FilterExactQ31.cpp
         - file: ../Source/Tests/FilterExactQ15.cpp
+        - file: ../Source/Tests/FilterFastOpt.cpp
         - file: ../Source/Tests/FirExactQ15.cpp
         - file: ../Source/Tests/FirExactQ7.cpp
         - file: ../Source/Tests/InterpolationTestsF16.cpp
@@ -352,4 +353,3 @@ project:
     - regions: linker_scripts/ARMCM0P/region_defs.h
       for-context:
         - +VHT_M0P
-
