@@ -251,6 +251,14 @@ class Shipped(unittest.TestCase):
     def test_suites_file_names_suites(self):
         self.assertTrue(self.enabled)
 
+    def test_lms_kernels_run_their_suite(self):
+        for kind in ("f32", "q15", "q31"):
+            suite = "LMS" + kind.upper()
+            for name in ("lms", "lms_init", "lms_norm", "lms_norm_init"):
+                path = f"Source/FilteringFunctions/arm_{name}_{kind}.c"
+                with self.subTest(path=path):
+                    self.assertIn(suite, ci_plan.plan(self.inventory, self.enabled, [path])[0])
+
     def test_float16_filtering_kernels_run_their_suites(self):
         folder = "Source/FilteringFunctions"
         kernels = sorted(name for name in os.listdir(os.path.join(self.root, folder)) if name.endswith("_f16.c"))

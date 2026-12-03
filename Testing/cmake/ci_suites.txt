@@ -77,6 +77,10 @@ FIRF32
 FIRQ31
 FIRQ15
 FIRQ7
+# LMS and normalized LMS outputs, errors and coefficients across calls
+LMSF32
+LMSQ15
+LMSQ31
 # E13: Decimate and interpolate
 DECIMF64
 DECIMF32
