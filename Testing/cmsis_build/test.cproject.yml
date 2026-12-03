@@ -49,6 +49,9 @@ project:
         - file: ../Source/Tests/ComplexTestsQ31.cpp
         - file: ../Source/Tests/ControllerSinCosF32.cpp
         - file: ../Source/Tests/ControllerSinCosQ31.cpp
+        - file: ../Source/Tests/ControllerPIDF32.cpp
+        - file: ../Source/Tests/ControllerPIDQ15.cpp
+        - file: ../Source/Tests/ControllerPIDQ31.cpp
         - file: ../Source/Tests/DECIMF64.cpp
         - file: ../Source/Tests/DECIMF32.cpp
         - file: ../Source/Tests/DECIMQ15.cpp

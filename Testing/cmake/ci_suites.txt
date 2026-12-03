@@ -73,6 +73,10 @@ UnaryTestsQ7
 # #148: each SVM prediction at 0 to 9 support vectors, on inputs whose class is exact
 SVMExactF32
 SVMExactF16
+# #159: arm_pid init, reset and process, with the state carried across calls and gain changes
+ControllerPIDF32
+ControllerPIDQ31
+ControllerPIDQ15
 # E15: FIR
 FIRF64
 FIRF32

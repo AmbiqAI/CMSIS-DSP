@@ -31,6 +31,52 @@ group Root {
                 arm_sin_cos_q31:test_sin_cos_q31
               }
            }
+
+           // Ambiq: arm_pid_init, arm_pid_reset and arm_pid (PatternGeneration/ControllerPID.py).
+           suite Controller PID F32 {
+              class = ControllerPIDF32
+              folder = ControllerPIDF32
+              Pattern GAINS_F32_ID : Gains1_f32.txt
+              Pattern INITREFS_F32_ID : InitRefs1_f32.txt
+              Pattern INPUTS_F32_ID : Inputs1_f32.txt
+              Pattern CONFIGS_U32_ID : Configs1_u32.txt
+              Pattern REFS_F32_ID : Refs1_f32.txt
+              Output  OUT_F32_ID : Output
+              Functions {
+                arm_pid_init_f32:test_pid_init_f32
+                arm_pid_f32:test_pid_f32
+              }
+           }
+
+           suite Controller PID Q31 {
+              class = ControllerPIDQ31
+              folder = ControllerPIDQ31
+              Pattern GAINS_Q31_ID : Gains1_q31.txt
+              Pattern INITREFS_Q31_ID : InitRefs1_q31.txt
+              Pattern INPUTS_Q31_ID : Inputs1_q31.txt
+              Pattern CONFIGS_U32_ID : Configs1_u32.txt
+              Pattern REFS_Q31_ID : Refs1_q31.txt
+              Output  OUT_Q31_ID : Output
+              Functions {
+                arm_pid_init_q31:test_pid_init_q31
+                arm_pid_q31:test_pid_q31
+              }
+           }
+
+           suite Controller PID Q15 {
+              class = ControllerPIDQ15
+              folder = ControllerPIDQ15
+              Pattern GAINS_Q15_ID : Gains1_q15.txt
+              Pattern INITREFS_Q15_ID : InitRefs1_q15.txt
+              Pattern INPUTS_Q15_ID : Inputs1_q15.txt
+              Pattern CONFIGS_U32_ID : Configs1_u32.txt
+              Pattern REFS_Q15_ID : Refs1_q15.txt
+              Output  OUT_Q15_ID : Output
+              Functions {
+                arm_pid_init_q15:test_pid_init_q15
+                arm_pid_q15:test_pid_q15
+              }
+           }
         }
 
         group Dsp Operators Tests {
