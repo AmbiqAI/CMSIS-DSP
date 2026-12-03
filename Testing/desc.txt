@@ -31,6 +31,62 @@ group Root {
                 arm_sin_cos_q31:test_sin_cos_q31
               }
            }
+
+           suite Clarke Park F32 {
+              class = ControllerClarkeParkF32
+              folder = ControllerClarkeParkF32
+
+              Pattern PAIRS_F32_ID : Pairs1_f32.txt
+              Pattern QUADS_F32_ID : Quads1_f32.txt
+              Pattern CLARKEREFS_F64_ID : ClarkeRefs1_f64.txt
+              Pattern CLARKEBOUNDS_F64_ID : ClarkeBounds1_f64.txt
+              Pattern INVCLARKEREFS_F64_ID : InvClarkeRefs1_f64.txt
+              Pattern INVCLARKEBOUNDS_F64_ID : InvClarkeBounds1_f64.txt
+              Pattern PARKREFS_F64_ID : ParkRefs1_f64.txt
+              Pattern PARKBOUNDS_F64_ID : ParkBounds1_f64.txt
+              Pattern INVPARKREFS_F64_ID : InvParkRefs1_f64.txt
+              Pattern INVPARKBOUNDS_F64_ID : InvParkBounds1_f64.txt
+              Pattern CLARKEROUNDBOUNDS_F64_ID : ClarkeRoundBounds1_f64.txt
+              Pattern PARKROUNDBOUNDS_F64_ID : ParkRoundBounds1_f64.txt
+
+              Output  OUT_F32_ID : Output
+
+              Functions {
+                arm_clarke_f32:test_clarke_f32
+                arm_inv_clarke_f32:test_inv_clarke_f32
+                arm_park_f32:test_park_f32
+                arm_inv_park_f32:test_inv_park_f32
+                arm_clarke_f32:test_clarke_round_trip_f32
+                arm_park_f32:test_park_round_trip_f32
+              }
+           }
+
+           suite Clarke Park Q31 {
+              class = ControllerClarkeParkQ31
+              folder = ControllerClarkeParkQ31
+
+              Pattern PAIRS_Q31_ID : Pairs1_q31.txt
+              Pattern QUADS_Q31_ID : Quads1_q31.txt
+              Pattern CLARKEREFS_Q31_ID : ClarkeRefs1_q31.txt
+              Pattern INVCLARKEREFS_Q31_ID : InvClarkeRefs1_q31.txt
+              Pattern PARKREFS_Q31_ID : ParkRefs1_q31.txt
+              Pattern INVPARKREFS_Q31_ID : InvParkRefs1_q31.txt
+              Pattern ROUNDPAIRS_Q31_ID : RoundPairs1_q31.txt
+              Pattern ROUNDQUADS_Q31_ID : RoundQuads1_q31.txt
+              Pattern CLARKEROUNDBOUNDS_U32_ID : ClarkeRoundBounds1_u32.txt
+              Pattern PARKROUNDBOUNDS_U32_ID : ParkRoundBounds1_u32.txt
+
+              Output  OUT_Q31_ID : Output
+
+              Functions {
+                arm_clarke_q31:test_clarke_q31
+                arm_inv_clarke_q31:test_inv_clarke_q31
+                arm_park_q31:test_park_q31
+                arm_inv_park_q31:test_inv_park_q31
+                arm_clarke_q31:test_clarke_round_trip_q31
+                arm_park_q31:test_park_round_trip_q31
+              }
+           }
         }
 
         group Dsp Operators Tests {
@@ -5360,67 +5416,6 @@ group Root {
 
         // Ambiq: the Clarke and Park transforms of Include/dsp/controller_functions.h and their inverses, with
         // sin and cos as inputs (PatternGeneration/ControllerClarkePark.py).
-        group Controller Tests {
-           class = ControllerTests
-           folder = Controller
-
-           suite Clarke Park F32 {
-              class = ControllerClarkeParkF32
-              folder = ControllerClarkeParkF32
-
-              Pattern PAIRS_F32_ID : Pairs1_f32.txt
-              Pattern QUADS_F32_ID : Quads1_f32.txt
-              Pattern CLARKEREFS_F64_ID : ClarkeRefs1_f64.txt
-              Pattern CLARKEBOUNDS_F64_ID : ClarkeBounds1_f64.txt
-              Pattern INVCLARKEREFS_F64_ID : InvClarkeRefs1_f64.txt
-              Pattern INVCLARKEBOUNDS_F64_ID : InvClarkeBounds1_f64.txt
-              Pattern PARKREFS_F64_ID : ParkRefs1_f64.txt
-              Pattern PARKBOUNDS_F64_ID : ParkBounds1_f64.txt
-              Pattern INVPARKREFS_F64_ID : InvParkRefs1_f64.txt
-              Pattern INVPARKBOUNDS_F64_ID : InvParkBounds1_f64.txt
-              Pattern CLARKEROUNDBOUNDS_F64_ID : ClarkeRoundBounds1_f64.txt
-              Pattern PARKROUNDBOUNDS_F64_ID : ParkRoundBounds1_f64.txt
-
-              Output  OUT_F32_ID : Output
-
-              Functions {
-                arm_clarke_f32:test_clarke_f32
-                arm_inv_clarke_f32:test_inv_clarke_f32
-                arm_park_f32:test_park_f32
-                arm_inv_park_f32:test_inv_park_f32
-                arm_clarke_f32:test_clarke_round_trip_f32
-                arm_park_f32:test_park_round_trip_f32
-              }
-           }
-
-           suite Clarke Park Q31 {
-              class = ControllerClarkeParkQ31
-              folder = ControllerClarkeParkQ31
-
-              Pattern PAIRS_Q31_ID : Pairs1_q31.txt
-              Pattern QUADS_Q31_ID : Quads1_q31.txt
-              Pattern CLARKEREFS_Q31_ID : ClarkeRefs1_q31.txt
-              Pattern INVCLARKEREFS_Q31_ID : InvClarkeRefs1_q31.txt
-              Pattern PARKREFS_Q31_ID : ParkRefs1_q31.txt
-              Pattern INVPARKREFS_Q31_ID : InvParkRefs1_q31.txt
-              Pattern ROUNDPAIRS_Q31_ID : RoundPairs1_q31.txt
-              Pattern ROUNDQUADS_Q31_ID : RoundQuads1_q31.txt
-              Pattern CLARKEROUNDBOUNDS_U32_ID : ClarkeRoundBounds1_u32.txt
-              Pattern PARKROUNDBOUNDS_U32_ID : ParkRoundBounds1_u32.txt
-
-              Output  OUT_Q31_ID : Output
-
-              Functions {
-                arm_clarke_q31:test_clarke_q31
-                arm_inv_clarke_q31:test_inv_clarke_q31
-                arm_park_q31:test_park_q31
-                arm_inv_park_q31:test_inv_park_q31
-                arm_clarke_q31:test_clarke_round_trip_q31
-                arm_park_q31:test_park_round_trip_q31
-              }
-           }
-        }
-
     }
 
     group Example Tests {
