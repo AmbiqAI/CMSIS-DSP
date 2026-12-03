@@ -73,7 +73,7 @@ UnaryTestsQ7
 # #148: each SVM prediction at 0 to 9 support vectors, on inputs whose class is exact
 SVMExactF32
 SVMExactF16
-# #160: arm_clarke, arm_inv_clarke, arm_park and arm_inv_park f32 and q31 (saturated q31 products), edges, round trips
+# #160: arm_clarke, arm_inv_clarke, arm_park and arm_inv_park f32 and q31 (q31 sums saturated once), edges, round trips
 ControllerClarkeParkF32
 ControllerClarkeParkQ31
 # E15: FIR

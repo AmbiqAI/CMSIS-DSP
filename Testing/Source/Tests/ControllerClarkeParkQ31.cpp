@@ -7,11 +7,13 @@
  * Ambiq: arm_clarke_q31, arm_inv_clarke_q31, arm_park_q31 and arm_inv_park_q31 of
  * Include/dsp/controller_functions.h, and the round trips Clarke then inverse Clarke and Park then inverse
  * Park. PatternGeneration/ControllerClarkePark.py gives the inputs (sin and cos among them, never computed by
- * arm_sin_cos_q31) and the references of a model of the header's arithmetic: the 64-bit product shifted right
- * and saturated to q31_t, then __QADD or __QSUB. The outputs are compared bit for bit, so they are the same with
- * and without the DSP extension. The inputs sit at and next to 0x7FFFFFFF and 0x80000000 and where each product
- * leaves the q31 range and each __QADD or __QSUB saturates; the upstream header, which wrapped such a product,
- * fails arm_clarke_q31, arm_park_q31 and arm_inv_park_q31.
+ * arm_sin_cos_q31) and the references of a model of the header's arithmetic: each 64-bit product shifted right
+ * and kept in 64 bits, the two products of an output added or subtracted in 64 bits and the result saturated
+ * once to q31_t. The outputs are compared bit for bit, so they are the same with and without the DSP extension.
+ * The inputs sit at and next to 0x7FFFFFFF and 0x80000000, where each product leaves the q31 range and each sum
+ * saturates, and where a product leaves the range and its sum does not; the upstream header, which wrapped such
+ * a product, and saturating each product before the sum both fail arm_clarke_q31, arm_park_q31 and
+ * arm_inv_park_q31.
  *
  * A round trip is compared with its input within a bound derived there from the floors of the shifts and the
  * distance of the composition from the identity; the bound is 0 where no product drops a bit.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Ambiq Micro, Inc.
 # SPDX-License-Identifier: Apache-2.0
-"""Check Q31 Clarke and Park transforms on Corstone-300 against saturated Python arithmetic."""
+"""Check Q31 Clarke and Park transforms on Corstone-300 against Python arithmetic that saturates each sum once."""
 import argparse
 import itertools
 import os
@@ -18,6 +18,7 @@ NEG_WRAP = -(((1 << 31) << 30) // COEFF + 1)
 
 
 def clip(x):
+    """Saturation to q31. As narrow: each product saturated before the sum (an earlier revision of #160)."""
     return max(MIN, min(MAX, x))
 
 
@@ -26,8 +27,14 @@ def wrap(x):
     return (x + (1 << 31)) % (1 << 32) - (1 << 31)
 
 
+def keep(x):
+    """The header: each shifted product stays in q63_t."""
+    return x
+
+
 # The model of the header, shared with PatternGeneration/ControllerClarkePark.py. Each product is
-# narrow((a * b) >> shift), then __QADD or __QSUB saturates the sum. narrow=wrap models the upstream header.
+# narrow((a * b) >> shift) and the sum or difference of two products is saturated to q31 once. narrow=keep is
+# the header; narrow=wrap the upstream header, whose __QADD or __QSUB saturates the sum of the wrapped products.
 # note(tag), when given, is called for each product out of the q31 range and each sum that saturates.
 
 
@@ -44,14 +51,14 @@ def _sat(x, note, tag):
     return clip(x)
 
 
-def clarke(a, b, narrow=clip, note=None):
+def clarke(a, b, narrow=keep, note=None):
     return a, _sat(_product(a, 0x24F34E8B, 30, narrow, note, 'clarke p1')
-                   + _product(b, COEFF, 30, narrow, note, 'clarke p2'), note, 'clarke __QADD')
+                   + _product(b, COEFF, 30, narrow, note, 'clarke p2'), note, 'clarke sum')
 
 
-def inv_clarke(alpha, beta, narrow=clip, note=None):
+def inv_clarke(alpha, beta, narrow=keep, note=None):
     return alpha, _sat(_product(beta, 0x6ED9EBA1, 31, narrow, note, 'inv_clarke p2')
-                       - _product(alpha, 0x40000000, 31, narrow, note, 'inv_clarke p1'), note, 'inv_clarke __QSUB')
+                       - _product(alpha, 0x40000000, 31, narrow, note, 'inv_clarke p1'), note, 'inv_clarke sum')
 
 
 def _rotate(a, b, sine, cosine, ops, name, narrow, note):
@@ -60,21 +67,28 @@ def _rotate(a, b, sine, cosine, ops, name, narrow, note):
     return (_sat(p1 + ops[0] * p2, note, f'{name} first'), _sat(p4 + ops[1] * p3, note, f'{name} second'))
 
 
-def park(alpha, beta, sine, cosine, narrow=clip, note=None):
+def park(alpha, beta, sine, cosine, narrow=keep, note=None):
     return _rotate(alpha, beta, sine, cosine, (1, -1), 'park', narrow, note)
 
 
-def inv_park(d, q, sine, cosine, narrow=clip, note=None):
+def inv_park(d, q, sine, cosine, narrow=keep, note=None):
     return _rotate(d, q, sine, cosine, (-1, 1), 'inv_park', narrow, note)
 
 
-def reference(a, b, sine, cosine, narrow=clip):
+def reference(a, b, sine, cosine, narrow=keep):
     return (clarke(a, b, narrow) + inv_clarke(a, b, narrow) + park(a, b, sine, cosine, narrow)
             + inv_park(a, b, sine, cosine, narrow))
 
 
+# (a, b, sine, cosine) where one product of an output leaves the q31 range and the sum fits: Clarke, Park d,
+# Park q, inverse Park alpha, inverse Park beta. Saturating the product first would change the output.
+CANCELLATION = ((-(1 << 30), MAX, 0, 0), (MIN, -(1 << 30), 1 << 30, MIN), (MIN, 1 << 30, MIN, 2),
+                (MIN, 1 << 30, 1 << 30, MIN), (MIN, -(1 << 30), MIN, 1 << 30))
+
+
 def cases():
     result = list(itertools.product(EDGES, repeat=4))
+    result.extend(CANCELLATION)
     for boundary in (POS_WRAP, NEG_WRAP):
         for b in (boundary - 1, boundary, boundary + 1):
             for a in EDGES:

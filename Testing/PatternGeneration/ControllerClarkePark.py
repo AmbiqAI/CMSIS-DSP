@@ -13,12 +13,14 @@ through the second and the distance of the exact composition from the identity. 
 pass-through outputs and for a round trip whose every product and sum is a float32.
 
 q31: the reference is the model of Regression/run_clarke_park_q31_saturation.py, which is imported, not copied:
-each 64-bit product shifted right (floor) and saturated to q31, then __QADD or __QSUB (saturation), bit for bit
-on every variant. The inputs sit at and next to 0x7FFFFFFF and 0x80000000 and where each product leaves the q31
-range and each sum saturates; the generator checks that every one of those events occurs, and that Clarke, Park
-and inverse Park each have cases whose outputs the upstream header, which narrowed a product with a wrapping
-cast, gets wrong. A round trip is compared with its input within a bound derived from the floors (each loses less
-than one LSB), 0 where no product drops a bit.
+each 64-bit product shifted right (floor) and kept in 64 bits, the two products of an output added or subtracted
+in 64 bits and the result saturated once to q31, bit for bit on every variant. The inputs sit at and next to
+0x7FFFFFFF and 0x80000000, where each product leaves the q31 range and each sum saturates, and where a product
+leaves the range and the sum does not (the model's CANCELLATION cases); the generator checks that every one of
+those events occurs, and that Clarke, Park and inverse Park each have cases whose outputs both the upstream
+header, which narrowed a product with a wrapping cast, and saturating each product before the sum get wrong,
+the latter on every CANCELLATION case. A round trip is compared with its input within a bound derived from
+the floors (each loses less than one LSB), 0 where no product drops a bit.
 """
 import math
 import os
@@ -169,7 +171,7 @@ def inv_park(d, q, s, c):
 
 # Each product but clarke p1 and inv_clarke p1 and p2 (whose constants are below 2^30, 2^31 and 2^31) can leave
 # the q31 range.
-REACHABLE = {'clarke p2 overflows', 'clarke __QADD saturates', 'inv_clarke __QSUB saturates'} | {
+REACHABLE = {'clarke p2 overflows', 'clarke sum saturates', 'inv_clarke sum saturates'} | {
     f'{n} {e}' for n in ('park', 'inv_park') for e in ('p1 overflows', 'p2 overflows', 'p3 overflows',
                                                        'p4 overflows', 'first saturates', 'second saturates')}
 
@@ -190,7 +192,7 @@ def q31_pairs(rng):
     overflows = first(lambda b: (b * 0x49E69D16) >> 30 > INT_MAX, 0, INT_MAX)
     edges = sorted({INT_MIN, INT_MIN + 1, -2**30, -1, 0, 1, 2**30, INT_MAX - 1, INT_MAX, *near(overflows),
                     *near(-overflows)})
-    pairs = [(a, b) for a in edges for b in edges]
+    pairs = [(a, b) for a in edges for b in edges] + [model.CANCELLATION[0][:2]]
     # Where the sums start to saturate, with the other input at an edge.
     pairs += [(INT_MAX, b) for b in near(first(lambda b: clarke(INT_MAX, b)[1] == INT_MAX, 0, overflows - 1))]
     pairs += [(INT_MIN, b) for b in near(first(lambda b: clarke(INT_MIN, b)[1] > INT_MIN, -overflows + 1, 0))]
@@ -206,7 +208,7 @@ def angle_q31(theta):
 def q31_quads(rng):
     values = [INT_MAX, INT_MIN, 0, 2**30, -1]
     trig = [INT_MAX, INT_MIN, 0, 0x5A82799A, -0x5A82799A]
-    quads = [(a, b, s, c) for a in values for b in values for s in trig for c in trig]
+    quads = [(a, b, s, c) for a in values for b in values for s in trig for c in trig] + list(model.CANCELLATION[1:])
     quads += [(INT_MAX, INT_MAX, s, INT_MAX) for s in near(first(lambda s: park(INT_MAX, INT_MAX, s, INT_MAX)[0]
                                                                    == INT_MAX, 0, INT_MAX))]
     quads += [(INT_MAX, INT_MAX, s, INT_MAX) for s in near(first(lambda s: park(INT_MAX, INT_MAX, s, INT_MAX)[1]
@@ -233,12 +235,13 @@ def q31_round_quads(rng):
     return quads
 
 
-def upstream_differs(pairs, quads):
-    """The transforms with a case whose output the upstream (wrapping) narrowing changes."""
+def differs(pairs, quads, narrow):
+    """The transforms with a case whose output narrowing each product (model.wrap: the upstream header;
+    model.clip: saturating each product) changes."""
     out = set()
     for name, f, cases in (('Clarke', model.clarke, pairs), ('InvClarke', model.inv_clarke, pairs),
                            ('Park', model.park, quads), ('InvPark', model.inv_park, quads)):
-        if any(f(*c) != f(*c, narrow=model.wrap) for c in cases):
+        if any(f(*c) != f(*c, narrow=narrow) for c in cases):
             out.add(name)
     return out
 
@@ -320,8 +323,14 @@ def patterns():
     refs = {'Clarke': [v for p in pairs for v in clarke(*p)], 'InvClarke': [v for p in pairs for v in inv_clarke(*p)],
             'Park': [v for q in quads for v in park(*q)], 'InvPark': [v for q in quads for v in inv_park(*q)]}
     assert EVENTS == REACHABLE, sorted(REACHABLE ^ EVENTS)
-    upstream = upstream_differs(pairs, quads)
-    assert upstream == {'Clarke', 'Park', 'InvPark'}, upstream
+    for narrow in (model.wrap, model.clip):
+        changed = differs(pairs, quads, narrow)
+        assert changed == {'Clarke', 'Park', 'InvPark'}, (narrow.__name__, changed)
+    cancel = model.CANCELLATION
+    assert cancel[0][:2] in pairs and all(c in quads for c in cancel[1:])
+    assert model.clarke(*cancel[0][:2]) != model.clarke(*cancel[0][:2], narrow=model.clip)
+    assert all(model.park(*c) != model.park(*c, narrow=model.clip) for c in cancel[1:3])
+    assert all(model.inv_park(*c) != model.inv_park(*c, narrow=model.clip) for c in cancel[3:])
     round_pairs, round_quads = q31_round_pairs(rng), q31_round_quads(rng)
     EVENTS.clear()
     clarke_bounds, park_bounds = q31_trips(round_pairs, round_quads)
