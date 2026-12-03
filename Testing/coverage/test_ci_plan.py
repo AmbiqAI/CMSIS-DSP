@@ -428,6 +428,16 @@ class Shipped(unittest.TestCase):
                 self.assertTrue(os.path.isfile(os.path.join(self.root, path)), path)
                 self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], [f"SVMExact{kind}"], path)
 
+    def test_pid_kernels_run_the_controller_suites(self):
+        for kind in ("F32", "Q31", "Q15"):
+            for step in ("init", "reset"):
+                path = f"Source/ControllerFunctions/arm_pid_{step}_{kind.lower()}.c"
+                self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], [f"ControllerPID{kind}"], path)
+            for path in (f"Testing/Source/Tests/ControllerPID{kind}.cpp", f"Testing/Include/Tests/ControllerPID{kind}.h",
+                         f"Testing/Patterns/DSP/Controller/ControllerPID{kind}/Refs1_{kind.lower()}.txt"):
+                self.assertTrue(os.path.isfile(os.path.join(self.root, path)), path)
+                self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], [f"ControllerPID{kind}"], path)
+
 
 if __name__ == "__main__":
     unittest.main()
