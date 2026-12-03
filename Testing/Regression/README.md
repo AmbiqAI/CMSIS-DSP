@@ -1577,17 +1577,21 @@ kernel with every special pair in a lane of a vector, in the tail after a vector
 vector (780 and 832 calls); both are in `Testing/cmake/ci_suites.txt` and, with Arm's `StatsTestsF16` and
 `StatsTestsF32`, run every changed line of the two kernels on the Helium variant.
 
-## Q31 Clarke and Park product saturation
+## Q31 Clarke and Park sum saturation
 
 `clarke_park_q31_saturation.c` checks both outputs of the four Q31 Clarke and Park transforms against the
 Python integer model in `run_clarke_park_q31_saturation.py`. The model shifts each product as the kernel does,
-saturates it to 1.31, then saturates the addition or subtraction. The 7639 input quadruples include the Cartesian
-product of nine full-scale and small values for each input and sine/cosine, both signs of the first forward Clarke
-product wrap and their immediate neighbors, and 1024 seeded quadruples. Each image checks 30556 calls.
+keeps it in 64 bits, adds or subtracts the two products of an output in 64 bits and saturates the result once to
+1.31. The 7644 input quadruples include the Cartesian product of nine full-scale and small values for each input
+and sine/cosine, the five `CANCELLATION` cases (one per output of forward Clarke, Park and inverse Park where a
+product leaves the Q31 range and the sum does not, among them `arm_clarke_q31(-0x40000000, 0x7fffffff)`, beta
+1859775391, which saturating the product first gives as 1527558516), both signs of the first forward Clarke
+product overflow and their immediate neighbors, and 1024 seeded quadruples. Each image checks 30576 calls.
 
 The runner takes the common Corstone-300 options, `--compiler`, `--linker`, `--opt`, and `--source`. It builds
 two Cortex-M55 `+nomve` images: one with DSP intrinsics, and one using the plain C implementations. Both must
 pass. With an unmodified upstream `controller_functions.h` passed through `--source`, both images must report
 the first full-scale case failing for forward Clarke and both Park transforms, and no other failure. Inverse
 Clarke's products cannot exceed the Q31 range. `test_run_clarke_park_q31_saturation.py` pins the model, case
-plan, boundary thresholds, and control verdict.
+plan, boundary thresholds and control verdict, and checks that wherever no product of a transform overflows the
+model gives the bits of the upstream header (`wrap`) and of per-product saturation (`clip`).
