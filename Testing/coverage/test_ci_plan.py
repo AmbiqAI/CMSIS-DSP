@@ -429,5 +429,20 @@ class Shipped(unittest.TestCase):
                 self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], [f"SVMExact{kind}"], path)
 
 
+    def test_clarke_park_header_runs_its_suites(self):
+        # The transforms are inline in the header, which every suite includes: each suite calls its four.
+        targets, _ = ci_plan.plan(self.inventory, self.enabled, ["Include/dsp/controller_functions.h"])
+        for kind in ("F32", "Q31"):
+            suite = f"ControllerClarkePark{kind}"
+            self.assertIn(suite, targets)
+            self.assertEqual(sorted(self.inventory.suites[suite].calls),
+                             [f"arm_{name}_{kind.lower()}" for name in ("clarke", "inv_clarke", "inv_park", "park")])
+            for path in (f"Testing/Source/Tests/{suite}.cpp", f"Testing/Include/Tests/{suite}.h",
+                         f"Testing/Patterns/DSP/Controller/{suite}/Pairs1_{kind.lower()}.txt",
+                         f"Testing/Patterns/DSP/Controller/{suite}/ParkRefs1_{'f64' if kind == 'F32' else 'q31'}.txt"):
+                self.assertTrue(os.path.isfile(os.path.join(self.root, path)), path)
+                self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], [suite], path)
+
+
 if __name__ == "__main__":
     unittest.main()
