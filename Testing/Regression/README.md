@@ -56,8 +56,9 @@ and state in 1,138 sequences: every combination of -32768, -1, 0, 1 and
 makes four calls, resets and checks all state words, then makes another call.
 Both saturation endpoints and state carry are covered.
 
-The runner builds Cortex-M55 DSP (`+nomve`) and plain C (`+nomve+nodsp`)
-images with the same dependency options as above:
+The runner builds Cortex-M55 DSP (`+nomve`, with and without unaligned
+access) and plain C (`+nomve+nodsp`) images with the same dependency options
+as above:
 
 ```sh
 python3 Testing/Regression/run_dsp_pid_q15_exact.py <dependency options> --build-dir /path/to/build
@@ -67,6 +68,7 @@ For the negative control pass `--source /path/to/upstream/controller_functions.h
 The DSP image must report `FAIL: case=0 call=0 got=1 expected=0`; the runner
 checks that specific failure and returns success only when it is observed.
 This Corstone-300 model does not provide a Cortex-M4 execution target.
+The big-endian packed-state fallback is not exercised by these images.
 
 ## Fixed-point companion
 

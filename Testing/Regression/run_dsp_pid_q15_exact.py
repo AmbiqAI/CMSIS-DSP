@@ -10,7 +10,9 @@ import random
 import subprocess
 
 MIN, MAX = -32768, 32767
-BUILDS = (('dsp', 'cortex-m55+nomve', 1), ('plain_c', 'cortex-m55+nomve+nodsp', 0))
+BUILDS = (('dsp', 'cortex-m55+nomve', 1, ()),
+          ('dsp_aligned', 'cortex-m55+nomve', 1, ('-mno-unaligned-access',)),
+          ('plain_c', 'cortex-m55+nomve+nodsp', 0, ()))
 
 
 def step(gains, state, sample):
@@ -88,7 +90,7 @@ def main(argv=None):
     else:
         fvp = args.fvp.resolve()
     failed = False
-    for image, cpu, dsp in (BUILDS[:1] if args.source else BUILDS):
+    for image, cpu, dsp, extra_flags in (BUILDS[:1] if args.source else BUILDS):
         build = args.build_dir.resolve() / image
         build.mkdir(parents=True, exist_ok=True)
         (build / 'pid_q15_cases.h').write_text(header(rows))
@@ -100,6 +102,7 @@ def main(argv=None):
         flags = [f'-mcpu={cpu}', '-mthumb', '-mfloat-abi=hard', f'-{args.opt}', '-ffast-math',
                  '-flax-vector-conversions', '-ffunction-sections', '-fdata-sections', '-DARMCM55',
                  f'-DPID_EXPECT_DSP={dsp}']
+        flags.extend(extra_flags)
         if 'clang' in Path(args.compiler).name:
             flags.insert(0, '--target=arm-none-eabihf')
         for inc in (build, repo / 'Include', repo / 'PrivateInclude', args.cmsis_core / 'Include',
