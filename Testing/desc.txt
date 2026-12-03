@@ -4439,7 +4439,36 @@ group Root {
             }
            
 
-           suite Transform Complex F32 {
+           suite Legacy Complex FFT {
+              class = LegacyCFFT
+              folder = LegacyCFFT
+
+              Pattern INPUT_F32_ID : Inputs1_f32.txt
+              Pattern INPUT_Q15_ID : Inputs1_q15.txt
+              Pattern INPUT_Q31_ID : Inputs1_q31.txt
+              Pattern SIZES_RADIX2_U32_ID : SizesRadix2_u32.txt
+              Pattern SIZES_RADIX4_U32_ID : SizesRadix4_u32.txt
+              Pattern REF_RADIX2_F32_ID : RefRadix2_f32.txt
+              Pattern REF_RADIX4_F32_ID : RefRadix4_f32.txt
+              Pattern REF_RADIX2_Q15_ID : RefRadix2_q15.txt
+              Pattern REF_RADIX4_Q15_ID : RefRadix4_q15.txt
+              Pattern REF_RADIX2_Q31_ID : RefRadix2_q31.txt
+              Pattern REF_RADIX4_Q31_ID : RefRadix4_q31.txt
+              Output OUT_F32_ID : Output
+              Output OUT_Q15_ID : Output
+              Output OUT_Q31_ID : Output
+
+              Functions {
+                 Legacy radix2 F32:test_radix2_f32
+                 Legacy radix4 F32:test_radix4_f32
+                 Legacy radix2 Q15:test_radix2_q15
+                 Legacy radix4 Q15:test_radix4_q15
+                 Legacy radix2 Q31:test_radix2_q31
+                 Legacy radix4 Q31:test_radix4_q31
+              }
+           }
+
+           suite Transform Complex F32{
               class = TransformCF32
               folder = TransformF32
 

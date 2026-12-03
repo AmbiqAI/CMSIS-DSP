@@ -210,21 +210,16 @@ FLOAT16 = {
     "SupportFunctions": {"SupportBarTestsF16": "barycenter",
                          "SupportTestsF16": "copy fill weighted_average"},
     "TransformFunctions": {"MFCCF16": "mfcc mfcc_init",
+                           "LegacyCFFTF16": "bitreversal cfft_radix2 cfft_radix2_init cfft_radix4_init",
                            "TransformCF16": "cfft cfft_init cfft_radix4",
                            "TransformRF16": "rfft_fast rfft_fast_init"},
 }
 FLOAT16_CONVERSIONS = ("arm_f16_to_f64.c", "arm_f16_to_float.c", "arm_f16_to_q15.c", "arm_f64_to_f16.c",
                        "arm_float_to_f16.c", "arm_q15_to_f16.c")
-# No test reaches these: the deprecated radix-2 transform, the deprecated radix-4 init and their bit reversal,
-# the radix-8 butterfly, which arm_cfft_f16 does not use, and arm_mat_init_f16, which MatInitF16 passes to a
-# helper instead of calling.
+# The matrix initializer is passed to a helper instead of called. The deprecated CFFT APIs and their
+# bit reversal/butterflies are exercised directly by LegacyCFFT and LegacyCFFTF16.
 FLOAT16_UNREACHED = (
     "Source/MatrixFunctions/arm_mat_init_f16.c",
-    "Source/TransformFunctions/arm_bitreversal_f16.c",
-    "Source/TransformFunctions/arm_cfft_radix2_f16.c",
-    "Source/TransformFunctions/arm_cfft_radix2_init_f16.c",
-    "Source/TransformFunctions/arm_cfft_radix4_init_f16.c",
-    "Source/TransformFunctions/arm_cfft_radix8_f16.c",
 )
 E02 = ("BasicTestsF16", "StatsTestsF16", "SupportTestsF16", "SupportBarTestsF16", "InterpolationTestsF16", "SVMF16",
        "BayesF16", "DistanceTestsF16", "TransformCF16", "TransformRF16")
@@ -235,6 +230,7 @@ FLOAT16_SUITES_LEFT_OUT = ("BinaryTestsF16", "UnaryTestsF16")
 def float16_kernels():
     """{kernel path: the suite that tests it} for FLOAT16 and FLOAT16_CONVERSIONS."""
     kernels = {f"Source/SupportFunctions/{name}": "SupportTestsF16" for name in FLOAT16_CONVERSIONS}
+    kernels["Source/TransformFunctions/arm_cfft_radix8_f16.c"] = "LegacyCFFTF16"
     for folder, suites in FLOAT16.items():
         for suite, names in suites.items():
             kernels.update({f"Source/{folder}/arm_{name}_f16.c": suite for name in names.split()})
@@ -250,6 +246,46 @@ class Shipped(unittest.TestCase):
 
     def test_suites_file_names_suites(self):
         self.assertTrue(self.enabled)
+
+    def test_legacy_cfft_kernel_files_map_to_ci_suites(self):
+        cases = {
+            "arm_cfft_radix2_f32.c": ["LegacyCFFT"],
+            "arm_cfft_radix4_f32.c": ["LegacyCFFT"],
+            "arm_cfft_radix2_init_f32.c": ["LegacyCFFT"],
+            "arm_cfft_radix4_init_f32.c": ["LegacyCFFT"],
+            "arm_cfft_radix2_q15.c": ["LegacyCFFT"],
+            "arm_cfft_radix4_q15.c": ["LegacyCFFT"],
+            "arm_cfft_radix2_init_q15.c": ["LegacyCFFT"],
+            "arm_cfft_radix4_init_q15.c": ["LegacyCFFT"],
+            "arm_cfft_radix2_q31.c": ["LegacyCFFT"],
+            "arm_cfft_radix4_q31.c": ["LegacyCFFT"],
+            "arm_cfft_radix2_init_q31.c": ["LegacyCFFT"],
+            "arm_cfft_radix4_init_q31.c": ["LegacyCFFT"],
+            "arm_cfft_radix2_f16.c": ["LegacyCFFTF16"],
+            "arm_cfft_radix4_f16.c": ["LegacyCFFTF16"],
+            "arm_cfft_radix2_init_f16.c": ["LegacyCFFTF16"],
+            "arm_cfft_radix4_init_f16.c": ["LegacyCFFTF16"],
+            "arm_cfft_radix8_f16.c": ["LegacyCFFTF16"],
+            "arm_bitreversal_f16.c": ["LegacyCFFTF16"],
+        }
+        for kernel, suites in cases.items():
+            path = f"Source/TransformFunctions/{kernel}"
+            with self.subTest(kernel=kernel):
+                targets, _ = ci_plan.plan(self.inventory, self.enabled, [path])
+                self.assertTrue(set(suites).issubset(targets))
+        targets, _ = ci_plan.plan(self.inventory, self.enabled,
+                                  ["Source/TransformFunctions/arm_bitreversal.c"])
+        self.assertIn("LegacyCFFT", targets)
+
+    def test_legacy_cfft_patterns_map_to_their_suites(self):
+        for path, suites in (
+                ("Testing/Patterns/DSP/Transform/LegacyCFFT/Inputs1_f32.txt", ["LegacyCFFT", "LegacyCFFTF16"]),
+                ("Testing/Patterns/DSP/Transform/LegacyCFFT/RefRadix4_q31.txt", ["LegacyCFFT", "LegacyCFFTF16"]),
+                ("Testing/Patterns/DSP/Transform/LegacyCFFT/Inputs1_f16.txt", ["LegacyCFFT", "LegacyCFFTF16"]),
+                ("Testing/Patterns/DSP/Transform/LegacyCFFT/RefRadix8_f16.txt",
+                 ["LegacyCFFT", "LegacyCFFTF16"])):
+            with self.subTest(path=path):
+                self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], suites)
 
     def test_float16_filtering_kernels_run_their_suites(self):
         folder = "Source/FilteringFunctions"

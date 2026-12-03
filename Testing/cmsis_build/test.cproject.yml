@@ -82,6 +82,8 @@ project:
         - file: ../Source/Tests/InterpolationTestsQ7.cpp
         - file: ../Source/Tests/InterpolationTestsQ15.cpp
         - file: ../Source/Tests/InterpolationTestsQ31.cpp
+        - file: ../Source/Tests/LegacyCFFT.cpp
+        - file: ../Source/Tests/LegacyCFFTF16.cpp
         - file: ../Source/Tests/MatInit.cpp
         - file: ../Source/Tests/MatInitF16.cpp
         - file: ../Source/Tests/mfccdata.c
@@ -352,4 +354,3 @@ project:
     - regions: linker_scripts/ARMCM0P/region_defs.h
       for-context:
         - +VHT_M0P
-

@@ -193,6 +193,16 @@ set(NEON OFF CACHE BOOL "" FORCE)
 set(NEONEXPERIMENTAL OFF CACHE BOOL "" FORCE)
 set(CMSISDSP_INSTALL OFF CACHE BOOL "" FORCE)
 add_subdirectory(${TESTING_DIR}/../Source dsp)
+if("LegacyCFFT" IN_LIST CMSISDSP_TEST_SUITES)
+    target_sources(CMSISDSP PRIVATE
+        ${TESTING_DIR}/../Source/TransformFunctions/arm_cfft_radix2_init_f32.c
+        ${TESTING_DIR}/../Source/TransformFunctions/arm_cfft_radix2_init_q15.c
+        ${TESTING_DIR}/../Source/TransformFunctions/arm_cfft_radix2_init_q31.c)
+endif()
+if("LegacyCFFTF16" IN_LIST CMSISDSP_TEST_SUITES AND NOT DEFINED no_f16_${CMSISDSP_TEST_VARIANT})
+    target_sources(CMSISDSP PRIVATE
+        ${TESTING_DIR}/../Source/TransformFunctions/arm_cfft_radix2_init_f16.c)
+endif()
 if(MVEI AND NOT HELIUM)
     # Source/CommonTables/Config.cmake adds the MVE tables only for HELIUM or MVEF; the MVE-I kernels need them too.
     target_sources(CMSISDSP PRIVATE ${TESTING_DIR}/../Source/CommonTables/arm_mve_tables.c)
@@ -360,6 +370,9 @@ function(add_dsp_test_suite suite)
     target_include_directories(${name} BEFORE PRIVATE ${gen}/GeneratedInclude)
     target_include_directories(${name} PRIVATE ${TESTING_DIR}/Include/Tests)
     target_compile_options(${name} PRIVATE ${dsp_test_opt})
+    if(suite MATCHES "^LegacyCFFT")
+        target_compile_definitions(${name} PRIVATE MEMSIZE=1000000)
+    endif()
     target_link_libraries(${name} PRIVATE dsp_test_framework)
     add_dependencies(${name} dsp_gen_${suite})
 

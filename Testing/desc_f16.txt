@@ -1069,6 +1069,25 @@ group Root {
 
             }
             
+           suite Legacy Complex FFT F16 {
+              class = LegacyCFFTF16
+              folder = LegacyCFFT
+
+              Pattern INPUT_F16_ID : Inputs1_f16.txt
+              Pattern SIZES_RADIX2_U32_ID : SizesRadix2_u32.txt
+              Pattern SIZES_RADIX4_U32_ID : SizesRadix4_u32.txt
+              Pattern REF_RADIX2_F16_ID : RefRadix2_f16.txt
+              Pattern REF_RADIX4_F16_ID : RefRadix4_f16.txt
+              Pattern REF_RADIX8_F16_ID : RefRadix8_f16.txt
+              Output OUT_F16_ID : Output
+
+              Functions {
+                 Legacy radix2 F16:test_radix2_f16
+                 Legacy radix4 F16:test_radix4_f16
+                 Legacy radix8 butterfly F16:test_radix8_butterfly_f16
+              }
+           }
+
            suite Transform Complex F16 {
               class = TransformCF16
               folder = TransformF16
