@@ -479,6 +479,7 @@ __STATIC_FORCEINLINE q15_t arm_pid_q15(
   \par Scaling and Overflow Behavior
          The function is implemented using an internal 32-bit accumulator.
          The accumulator maintains 1.31 format by truncating lower 31 bits of the intermediate multiplication in 2.62 format.
+         The intermediate products are saturated to 1.31 before the saturating addition and subtraction.
          There is saturation on the addition and subtraction, hence there is no risk of overflow.
  */
 __STATIC_FORCEINLINE void arm_park_q31(
@@ -493,17 +494,17 @@ __STATIC_FORCEINLINE void arm_park_q31(
     q31_t product3, product4;                    /* Temporary variables used to store intermediate results */
 
     /* Intermediate product is calculated by (Ialpha * cosVal) */
-    product1 = (q31_t) (((q63_t) (Ialpha) * (cosVal)) >> 31);
+    product1 = clip_q63_to_q31(((q63_t) (Ialpha) * (cosVal)) >> 31);
 
     /* Intermediate product is calculated by (Ibeta * sinVal) */
-    product2 = (q31_t) (((q63_t) (Ibeta) * (sinVal)) >> 31);
+    product2 = clip_q63_to_q31(((q63_t) (Ibeta) * (sinVal)) >> 31);
 
 
     /* Intermediate product is calculated by (Ialpha * sinVal) */
-    product3 = (q31_t) (((q63_t) (Ialpha) * (sinVal)) >> 31);
+    product3 = clip_q63_to_q31(((q63_t) (Ialpha) * (sinVal)) >> 31);
 
     /* Intermediate product is calculated by (Ibeta * cosVal) */
-    product4 = (q31_t) (((q63_t) (Ibeta) * (cosVal)) >> 31);
+    product4 = clip_q63_to_q31(((q63_t) (Ibeta) * (cosVal)) >> 31);
 
     /* Calculate pId by adding the two intermediate products 1 and 2 */
     *pId = __QADD(product1, product2);
@@ -576,7 +577,8 @@ __STATIC_FORCEINLINE void arm_park_q31(
   @par Scaling and Overflow Behavior
          The function is implemented using an internal 32-bit accumulator.
          The accumulator maintains 1.31 format by truncating lower 31 bits of the intermediate multiplication in 2.62 format.
-         There is saturation on the addition, hence there is no risk of overflow.
+         The intermediate products are saturated to 1.31 before the saturating addition and subtraction.
+         There is saturation on the addition and subtraction, hence there is no risk of overflow.
  */
 __STATIC_FORCEINLINE void arm_inv_park_q31(
   q31_t Id,
@@ -590,17 +592,17 @@ __STATIC_FORCEINLINE void arm_inv_park_q31(
     q31_t product3, product4;                    /* Temporary variables used to store intermediate results */
 
     /* Intermediate product is calculated by (Id * cosVal) */
-    product1 = (q31_t) (((q63_t) (Id) * (cosVal)) >> 31);
+    product1 = clip_q63_to_q31(((q63_t) (Id) * (cosVal)) >> 31);
 
     /* Intermediate product is calculated by (Iq * sinVal) */
-    product2 = (q31_t) (((q63_t) (Iq) * (sinVal)) >> 31);
+    product2 = clip_q63_to_q31(((q63_t) (Iq) * (sinVal)) >> 31);
 
 
     /* Intermediate product is calculated by (Id * sinVal) */
-    product3 = (q31_t) (((q63_t) (Id) * (sinVal)) >> 31);
+    product3 = clip_q63_to_q31(((q63_t) (Id) * (sinVal)) >> 31);
 
     /* Intermediate product is calculated by (Iq * cosVal) */
-    product4 = (q31_t) (((q63_t) (Iq) * (cosVal)) >> 31);
+    product4 = clip_q63_to_q31(((q63_t) (Iq) * (cosVal)) >> 31);
 
     /* Calculate pIalpha by using the two intermediate products 1 and 2 */
     *pIalpha = __QSUB(product1, product2);
@@ -670,7 +672,7 @@ __STATIC_FORCEINLINE void arm_inv_park_q31(
 
   \par Scaling and Overflow Behavior
          The function is implemented using an internal 32-bit accumulator.
-         The accumulator maintains 1.31 format by truncating lower 31 bits of the intermediate multiplication in 2.62 format.
+         The intermediate multiplications are shifted right by 30 bits and saturated to 1.31 before the saturating addition.
          There is saturation on the addition, hence there is no risk of overflow.
  */
 __STATIC_FORCEINLINE void arm_clarke_q31(
@@ -685,10 +687,10 @@ __STATIC_FORCEINLINE void arm_clarke_q31(
     *pIalpha = Ia;
 
     /* Intermediate product is calculated by (1/(sqrt(3)) * Ia) */
-    product1 = (q31_t) (((q63_t) Ia * 0x24F34E8B) >> 30);
+    product1 = clip_q63_to_q31(((q63_t) Ia * 0x24F34E8B) >> 30);
 
     /* Intermediate product is calculated by (2/sqrt(3) * Ib) */
-    product2 = (q31_t) (((q63_t) Ib * 0x49E69D16) >> 30);
+    product2 = clip_q63_to_q31(((q63_t) Ib * 0x49E69D16) >> 30);
 
     /* pIbeta is calculated by adding the intermediate products */
     *pIbeta = __QADD(product1, product2);
@@ -751,6 +753,7 @@ __STATIC_FORCEINLINE void arm_clarke_q31(
   \par Scaling and Overflow Behavior
          The function is implemented using an internal 32-bit accumulator.
          The accumulator maintains 1.31 format by truncating lower 31 bits of the intermediate multiplication in 2.62 format.
+         The intermediate products are saturated to 1.31 before the saturating subtraction.
          There is saturation on the subtraction, hence there is no risk of overflow.
  */
 __STATIC_FORCEINLINE void arm_inv_clarke_q31(
@@ -765,10 +768,10 @@ __STATIC_FORCEINLINE void arm_inv_clarke_q31(
     *pIa = Ialpha;
 
     /* Intermediate product is calculated by (1/(2*sqrt(3)) * Ia) */
-    product1 = (q31_t) (((q63_t) (Ialpha) * (0x40000000)) >> 31);
+    product1 = clip_q63_to_q31(((q63_t) (Ialpha) * (0x40000000)) >> 31);
 
     /* Intermediate product is calculated by (1/sqrt(3) * pIb) */
-    product2 = (q31_t) (((q63_t) (Ibeta) * (0x6ED9EBA1)) >> 31);
+    product2 = clip_q63_to_q31(((q63_t) (Ibeta) * (0x6ED9EBA1)) >> 31);
 
     /* pIb is calculated by subtracting the products */
     *pIb = __QSUB(product2, product1);
