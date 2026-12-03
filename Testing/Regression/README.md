@@ -68,7 +68,10 @@ For the negative control pass `--source /path/to/upstream/controller_functions.h
 The DSP image must report `FAIL: case=0 call=0 got=1 expected=0`; the runner
 checks that specific failure and returns success only when it is observed.
 This Corstone-300 model does not provide a Cortex-M4 execution target.
-The big-endian packed-state fallback is not exercised by these images.
+A fourth DSP image, `dsp_be_packing`, defines `ARM_MATH_BIG_ENDIAN` with
+`-mno-unaligned-access` on the little-endian model, so it runs the big-endian
+packed-state branch against gains packed the big-endian way. It checks that
+branch's arithmetic only; no image runs on a big-endian target.
 
 ## Fixed-point companion
 

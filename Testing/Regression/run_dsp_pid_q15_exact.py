@@ -12,6 +12,7 @@ import subprocess
 MIN, MAX = -32768, 32767
 BUILDS = (('dsp', 'cortex-m55+nomve', 1, ()),
           ('dsp_aligned', 'cortex-m55+nomve', 1, ('-mno-unaligned-access',)),
+          ('dsp_be_packing', 'cortex-m55+nomve', 1, ('-mno-unaligned-access', '-DARM_MATH_BIG_ENDIAN')),
           ('plain_c', 'cortex-m55+nomve+nodsp', 0, ()))
 
 
