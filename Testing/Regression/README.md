@@ -58,6 +58,25 @@ report `FAIL: matrix tail access rows=1 cols=1`; the patched source must report
 model status because UART-triggered shutdown alone does not encode pass/fail.
 This focused regression complements, rather than replaces, the upstream suites.
 
+## PID initialization single-saturation regression
+
+`run_pid_init_single_saturation.py` generates exact Python integer references for
+`arm_pid_init_q31` and `arm_pid_init_q15`: A0 is the saturated sum of Kp, Ki and Kd,
+A1 the saturated negation of Kp + 2Kd, and A2 is Kd. Each type has the D1 and D2
+cases from #152, all combinations of the two extrema, all 729 combinations of
+MIN, MIN+1, −0.5, −1 LSB, zero, 1 LSB, 0.5, MAX−1 and MAX, and 512 seeded
+gain triples. Both reset flags are checked with initially nonzero state.
+
+The runner builds Cortex-M55 DSP (`+nomve`) and plain C (`+nomve+nodsp`) images,
+and a DSP image with `ARM_MATH_BIG_ENDIAN` defined to check the other q15 packed
+coefficient layout. This last image tests the packing branch, not native
+big-endian execution. Each image must report `PASS: 5008 PID initialization
+cases (<image>)`. It accepts the same dependency, compiler, linker and
+optimization options as the matrix-tail runners. With `--source` naming the
+upstream `arm_pid_init_q31.c`, the negative control must report
+`FAIL: q31 D1 flag=0 A0 case=0 ...` in each image; the runner accepts the control
+only when that failure occurs and no PASS is printed.
+
 ## Q15 PID DSP exactness regression
 
 `dsp_pid_q15_exact.c` checks `arm_pid_q15` and `arm_pid_reset_q15` against

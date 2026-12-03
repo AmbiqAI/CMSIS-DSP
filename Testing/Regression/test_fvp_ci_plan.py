@@ -83,6 +83,12 @@ class Plan(unittest.TestCase):
         for path in ('Source/ControllerFunctions/arm_sin_cos_q31.c',
                      'Testing/Regression/mve_sin_cos_q31.c', 'Testing/Regression/run_mve_sin_cos_q31.py'):
             self.assertEqual(run_changed([path]), ['mve_sin_cos_q31'])
+        for kind in ('q31', 'q15'):
+            self.assertEqual(run_changed([f'Source/ControllerFunctions/arm_pid_init_{kind}.c']),
+                             ['pid_init_single_saturation'])
+        for own in ('Testing/Regression/pid_init_single_saturation.c',
+                    'Testing/Regression/run_pid_init_single_saturation.py'):
+            self.assertEqual(run_changed([own]), ['pid_init_single_saturation'])
         for own in ('Testing/Regression/clarke_park_q31_saturation.c',
                     'Testing/Regression/run_clarke_park_q31_saturation.py'):
             self.assertEqual(run_changed([own]), ['clarke_park_q31_saturation'])

@@ -57,15 +57,19 @@ ARM_DSP_ATTRIBUTE void arm_pid_init_q15(
 
 #if defined (ARM_MATH_DSP)
 
+  q31_t temp;
+
   /* Derived coefficient A0 */
-  S->A0 = __QADD16(__QADD16(S->Kp, S->Ki), S->Kd);
+  temp = S->Kp + S->Ki + S->Kd;
+  S->A0 = (q15_t) __SSAT(temp, 16);
 
   /* Derived coefficients and pack into A1 */
+  temp = __SSAT(-(S->Kd + S->Kd + S->Kp), 16);
 
 #ifndef  ARM_MATH_BIG_ENDIAN
-  S->A1 = __PKHBT(-__QADD16(__QADD16(S->Kd, S->Kd), S->Kp), S->Kd, 16);
+  S->A1 = __PKHBT(temp, S->Kd, 16);
 #else
-  S->A1 = __PKHBT(S->Kd, -__QADD16(__QADD16(S->Kd, S->Kd), S->Kp), 16);
+  S->A1 = __PKHBT(S->Kd, temp, 16);
 #endif
 
 #else

@@ -62,6 +62,9 @@ add_executable(test main.cpp
     Source/Tests/ComplexTestsF64.cpp
     Source/Tests/ComplexTestsQ15.cpp
     Source/Tests/ComplexTestsQ31.cpp
+    Source/Tests/ControllerPIDF32.cpp
+    Source/Tests/ControllerPIDQ15.cpp
+    Source/Tests/ControllerPIDQ31.cpp
     Source/Tests/ControllerClarkeParkF32.cpp
     Source/Tests/ControllerClarkeParkQ31.cpp
     Source/Tests/DECIMF64.cpp

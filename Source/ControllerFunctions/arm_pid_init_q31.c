@@ -55,27 +55,11 @@ ARM_DSP_ATTRIBUTE void arm_pid_init_q31(
   int32_t resetStateFlag)
 {
 
-#if defined (ARM_MATH_DSP)
-
   /* Derived coefficient A0 */
-  S->A0 = __QADD(__QADD(S->Kp, S->Ki), S->Kd);
+  S->A0 = clip_q63_to_q31((q63_t) S->Kp + S->Ki + S->Kd);
 
   /* Derived coefficient A1 */
-  S->A1 = -__QADD(__QADD(S->Kd, S->Kd), S->Kp);
-
-#else
-
-  q31_t temp;                                    /* to store the sum */
-
-  /* Derived coefficient A0 */
-  temp = clip_q63_to_q31((q63_t) S->Kp + S->Ki);
-  S->A0 = clip_q63_to_q31((q63_t) temp + S->Kd);
-
-  /* Derived coefficient A1 */
-  temp = clip_q63_to_q31((q63_t) S->Kd + S->Kd);
-  S->A1 = -clip_q63_to_q31((q63_t) temp + S->Kp);
-
-#endif /* #if defined (ARM_MATH_DSP) */
+  S->A1 = clip_q63_to_q31(-((q63_t) S->Kd + S->Kd + S->Kp));
 
   /* Derived coefficient A2 */
   S->A2 = S->Kd;
