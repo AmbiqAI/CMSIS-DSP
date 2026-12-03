@@ -24,7 +24,7 @@ concurrency:
 
 env:
   # The same helia-core-tester commit as hct-contracts.yml and hct-host-reference.yml.
-  HCT_REF: 044e62affb7a4f9f5752ee59e1eca02402915046
+  HCT_REF: dceefaf45696733466b773e8cc43920922eae573
   CC: gcc-14
 
 jobs:
