@@ -4454,6 +4454,8 @@ group Root {
               Pattern REF_RADIX4_Q15_ID : RefRadix4_q15.txt
               Pattern REF_RADIX2_Q31_ID : RefRadix2_q31.txt
               Pattern REF_RADIX4_Q31_ID : RefRadix4_q31.txt
+              Pattern EXPECTED_RADIX2_Q15_FLAG0_ID : ExpectedRadix2Flag0_q15.txt
+              Pattern EXPECTED_RADIX2_Q31_FLAG0_ID : ExpectedRadix2Flag0_q31.txt
               Output OUT_F32_ID : Output
               Output OUT_Q15_ID : Output
               Output OUT_Q31_ID : Output
@@ -4465,6 +4467,8 @@ group Root {
                  Legacy radix4 Q15:test_radix4_q15
                  Legacy radix2 Q31:test_radix2_q31
                  Legacy radix4 Q31:test_radix4_q31
+                 test_arm_cfft_radix2_q15_defect_1:test_arm_cfft_radix2_q15_defect_1
+                 test_arm_cfft_radix2_q31_defect_1:test_arm_cfft_radix2_q31_defect_1
               }
            }
 

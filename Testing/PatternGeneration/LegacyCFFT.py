@@ -348,36 +348,6 @@ def half_fft(values, radix, inverse):
     return data
 
 
-def half_radix8(values):
-    """A scalar binary16 radix-8 DIF model, with each multiply and add rounded separately."""
-    data = [half(x) for x in values]
-    n = len(data) // 2
-    span = n
-    while span >= 8:
-        quarter = span // 8
-        for base in range(0, n, span):
-            for j in range(quarter):
-                ids = [base + j + k * quarter for k in range(8)]
-                inputs = [complex(*data[2*i:2*i+2]) for i in ids]
-                outputs = []
-                for k in range(8):
-                    real, imag = half(0), half(0)
-                    for m, value in enumerate(inputs):
-                        angle = -2 * math.pi * m * k / 8
-                        c, s = half(math.cos(angle)), half(math.sin(angle))
-                        pr = half(half(value.real*c) - half(value.imag*s))
-                        pi = half(half(value.real*s) + half(value.imag*c))
-                        real, imag = half(real+pr), half(imag+pi)
-                    twiddle = -2 * math.pi * j * k / span
-                    c, s = half(math.cos(twiddle)), half(math.sin(twiddle))
-                    outputs.append((half(half(real*c)-half(imag*s)),
-                                    half(half(real*s)+half(imag*c))))
-                for i, z in zip(ids, outputs):
-                    data[2*i], data[2*i+1] = z
-        span //= 8
-    return data
-
-
 def reverse_bits(index, width):
     result = 0
     for _ in range(width):
@@ -419,10 +389,16 @@ def float_input(rng, kind, sizes):
 
 def fixed_input(rng, bits, sizes):
     scale = (1 << (bits-1))-1
+    minimum = -(1 << (bits-1))
+    edge = np.asarray([
+        [scale, scale], [minimum, minimum], [scale, minimum], [minimum, scale],
+        [scale-1, minimum+1], [minimum+1, scale-1], [scale, 0], [minimum, 0],
+    ], dtype=np.int64)
     values, offsets = [], {}
     for n in sizes:
         offsets[n] = len(values)
         samples = np.rint(rng.uniform(-0.02, 0.02, (n, 2))*scale).astype(np.int64)
+        samples[:len(edge)] = edge
         values.extend(int(x) for x in samples.reshape(-1))
     return values, offsets
 
@@ -475,7 +451,7 @@ def patterns():
     for kind in ("f32", "f16"):
         inputs[kind], offsets = float_input(rng, kind, sizes)
         files[f"Inputs1_{kind}.txt"] = render(kind, inputs[kind])
-    for kind, bits in (("q15",15), ("q31",31)):
+    for kind, bits in (("q15",16), ("q31",32)):
         inputs[kind], offsets = fixed_input(rng, bits, sizes)
         files[f"Inputs1_{kind}.txt"] = render(kind, inputs[kind])
     for radix, lengths in ((2,RADIX2),(4,RADIX4)):
@@ -499,12 +475,11 @@ def patterns():
             elif kind == "f16":
                 encoded = [f16_bits(value) for value in encoded]
             files[f"RefRadix{radix}_{kind}.txt"] = render(kind, encoded)
-    f16 = decode_inputs(inputs["f16"], "f16")
-    offset = offsets[64]
-    radix8 = half_radix8(f16[offset:offset+128])
-    order = [reverse_bits(i, 6) for i in range(64)]
-    radix8 = [x for i in order for x in radix8[2*i:2*i+2]]
-    files["RefRadix8_f16.txt"] = render("f16", [f16_bits(x) for x in radix8])
+    for kind, bits in (("q15", 15), ("q31", 31)):
+        offset = offsets[16]
+        source = inputs[kind][offset:offset+32]
+        contract = radix2_fixed(source, bits, False)
+        files[f"ExpectedRadix2Flag0_{kind}.txt"] = render(kind, contract)
     return files
 
 

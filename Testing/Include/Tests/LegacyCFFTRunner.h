@@ -12,7 +12,7 @@ namespace LegacyCFFTTest
 template<bool Floating, typename T, typename Instance, typename Init, typename Execute>
 void run(Client::Pattern<T> &input,
          Client::Pattern<uint32_t> &sizes,
-         Client::RefPattern<T> &reference,
+         Client::Pattern<T> &reference,
          Client::LocalPattern<T> &output,
          Init init,
          Execute execute,

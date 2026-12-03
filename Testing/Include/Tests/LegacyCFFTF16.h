@@ -18,9 +18,8 @@ private:
     Client::Pattern<float16_t> inputF16;
     Client::Pattern<uint32_t> sizesRadix2;
     Client::Pattern<uint32_t> sizesRadix4;
-    Client::RefPattern<float16_t> refRadix2F16;
-    Client::RefPattern<float16_t> refRadix4F16;
-    Client::RefPattern<float16_t> refRadix8F16;
+    Client::Pattern<float16_t> refRadix2F16;
+    Client::Pattern<float16_t> refRadix4F16;
     Client::LocalPattern<float16_t> outputF16;
 };
 
