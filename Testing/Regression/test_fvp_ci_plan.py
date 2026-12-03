@@ -73,7 +73,16 @@ class Plan(unittest.TestCase):
                 if a.startswith('@'):
                     self.assertTrue((plan.REPO / a[1:]).exists(), (r['name'], a))
 
+    def test_sin_cos_q31_builds_and_control(self):
+        entry = next(r for r in plan.RUNNERS if r['name'] == 'mve_sin_cos_q31')
+        self.assertEqual(entry['opts'], ['O2', 'O3'])
+        self.assertEqual(entry['compilers'], ['gcc', 'clang'])
+        self.assertEqual(entry['control'], ['--source', '@Source/ControllerFunctions/arm_sin_cos_q31.c'])
+
     def test_kernel_change_selects_only_its_runners(self):
+        for path in ('Source/ControllerFunctions/arm_sin_cos_q31.c',
+                     'Testing/Regression/mve_sin_cos_q31.c', 'Testing/Regression/run_mve_sin_cos_q31.py'):
+            self.assertEqual(run_changed([path]), ['mve_sin_cos_q31'])
         for kind in ('q31', 'q15'):
             self.assertEqual(run_changed([f'Source/ControllerFunctions/arm_pid_init_{kind}.c']),
                              ['pid_init_single_saturation'])
@@ -215,7 +224,7 @@ class Plan(unittest.TestCase):
                 self.assertEqual(run_changed([f'Source/TransformFunctions/RFFTFixedTables/arm_rfft_init_{n}_{kind}.c']),
                                  ['mve_rfft_input_bound'])
         self.assertEqual(run_changed(['Source/CommonTables/arm_common_tables.c']),
-                         ['cmplx_mag_mult_real_exact', 'mve_cmplx_mag_q31_exact', 'mve_fast_math_exact',
+                         ['mve_sin_cos_q31', 'cmplx_mag_mult_real_exact', 'mve_cmplx_mag_q31_exact', 'mve_fast_math_exact',
                           'mve_kullback_leibler_special', 'mve_cfft_q31_guard', 'mve_cfft_q15_unaligned',
                           'mve_cfft_overread', 'mve_rfft_input_bound', 'mve_svm_predict_exact',
                           'mve_rfft_table_guards'])

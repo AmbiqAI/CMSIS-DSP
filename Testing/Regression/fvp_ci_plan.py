@@ -58,6 +58,10 @@ def mve_tail_loads(group, sources, control):
 
 
 RUNNERS = [
+    {'name': 'mve_sin_cos_q31', 'script': 'run_mve_sin_cos_q31.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [S + 'ControllerFunctions/arm_sin_cos_q31.c', CT + 'arm_common_tables.c'],
+     'control': ['--source', '@' + S + 'ControllerFunctions/arm_sin_cos_q31.c']},
     {'name': 'pid_init_single_saturation', 'script': 'run_pid_init_single_saturation.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH,
      'paths': [S + f'ControllerFunctions/arm_pid_init_{t}.c' for t in ('q31', 'q15')],
