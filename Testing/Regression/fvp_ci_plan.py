@@ -58,6 +58,10 @@ def mve_tail_loads(group, sources, control):
 
 
 RUNNERS = [
+    {'name': 'mve_sin_cos_q31', 'script': 'run_mve_sin_cos_q31.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [S + 'ControllerFunctions/arm_sin_cos_q31.c', CT + 'arm_common_tables.c'],
+     'control': ['--source', '@' + S + 'ControllerFunctions/arm_sin_cos_q31.c']},
     {'name': 'dsp_pid_q15_exact', 'script': 'run_dsp_pid_q15_exact.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH, 'paths': [S + 'ControllerFunctions/arm_pid_reset_q15.c'],
      'control': ['--source', '@Include/dsp/controller_functions.h']},
