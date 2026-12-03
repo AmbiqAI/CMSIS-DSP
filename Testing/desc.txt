@@ -887,6 +887,7 @@ group Root {
               Functions {
                 arm_copy_f32:test_support_remainders_f32
                 arm_gaussian_naive_bayes_predict_f32:test_gaussian_naive_bayes_remainders_f32
+                arm_gaussian_naive_bayes_predict_f32:test_arm_gaussian_naive_bayes_predict_f32_defect_1
               }
            }
 
