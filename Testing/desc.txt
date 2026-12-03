@@ -75,6 +75,9 @@ group Root {
               Functions {
                 arm_pid_init_q15:test_pid_init_q15
                 arm_pid_q15:test_pid_q15
+              }
+           }
+
            suite Clarke Park F32 {
               class = ControllerClarkeParkF32
               folder = ControllerClarkeParkF32
