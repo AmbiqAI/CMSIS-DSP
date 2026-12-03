@@ -6,7 +6,7 @@ import os
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FOLDER = os.path.join(HERE, "..", "Patterns", "DSP", "Filtering", "FASTOPT", "FilterFastOpt")
+FOLDER = os.path.join(HERE, "..", "Patterns", "DSP", "Filtering", "EXACT", "FilterFastOpt")
 LENGTHS = (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 15, 16, 17, 31, 32, 33)
 CONV_LENGTHS = LENGTHS[1:]
 FIR_TAPS_Q15 = (4, 6, 8, 10, 16, 18, 32)
@@ -25,7 +25,7 @@ def sat(value, bits):
 def pattern(values, kind):
     bits, code = {"q7": (8, "B"), "q15": (16, "H"), "q31": (32, "W"), "u32": (32, "W")}[kind]
     if kind == "u32":
-        body = "".join(f"0x{v:08X}\n" for v in values)
+        body = "".join(f"// {v}\n0x{v:08X}\n" for v in values)
     else:
         body = "".join(f"// {v}\n0x{v & ((1 << bits) - 1):0{bits // 4}X}\n" for v in values)
     return f"{code}\n{len(values)}\n{body}"
@@ -69,8 +69,9 @@ def fir_call(samples, history, coefs, mode, bits):
         window = history + [sample]
         acc = 0
         for x, c in zip(window, coefs):
-            if mode == "fast31":
-                acc = signed(acc + ((x * c) >> 32), 32)
+            if mode.startswith("fast31"):
+                product = x * c
+                acc = signed(acc + ((product + (1 << 31)) >> 32 if mode == "fast31r" else product >> 32), 32)
             elif mode == "fast15":
                 acc = signed(acc + x * c, 32)
             else:
@@ -95,14 +96,18 @@ def decimate_call(samples, history, coefs, factor, mode, bits):
 
 
 def biquad_call(samples, state, coefs, mode, bits):
-    b0, b1, b2, a1, a2 = coefs
+    if bits == 15:
+        b0, _zero, b1, b2, a1, a2 = coefs
+    else:
+        b0, b1, b2, a1, a2 = coefs
     x1, x2, y1, y2 = state
     out = []
     for x in samples:
         terms = ((b0, x), (b1, x1), (b2, x2), (a1, y1), (a2, y2))
         acc = 0
         for c, v in terms:
-            product = (c * v) >> 32 if mode == "fast31" else c * v
+            product = ((c * v + (1 << 31)) >> 32 if mode == "fast31r" else (c * v) >> 32
+                       if mode == "fast31" else c * v)
             acc = signed(acc + product, 32)
         y = sat(acc >> 15, 16) if bits == 15 else signed(acc << 1, 32)
         out.append(y)
@@ -123,7 +128,7 @@ def build():
     q7 = [int(x) for x in rng.integers(-12, 13, 73)] + [-128, -128]
     coefs15 = [int(x) for x in rng.integers(-300, 301, 33)] + [32767] * 33
     coefs31 = [int(x) for x in rng.integers(-(1 << 24), 1 << 24, 33)] + [(1 << 31) - 1] * 33
-    biquad15 = [8192, 4096, -2048, 1024, -512]
+    biquad15 = [8192, 0, 4096, -2048, 1024, -512]
     biquad31 = [1 << 28, 1 << 27, -(1 << 25), 1 << 24, -(1 << 23)]
 
     pairs = []
@@ -131,19 +136,19 @@ def build():
         pairs.extend(((n, n), (n, 5), (5, n)))
     refs = {}
 
-    def pair_refs(a, b, mode, shift, out_bits, include_edge=False):
+    def pair_refs(a, b, mode, shift, edge=None):
         values = []
         for na, nb in pairs:
             values.extend(conv(a[:na], b[:nb], mode, shift))
-        if include_edge:
-            values.extend(conv([-32768], [-32768], "precise", 15))
+        if edge:
+            values.extend(conv([edge[0]], [edge[1]], "precise", shift))
         return values
 
-    refs["ConvFastQ15"] = pair_refs(q15[:33], q15[40:73], "fast15", 15, 16)
-    refs["ConvFastOptQ15"] = pair_refs(q15[:33], q15[40:73], "fast15", 15, 16)
-    refs["ConvOptQ15"] = pair_refs(q15[:33], q15[40:73], "precise", 15, 16, True)
-    refs["ConvFastQ31"] = pair_refs(q31[:33], q31[40:73], "fast31", 31, 32)
-    refs["ConvOptQ7"] = pair_refs(q7[:33], q7[40:73], "precise", 7, 8, True)
+    refs["ConvFastQ15"] = pair_refs(q15[:33], q15[40:73], "fast15", 15)
+    refs["ConvFastOptQ15"] = pair_refs(q15[:33], q15[40:73], "fast15", 15)
+    refs["ConvOptQ15"] = pair_refs(q15[:33], q15[40:73], "precise", 15, (-32768, -32768))
+    refs["ConvFastQ31"] = pair_refs(q31[:33], q31[40:73], "fast31", 31)
+    refs["ConvOptQ7"] = pair_refs(q7[:33], q7[40:73], "precise", 7, (-128, -128))
     refs["CorrelateFastQ15"] = []
     refs["CorrelateFastOptQ15"] = []
     refs["CorrelateOptQ15"] = []
@@ -160,7 +165,7 @@ def build():
 
     for kind, inputs, coefs, taps_list, mode, bits in (
             ("Q15", q15, coefs15, FIR_TAPS_Q15, "fast15", 15),
-            ("Q31", q31, coefs31, FIR_TAPS_Q31, "fast31", 31)):
+            ("Q31", q31, coefs31, FIR_TAPS_Q31, "fast31r", 31)):
         values = []
         for taps in taps_list:
             for n in LENGTHS:
@@ -193,7 +198,7 @@ def build():
 
     for kind, inputs, coefs, mode, bits in (
             ("Q15", q15, biquad15, "fast15", 15),
-            ("Q31", q31, biquad31, "fast31", 31)):
+            ("Q31", q31, biquad31, "fast31r", 31)):
         values = []
         for n in LENGTHS:
             state = [0, 0, 0, 0]
