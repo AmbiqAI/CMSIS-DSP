@@ -60,6 +60,8 @@ SupportBarTestsF32
 # rounded on variant C)
 SupportExactF32
 SupportExactF16
+# Track G: support and Gaussian Bayes block remainders, including Helium paths on variant G
+TrackGSupportBayesF32
 # #135: every sort algorithm at each blockSize from 0, exactly
 SortExactF32
 # E18: Matrix Unary

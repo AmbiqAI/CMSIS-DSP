@@ -112,6 +112,7 @@ add_executable(test main.cpp
     Source/Tests/StatsTestsQ31.cpp
     Source/Tests/SupportBarTestsF32.cpp
     Source/Tests/SupportExactF32.cpp
+    Source/Tests/TrackGSupportBayesF32.cpp
     Source/Tests/SupportTestsF32.cpp
     Source/Tests/SupportTestsF64.cpp
     Source/Tests/SupportTestsQ7.cpp

@@ -110,6 +110,7 @@ project:
         - file: ../Source/Tests/SupportExactF16.cpp
         - file: ../Source/Tests/SupportBarTestsF32.cpp
         - file: ../Source/Tests/SupportExactF32.cpp
+        - file: ../Source/Tests/TrackGSupportBayesF32.cpp
         - file: ../Source/Tests/SupportTestsF16.cpp
         - file: ../Source/Tests/SupportTestsF32.cpp
         - file: ../Source/Tests/SupportTestsF64.cpp
@@ -352,4 +353,3 @@ project:
     - regions: linker_scripts/ARMCM0P/region_defs.h
       for-context:
         - +VHT_M0P
-

@@ -388,6 +388,19 @@ class Shipped(unittest.TestCase):
             targets, _ = ci_plan.plan(inventory, enabled, [f"Source/SupportFunctions/arm_float_to_{kernel}.c"])
             self.assertEqual(targets, ["SupportExactF32"])
 
+    def test_track_g_support_bayes_kernels_run_remainder_suite(self):
+        root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        inventory = ci_plan.Inventory(root)
+        enabled = ci_plan.read_suites(os.path.join(root, "Testing", "cmake", "ci_suites.txt"), inventory)
+        for path in ("Source/SupportFunctions/arm_copy_f32.c",
+                     "Source/SupportFunctions/arm_fill_f32.c",
+                     "Source/SupportFunctions/arm_float_to_f64.c",
+                     "Source/SupportFunctions/arm_weighted_average_f32.c",
+                     "Source/BayesFunctions/arm_gaussian_naive_bayes_predict_f32.c"):
+            with self.subTest(path=path):
+                targets, _ = ci_plan.plan(inventory, enabled, [path])
+                self.assertIn("TrackGSupportBayesF32", targets)
+
     def test_sort_and_spline_kernels_run_a_ci_suite(self):
         root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         inventory = ci_plan.Inventory(root)

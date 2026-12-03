@@ -861,6 +861,35 @@ group Root {
 
            }
 
+           suite Track G Support Bayes F32 {
+              class = TrackGSupportBayesF32
+              folder = TrackGSupportBayesF32
+
+              Pattern INPUTS_F32_ID : Inputs1_f32.txt
+              Pattern WEIGHTS_F32_ID : Weights1_f32.txt
+              Pattern SIZES_S16_ID : Sizes1_s16.txt
+              Pattern COPY_REF_F32_ID : CopyRef1_f32.txt
+              Pattern FILL_REF_F32_ID : FillRef1_f32.txt
+              Pattern CONVERT_REF_F64_ID : ConvertRef1_f64.txt
+              Pattern AVERAGE_REF_F64_ID : AverageRef1_f64.txt
+              Pattern BAYES_PARAMS_F32_ID : BayesParams1_f32.txt
+              Pattern BAYES_REF_F64_ID : BayesRef1_f64.txt
+              Pattern PREDICT_REF_S16_ID : PredictRef1_s16.txt
+
+              Output COPY_OUTPUT_ID : CopyOutput
+              Output FILL_OUTPUT_ID : FillOutput
+              Output CONVERT_OUTPUT_ID : ConvertOutput
+              Output AVERAGE_OUTPUT_ID : AverageOutput
+              Output BAYES_OUTPUT_ID : BayesOutput
+              Output BAYES_TEMP_ID : BayesTemp
+              Output PREDICT_OUTPUT_ID : PredictOutput
+
+              Functions {
+                arm_copy_f32:test_support_remainders_f32
+                arm_gaussian_naive_bayes_predict_f32:test_gaussian_naive_bayes_remainders_f32
+              }
+           }
+
            suite Support Tests Q31 {
               class = SupportTestsQ31
               folder = SupportQ31
