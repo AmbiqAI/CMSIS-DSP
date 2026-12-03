@@ -107,16 +107,23 @@ void MatrixTrackGF16::test_matrix_f16()
         }
         }
         ASSERT_TRUE(status == ARM_MATH_SUCCESS);
-        // For the seeded dyadic cases 0-9 all intermediates are exact binary16:
-        // products are multiples of 1/16, bounded by 36; the bidiagonal
-        // solves and inverse use at most four powers of 1/4. Cholesky's
-        // exact diagonal is 4 and its off-diagonal is +/-1.
+        // Add/subtract and scale use quarters and sixteenths of magnitude
+        // at most 4. Transposes only copy. Multiplication accumulates at most
+        // nine sixteenths with magnitude at most 36; all are exact in binary16.
+        // Inverse and triangular solves use a bidiagonal matrix with diagonal
+        // 2, off-diagonal +/-1/2 and at most four rows; their dyadic
+        // intermediates are exactly representable. Cholesky reconstructs that
+        // same matrix (diagonal 2, off-diagonal +/-1/2) exactly. Thus each
+        // of these operations has zero error for these particular inputs.
         //
         // For 10-11 the only nontrivial reflector is [+-3,4,0,...].
         // The norm 5 and reciprocal 1/8 are exact. tau=8/5 incurs <=u
-        // relative error, u=2^-11. R has at most three further rounded
-        // products/subtractions of magnitude <=8; Q at most three of
-        // magnitude <=2. These absolute bounds also cover non-FMA code.
+        // relative error, u=2^-11, hence absolute error <=2u. R's dot
+        // product is exact and the subsequent scaled reflector update has
+        // magnitudes <=8; allowing 2u in tau and three roundings gives
+        // <=64u absolute error. Q applies the same reflector to identity
+        // with magnitudes <=2, giving <=16u. Separate products and adds
+        // are included; no fused operation is assumed.
         constexpr double u = 1.0 / 2048.0;
         if (op < 10) check(out, ref, nr, 0.0);
         else if (op == 10)
@@ -171,6 +178,19 @@ void MatrixTrackGF16::test_matrix_errors_f16()
     ASSERT_TRUE(arm_mat_solve_lower_triangular_f16(&ma, &mb, &md) == ARM_MATH_SIZE_MISMATCH);
     ASSERT_TRUE(arm_mat_solve_upper_triangular_f16(&ma, &mb, &md) == ARM_MATH_SIZE_MISMATCH);
 #endif
+}
+
+void MatrixTrackGF16::test_arm_mat_qr_f16_defect_1()
+{
+    const float64_t expected[] = {-0.6, -0.8, -0.8, 0.6};
+    memset(out, 0, sizeof(out));
+    memset(q, 0, sizeof(q));
+    memset(tau, 0, sizeof(tau));
+    a[0] = 3; a[1] = 4;
+    tau[1] = 1; // Sentinel beyond the documented one-element tau.
+    arm_matrix_instance_f16 ma = {2, 1, a}, mr = {2, 1, out}, mq = {2, 2, q};
+    ASSERT_TRUE(arm_mat_qr_f16(&ma, 0, &mr, &mq, tau, tmpa, tmpb) == ARM_MATH_SUCCESS);
+    check(q, expected, 4, 16.0 / 2048.0);
 }
 
 void MatrixTrackGF16::setUp(Testing::testID_t id, std::vector<Testing::param_t>&, Client::PatternMgr *mgr)

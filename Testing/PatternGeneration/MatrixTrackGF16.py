@@ -80,6 +80,7 @@ def cases():
 
     # All nontrivial reflectors have alpha +/-3 and tail norm 4. Their exact
     # norm is 5, |alpha-beta|=8 and tau=8/5, away from threshold and zero.
+    # The nonzero QR columns are orthogonal with equal norm, so cond_2 = 1.
     for n in (1, 2, 7, 8, 9):
         for sign in (-1, 1):
             x = [half(sign * 3)] + ([half(4)] + [half(0)] * (n-2) if n > 1 else [])

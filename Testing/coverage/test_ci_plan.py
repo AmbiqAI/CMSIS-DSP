@@ -198,10 +198,11 @@ FLOAT16 = {
                                               "euclidean_distance jensenshannon_distance minkowski_distance"},
     "FastMathFunctions": {"FastMathF16": "atan2 vexp vinverse vlog"},
     "InterpolationFunctions": {"InterpolationTestsF16": "bilinear_interp linear_interp"},
-    "MatrixFunctions": {"BinaryTestsF16": "mat_cmplx_mult mat_mult",
-                        "UnaryTestsF16": "householder mat_add mat_cholesky mat_cmplx_trans mat_inverse mat_qr "
-                                         "mat_scale mat_solve_lower_triangular mat_solve_upper_triangular mat_sub "
-                                         "mat_trans mat_vec_mult"},
+    "MatrixFunctions": {"BinaryTestsF16": "mat_cmplx_mult",
+                        "UnaryTestsF16": "mat_vec_mult",
+                        "MatrixTrackGF16": "householder mat_add mat_cholesky mat_cmplx_trans mat_inverse mat_mult "
+                                           "mat_qr mat_scale mat_solve_lower_triangular mat_solve_upper_triangular "
+                                           "mat_sub mat_trans"},
     "SVMFunctions": {"SVMF16": "svm_linear_init svm_linear_predict svm_polynomial_init svm_polynomial_predict "
                                "svm_rbf_init svm_rbf_predict svm_sigmoid_init svm_sigmoid_predict"},
     "StatisticsFunctions": {"StatsTestsF16": "absmax absmax_no_idx absmin absmin_no_idx accumulate entropy "
@@ -228,7 +229,7 @@ FLOAT16_UNREACHED = (
 )
 E02 = ("BasicTestsF16", "StatsTestsF16", "SupportTestsF16", "SupportBarTestsF16", "InterpolationTestsF16", "SVMF16",
        "BayesF16", "DistanceTestsF16", "TransformCF16", "TransformRF16")
-# UnaryTestsF16 and BinaryTestsF16 fail on F and H at -O0, so the kernels only they reach run no suite yet.
+# UnaryTestsF16 and BinaryTestsF16 fail on F and H at -O0; their remaining kernels use other suites or remain uncovered.
 FLOAT16_SUITES_LEFT_OUT = ("BinaryTestsF16", "UnaryTestsF16")
 
 
@@ -250,6 +251,13 @@ class Shipped(unittest.TestCase):
 
     def test_suites_file_names_suites(self):
         self.assertTrue(self.enabled)
+
+    def test_float16_matrix_kernels_run_matrix_suite(self):
+        names = FLOAT16["MatrixFunctions"]["MatrixTrackGF16"].split()
+        for name in names:
+            path = f"Source/MatrixFunctions/arm_{name}_f16.c"
+            with self.subTest(path=path):
+                self.assertIn("MatrixTrackGF16", ci_plan.plan(self.inventory, self.enabled, [path])[0])
 
     def test_float16_filtering_kernels_run_their_suites(self):
         folder = "Source/FilteringFunctions"
@@ -340,8 +348,8 @@ class Shipped(unittest.TestCase):
     def test_float16_kernels_shared_by_several_suites(self):
         for kernel, suites in (
                 ("BasicMathFunctions/arm_add_f16.c", ["BasicTestsF16", "StatsTestsF16"]),
-                ("BasicMathFunctions/arm_dot_prod_f16.c", ["MFCCF16", "TransformBufferSizesF16", "BasicTestsF16",
-                                                          "DistanceTestsF16"]),
+                ("BasicMathFunctions/arm_dot_prod_f16.c", ["MatrixTrackGF16", "MFCCF16", "TransformBufferSizesF16",
+                                                          "BasicTestsF16", "DistanceTestsF16"]),
                 ("StatisticsFunctions/arm_max_f16.c", ["StatsTestsF16", "BayesF16"]),
                 ("StatisticsFunctions/arm_mean_f16.c", ["StatsTestsF16", "DistanceTestsF16"]),
                 ("SupportFunctions/arm_f16_to_q15.c", ["SupportExactF16", "SupportTestsF16"]),

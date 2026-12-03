@@ -68,6 +68,8 @@ UnaryTestsF32
 UnaryTestsQ31
 UnaryTestsQ15
 UnaryTestsQ7
+# Float16 matrix operations on well-conditioned inputs, including non-fused arithmetic
+MatrixTrackGF16
 # #148: each SVM prediction at 0 to 9 support vectors, on inputs whose class is exact
 SVMExactF32
 SVMExactF16
