@@ -55,6 +55,8 @@ project:
         - file: ../Source/Tests/ControllerPIDF32.cpp
         - file: ../Source/Tests/ControllerPIDQ15.cpp
         - file: ../Source/Tests/ControllerPIDQ31.cpp
+        - file: ../Source/Tests/ControllerClarkeParkF32.cpp
+        - file: ../Source/Tests/ControllerClarkeParkQ31.cpp
         - file: ../Source/Tests/DECIMF64.cpp
         - file: ../Source/Tests/DECIMF32.cpp
         - file: ../Source/Tests/DECIMQ15.cpp

@@ -89,6 +89,13 @@ class Plan(unittest.TestCase):
         for own in ('Testing/Regression/pid_init_single_saturation.c',
                     'Testing/Regression/run_pid_init_single_saturation.py'):
             self.assertEqual(run_changed([own]), ['pid_init_single_saturation'])
+        for own in ('Testing/Regression/clarke_park_q31_saturation.c',
+                    'Testing/Regression/run_clarke_park_q31_saturation.py'):
+            self.assertEqual(run_changed([own]), ['clarke_park_q31_saturation'])
+        entry = next(r for r in plan.RUNNERS if r['name'] == 'clarke_park_q31_saturation')
+        self.assertEqual(entry['opts'], plan.O2_O3)
+        self.assertEqual(entry['compilers'], plan.BOTH)
+        self.assertEqual(entry['control'], ['--source', '@Include/dsp/controller_functions.h'])
         self.assertEqual(run_changed(['Source/ControllerFunctions/arm_pid_reset_q15.c']), ['dsp_pid_q15_exact'])
         self.assertEqual(run_changed(['Testing/Regression/dsp_pid_q15_exact.c']), ['dsp_pid_q15_exact'])
         self.assertEqual(run_changed(['Testing/Regression/run_dsp_pid_q15_exact.py']), ['dsp_pid_q15_exact'])

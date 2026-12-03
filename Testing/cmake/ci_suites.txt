@@ -77,6 +77,9 @@ SVMExactF16
 ControllerPIDF32
 ControllerPIDQ31
 ControllerPIDQ15
+# #160: arm_clarke, arm_inv_clarke, arm_park and arm_inv_park f32 and q31 (q31 sums saturated once), edges, round trips
+ControllerClarkeParkF32
+ControllerClarkeParkQ31
 # E15: FIR
 FIRF64
 FIRF32
