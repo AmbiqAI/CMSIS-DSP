@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Ambiq Micro, Inc.
 # SPDX-License-Identifier: Apache-2.0
-"""Tests for the Q31 Clarke and Park case plan and reference."""
+"""Tests for the Q31 Clarke and Park case plan and reference, and for the ControllerClarkeParkQ31 patterns
+PatternGeneration/ControllerClarkePark.py takes from it."""
+import importlib.util
 import itertools
 from pathlib import Path
 import sys
@@ -9,6 +11,7 @@ import unittest
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent / 'PatternGeneration'))
 import run_clarke_park_q31_saturation as runner  # noqa: E402
 
 
@@ -61,6 +64,15 @@ class Saturation(unittest.TestCase):
         runner.park(runner.MIN, runner.MIN, runner.MIN, runner.MIN, note=events.add)
         self.assertEqual(events, {'park p1 overflows', 'park p2 overflows', 'park p3 overflows',
                                   'park p4 overflows', 'park first saturates'})
+
+    @unittest.skipUnless(importlib.util.find_spec('numpy'), 'the pattern generator needs numpy')
+    def test_patterns_are_the_generator_output(self):
+        import ControllerClarkePark as suite
+        folder = HERE.parent / 'Patterns/DSP/Controller'
+        for name, files in suite.patterns().items():
+            for file, text in files.items():
+                self.assertEqual((folder / name / file).read_text(), text, file)
+
 
 if __name__ == '__main__':
     unittest.main()
