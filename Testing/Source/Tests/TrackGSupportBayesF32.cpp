@@ -64,9 +64,11 @@ void TrackGSupportBayesF32::test_support_remainders_f32()
         {
             double actual = average;
             double expected = averageExpected[averagePos];
-            // Float64 references; 2e-6 absolute and 2e-5 relative allow float32 accumulation-order rounding,
-            // including the four-lane MVE reduction, without changing the bound between variants.
-            ASSERT_CLOSE_ERROR(expected, actual, 2.0e-6, 2.0e-5);
+            // Let N=sum(x*w), W=sum(w), A=sum(|x*w|), u=2^-24, gamma_k=ku/(1-ku).
+            // Numerator and denominator accumulation errors are bounded by a=gamma_2n*A and b=gamma_n.
+            // Including the rounded division, |d(N/W)| <= (a+|N|*b+u*(|N|+a))/(W*(1-b)).
+            // This is at most 9.288e-7 over the fixed inputs (n=17); use its rounded-up bound on every variant.
+            ASSERT_CLOSE_ERROR(expected, actual, 9.3e-7, 0.0);
             averageResult[averagePos++] = average;
         }
         pos += n;
@@ -127,9 +129,16 @@ void TrackGSupportBayesF32::test_gaussian_naive_bayes_remainders_f32()
         {
             double actual = output[row * 3U + c];
             double reference = expected[refPos++];
-            // Float64 Gaussian log-likelihood references; 1e-4 absolute and 1e-5 relative cover the
-            // accumulated float32 log/divide rounding and MVE reciprocal/reduction error at 17 dimensions.
-            ASSERT_CLOSE_ERROR(reference, actual, 1.0e-4, 1.0e-5);
+            // The repository gives no max-error guarantee for vlogq_f32 or vrecip_medprec_f32. On the fixed
+            // generated inputs, the LUT log polynomial's max absolute residual is 2.154e-7 and three
+            // reciprocal Newton steps leave max relative residual 5.365e-8. Let q=(x-theta)^2/sigma,
+            // L=sum|log(2*pi*sigma)|, Q=sum|q|, P=|log(prior)| and u=2^-24. For n terms, the tested
+            // approximation residuals, gamma_k=ku/(1-ku), gamma_3 local q arithmetic, gamma_(n+3)
+            // accumulation (covers scalar n-add sums and four-lane sums plus 3 horizontal adds), gamma_3
+            // final score operations, gamma_1 prior-log rounding, and sigma rounding give a maximum absolute
+            // bound of 3.591e-5 at n=17. Use 3.6e-5 on every variant. These measured approximation residuals
+            // are for this fixed generated input range, not a library-wide guarantee.
+            ASSERT_CLOSE_ERROR(reference, actual, 3.6e-5, 0.0);
         }
     }
 
@@ -142,7 +151,7 @@ void TrackGSupportBayesF32::test_gaussian_naive_bayes_remainders_f32()
     }
 }
 
-void TrackGSupportBayesF32::test_arm_gaussian_naive_bayes_predict_f32_defect_1()
+void TrackGSupportBayesF32::test_arm_gaussian_naive_bayes_predict_f32_remainder_17_output_only()
 {
     const uint32_t n = MAX_N;
     const float32_t *x = inputs.ptr();
@@ -171,15 +180,14 @@ void TrackGSupportBayesF32::test_arm_gaussian_naive_bayes_predict_f32_defect_1()
     instance.classPriors = &params[6];
     instance.epsilon = params[9];
 
-    // On variant G, the one-element MVE tail loads four values from these exact-length buffers.
+    // Checks the 17-dimension output only; the MVE tail over-read is not detected by this framework suite.
     prediction[0] = (int16_t)arm_gaussian_naive_bayes_predict_f32(&instance, x, output, temp);
     ASSERT_TRUE(prediction[0] == predictRef.ptr()[CASES - 1U]);
     for (uint32_t c = 0; c < 3U; c++)
     {
         double actual = output[c];
         double reference = expected[c];
-        // Float64 references; identical 1e-4 absolute and 1e-5 relative bounds on every variant.
-        ASSERT_CLOSE_ERROR(reference, actual, 1.0e-4, 1.0e-5);
+        ASSERT_CLOSE_ERROR(reference, actual, 3.6e-5, 0.0);
     }
     ASSERT_EMPTY_TAIL(bayesOutput);
     ASSERT_EMPTY_TAIL(predictOutput);
@@ -192,6 +200,9 @@ void TrackGSupportBayesF32::setUp(Testing::testID_t id, std::vector<Testing::par
     switch (id)
     {
     case TEST_SUPPORT_REMAINDERS_F32_1:
+    case TEST_SUPPORT_REMAINDERS_F32_2:
+    case TEST_SUPPORT_REMAINDERS_F32_3:
+    case TEST_SUPPORT_REMAINDERS_F32_4:
         inputs.reload(TrackGSupportBayesF32::INPUTS_F32_ID, mgr);
         weights.reload(TrackGSupportBayesF32::WEIGHTS_F32_ID, mgr);
         sizes.reload(TrackGSupportBayesF32::SIZES_S16_ID, mgr);
@@ -205,7 +216,7 @@ void TrackGSupportBayesF32::setUp(Testing::testID_t id, std::vector<Testing::par
         averageOutput.create(averageRef.nbSamples(), TrackGSupportBayesF32::AVERAGE_OUTPUT_ID, mgr);
         break;
 
-    case TEST_GAUSSIAN_NAIVE_BAYES_REMAINDERS_F32_2:
+    case TEST_GAUSSIAN_NAIVE_BAYES_REMAINDERS_F32_5:
         inputs.reload(TrackGSupportBayesF32::INPUTS_F32_ID, mgr);
         sizes.reload(TrackGSupportBayesF32::SIZES_S16_ID, mgr);
         bayesParams.reload(TrackGSupportBayesF32::BAYES_PARAMS_F32_ID, mgr);
@@ -216,7 +227,7 @@ void TrackGSupportBayesF32::setUp(Testing::testID_t id, std::vector<Testing::par
         predictOutput.create(CASES - 1U, TrackGSupportBayesF32::PREDICT_OUTPUT_ID, mgr);
         break;
 
-    case TEST_ARM_GAUSSIAN_NAIVE_BAYES_PREDICT_F32_DEFECT_1_3:
+    case TEST_ARM_GAUSSIAN_NAIVE_BAYES_PREDICT_F32_REMAINDER_17_OUTPUT_ONLY_6:
         inputs.reload(TrackGSupportBayesF32::INPUTS_F32_ID, mgr);
         bayesParams.reload(TrackGSupportBayesF32::BAYES_PARAMS_F32_ID, mgr);
         bayesRef.reload(TrackGSupportBayesF32::BAYES_REF_F64_ID, mgr);
@@ -233,18 +244,21 @@ void TrackGSupportBayesF32::tearDown(Testing::testID_t id, Client::PatternMgr *m
     switch (id)
     {
     case TEST_SUPPORT_REMAINDERS_F32_1:
+    case TEST_SUPPORT_REMAINDERS_F32_2:
+    case TEST_SUPPORT_REMAINDERS_F32_3:
+    case TEST_SUPPORT_REMAINDERS_F32_4:
         copyOutput.dump(mgr);
         fillOutput.dump(mgr);
         convertOutput.dump(mgr);
         averageOutput.dump(mgr);
         break;
 
-    case TEST_GAUSSIAN_NAIVE_BAYES_REMAINDERS_F32_2:
+    case TEST_GAUSSIAN_NAIVE_BAYES_REMAINDERS_F32_5:
         bayesOutput.dump(mgr);
         predictOutput.dump(mgr);
         break;
 
-    case TEST_ARM_GAUSSIAN_NAIVE_BAYES_PREDICT_F32_DEFECT_1_3:
+    case TEST_ARM_GAUSSIAN_NAIVE_BAYES_PREDICT_F32_REMAINDER_17_OUTPUT_ONLY_6:
         bayesOutput.dump(mgr);
         predictOutput.dump(mgr);
         break;
