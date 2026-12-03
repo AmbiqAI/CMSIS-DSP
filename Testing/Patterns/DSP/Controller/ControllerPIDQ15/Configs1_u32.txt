@@ -1,0 +1,82 @@
+W
+40
+// op 1
+0x00000001
+// gain row 0
+0x00000000
+// input offset 0
+0x00000000
+// n 16
+0x00000010
+// op 0
+0x00000000
+// gain row 1
+0x00000001
+// input offset 16
+0x00000010
+// n 16
+0x00000010
+// op 2
+0x00000002
+// gain row 1
+0x00000001
+// input offset 32
+0x00000020
+// n 24
+0x00000018
+// op 0
+0x00000000
+// gain row 2
+0x00000002
+// input offset 56
+0x00000038
+// n 1
+0x00000001
+// op 1
+0x00000001
+// gain row 0
+0x00000000
+// input offset 57
+0x00000039
+// n 0
+0x00000000
+// op 0
+0x00000000
+// gain row 1
+0x00000001
+// input offset 57
+0x00000039
+// n 16
+0x00000010
+// op 1
+0x00000001
+// gain row 6
+0x00000006
+// input offset 73
+0x00000049
+// n 4
+0x00000004
+// op 1
+0x00000001
+// gain row 15
+0x0000000F
+// input offset 77
+0x0000004D
+// n 12
+0x0000000C
+// op 0
+0x00000000
+// gain row 15
+0x0000000F
+// input offset 89
+0x00000059
+// n 16
+0x00000010
+// op 1
+0x00000001
+// gain row 16
+0x00000010
+// input offset 105
+0x00000069
+// n 3
+0x00000003
