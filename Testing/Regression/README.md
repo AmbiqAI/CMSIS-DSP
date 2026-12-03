@@ -1,3 +1,16 @@
+## Q31 sine and cosine regression
+
+`mve_sin_cos_q31.c` checks both outputs of `arm_sin_cos_q31` exactly against the integer interpolation model in
+`run_mve_sin_cos_q31.py`. The 4621 inputs include the two segments adjacent to the table's −1 entry, with 256
+fractional steps and endpoint neighbours, quadrant boundaries ±1 LSB, range endpoints, zero, the input
+`0xC0300000`, and 4096 seeded full-range samples. The runner also compares the model's cosine on those segments
+to float64 `cos`, with a bound of `(2π/512)^4/384 + 16/2^31` (cubic Hermite error plus quantization).
+It builds the plain C kernel for both `cortex-m55` and `cortex-m55+nomve` and requires
+`PASS: 4621 sin_cos_q31 cases (helium)` and `(scalar)`. It accepts the usual `--cmsis-core`, `--cortex-dfp`,
+`--fvp` or `--fvp-root`, `--compiler`, `--linker`, `--opt`, `--platform-linker` and `--build-dir` options.
+For a negative control, `--source` takes an upstream `arm_sin_cos_q31.c`; both images must report an overflow
+case and a failure summary. `test_run_mve_sin_cos_q31.py` pins the model's table, coverage, accuracy and verdict.
+
 # Standalone MVE matrix-tail regression
 
 `mve_matvec_tail.c` runs the handwritten f32 matrix-vector kernel with an

@@ -414,6 +414,19 @@ class Shipped(unittest.TestCase):
                      "Testing/Patterns/DSP/Matrix/Binary/BinaryExactF16/Refs1_f16.txt"):
             self.assertEqual(ci_plan.plan(inventory, enabled, [path])[0], ["BinaryExactF16"], path)
 
+    def test_controller_sin_cos_kernels_run_their_suites(self):
+        for kind in ("f32", "q31"):
+            suite = f"ControllerSinCos{kind.upper()}"
+            for path in (f"Source/ControllerFunctions/arm_sin_cos_{kind}.c",
+                         f"Testing/Source/Tests/{suite}.cpp", f"Testing/Include/Tests/{suite}.h",
+                         f"Testing/Patterns/DSP/Controller/{suite}/Inputs1_{kind}.txt",
+                         f"Testing/Patterns/DSP/Controller/{suite}/Refs1_f64.txt"):
+                with self.subTest(path=path):
+                    self.assertTrue(os.path.isfile(os.path.join(self.root, path)), path)
+                    self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], [suite])
+        path = "Testing/Patterns/DSP/Controller/ControllerSinCosQ31/Exact1_q31.txt"
+        self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], ["ControllerSinCosQ31"])
+
     def test_svm_kernels_run_their_exact_suites(self):
         # SVMF32 is not enabled, so the float32 kernels run the exact suite alone.
         for kernel in ("linear", "polynomial", "rbf", "sigmoid"):
@@ -427,6 +440,20 @@ class Shipped(unittest.TestCase):
                          f"Testing/Patterns/DSP/SVM/SVMExact{kind}/InputsLinear1_{kind.lower()}.txt"):
                 self.assertTrue(os.path.isfile(os.path.join(self.root, path)), path)
                 self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], [f"SVMExact{kind}"], path)
+
+    def test_fixed_rfft_initialisers_run_their_suites(self):
+        # TransformBufferSizes calls some of the initialisers too, so it may run alongside.
+        for kind in ("Q15", "Q31"):
+            suite = f"TransformRFFTFixed{kind}"
+            for n in (32, 64, 128, 256, 512, 1024, 2048, 4096, 8192):
+                path = f"Source/TransformFunctions/RFFTFixedTables/arm_rfft_init_{n}_{kind.lower()}.c"
+                self.assertTrue(os.path.isfile(os.path.join(self.root, path)), path)
+                self.assertIn(suite, ci_plan.plan(self.inventory, self.enabled, [path])[0], path)
+            for path in (f"Testing/Source/Tests/{suite}.cpp", f"Testing/Include/Tests/{suite}.h",
+                         f"Testing/Patterns/DSP/Transform/{suite}/InitRefs1_s32.txt",
+                         f"Testing/Patterns/DSP/Transform/{suite}/Inputs1_{kind.lower()}.txt"):
+                self.assertTrue(os.path.isfile(os.path.join(self.root, path)), path)
+                self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], [suite], path)
 
 
     def test_clarke_park_header_runs_its_suites(self):
