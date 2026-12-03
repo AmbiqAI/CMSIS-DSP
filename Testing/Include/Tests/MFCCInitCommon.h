@@ -4,6 +4,7 @@
 #include <string.h>
 #include <vector>
 #include "Error.h"
+#include "dsp/transform_functions.h"
 
 template <typename T>
 struct MFCCInitTables
@@ -51,28 +52,96 @@ static MFCCInitTables<T> makeMfccInitTables(uint32_t fftLen, const MFCCInitTable
     return {20, 13, set.dctCoefs, set.filterPos[0], set.filterLengths[0], set.filterCoefs[0], largeWindow};
 }
 
+static bool sameCfftInstance(const arm_cfft_instance_q15 &a, const arm_cfft_instance_q15 &b)
+{
+#if defined(ARM_MATH_NEON)
+    return a.fftLen == b.fftLen && a.pTwiddle == b.pTwiddle &&
+           a.last_twiddles == b.last_twiddles && a.factors == b.factors &&
+           a.algorithm_flag == b.algorithm_flag;
+#else
+    bool same = a.fftLen == b.fftLen && a.pTwiddle == b.pTwiddle &&
+                a.pBitRevTable == b.pBitRevTable && a.bitRevLength == b.bitRevLength;
+#if defined(ARM_MATH_MVEI) && !defined(ARM_MATH_AUTOVECTORIZE)
+    same = same && a.rearranged_twiddle_tab_stride1_arr == b.rearranged_twiddle_tab_stride1_arr &&
+           a.rearranged_twiddle_tab_stride2_arr == b.rearranged_twiddle_tab_stride2_arr &&
+           a.rearranged_twiddle_tab_stride3_arr == b.rearranged_twiddle_tab_stride3_arr &&
+           a.rearranged_twiddle_stride1 == b.rearranged_twiddle_stride1 &&
+           a.rearranged_twiddle_stride2 == b.rearranged_twiddle_stride2 &&
+           a.rearranged_twiddle_stride3 == b.rearranged_twiddle_stride3;
+#endif
+    return same;
+#endif
+}
+
+static bool sameCfftInstance(const arm_cfft_instance_q31 &a, const arm_cfft_instance_q31 &b)
+{
+#if defined(ARM_MATH_NEON)
+    return a.fftLen == b.fftLen && a.pTwiddle == b.pTwiddle &&
+           a.last_twiddles == b.last_twiddles && a.factors == b.factors &&
+           a.algorithm_flag == b.algorithm_flag;
+#else
+    bool same = a.fftLen == b.fftLen && a.pTwiddle == b.pTwiddle &&
+                a.pBitRevTable == b.pBitRevTable && a.bitRevLength == b.bitRevLength;
+#if defined(ARM_MATH_MVEI) && !defined(ARM_MATH_AUTOVECTORIZE)
+    same = same && a.rearranged_twiddle_tab_stride1_arr == b.rearranged_twiddle_tab_stride1_arr &&
+           a.rearranged_twiddle_tab_stride2_arr == b.rearranged_twiddle_tab_stride2_arr &&
+           a.rearranged_twiddle_tab_stride3_arr == b.rearranged_twiddle_tab_stride3_arr &&
+           a.rearranged_twiddle_stride1 == b.rearranged_twiddle_stride1 &&
+           a.rearranged_twiddle_stride2 == b.rearranged_twiddle_stride2 &&
+           a.rearranged_twiddle_stride3 == b.rearranged_twiddle_stride3;
+#endif
+    return same;
+#endif
+}
+
 static bool sameMfccInstance(const arm_mfcc_instance_q15 &a, const arm_mfcc_instance_q15 &b)
 {
-    arm_mfcc_instance_q15 x = a, y = b;
-#if !defined(ARM_MATH_NEON)
-    /* Fixed-size Q15 FFTs use compact coefficient tables; generic FFTs use shared master tables. */
-    x.rfft.pTwiddleAReal = y.rfft.pTwiddleAReal = NULL;
-    x.rfft.pTwiddleBReal = y.rfft.pTwiddleBReal = NULL;
-    x.rfft.twidCoefRModifier = y.rfft.twidCoefRModifier = 0U;
+    bool same = a.dctCoefs == b.dctCoefs && a.filterCoefs == b.filterCoefs &&
+                a.windowCoefs == b.windowCoefs && a.filterPos == b.filterPos &&
+                a.filterLengths == b.filterLengths && a.fftLen == b.fftLen &&
+                a.nbMelFilters == b.nbMelFilters && a.nbDctOutputs == b.nbDctOutputs;
+#if defined(ARM_MFCC_USE_CFFT)
+    return same && sameCfftInstance(a.cfft, b.cfft);
+#elif defined(ARM_MATH_NEON)
+    return same && a.rfft.nfft == b.rfft.nfft && a.rfft.ncfft == b.rfft.ncfft &&
+           a.rfft.factors == b.rfft.factors && a.rfft.twiddles == b.rfft.twiddles &&
+           a.rfft.super_twiddles == b.rfft.super_twiddles;
+#else
+    /* Fixed-size initializers use compact RFFT tables and a different stride. */
+    same = same && a.rfft.fftLenReal == b.rfft.fftLenReal &&
+           a.rfft.ifftFlagR == b.rfft.ifftFlagR &&
+           a.rfft.bitReverseFlagR == b.rfft.bitReverseFlagR;
+#if defined(ARM_MATH_MVEI) && !defined(ARM_MATH_AUTOVECTORIZE)
+    return same && sameCfftInstance(a.rfft.cfftInst, b.rfft.cfftInst);
+#else
+    return same && a.rfft.pCfft == b.rfft.pCfft;
 #endif
-    return memcmp(&x, &y, sizeof(x)) == 0;
+#endif
 }
 
 static bool sameMfccInstance(const arm_mfcc_instance_q31 &a, const arm_mfcc_instance_q31 &b)
 {
-    arm_mfcc_instance_q31 x = a, y = b;
-#if !defined(ARM_MATH_NEON)
-    /* Fixed-size Q31 FFTs use compact coefficient tables; the generic API uses shared master tables. */
-    x.rfft.pTwiddleAReal = y.rfft.pTwiddleAReal = NULL;
-    x.rfft.pTwiddleBReal = y.rfft.pTwiddleBReal = NULL;
-    x.rfft.twidCoefRModifier = y.rfft.twidCoefRModifier = 0U;
+    bool same = a.dctCoefs == b.dctCoefs && a.filterCoefs == b.filterCoefs &&
+                a.windowCoefs == b.windowCoefs && a.filterPos == b.filterPos &&
+                a.filterLengths == b.filterLengths && a.fftLen == b.fftLen &&
+                a.nbMelFilters == b.nbMelFilters && a.nbDctOutputs == b.nbDctOutputs;
+#if defined(ARM_MFCC_USE_CFFT)
+    return same && sameCfftInstance(a.cfft, b.cfft);
+#elif defined(ARM_MATH_NEON)
+    return same && a.rfft.nfft == b.rfft.nfft && a.rfft.ncfft == b.rfft.ncfft &&
+           a.rfft.factors == b.rfft.factors && a.rfft.twiddles == b.rfft.twiddles &&
+           a.rfft.super_twiddles == b.rfft.super_twiddles;
+#else
+    /* Fixed-size initializers use compact RFFT tables and a different stride. */
+    same = same && a.rfft.fftLenReal == b.rfft.fftLenReal &&
+           a.rfft.ifftFlagR == b.rfft.ifftFlagR &&
+           a.rfft.bitReverseFlagR == b.rfft.bitReverseFlagR;
+#if defined(ARM_MATH_MVEI) && !defined(ARM_MATH_AUTOVECTORIZE)
+    return same && sameCfftInstance(a.rfft.cfftInst, b.rfft.cfftInst);
+#else
+    return same && a.rfft.pCfft == b.rfft.pCfft;
 #endif
-    return memcmp(&x, &y, sizeof(x)) == 0;
+#endif
 }
 
 template <typename Instance>

@@ -35,7 +35,6 @@ def patterns():
         if kind == "f32":
             values = rng.uniform(-0.2, 0.2, count).astype(np.float32)
             bits = values.view(np.uint32)
-            comments = [repr(float(v)) for v in values]
             files[kind] = render(kind, bits)
         elif kind == "f16":
             values = rng.uniform(-0.2, 0.2, count).astype(np.float16)
