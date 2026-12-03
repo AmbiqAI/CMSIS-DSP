@@ -27,7 +27,9 @@
                 S.Kp = g[0]; S.Ki = g[1]; S.Kd = g[2];
                 memcpy(S.state, inputs.ptr(), sizeof(S.state));
                 arm_pid_init_q15(&S, flag);
-#if defined (ARM_MATH_DSP)
+#if defined (ARM_MATH_DSP) && defined (ARM_MATH_BIG_ENDIAN)
+                out[0] = S.A0; out[1] = (q15_t)(S.A1 >> 16); out[2] = (q15_t)(S.A1 & 0xFFFF);
+#elif defined (ARM_MATH_DSP)
                 out[0] = S.A0; out[1] = (q15_t)(S.A1 & 0xFFFF); out[2] = (q15_t)(S.A1 >> 16);
 #else
                 out[0] = S.A0; out[1] = S.A1; out[2] = S.A2;
