@@ -1,0 +1,20 @@
+/home/runner/work/CMSIS-DSP/CMSIS-DSP/.matrix-track-build/gen/BasicTestsF32/GeneratedSource/TestDesc.cpp: \
+  /home/runner/work/CMSIS-DSP/CMSIS-DSP/.matrix-track-build/Output.pickle \
+  /home/runner/work/CMSIS-DSP/CMSIS-DSP/Testing/Patterns/DSP/BasicMaths/BasicMathsF32/Input12_f32.txt \
+  /home/runner/work/CMSIS-DSP/CMSIS-DSP/Testing/Patterns/DSP/BasicMaths/BasicMathsF32/Input1_f32.txt \
+  /home/runner/work/CMSIS-DSP/CMSIS-DSP/Testing/Patterns/DSP/BasicMaths/BasicMathsF32/Input2_f32.txt \
+  /home/runner/work/CMSIS-DSP/CMSIS-DSP/Testing/Patterns/DSP/BasicMaths/BasicMathsF32/Reference10_f32.txt \
+  /home/runner/work/CMSIS-DSP/CMSIS-DSP/Testing/Patterns/DSP/BasicMaths/BasicMathsF32/Reference11_f32.txt \
+  /home/runner/work/CMSIS-DSP/CMSIS-DSP/Testing/Patterns/DSP/BasicMaths/BasicMathsF32/Reference12_f32.txt \
+  /home/runner/work/CMSIS-DSP/CMSIS-DSP/Testing/Patterns/DSP/BasicMaths/BasicMathsF32/Reference13_f32.txt \
+  /home/runner/work/CMSIS-DSP/CMSIS-DSP/Testing/Patterns/DSP/BasicMaths/BasicMathsF32/Reference14_f32.txt \
+  /home/runner/work/CMSIS-DSP/CMSIS-DSP/Testing/Patterns/DSP/BasicMaths/BasicMathsF32/Reference1_f32.txt \
+  /home/runner/work/CMSIS-DSP/CMSIS-DSP/Testing/Patterns/DSP/BasicMaths/BasicMathsF32/Reference2_f32.txt \
+  /home/runner/work/CMSIS-DSP/CMSIS-DSP/Testing/Patterns/DSP/BasicMaths/BasicMathsF32/Reference3_f32.txt \
+  /home/runner/work/CMSIS-DSP/CMSIS-DSP/Testing/Patterns/DSP/BasicMaths/BasicMathsF32/Reference4_f32.txt \
+  /home/runner/work/CMSIS-DSP/CMSIS-DSP/Testing/Patterns/DSP/BasicMaths/BasicMathsF32/Reference5_f32.txt \
+  /home/runner/work/CMSIS-DSP/CMSIS-DSP/Testing/Patterns/DSP/BasicMaths/BasicMathsF32/Reference6_f32.txt \
+  /home/runner/work/CMSIS-DSP/CMSIS-DSP/Testing/Patterns/DSP/BasicMaths/BasicMathsF32/Reference7_f32.txt \
+  /home/runner/work/CMSIS-DSP/CMSIS-DSP/Testing/Patterns/DSP/BasicMaths/BasicMathsF32/Reference8_f32.txt \
+  /home/runner/work/CMSIS-DSP/CMSIS-DSP/Testing/Patterns/DSP/BasicMaths/BasicMathsF32/Reference9_f32.txt \
+  /usr/lib/python3/dist-packages/pyparsing/core.py

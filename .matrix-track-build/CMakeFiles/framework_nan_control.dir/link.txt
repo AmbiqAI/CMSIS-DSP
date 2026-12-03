@@ -1,0 +1,1 @@
+/usr/bin/clang++ -D__ARM_FP16_FORMAT_IEEE=1 -D__fp16=_Float16 -Xlinker --dependency-file=CMakeFiles/framework_nan_control.dir/link.d CMakeFiles/framework_nan_control.dir/framework_nan_control.cpp.o -o framework_nan_control  libdsp_test_framework.a dsp/libCMSISDSP.a -lm

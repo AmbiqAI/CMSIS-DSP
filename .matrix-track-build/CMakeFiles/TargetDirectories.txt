@@ -1,0 +1,15 @@
+/home/runner/work/CMSIS-DSP/CMSIS-DSP/.matrix-track-build/CMakeFiles/dsp_pickle_f32.dir
+/home/runner/work/CMSIS-DSP/CMSIS-DSP/.matrix-track-build/CMakeFiles/dsp_pickle_f16.dir
+/home/runner/work/CMSIS-DSP/CMSIS-DSP/.matrix-track-build/CMakeFiles/dsp_test_framework.dir
+/home/runner/work/CMSIS-DSP/CMSIS-DSP/.matrix-track-build/CMakeFiles/dsp_gen_MatrixTrackGF16.dir
+/home/runner/work/CMSIS-DSP/CMSIS-DSP/.matrix-track-build/CMakeFiles/MatrixTrackGF16.dir
+/home/runner/work/CMSIS-DSP/CMSIS-DSP/.matrix-track-build/CMakeFiles/dsp_gen_BasicTestsF32.dir
+/home/runner/work/CMSIS-DSP/CMSIS-DSP/.matrix-track-build/CMakeFiles/planted_failure_control.dir
+/home/runner/work/CMSIS-DSP/CMSIS-DSP/.matrix-track-build/CMakeFiles/framework_nan_control.dir
+/home/runner/work/CMSIS-DSP/CMSIS-DSP/.matrix-track-build/CMakeFiles/test.dir
+/home/runner/work/CMSIS-DSP/CMSIS-DSP/.matrix-track-build/CMakeFiles/edit_cache.dir
+/home/runner/work/CMSIS-DSP/CMSIS-DSP/.matrix-track-build/CMakeFiles/rebuild_cache.dir
+/home/runner/work/CMSIS-DSP/CMSIS-DSP/.matrix-track-build/dsp/CMakeFiles/CMSISDSP.dir
+/home/runner/work/CMSIS-DSP/CMSIS-DSP/.matrix-track-build/dsp/CMakeFiles/test.dir
+/home/runner/work/CMSIS-DSP/CMSIS-DSP/.matrix-track-build/dsp/CMakeFiles/edit_cache.dir
+/home/runner/work/CMSIS-DSP/CMSIS-DSP/.matrix-track-build/dsp/CMakeFiles/rebuild_cache.dir
