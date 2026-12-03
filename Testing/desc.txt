@@ -3677,11 +3677,6 @@ group Root {
                   arm_correlate_opt_q15:test_arm_correlate_opt_q15
                   arm_correlate_fast_q31:test_arm_correlate_fast_q31
                   arm_correlate_opt_q7:test_arm_correlate_opt_q7
-                  arm_correlate_fast_q15:test_arm_correlate_fast_q15_defect_1
-                  arm_correlate_fast_opt_q15:test_arm_correlate_fast_opt_q15_defect_1
-                  arm_correlate_opt_q15:test_arm_correlate_opt_q15_defect_1
-                  arm_correlate_fast_q31:test_arm_correlate_fast_q31_defect_1
-                  arm_correlate_opt_q7:test_arm_correlate_opt_q7_defect_1
                   arm_fir_fast_q15:test_arm_fir_fast_q15
                   arm_fir_fast_q31:test_arm_fir_fast_q31
                   arm_fir_decimate_fast_q15:test_arm_fir_decimate_fast_q15

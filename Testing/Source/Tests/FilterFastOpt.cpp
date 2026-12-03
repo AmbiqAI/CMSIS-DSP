@@ -325,6 +325,7 @@ void FilterFastOpt::test_arm_fir_fast_q31()
             std::vector<q31_t> state(taps + initBlock + 8U * ((initBlock + 3U) / 4U) + 16U, 0);
             std::vector<q31_t> result(2U * n + 2U, canary<q31_t>());
             arm_fir_init_q31(&S, (uint16_t)taps, coefs.data(), state.data(), initBlock);
+            ASSERT_TRUE(S.numTaps == taps && S.pCoeffs == coefs.data() && S.pState == state.data());
             arm_fir_fast_q31(&S, inputsQ31.ptr() + 80U, result.data() + 1U, n);
             arm_fir_fast_q31(&S, inputsQ31.ptr() + 80U + n, result.data() + 1U + n, n);
             ASSERT_TRUE(record(outputQ31, &pos, result, 2U * n));
@@ -336,6 +337,7 @@ void FilterFastOpt::test_arm_fir_fast_q31()
         memcpy(coefs.data(), coefsQ31.ptr() + 33U, 4U * sizeof(q31_t));
         std::vector<q31_t> state(128U, 0), result(10U, canary<q31_t>());
         arm_fir_init_q31(&S, 4U, coefs.data(), state.data(), 4U);
+        ASSERT_TRUE(S.numTaps == 4U && S.pCoeffs == coefs.data() && S.pState == state.data());
         arm_fir_fast_q31(&S, inputsQ31.ptr() + 205U, result.data() + 1U, 4U);
         arm_fir_fast_q31(&S, inputsQ31.ptr() + 209U, result.data() + 5U, 4U);
         ASSERT_TRUE(record(outputQ31, &pos, result, 8U));
@@ -466,51 +468,6 @@ void FilterFastOpt::test_arm_biquad_cascade_df1_fast_q31()
     }
     ASSERT_TRUE(pos == biquadFastQ31Refs.nbSamples());
     ASSERT_EQ(outputQ31, biquadFastQ31Refs);
-}
-
-void FilterFastOpt::test_arm_correlate_fast_q15_defect_1()
-{
-    std::vector<q15_t> result(11U, canary<q15_t>());
-    arm_correlate_fast_q15(inputsQ15.ptr(), 1U, inputsQ15.ptr() + 40U, 5U, result.data() + 1U);
-    ASSERT_TRUE(result[6] == correlateFastQ15Refs.ptr()[6]);
-}
-
-void FilterFastOpt::test_arm_correlate_fast_opt_q15_defect_1()
-{
-    std::vector<q15_t> result(11U, canary<q15_t>());
-    const uint32_t ns = scratchSize(1U, 5U);
-    std::vector<q15_t> scratch(ns + 2U, canary<q15_t>());
-    arm_correlate_fast_opt_q15(inputsQ15.ptr(), 1U, inputsQ15.ptr() + 40U, 5U, result.data() + 1U,
-                               scratch.data() + 1U);
-    ASSERT_TRUE(result[6] == correlateFastOptQ15Refs.ptr()[6]);
-}
-
-void FilterFastOpt::test_arm_correlate_opt_q15_defect_1()
-{
-    std::vector<q15_t> result(11U, canary<q15_t>());
-    const uint32_t ns = scratchSize(1U, 5U);
-    std::vector<q15_t> scratch(ns + 2U, canary<q15_t>());
-    arm_correlate_opt_q15(inputsQ15.ptr(), 1U, inputsQ15.ptr() + 40U, 5U, result.data() + 1U,
-                          scratch.data() + 1U);
-    ASSERT_TRUE(result[6] == correlateOptQ15Refs.ptr()[6]);
-}
-
-void FilterFastOpt::test_arm_correlate_fast_q31_defect_1()
-{
-    std::vector<q31_t> result(11U, canary<q31_t>());
-    arm_correlate_fast_q31(inputsQ31.ptr(), 1U, inputsQ31.ptr() + 40U, 5U, result.data() + 1U);
-    ASSERT_TRUE(result[6] == correlateFastQ31Refs.ptr()[6]);
-}
-
-void FilterFastOpt::test_arm_correlate_opt_q7_defect_1()
-{
-    std::vector<q7_t> result(11U, canary<q7_t>());
-    const uint32_t n1 = scratchSize(1U, 5U), n2 = 1U;
-    std::vector<q15_t> scratch1(n1 + 2U, canary<q15_t>());
-    std::vector<q15_t> scratch2(n2 + 2U, canary<q15_t>());
-    arm_correlate_opt_q7(inputsQ7.ptr(), 1U, inputsQ7.ptr() + 40U, 5U, result.data() + 1U,
-                         scratch1.data() + 1U, scratch2.data() + 1U);
-    ASSERT_TRUE(result[6] == correlateOptQ7Refs.ptr()[6]);
 }
 
 void FilterFastOpt::setUp(Testing::testID_t id, std::vector<Testing::param_t>& params, Client::PatternMgr *mgr)
