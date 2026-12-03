@@ -77,6 +77,8 @@ FIRF32
 FIRQ31
 FIRQ15
 FIRQ7
+# #TBD: arm_fir_sparse_* and arm_fir_sparse_init_* with delayed taps and three-call state carry
+SparseFIR
 # E13: Decimate and interpolate
 DECIMF64
 DECIMF32

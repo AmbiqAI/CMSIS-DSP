@@ -401,6 +401,13 @@ class Shipped(unittest.TestCase):
             targets, _ = ci_plan.plan(inventory, enabled, ["Source/" + kernel])
             self.assertEqual(targets, [suite], kernel)
 
+    def test_sparse_fir_kernels_run_the_sparse_suite(self):
+        for kind in ("f32", "q31", "q15", "q7"):
+            for name in (f"arm_fir_sparse_{kind}.c", f"arm_fir_sparse_init_{kind}.c"):
+                path = f"Source/FilteringFunctions/{name}"
+                with self.subTest(path=path):
+                    self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], ["SparseFIR"])
+
     def test_complex_matrix_products_run_a_ci_suite(self):
         # BinaryTestsF16 is not enabled, so the float16 kernel runs the exact suite alone.
         root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

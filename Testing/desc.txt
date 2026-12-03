@@ -3462,6 +3462,38 @@ group Root {
              }
            }
 
+           suite Sparse FIR {
+              class = SparseFIR
+              folder = SparseFIR
+
+              Pattern CONFIGS_U32_ID : Configs1_u32.txt
+              Pattern TAPDELAYS_S32_ID : TapDelays1_s32.txt
+              Pattern INPUTS_F32_ID : Inputs1_f32.txt
+              Pattern COEFS_F32_ID : Coefs1_f32.txt
+              Pattern REFS_F32_ID : Refs1_f32.txt
+              Pattern INPUTS_Q31_ID : Inputs1_q31.txt
+              Pattern COEFS_Q31_ID : Coefs1_q31.txt
+              Pattern REFS_Q31_ID : Refs1_q31.txt
+              Pattern INPUTS_Q15_ID : Inputs1_q15.txt
+              Pattern COEFS_Q15_ID : Coefs1_q15.txt
+              Pattern REFS_Q15_ID : Refs1_q15.txt
+              Pattern INPUTS_Q7_ID : Inputs1_q7.txt
+              Pattern COEFS_Q7_ID : Coefs1_q7.txt
+              Pattern REFS_Q7_ID : Refs1_q7.txt
+
+              Output OUT_F32_ID : Output
+              Output OUT_Q31_ID : Output
+              Output OUT_Q15_ID : Output
+              Output OUT_Q7_ID : Output
+
+              Functions {
+                Test sparse_f32:test_sparse_f32
+                Test sparse_q31:test_sparse_q31
+                Test sparse_q15:test_sparse_q15
+                Test sparse_q7:test_sparse_q7
+              }
+           }
+
            group BIQUAD {
              class = BIQUAD 
              folder = BIQUAD
