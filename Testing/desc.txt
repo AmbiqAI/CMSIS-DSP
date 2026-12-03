@@ -3553,6 +3553,45 @@ group Root {
              }
            }
 
+           // Track G: FIR and IIR lattice filters with float64 and plain C fixed-point references.
+           suite Lattice Filters {
+              class = LatticeFilters
+              folder = LatticeFilters
+
+              Pattern CONFIGS_U32_ID : Configs1_u32.txt
+              Pattern COEFS_F32_ID : Coefs1_f32.txt
+              Pattern LADDER_F32_ID : Ladder1_f32.txt
+              Pattern INPUTSFIR_F32_ID : InputsFir1_f32.txt
+              Pattern INPUTSIIR_F32_ID : InputsIir1_f32.txt
+              Pattern REFSFIR_F32_ID : RefsFir1_f32.txt
+              Pattern REFSIIR_F32_ID : RefsIir1_f32.txt
+              Pattern COEFS_Q15_ID : Coefs1_q15.txt
+              Pattern LADDER_Q15_ID : Ladder1_q15.txt
+              Pattern INPUTSFIR_Q15_ID : InputsFir1_q15.txt
+              Pattern INPUTSIIR_Q15_ID : InputsIir1_q15.txt
+              Pattern REFSFIR_Q15_ID : RefsFir1_q15.txt
+              Pattern REFSIIR_Q15_ID : RefsIir1_q15.txt
+              Pattern COEFS_Q31_ID : Coefs1_q31.txt
+              Pattern LADDER_Q31_ID : Ladder1_q31.txt
+              Pattern INPUTSFIR_Q31_ID : InputsFir1_q31.txt
+              Pattern INPUTSIIR_Q31_ID : InputsIir1_q31.txt
+              Pattern REFSFIR_Q31_ID : RefsFir1_q31.txt
+              Pattern REFSIIR_Q31_ID : RefsIir1_q31.txt
+
+              Output OUT_F32_ID : Output
+              Output OUT_Q15_ID : Output
+              Output OUT_Q31_ID : Output
+
+              Functions {
+                Test arm_fir_lattice_f32:test_fir_f32
+                Test arm_iir_lattice_f32:test_iir_f32
+                Test arm_fir_lattice_q15:test_fir_q15
+                Test arm_iir_lattice_q15:test_iir_q15
+                Test arm_fir_lattice_q31:test_fir_q31
+                Test arm_iir_lattice_q31:test_iir_q31
+              }
+           }
+
            // Ambiq: the Helium q31 filters against their scalar paths, bit for bit (AMBIQ_PATCHES.md #109).
            group EXACT {
              class = EXACT

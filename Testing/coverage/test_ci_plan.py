@@ -428,6 +428,19 @@ class Shipped(unittest.TestCase):
                 self.assertTrue(os.path.isfile(os.path.join(self.root, path)), path)
                 self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], [f"SVMExact{kind}"], path)
 
+    def test_lattice_filter_kernels_run_their_suite(self):
+        for kind in ("f32", "q15", "q31"):
+            for family in ("fir", "iir"):
+                for function in (f"arm_{family}_lattice_{kind}", f"arm_{family}_lattice_init_{kind}"):
+                    path = f"Source/FilteringFunctions/{function}.c"
+                    self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0],
+                                     ["LatticeFilters"], path)
+        for path in ("Testing/Source/Tests/LatticeFilters.cpp",
+                     "Testing/Include/Tests/LatticeFilters.h",
+                     "Testing/Patterns/DSP/Filtering/LatticeFilters/RefsFir1_q15.txt"):
+            self.assertTrue(os.path.isfile(os.path.join(self.root, path)), path)
+            self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], ["LatticeFilters"], path)
+
 
 if __name__ == "__main__":
     unittest.main()

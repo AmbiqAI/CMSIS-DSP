@@ -87,6 +87,8 @@ BIQUADF32
 BIQUADF64
 BIQUADQ31
 BIQUADQ15
+# Track G: FIR and IIR lattice filters, all fixed-point and floating-point variants
+LatticeFilters
 # #109: the Helium q31 FIR, interpolator and biquad against their scalar paths, bit for bit
 FilterExactQ31
 # #130: arm_biquad_cascade_df1_q15 against its plain C path, bit for bit, at every blockSize
