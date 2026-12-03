@@ -62,6 +62,9 @@ add_executable(test main.cpp
     Source/Tests/ComplexTestsF64.cpp
     Source/Tests/ComplexTestsQ15.cpp
     Source/Tests/ComplexTestsQ31.cpp
+    Source/Tests/ControllerPIDF32.cpp
+    Source/Tests/ControllerPIDQ15.cpp
+    Source/Tests/ControllerPIDQ31.cpp
     Source/Tests/ControllerClarkeParkF32.cpp
     Source/Tests/ControllerClarkeParkQ31.cpp
     Source/Tests/DECIMF64.cpp
@@ -71,6 +74,8 @@ add_executable(test main.cpp
     Source/Tests/DistanceTestsF32.cpp
     Source/Tests/DistanceTestsF64.cpp
     Source/Tests/DistanceTestsU32.cpp
+    Source/Tests/ControllerSinCosF32.cpp
+    Source/Tests/ControllerSinCosQ31.cpp
     Source/Tests/DspOpTests.cpp
     Source/Tests/ExampleCategoryF32.cpp
     Source/Tests/ExampleCategoryQ7.cpp
@@ -127,6 +132,8 @@ add_executable(test main.cpp
     Source/Tests/TransformCQ31.cpp
     Source/Tests/TransformRF32.cpp
     Source/Tests/TransformRF64.cpp
+    Source/Tests/TransformRFFTFixedQ15.cpp
+    Source/Tests/TransformRFFTFixedQ31.cpp
     Source/Tests/TransformRQ15.cpp
     Source/Tests/TransformRQ31.cpp
     Source/Tests/UnaryTestsF32.cpp

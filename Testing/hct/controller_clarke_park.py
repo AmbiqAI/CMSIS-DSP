@@ -1,8 +1,8 @@
 """Clarke and Park transforms for helia-core-tester.
 
 Each case calls one stateless transform and compares both outputs against the host reference. Q31 cases
-include full-scale products that narrow by wrapping before the saturating add or subtract, and neighbours
-of the wrap and saturation boundaries. Park cases also exercise independent sine and cosine inputs; they
+include full-scale products that exceed Q31 before the 64-bit sum is saturated, and neighbours of the
+product-overflow and saturation boundaries. Park cases also exercise independent sine and cosine inputs; they
 need not describe a unit rotation. Seeded draws cover the full fixed-point range and unit and wide floats.
 
 The functions return no status and carry no state. Non-finite float inputs are not covered because hct

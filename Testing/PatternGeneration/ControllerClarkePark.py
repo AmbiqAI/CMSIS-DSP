@@ -12,20 +12,28 @@ constants against 1/sqrt(3), 2/sqrt(3) and sqrt(3)/2). A round trip adds the fir
 through the second and the distance of the exact composition from the identity. The bound is 0 for the
 pass-through outputs and for a round trip whose every product and sum is a float32.
 
-q31: the reference models the header's arithmetic bit for bit: 64-bit products shifted right (floor), narrowed
-to 32 bits (two's complement wrap, as GCC and Arm Compiler define it), then __QADD or __QSUB (saturation). The
-inputs sit at and next to 0x7FFFFFFF and 0x80000000 and where each product wraps and each sum saturates; the
-generator checks that every one of those events occurs. A round trip is compared with its input within a bound
-derived from the floors (each loses less than one LSB), 0 where no product drops a bit.
+q31: the reference is the model of Regression/run_clarke_park_q31_saturation.py, which is imported, not copied:
+each 64-bit product shifted right (floor) and kept in 64 bits, the two products of an output added or subtracted
+in 64 bits and the result saturated once to q31, bit for bit on every variant. The inputs sit at and next to
+0x7FFFFFFF and 0x80000000, where each product leaves the q31 range and each sum saturates, and where a product
+leaves the range and the sum does not (the model's CANCELLATION cases); the generator checks that every one of
+those events occurs, and that Clarke, Park and inverse Park each have cases whose outputs both the upstream
+header, which narrowed a product with a wrapping cast, and saturating each product before the sum get wrong,
+the latter on every CANCELLATION case. A round trip is compared with its input within a bound derived from
+the floors (each loses less than one LSB), 0 where no product drops a bit.
 """
 import math
 import os
+import sys
 from decimal import Decimal, getcontext
 from fractions import Fraction as F
 
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..', 'Regression'))
+import run_clarke_park_q31_saturation as model  # noqa: E402
+
 FOLDER = os.path.join(HERE, '..', 'Patterns', 'DSP', 'Controller')
 SEED = 3003
 getcontext().prec = 60
@@ -141,46 +149,31 @@ def f32_round_trips(pairs, quads):
 EVENTS = set()
 
 
-def wrap(x):
-    return (x + 2**31) % 2**32 - 2**31
-
-
-def mul(a, b, shift, tag):
-    p = (a * b) >> shift
-    if wrap(p) != p:
-        EVENTS.add(tag + ' wraps')
-    return wrap(p)
-
-
-def sat(x, tag):
-    if not INT_MIN <= x <= INT_MAX:
-        EVENTS.add(tag + ' saturates')
-    return max(INT_MIN, min(INT_MAX, x))
+def note(event):
+    EVENTS.add(event)
 
 
 def clarke(ia, ib):
-    return ia, sat(mul(ia, 0x24F34E8B, 30, 'clarke p1') + mul(ib, 0x49E69D16, 30, 'clarke p2'), 'clarke __QADD')
+    return model.clarke(ia, ib, note=note)
 
 
 def inv_clarke(al, be):
-    return al, sat(mul(be, 0x6ED9EBA1, 31, 'inv_clarke p2') - mul(al, 0x40000000, 31, 'inv_clarke p1'),
-                   'inv_clarke __QSUB')
+    return model.inv_clarke(al, be, note=note)
 
 
-def park(ia, ib, s, c, name='park', ops=(1, -1)):
-    p = [mul(ia, c, 31, f'{name} p1'), mul(ib, s, 31, f'{name} p2'), mul(ia, s, 31, f'{name} p3'),
-         mul(ib, c, 31, f'{name} p4')]
-    return (sat(p[0] + ops[0] * p[1], f'{name} first'), sat(p[3] + ops[1] * p[2], f'{name} second'))
+def park(ia, ib, s, c):
+    return model.park(ia, ib, s, c, note=note)
 
 
 def inv_park(d, q, s, c):
-    return park(d, q, s, c, 'inv_park', (-1, 1))
+    return model.inv_park(d, q, s, c, note=note)
 
 
-# Each product but clarke p1 and inv_clarke p1 and p2 (whose constants are below 2^30, 2^31 and 2^31) can wrap.
-REACHABLE = {'clarke p2 wraps', 'clarke __QADD saturates', 'inv_clarke __QSUB saturates'} | {
-    f'{n} {e}' for n in ('park', 'inv_park') for e in ('p1 wraps', 'p2 wraps', 'p3 wraps', 'p4 wraps',
-                                                       'first saturates', 'second saturates')}
+# Each product but clarke p1 and inv_clarke p1 and p2 (whose constants are below 2^30, 2^31 and 2^31) can leave
+# the q31 range.
+REACHABLE = {'clarke p2 overflows', 'clarke sum saturates', 'inv_clarke sum saturates'} | {
+    f'{n} {e}' for n in ('park', 'inv_park') for e in ('p1 overflows', 'p2 overflows', 'p3 overflows',
+                                                       'p4 overflows', 'first saturates', 'second saturates')}
 
 
 def first(pred, lo, hi):
@@ -196,13 +189,13 @@ def near(x):
 
 
 def q31_pairs(rng):
-    wraps = first(lambda b: (b * 0x49E69D16) >> 30 > INT_MAX, 0, INT_MAX)
-    edges = sorted({INT_MIN, INT_MIN + 1, -2**30, -1, 0, 1, 2**30, INT_MAX - 1, INT_MAX, *near(wraps),
-                    *near(-wraps)})
-    pairs = [(a, b) for a in edges for b in edges]
+    overflows = first(lambda b: (b * 0x49E69D16) >> 30 > INT_MAX, 0, INT_MAX)
+    edges = sorted({INT_MIN, INT_MIN + 1, -2**30, -1, 0, 1, 2**30, INT_MAX - 1, INT_MAX, *near(overflows),
+                    *near(-overflows)})
+    pairs = [(a, b) for a in edges for b in edges] + [model.CANCELLATION[0][:2]]
     # Where the sums start to saturate, with the other input at an edge.
-    pairs += [(INT_MAX, b) for b in near(first(lambda b: clarke(INT_MAX, b)[1] == INT_MAX, 0, wraps - 1))]
-    pairs += [(INT_MIN, b) for b in near(first(lambda b: clarke(INT_MIN, b)[1] > INT_MIN, -wraps + 1, 0))]
+    pairs += [(INT_MAX, b) for b in near(first(lambda b: clarke(INT_MAX, b)[1] == INT_MAX, 0, overflows - 1))]
+    pairs += [(INT_MIN, b) for b in near(first(lambda b: clarke(INT_MIN, b)[1] > INT_MIN, -overflows + 1, 0))]
     pairs += [(a, INT_MAX) for a in near(first(lambda a: inv_clarke(a, INT_MAX)[1] < INT_MAX, INT_MIN, 0))]
     pairs += [(a, INT_MIN) for a in near(first(lambda a: inv_clarke(a, INT_MIN)[1] == INT_MIN, 0, INT_MAX))]
     return pairs + [tuple(int(v) for v in p) for p in rng.integers(INT_MIN, INT_MAX, size=(64, 2), endpoint=True)]
@@ -215,7 +208,7 @@ def angle_q31(theta):
 def q31_quads(rng):
     values = [INT_MAX, INT_MIN, 0, 2**30, -1]
     trig = [INT_MAX, INT_MIN, 0, 0x5A82799A, -0x5A82799A]
-    quads = [(a, b, s, c) for a in values for b in values for s in trig for c in trig]
+    quads = [(a, b, s, c) for a in values for b in values for s in trig for c in trig] + list(model.CANCELLATION[1:])
     quads += [(INT_MAX, INT_MAX, s, INT_MAX) for s in near(first(lambda s: park(INT_MAX, INT_MAX, s, INT_MAX)[0]
                                                                    == INT_MAX, 0, INT_MAX))]
     quads += [(INT_MAX, INT_MAX, s, INT_MAX) for s in near(first(lambda s: park(INT_MAX, INT_MAX, s, INT_MAX)[1]
@@ -242,9 +235,20 @@ def q31_round_quads(rng):
     return quads
 
 
+def differs(pairs, quads, narrow):
+    """The transforms with a case whose output narrowing each product (model.wrap: the upstream header;
+    model.clip: saturating each product) changes."""
+    out = set()
+    for name, f, cases in (('Clarke', model.clarke, pairs), ('InvClarke', model.inv_clarke, pairs),
+                           ('Park', model.park, quads), ('InvPark', model.inv_park, quads)):
+        if any(f(*c) != f(*c, narrow=narrow) for c in cases):
+            out.add(name)
+    return out
+
+
 def exact_trip(products, sums):
-    """No product drops a bit or wraps, and no sum saturates."""
-    return all((a * b) % 2**k == 0 and wrap((a * b) >> k) == (a * b) >> k for a, b, k in products) and \
+    """No product drops a bit or leaves the q31 range, and no sum saturates."""
+    return all((a * b) % 2**k == 0 and INT_MIN <= (a * b) >> k <= INT_MAX for a, b, k in products) and \
         all(INT_MIN <= v <= INT_MAX for v in sums)
 
 
@@ -319,10 +323,18 @@ def patterns():
     refs = {'Clarke': [v for p in pairs for v in clarke(*p)], 'InvClarke': [v for p in pairs for v in inv_clarke(*p)],
             'Park': [v for q in quads for v in park(*q)], 'InvPark': [v for q in quads for v in inv_park(*q)]}
     assert EVENTS == REACHABLE, sorted(REACHABLE ^ EVENTS)
+    for narrow in (model.wrap, model.clip):
+        changed = differs(pairs, quads, narrow)
+        assert changed == {'Clarke', 'Park', 'InvPark'}, (narrow.__name__, changed)
+    cancel = model.CANCELLATION
+    assert cancel[0][:2] in pairs and all(c in quads for c in cancel[1:])
+    assert model.clarke(*cancel[0][:2]) != model.clarke(*cancel[0][:2], narrow=model.clip)
+    assert all(model.park(*c) != model.park(*c, narrow=model.clip) for c in cancel[1:3])
+    assert all(model.inv_park(*c) != model.inv_park(*c, narrow=model.clip) for c in cancel[3:])
     round_pairs, round_quads = q31_round_pairs(rng), q31_round_quads(rng)
     EVENTS.clear()
     clarke_bounds, park_bounds = q31_trips(round_pairs, round_quads)
-    assert not EVENTS, EVENTS  # the round-trip bounds assume that nothing wraps or saturates
+    assert not EVENTS, EVENTS  # the round-trip bounds assume that nothing overflows or saturates
     q31 = {'Pairs1_q31.txt': words([v for p in pairs for v in p], 'q31'),
            'Quads1_q31.txt': words([v for q in quads for v in q], 'q31'),
            'RoundPairs1_q31.txt': words([v for p in round_pairs for v in p], 'q31'),

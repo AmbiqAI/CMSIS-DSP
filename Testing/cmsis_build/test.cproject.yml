@@ -47,6 +47,11 @@ project:
         - file: ../Source/Tests/ComplexTestsF64.cpp
         - file: ../Source/Tests/ComplexTestsQ15.cpp
         - file: ../Source/Tests/ComplexTestsQ31.cpp
+        - file: ../Source/Tests/ControllerSinCosF32.cpp
+        - file: ../Source/Tests/ControllerSinCosQ31.cpp
+        - file: ../Source/Tests/ControllerPIDF32.cpp
+        - file: ../Source/Tests/ControllerPIDQ15.cpp
+        - file: ../Source/Tests/ControllerPIDQ31.cpp
         - file: ../Source/Tests/ControllerClarkeParkF32.cpp
         - file: ../Source/Tests/ControllerClarkeParkQ31.cpp
         - file: ../Source/Tests/DECIMF64.cpp
@@ -132,6 +137,8 @@ project:
         - file: ../Source/Tests/TransformRF64.cpp
         - file: ../Source/Tests/TransformRQ15.cpp
         - file: ../Source/Tests/TransformRQ31.cpp
+        - file: ../Source/Tests/TransformRFFTFixedQ15.cpp
+        - file: ../Source/Tests/TransformRFFTFixedQ31.cpp
         - file: ../Source/Tests/TransformBufferSizes.cpp
         - file: ../Source/Tests/TransformBufferSizesF16.cpp
         - file: ../Source/Tests/UnaryTestsF16.cpp
