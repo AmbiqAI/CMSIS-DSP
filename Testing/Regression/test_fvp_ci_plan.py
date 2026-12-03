@@ -74,6 +74,12 @@ class Plan(unittest.TestCase):
                     self.assertTrue((plan.REPO / a[1:]).exists(), (r['name'], a))
 
     def test_kernel_change_selects_only_its_runners(self):
+        for kind in ('q31', 'q15'):
+            self.assertEqual(run_changed([f'Source/ControllerFunctions/arm_pid_init_{kind}.c']),
+                             ['pid_init_single_saturation'])
+        for own in ('Testing/Regression/pid_init_single_saturation.c',
+                    'Testing/Regression/run_pid_init_single_saturation.py'):
+            self.assertEqual(run_changed([own]), ['pid_init_single_saturation'])
         self.assertEqual(run_changed(['Source/StatisticsFunctions/arm_mse_q31.c']),
                          ['mve_mse_q31_exact', 'mve_tail_loads_fixed'])
         self.assertEqual(run_changed(['Source/ComplexMathFunctions/arm_cmplx_dot_prod_q31.c']),

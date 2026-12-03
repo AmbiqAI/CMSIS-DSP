@@ -58,6 +58,10 @@ def mve_tail_loads(group, sources, control):
 
 
 RUNNERS = [
+    {'name': 'pid_init_single_saturation', 'script': 'run_pid_init_single_saturation.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [S + f'ControllerFunctions/arm_pid_init_{t}.c' for t in ('q31', 'q15')],
+     'control': ['--source', '@' + S + 'ControllerFunctions/arm_pid_init_q31.c']},
     {'name': 'mve_q31_product_truncation', 'script': 'run_mve_q31_product_truncation.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH, 'paths': [BM + 'arm_dot_prod_q31.c', ST + 'arm_power_q31.c'],
      'control': ['--source', '@' + BM + 'arm_dot_prod_q31.c', '--source', '@' + ST + 'arm_power_q31.c']},
