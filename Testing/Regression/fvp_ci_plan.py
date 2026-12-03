@@ -61,6 +61,10 @@ RUNNERS = [
     {'name': 'dsp_pid_q15_exact', 'script': 'run_dsp_pid_q15_exact.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH, 'paths': [S + 'ControllerFunctions/arm_pid_reset_q15.c'],
      'control': ['--source', '@Include/dsp/controller_functions.h']},
+    {'name': 'iir_lattice_state_copy', 'script': 'run_iir_lattice_state_copy.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH, 'paths': [FI + f'arm_iir_lattice{i}_{t}.c' for t in ('q15', 'q31')
+                                                 for i in ('', '_init')],
+     'control': [a for t in ('q15', 'q31') for a in ('--source', '@' + FI + f'arm_iir_lattice_{t}.c')]},
     {'name': 'mve_q31_product_truncation', 'script': 'run_mve_q31_product_truncation.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH, 'paths': [BM + 'arm_dot_prod_q31.c', ST + 'arm_power_q31.c'],
      'control': ['--source', '@' + BM + 'arm_dot_prod_q31.c', '--source', '@' + ST + 'arm_power_q31.c']},
