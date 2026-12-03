@@ -7,7 +7,11 @@ Run from anywhere: python Testing/PatternGeneration/ControllerPID.py
 
 Gains holds (Kp, Ki, Kd) rows; InitRefs holds A0, A1, A2 and the state after arm_pid_init on each row with
 resetStateFlag 0, then 1, from a state holding the first three inputs. A0 = Kp + Ki + Kd, A1 = -Kp - 2 Kd and
-A2 = Kd: exact for float32 (small integers times powers of two), and for fixed point the exact sum saturated once.
+A2 = Kd: exact for float32 (small integers times powers of two), and for fixed point the exact sum saturated once,
+A1 negated before saturating, the same with and without ARM_MATH_DSP. The rows 'A0 in range after Kp + Ki
+saturates', 'A1 in range after 2 Kd saturates' and the last six give a different A0 or A1 when the partial sum
+Kp + Ki or 2 Kd is saturated first, down to one LSB at the limits; 'all smallest', 'A1 = -smallest saturates' and
+'Kp = Kd = smallest' give the A1 whose negation after saturating overflows.
 
 A configuration row (op, gain row, input offset, n) calls arm_pid_init with resetStateFlag op (0 or 1) on the
 gain row, or arm_pid_reset (op 2), then arm_pid on n inputs; the state carries from row to row. Refs holds the
@@ -73,7 +77,12 @@ def gain_rows(kind, rng):
         'A1 = largest value': (1, 0, -one // 2), 'all largest': (one - 1,) * 3, 'all smallest': (-one,) * 3,
         'A0 in range after Kp + Ki saturates': f(0.75, 0.75, -0.75), 'A1 in range after 2 Kd saturates': f(-0.9, 0, 0.75),
         'A1 = -smallest saturates': (0, 0, -one // 2), 'saturating output': f(0.5, 0.25, 0), 'A0 = -1': (-1, 0, 0),
-        'accumulator wraps': f(-0.01, -0.49, -0.49)})
+        'accumulator wraps': f(-0.01, -0.49, -0.49),
+        # Saturating the partial sums (Kp + Ki, or 2 Kd) before adding the last gain gives a different value.
+        'A0 in range after Kp + Ki saturates low': f(-0.75, -0.75, 0.75),
+        'A0 = largest, Kp + Ki one above it': (one - 1, 1, -1), 'A0 = smallest, Kp + Ki one below it': (-one, -1, 1),
+        'A1 = smallest, 2 Kd one above the largest': (-1, 0, one // 2), 'Kp = Kd = smallest': (-one, 0, -one),
+        'Kp = Kd = smallest, Ki largest': (-one, one - 1, -one)})
 
 
 def segments(kind, rows, rng):

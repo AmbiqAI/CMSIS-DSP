@@ -1,5 +1,5 @@
 W
-54
+72
 // random 0: Kp -49420341
 0xFD0DE7CB
 // random 0: Ki 471770967
@@ -108,3 +108,39 @@ W
 0xC147AE14
 // accumulator wraps: Kd -1052266988
 0xC147AE14
+// A0 in range after Kp + Ki saturates low: Kp -1610612736
+0xA0000000
+// A0 in range after Kp + Ki saturates low: Ki -1610612736
+0xA0000000
+// A0 in range after Kp + Ki saturates low: Kd 1610612736
+0x60000000
+// A0 = largest, Kp + Ki one above it: Kp 2147483647
+0x7FFFFFFF
+// A0 = largest, Kp + Ki one above it: Ki 1
+0x00000001
+// A0 = largest, Kp + Ki one above it: Kd -1
+0xFFFFFFFF
+// A0 = smallest, Kp + Ki one below it: Kp -2147483648
+0x80000000
+// A0 = smallest, Kp + Ki one below it: Ki -1
+0xFFFFFFFF
+// A0 = smallest, Kp + Ki one below it: Kd 1
+0x00000001
+// A1 = smallest, 2 Kd one above the largest: Kp -1
+0xFFFFFFFF
+// A1 = smallest, 2 Kd one above the largest: Ki 0
+0x00000000
+// A1 = smallest, 2 Kd one above the largest: Kd 1073741824
+0x40000000
+// Kp = Kd = smallest: Kp -2147483648
+0x80000000
+// Kp = Kd = smallest: Ki 0
+0x00000000
+// Kp = Kd = smallest: Kd -2147483648
+0x80000000
+// Kp = Kd = smallest, Ki largest: Kp -2147483648
+0x80000000
+// Kp = Kd = smallest, Ki largest: Ki 2147483647
+0x7FFFFFFF
+// Kp = Kd = smallest, Ki largest: Kd -2147483648
+0x80000000
