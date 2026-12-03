@@ -1,0 +1,6869 @@
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_0
+entry: arm_sin_cos_f32
+params:
+  theta: -180.0
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_1
+entry: arm_sin_cos_f32
+params:
+  theta: -179.296875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_2
+entry: arm_sin_cos_f32
+params:
+  theta: -178.59375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_3
+entry: arm_sin_cos_f32
+params:
+  theta: -177.890625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_4
+entry: arm_sin_cos_f32
+params:
+  theta: -177.1875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_5
+entry: arm_sin_cos_f32
+params:
+  theta: -176.484375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_6
+entry: arm_sin_cos_f32
+params:
+  theta: -175.78125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_7
+entry: arm_sin_cos_f32
+params:
+  theta: -175.078125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_8
+entry: arm_sin_cos_f32
+params:
+  theta: -174.375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_9
+entry: arm_sin_cos_f32
+params:
+  theta: -173.671875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_10
+entry: arm_sin_cos_f32
+params:
+  theta: -172.96875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_11
+entry: arm_sin_cos_f32
+params:
+  theta: -172.265625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_12
+entry: arm_sin_cos_f32
+params:
+  theta: -171.5625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_13
+entry: arm_sin_cos_f32
+params:
+  theta: -170.859375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_14
+entry: arm_sin_cos_f32
+params:
+  theta: -170.15625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_15
+entry: arm_sin_cos_f32
+params:
+  theta: -169.453125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_16
+entry: arm_sin_cos_f32
+params:
+  theta: -168.75
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_17
+entry: arm_sin_cos_f32
+params:
+  theta: -168.046875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_18
+entry: arm_sin_cos_f32
+params:
+  theta: -167.34375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_19
+entry: arm_sin_cos_f32
+params:
+  theta: -166.640625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_20
+entry: arm_sin_cos_f32
+params:
+  theta: -165.9375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_21
+entry: arm_sin_cos_f32
+params:
+  theta: -165.234375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_22
+entry: arm_sin_cos_f32
+params:
+  theta: -164.53125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_23
+entry: arm_sin_cos_f32
+params:
+  theta: -163.828125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_24
+entry: arm_sin_cos_f32
+params:
+  theta: -163.125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_25
+entry: arm_sin_cos_f32
+params:
+  theta: -162.421875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_26
+entry: arm_sin_cos_f32
+params:
+  theta: -161.71875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_27
+entry: arm_sin_cos_f32
+params:
+  theta: -161.015625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_28
+entry: arm_sin_cos_f32
+params:
+  theta: -160.3125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_29
+entry: arm_sin_cos_f32
+params:
+  theta: -159.609375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_30
+entry: arm_sin_cos_f32
+params:
+  theta: -158.90625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_31
+entry: arm_sin_cos_f32
+params:
+  theta: -158.203125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_32
+entry: arm_sin_cos_f32
+params:
+  theta: -157.5
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_33
+entry: arm_sin_cos_f32
+params:
+  theta: -156.796875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_34
+entry: arm_sin_cos_f32
+params:
+  theta: -156.09375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_35
+entry: arm_sin_cos_f32
+params:
+  theta: -155.390625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_36
+entry: arm_sin_cos_f32
+params:
+  theta: -154.6875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_37
+entry: arm_sin_cos_f32
+params:
+  theta: -153.984375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_38
+entry: arm_sin_cos_f32
+params:
+  theta: -153.28125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_39
+entry: arm_sin_cos_f32
+params:
+  theta: -152.578125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_40
+entry: arm_sin_cos_f32
+params:
+  theta: -151.875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_41
+entry: arm_sin_cos_f32
+params:
+  theta: -151.171875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_42
+entry: arm_sin_cos_f32
+params:
+  theta: -150.46875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_43
+entry: arm_sin_cos_f32
+params:
+  theta: -149.765625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_44
+entry: arm_sin_cos_f32
+params:
+  theta: -149.0625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_45
+entry: arm_sin_cos_f32
+params:
+  theta: -148.359375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_46
+entry: arm_sin_cos_f32
+params:
+  theta: -147.65625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_47
+entry: arm_sin_cos_f32
+params:
+  theta: -146.953125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_48
+entry: arm_sin_cos_f32
+params:
+  theta: -146.25
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_49
+entry: arm_sin_cos_f32
+params:
+  theta: -145.546875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_50
+entry: arm_sin_cos_f32
+params:
+  theta: -144.84375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_51
+entry: arm_sin_cos_f32
+params:
+  theta: -144.140625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_52
+entry: arm_sin_cos_f32
+params:
+  theta: -143.4375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_53
+entry: arm_sin_cos_f32
+params:
+  theta: -142.734375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_54
+entry: arm_sin_cos_f32
+params:
+  theta: -142.03125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_55
+entry: arm_sin_cos_f32
+params:
+  theta: -141.328125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_56
+entry: arm_sin_cos_f32
+params:
+  theta: -140.625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_57
+entry: arm_sin_cos_f32
+params:
+  theta: -139.921875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_58
+entry: arm_sin_cos_f32
+params:
+  theta: -139.21875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_59
+entry: arm_sin_cos_f32
+params:
+  theta: -138.515625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_60
+entry: arm_sin_cos_f32
+params:
+  theta: -137.8125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_61
+entry: arm_sin_cos_f32
+params:
+  theta: -137.109375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_62
+entry: arm_sin_cos_f32
+params:
+  theta: -136.40625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_63
+entry: arm_sin_cos_f32
+params:
+  theta: -135.703125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_64
+entry: arm_sin_cos_f32
+params:
+  theta: -135.0
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_65
+entry: arm_sin_cos_f32
+params:
+  theta: -134.296875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_66
+entry: arm_sin_cos_f32
+params:
+  theta: -133.59375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_67
+entry: arm_sin_cos_f32
+params:
+  theta: -132.890625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_68
+entry: arm_sin_cos_f32
+params:
+  theta: -132.1875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_69
+entry: arm_sin_cos_f32
+params:
+  theta: -131.484375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_70
+entry: arm_sin_cos_f32
+params:
+  theta: -130.78125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_71
+entry: arm_sin_cos_f32
+params:
+  theta: -130.078125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_72
+entry: arm_sin_cos_f32
+params:
+  theta: -129.375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_73
+entry: arm_sin_cos_f32
+params:
+  theta: -128.671875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_74
+entry: arm_sin_cos_f32
+params:
+  theta: -127.96875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_75
+entry: arm_sin_cos_f32
+params:
+  theta: -127.265625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_76
+entry: arm_sin_cos_f32
+params:
+  theta: -126.5625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_77
+entry: arm_sin_cos_f32
+params:
+  theta: -125.859375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_78
+entry: arm_sin_cos_f32
+params:
+  theta: -125.15625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_79
+entry: arm_sin_cos_f32
+params:
+  theta: -124.453125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_80
+entry: arm_sin_cos_f32
+params:
+  theta: -123.75
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_81
+entry: arm_sin_cos_f32
+params:
+  theta: -123.046875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_82
+entry: arm_sin_cos_f32
+params:
+  theta: -122.34375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_83
+entry: arm_sin_cos_f32
+params:
+  theta: -121.640625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_84
+entry: arm_sin_cos_f32
+params:
+  theta: -120.9375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_85
+entry: arm_sin_cos_f32
+params:
+  theta: -120.234375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_86
+entry: arm_sin_cos_f32
+params:
+  theta: -119.53125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_87
+entry: arm_sin_cos_f32
+params:
+  theta: -118.828125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_88
+entry: arm_sin_cos_f32
+params:
+  theta: -118.125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_89
+entry: arm_sin_cos_f32
+params:
+  theta: -117.421875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_90
+entry: arm_sin_cos_f32
+params:
+  theta: -116.71875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_91
+entry: arm_sin_cos_f32
+params:
+  theta: -116.015625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_92
+entry: arm_sin_cos_f32
+params:
+  theta: -115.3125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_93
+entry: arm_sin_cos_f32
+params:
+  theta: -114.609375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_94
+entry: arm_sin_cos_f32
+params:
+  theta: -113.90625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_95
+entry: arm_sin_cos_f32
+params:
+  theta: -113.203125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_96
+entry: arm_sin_cos_f32
+params:
+  theta: -112.5
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_97
+entry: arm_sin_cos_f32
+params:
+  theta: -111.796875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_98
+entry: arm_sin_cos_f32
+params:
+  theta: -111.09375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_99
+entry: arm_sin_cos_f32
+params:
+  theta: -110.390625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_100
+entry: arm_sin_cos_f32
+params:
+  theta: -109.6875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_101
+entry: arm_sin_cos_f32
+params:
+  theta: -108.984375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_102
+entry: arm_sin_cos_f32
+params:
+  theta: -108.28125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_103
+entry: arm_sin_cos_f32
+params:
+  theta: -107.578125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_104
+entry: arm_sin_cos_f32
+params:
+  theta: -106.875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_105
+entry: arm_sin_cos_f32
+params:
+  theta: -106.171875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_106
+entry: arm_sin_cos_f32
+params:
+  theta: -105.46875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_107
+entry: arm_sin_cos_f32
+params:
+  theta: -104.765625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_108
+entry: arm_sin_cos_f32
+params:
+  theta: -104.0625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_109
+entry: arm_sin_cos_f32
+params:
+  theta: -103.359375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_110
+entry: arm_sin_cos_f32
+params:
+  theta: -102.65625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_111
+entry: arm_sin_cos_f32
+params:
+  theta: -101.953125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_112
+entry: arm_sin_cos_f32
+params:
+  theta: -101.25
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_113
+entry: arm_sin_cos_f32
+params:
+  theta: -100.546875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_114
+entry: arm_sin_cos_f32
+params:
+  theta: -99.84375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_115
+entry: arm_sin_cos_f32
+params:
+  theta: -99.140625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_116
+entry: arm_sin_cos_f32
+params:
+  theta: -98.4375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_117
+entry: arm_sin_cos_f32
+params:
+  theta: -97.734375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_118
+entry: arm_sin_cos_f32
+params:
+  theta: -97.03125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_119
+entry: arm_sin_cos_f32
+params:
+  theta: -96.328125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_120
+entry: arm_sin_cos_f32
+params:
+  theta: -95.625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_121
+entry: arm_sin_cos_f32
+params:
+  theta: -94.921875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_122
+entry: arm_sin_cos_f32
+params:
+  theta: -94.21875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_123
+entry: arm_sin_cos_f32
+params:
+  theta: -93.515625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_124
+entry: arm_sin_cos_f32
+params:
+  theta: -92.8125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_125
+entry: arm_sin_cos_f32
+params:
+  theta: -92.109375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_126
+entry: arm_sin_cos_f32
+params:
+  theta: -91.40625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_127
+entry: arm_sin_cos_f32
+params:
+  theta: -90.703125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_128
+entry: arm_sin_cos_f32
+params:
+  theta: -90.0
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_129
+entry: arm_sin_cos_f32
+params:
+  theta: -89.296875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_130
+entry: arm_sin_cos_f32
+params:
+  theta: -88.59375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_131
+entry: arm_sin_cos_f32
+params:
+  theta: -87.890625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_132
+entry: arm_sin_cos_f32
+params:
+  theta: -87.1875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_133
+entry: arm_sin_cos_f32
+params:
+  theta: -86.484375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_134
+entry: arm_sin_cos_f32
+params:
+  theta: -85.78125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_135
+entry: arm_sin_cos_f32
+params:
+  theta: -85.078125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_136
+entry: arm_sin_cos_f32
+params:
+  theta: -84.375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_137
+entry: arm_sin_cos_f32
+params:
+  theta: -83.671875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_138
+entry: arm_sin_cos_f32
+params:
+  theta: -82.96875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_139
+entry: arm_sin_cos_f32
+params:
+  theta: -82.265625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_140
+entry: arm_sin_cos_f32
+params:
+  theta: -81.5625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_141
+entry: arm_sin_cos_f32
+params:
+  theta: -80.859375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_142
+entry: arm_sin_cos_f32
+params:
+  theta: -80.15625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_143
+entry: arm_sin_cos_f32
+params:
+  theta: -79.453125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_144
+entry: arm_sin_cos_f32
+params:
+  theta: -78.75
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_145
+entry: arm_sin_cos_f32
+params:
+  theta: -78.046875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_146
+entry: arm_sin_cos_f32
+params:
+  theta: -77.34375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_147
+entry: arm_sin_cos_f32
+params:
+  theta: -76.640625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_148
+entry: arm_sin_cos_f32
+params:
+  theta: -75.9375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_149
+entry: arm_sin_cos_f32
+params:
+  theta: -75.234375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_150
+entry: arm_sin_cos_f32
+params:
+  theta: -74.53125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_151
+entry: arm_sin_cos_f32
+params:
+  theta: -73.828125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_152
+entry: arm_sin_cos_f32
+params:
+  theta: -73.125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_153
+entry: arm_sin_cos_f32
+params:
+  theta: -72.421875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_154
+entry: arm_sin_cos_f32
+params:
+  theta: -71.71875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_155
+entry: arm_sin_cos_f32
+params:
+  theta: -71.015625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_156
+entry: arm_sin_cos_f32
+params:
+  theta: -70.3125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_157
+entry: arm_sin_cos_f32
+params:
+  theta: -69.609375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_158
+entry: arm_sin_cos_f32
+params:
+  theta: -68.90625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_159
+entry: arm_sin_cos_f32
+params:
+  theta: -68.203125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_160
+entry: arm_sin_cos_f32
+params:
+  theta: -67.5
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_161
+entry: arm_sin_cos_f32
+params:
+  theta: -66.796875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_162
+entry: arm_sin_cos_f32
+params:
+  theta: -66.09375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_163
+entry: arm_sin_cos_f32
+params:
+  theta: -65.390625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_164
+entry: arm_sin_cos_f32
+params:
+  theta: -64.6875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_165
+entry: arm_sin_cos_f32
+params:
+  theta: -63.984375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_166
+entry: arm_sin_cos_f32
+params:
+  theta: -63.28125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_167
+entry: arm_sin_cos_f32
+params:
+  theta: -62.578125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_168
+entry: arm_sin_cos_f32
+params:
+  theta: -61.875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_169
+entry: arm_sin_cos_f32
+params:
+  theta: -61.171875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_170
+entry: arm_sin_cos_f32
+params:
+  theta: -60.46875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_171
+entry: arm_sin_cos_f32
+params:
+  theta: -59.765625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_172
+entry: arm_sin_cos_f32
+params:
+  theta: -59.0625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_173
+entry: arm_sin_cos_f32
+params:
+  theta: -58.359375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_174
+entry: arm_sin_cos_f32
+params:
+  theta: -57.65625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_175
+entry: arm_sin_cos_f32
+params:
+  theta: -56.953125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_176
+entry: arm_sin_cos_f32
+params:
+  theta: -56.25
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_177
+entry: arm_sin_cos_f32
+params:
+  theta: -55.546875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_178
+entry: arm_sin_cos_f32
+params:
+  theta: -54.84375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_179
+entry: arm_sin_cos_f32
+params:
+  theta: -54.140625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_180
+entry: arm_sin_cos_f32
+params:
+  theta: -53.4375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_181
+entry: arm_sin_cos_f32
+params:
+  theta: -52.734375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_182
+entry: arm_sin_cos_f32
+params:
+  theta: -52.03125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_183
+entry: arm_sin_cos_f32
+params:
+  theta: -51.328125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_184
+entry: arm_sin_cos_f32
+params:
+  theta: -50.625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_185
+entry: arm_sin_cos_f32
+params:
+  theta: -49.921875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_186
+entry: arm_sin_cos_f32
+params:
+  theta: -49.21875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_187
+entry: arm_sin_cos_f32
+params:
+  theta: -48.515625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_188
+entry: arm_sin_cos_f32
+params:
+  theta: -47.8125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_189
+entry: arm_sin_cos_f32
+params:
+  theta: -47.109375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_190
+entry: arm_sin_cos_f32
+params:
+  theta: -46.40625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_191
+entry: arm_sin_cos_f32
+params:
+  theta: -45.703125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_192
+entry: arm_sin_cos_f32
+params:
+  theta: -45.0
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_193
+entry: arm_sin_cos_f32
+params:
+  theta: -44.296875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_194
+entry: arm_sin_cos_f32
+params:
+  theta: -43.59375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_195
+entry: arm_sin_cos_f32
+params:
+  theta: -42.890625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_196
+entry: arm_sin_cos_f32
+params:
+  theta: -42.1875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_197
+entry: arm_sin_cos_f32
+params:
+  theta: -41.484375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_198
+entry: arm_sin_cos_f32
+params:
+  theta: -40.78125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_199
+entry: arm_sin_cos_f32
+params:
+  theta: -40.078125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_200
+entry: arm_sin_cos_f32
+params:
+  theta: -39.375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_201
+entry: arm_sin_cos_f32
+params:
+  theta: -38.671875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_202
+entry: arm_sin_cos_f32
+params:
+  theta: -37.96875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_203
+entry: arm_sin_cos_f32
+params:
+  theta: -37.265625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_204
+entry: arm_sin_cos_f32
+params:
+  theta: -36.5625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_205
+entry: arm_sin_cos_f32
+params:
+  theta: -35.859375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_206
+entry: arm_sin_cos_f32
+params:
+  theta: -35.15625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_207
+entry: arm_sin_cos_f32
+params:
+  theta: -34.453125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_208
+entry: arm_sin_cos_f32
+params:
+  theta: -33.75
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_209
+entry: arm_sin_cos_f32
+params:
+  theta: -33.046875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_210
+entry: arm_sin_cos_f32
+params:
+  theta: -32.34375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_211
+entry: arm_sin_cos_f32
+params:
+  theta: -31.640625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_212
+entry: arm_sin_cos_f32
+params:
+  theta: -30.9375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_213
+entry: arm_sin_cos_f32
+params:
+  theta: -30.234375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_214
+entry: arm_sin_cos_f32
+params:
+  theta: -29.53125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_215
+entry: arm_sin_cos_f32
+params:
+  theta: -28.828125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_216
+entry: arm_sin_cos_f32
+params:
+  theta: -28.125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_217
+entry: arm_sin_cos_f32
+params:
+  theta: -27.421875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_218
+entry: arm_sin_cos_f32
+params:
+  theta: -26.71875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_219
+entry: arm_sin_cos_f32
+params:
+  theta: -26.015625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_220
+entry: arm_sin_cos_f32
+params:
+  theta: -25.3125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_221
+entry: arm_sin_cos_f32
+params:
+  theta: -24.609375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_222
+entry: arm_sin_cos_f32
+params:
+  theta: -23.90625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_223
+entry: arm_sin_cos_f32
+params:
+  theta: -23.203125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_224
+entry: arm_sin_cos_f32
+params:
+  theta: -22.5
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_225
+entry: arm_sin_cos_f32
+params:
+  theta: -21.796875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_226
+entry: arm_sin_cos_f32
+params:
+  theta: -21.09375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_227
+entry: arm_sin_cos_f32
+params:
+  theta: -20.390625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_228
+entry: arm_sin_cos_f32
+params:
+  theta: -19.6875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_229
+entry: arm_sin_cos_f32
+params:
+  theta: -18.984375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_230
+entry: arm_sin_cos_f32
+params:
+  theta: -18.28125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_231
+entry: arm_sin_cos_f32
+params:
+  theta: -17.578125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_232
+entry: arm_sin_cos_f32
+params:
+  theta: -16.875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_233
+entry: arm_sin_cos_f32
+params:
+  theta: -16.171875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_234
+entry: arm_sin_cos_f32
+params:
+  theta: -15.46875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_235
+entry: arm_sin_cos_f32
+params:
+  theta: -14.765625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_236
+entry: arm_sin_cos_f32
+params:
+  theta: -14.0625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_237
+entry: arm_sin_cos_f32
+params:
+  theta: -13.359375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_238
+entry: arm_sin_cos_f32
+params:
+  theta: -12.65625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_239
+entry: arm_sin_cos_f32
+params:
+  theta: -11.953125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_240
+entry: arm_sin_cos_f32
+params:
+  theta: -11.25
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_241
+entry: arm_sin_cos_f32
+params:
+  theta: -10.546875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_242
+entry: arm_sin_cos_f32
+params:
+  theta: -9.84375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_243
+entry: arm_sin_cos_f32
+params:
+  theta: -9.140625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_244
+entry: arm_sin_cos_f32
+params:
+  theta: -8.4375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_245
+entry: arm_sin_cos_f32
+params:
+  theta: -7.734375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_246
+entry: arm_sin_cos_f32
+params:
+  theta: -7.03125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_247
+entry: arm_sin_cos_f32
+params:
+  theta: -6.328125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_248
+entry: arm_sin_cos_f32
+params:
+  theta: -5.625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_249
+entry: arm_sin_cos_f32
+params:
+  theta: -4.921875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_250
+entry: arm_sin_cos_f32
+params:
+  theta: -4.21875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_251
+entry: arm_sin_cos_f32
+params:
+  theta: -3.515625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_252
+entry: arm_sin_cos_f32
+params:
+  theta: -2.8125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_253
+entry: arm_sin_cos_f32
+params:
+  theta: -2.109375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_254
+entry: arm_sin_cos_f32
+params:
+  theta: -1.40625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_255
+entry: arm_sin_cos_f32
+params:
+  theta: -0.703125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_256
+entry: arm_sin_cos_f32
+params:
+  theta: 0.0
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_257
+entry: arm_sin_cos_f32
+params:
+  theta: 0.703125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_258
+entry: arm_sin_cos_f32
+params:
+  theta: 1.40625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_259
+entry: arm_sin_cos_f32
+params:
+  theta: 2.109375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_260
+entry: arm_sin_cos_f32
+params:
+  theta: 2.8125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_261
+entry: arm_sin_cos_f32
+params:
+  theta: 3.515625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_262
+entry: arm_sin_cos_f32
+params:
+  theta: 4.21875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_263
+entry: arm_sin_cos_f32
+params:
+  theta: 4.921875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_264
+entry: arm_sin_cos_f32
+params:
+  theta: 5.625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_265
+entry: arm_sin_cos_f32
+params:
+  theta: 6.328125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_266
+entry: arm_sin_cos_f32
+params:
+  theta: 7.03125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_267
+entry: arm_sin_cos_f32
+params:
+  theta: 7.734375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_268
+entry: arm_sin_cos_f32
+params:
+  theta: 8.4375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_269
+entry: arm_sin_cos_f32
+params:
+  theta: 9.140625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_270
+entry: arm_sin_cos_f32
+params:
+  theta: 9.84375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_271
+entry: arm_sin_cos_f32
+params:
+  theta: 10.546875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_272
+entry: arm_sin_cos_f32
+params:
+  theta: 11.25
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_273
+entry: arm_sin_cos_f32
+params:
+  theta: 11.953125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_274
+entry: arm_sin_cos_f32
+params:
+  theta: 12.65625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_275
+entry: arm_sin_cos_f32
+params:
+  theta: 13.359375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_276
+entry: arm_sin_cos_f32
+params:
+  theta: 14.0625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_277
+entry: arm_sin_cos_f32
+params:
+  theta: 14.765625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_278
+entry: arm_sin_cos_f32
+params:
+  theta: 15.46875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_279
+entry: arm_sin_cos_f32
+params:
+  theta: 16.171875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_280
+entry: arm_sin_cos_f32
+params:
+  theta: 16.875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_281
+entry: arm_sin_cos_f32
+params:
+  theta: 17.578125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_282
+entry: arm_sin_cos_f32
+params:
+  theta: 18.28125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_283
+entry: arm_sin_cos_f32
+params:
+  theta: 18.984375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_284
+entry: arm_sin_cos_f32
+params:
+  theta: 19.6875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_285
+entry: arm_sin_cos_f32
+params:
+  theta: 20.390625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_286
+entry: arm_sin_cos_f32
+params:
+  theta: 21.09375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_287
+entry: arm_sin_cos_f32
+params:
+  theta: 21.796875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_288
+entry: arm_sin_cos_f32
+params:
+  theta: 22.5
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_289
+entry: arm_sin_cos_f32
+params:
+  theta: 23.203125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_290
+entry: arm_sin_cos_f32
+params:
+  theta: 23.90625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_291
+entry: arm_sin_cos_f32
+params:
+  theta: 24.609375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_292
+entry: arm_sin_cos_f32
+params:
+  theta: 25.3125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_293
+entry: arm_sin_cos_f32
+params:
+  theta: 26.015625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_294
+entry: arm_sin_cos_f32
+params:
+  theta: 26.71875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_295
+entry: arm_sin_cos_f32
+params:
+  theta: 27.421875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_296
+entry: arm_sin_cos_f32
+params:
+  theta: 28.125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_297
+entry: arm_sin_cos_f32
+params:
+  theta: 28.828125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_298
+entry: arm_sin_cos_f32
+params:
+  theta: 29.53125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_299
+entry: arm_sin_cos_f32
+params:
+  theta: 30.234375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_300
+entry: arm_sin_cos_f32
+params:
+  theta: 30.9375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_301
+entry: arm_sin_cos_f32
+params:
+  theta: 31.640625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_302
+entry: arm_sin_cos_f32
+params:
+  theta: 32.34375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_303
+entry: arm_sin_cos_f32
+params:
+  theta: 33.046875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_304
+entry: arm_sin_cos_f32
+params:
+  theta: 33.75
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_305
+entry: arm_sin_cos_f32
+params:
+  theta: 34.453125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_306
+entry: arm_sin_cos_f32
+params:
+  theta: 35.15625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_307
+entry: arm_sin_cos_f32
+params:
+  theta: 35.859375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_308
+entry: arm_sin_cos_f32
+params:
+  theta: 36.5625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_309
+entry: arm_sin_cos_f32
+params:
+  theta: 37.265625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_310
+entry: arm_sin_cos_f32
+params:
+  theta: 37.96875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_311
+entry: arm_sin_cos_f32
+params:
+  theta: 38.671875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_312
+entry: arm_sin_cos_f32
+params:
+  theta: 39.375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_313
+entry: arm_sin_cos_f32
+params:
+  theta: 40.078125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_314
+entry: arm_sin_cos_f32
+params:
+  theta: 40.78125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_315
+entry: arm_sin_cos_f32
+params:
+  theta: 41.484375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_316
+entry: arm_sin_cos_f32
+params:
+  theta: 42.1875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_317
+entry: arm_sin_cos_f32
+params:
+  theta: 42.890625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_318
+entry: arm_sin_cos_f32
+params:
+  theta: 43.59375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_319
+entry: arm_sin_cos_f32
+params:
+  theta: 44.296875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_320
+entry: arm_sin_cos_f32
+params:
+  theta: 45.0
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_321
+entry: arm_sin_cos_f32
+params:
+  theta: 45.703125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_322
+entry: arm_sin_cos_f32
+params:
+  theta: 46.40625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_323
+entry: arm_sin_cos_f32
+params:
+  theta: 47.109375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_324
+entry: arm_sin_cos_f32
+params:
+  theta: 47.8125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_325
+entry: arm_sin_cos_f32
+params:
+  theta: 48.515625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_326
+entry: arm_sin_cos_f32
+params:
+  theta: 49.21875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_327
+entry: arm_sin_cos_f32
+params:
+  theta: 49.921875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_328
+entry: arm_sin_cos_f32
+params:
+  theta: 50.625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_329
+entry: arm_sin_cos_f32
+params:
+  theta: 51.328125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_330
+entry: arm_sin_cos_f32
+params:
+  theta: 52.03125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_331
+entry: arm_sin_cos_f32
+params:
+  theta: 52.734375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_332
+entry: arm_sin_cos_f32
+params:
+  theta: 53.4375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_333
+entry: arm_sin_cos_f32
+params:
+  theta: 54.140625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_334
+entry: arm_sin_cos_f32
+params:
+  theta: 54.84375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_335
+entry: arm_sin_cos_f32
+params:
+  theta: 55.546875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_336
+entry: arm_sin_cos_f32
+params:
+  theta: 56.25
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_337
+entry: arm_sin_cos_f32
+params:
+  theta: 56.953125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_338
+entry: arm_sin_cos_f32
+params:
+  theta: 57.65625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_339
+entry: arm_sin_cos_f32
+params:
+  theta: 58.359375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_340
+entry: arm_sin_cos_f32
+params:
+  theta: 59.0625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_341
+entry: arm_sin_cos_f32
+params:
+  theta: 59.765625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_342
+entry: arm_sin_cos_f32
+params:
+  theta: 60.46875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_343
+entry: arm_sin_cos_f32
+params:
+  theta: 61.171875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_344
+entry: arm_sin_cos_f32
+params:
+  theta: 61.875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_345
+entry: arm_sin_cos_f32
+params:
+  theta: 62.578125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_346
+entry: arm_sin_cos_f32
+params:
+  theta: 63.28125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_347
+entry: arm_sin_cos_f32
+params:
+  theta: 63.984375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_348
+entry: arm_sin_cos_f32
+params:
+  theta: 64.6875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_349
+entry: arm_sin_cos_f32
+params:
+  theta: 65.390625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_350
+entry: arm_sin_cos_f32
+params:
+  theta: 66.09375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_351
+entry: arm_sin_cos_f32
+params:
+  theta: 66.796875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_352
+entry: arm_sin_cos_f32
+params:
+  theta: 67.5
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_353
+entry: arm_sin_cos_f32
+params:
+  theta: 68.203125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_354
+entry: arm_sin_cos_f32
+params:
+  theta: 68.90625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_355
+entry: arm_sin_cos_f32
+params:
+  theta: 69.609375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_356
+entry: arm_sin_cos_f32
+params:
+  theta: 70.3125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_357
+entry: arm_sin_cos_f32
+params:
+  theta: 71.015625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_358
+entry: arm_sin_cos_f32
+params:
+  theta: 71.71875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_359
+entry: arm_sin_cos_f32
+params:
+  theta: 72.421875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_360
+entry: arm_sin_cos_f32
+params:
+  theta: 73.125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_361
+entry: arm_sin_cos_f32
+params:
+  theta: 73.828125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_362
+entry: arm_sin_cos_f32
+params:
+  theta: 74.53125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_363
+entry: arm_sin_cos_f32
+params:
+  theta: 75.234375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_364
+entry: arm_sin_cos_f32
+params:
+  theta: 75.9375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_365
+entry: arm_sin_cos_f32
+params:
+  theta: 76.640625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_366
+entry: arm_sin_cos_f32
+params:
+  theta: 77.34375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_367
+entry: arm_sin_cos_f32
+params:
+  theta: 78.046875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_368
+entry: arm_sin_cos_f32
+params:
+  theta: 78.75
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_369
+entry: arm_sin_cos_f32
+params:
+  theta: 79.453125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_370
+entry: arm_sin_cos_f32
+params:
+  theta: 80.15625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_371
+entry: arm_sin_cos_f32
+params:
+  theta: 80.859375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_372
+entry: arm_sin_cos_f32
+params:
+  theta: 81.5625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_373
+entry: arm_sin_cos_f32
+params:
+  theta: 82.265625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_374
+entry: arm_sin_cos_f32
+params:
+  theta: 82.96875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_375
+entry: arm_sin_cos_f32
+params:
+  theta: 83.671875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_376
+entry: arm_sin_cos_f32
+params:
+  theta: 84.375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_377
+entry: arm_sin_cos_f32
+params:
+  theta: 85.078125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_378
+entry: arm_sin_cos_f32
+params:
+  theta: 85.78125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_379
+entry: arm_sin_cos_f32
+params:
+  theta: 86.484375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_380
+entry: arm_sin_cos_f32
+params:
+  theta: 87.1875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_381
+entry: arm_sin_cos_f32
+params:
+  theta: 87.890625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_382
+entry: arm_sin_cos_f32
+params:
+  theta: 88.59375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_383
+entry: arm_sin_cos_f32
+params:
+  theta: 89.296875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_384
+entry: arm_sin_cos_f32
+params:
+  theta: 90.0
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_385
+entry: arm_sin_cos_f32
+params:
+  theta: 90.703125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_386
+entry: arm_sin_cos_f32
+params:
+  theta: 91.40625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_387
+entry: arm_sin_cos_f32
+params:
+  theta: 92.109375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_388
+entry: arm_sin_cos_f32
+params:
+  theta: 92.8125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_389
+entry: arm_sin_cos_f32
+params:
+  theta: 93.515625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_390
+entry: arm_sin_cos_f32
+params:
+  theta: 94.21875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_391
+entry: arm_sin_cos_f32
+params:
+  theta: 94.921875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_392
+entry: arm_sin_cos_f32
+params:
+  theta: 95.625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_393
+entry: arm_sin_cos_f32
+params:
+  theta: 96.328125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_394
+entry: arm_sin_cos_f32
+params:
+  theta: 97.03125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_395
+entry: arm_sin_cos_f32
+params:
+  theta: 97.734375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_396
+entry: arm_sin_cos_f32
+params:
+  theta: 98.4375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_397
+entry: arm_sin_cos_f32
+params:
+  theta: 99.140625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_398
+entry: arm_sin_cos_f32
+params:
+  theta: 99.84375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_399
+entry: arm_sin_cos_f32
+params:
+  theta: 100.546875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_400
+entry: arm_sin_cos_f32
+params:
+  theta: 101.25
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_401
+entry: arm_sin_cos_f32
+params:
+  theta: 101.953125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_402
+entry: arm_sin_cos_f32
+params:
+  theta: 102.65625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_403
+entry: arm_sin_cos_f32
+params:
+  theta: 103.359375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_404
+entry: arm_sin_cos_f32
+params:
+  theta: 104.0625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_405
+entry: arm_sin_cos_f32
+params:
+  theta: 104.765625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_406
+entry: arm_sin_cos_f32
+params:
+  theta: 105.46875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_407
+entry: arm_sin_cos_f32
+params:
+  theta: 106.171875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_408
+entry: arm_sin_cos_f32
+params:
+  theta: 106.875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_409
+entry: arm_sin_cos_f32
+params:
+  theta: 107.578125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_410
+entry: arm_sin_cos_f32
+params:
+  theta: 108.28125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_411
+entry: arm_sin_cos_f32
+params:
+  theta: 108.984375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_412
+entry: arm_sin_cos_f32
+params:
+  theta: 109.6875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_413
+entry: arm_sin_cos_f32
+params:
+  theta: 110.390625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_414
+entry: arm_sin_cos_f32
+params:
+  theta: 111.09375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_415
+entry: arm_sin_cos_f32
+params:
+  theta: 111.796875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_416
+entry: arm_sin_cos_f32
+params:
+  theta: 112.5
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_417
+entry: arm_sin_cos_f32
+params:
+  theta: 113.203125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_418
+entry: arm_sin_cos_f32
+params:
+  theta: 113.90625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_419
+entry: arm_sin_cos_f32
+params:
+  theta: 114.609375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_420
+entry: arm_sin_cos_f32
+params:
+  theta: 115.3125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_421
+entry: arm_sin_cos_f32
+params:
+  theta: 116.015625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_422
+entry: arm_sin_cos_f32
+params:
+  theta: 116.71875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_423
+entry: arm_sin_cos_f32
+params:
+  theta: 117.421875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_424
+entry: arm_sin_cos_f32
+params:
+  theta: 118.125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_425
+entry: arm_sin_cos_f32
+params:
+  theta: 118.828125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_426
+entry: arm_sin_cos_f32
+params:
+  theta: 119.53125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_427
+entry: arm_sin_cos_f32
+params:
+  theta: 120.234375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_428
+entry: arm_sin_cos_f32
+params:
+  theta: 120.9375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_429
+entry: arm_sin_cos_f32
+params:
+  theta: 121.640625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_430
+entry: arm_sin_cos_f32
+params:
+  theta: 122.34375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_431
+entry: arm_sin_cos_f32
+params:
+  theta: 123.046875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_432
+entry: arm_sin_cos_f32
+params:
+  theta: 123.75
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_433
+entry: arm_sin_cos_f32
+params:
+  theta: 124.453125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_434
+entry: arm_sin_cos_f32
+params:
+  theta: 125.15625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_435
+entry: arm_sin_cos_f32
+params:
+  theta: 125.859375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_436
+entry: arm_sin_cos_f32
+params:
+  theta: 126.5625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_437
+entry: arm_sin_cos_f32
+params:
+  theta: 127.265625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_438
+entry: arm_sin_cos_f32
+params:
+  theta: 127.96875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_439
+entry: arm_sin_cos_f32
+params:
+  theta: 128.671875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_440
+entry: arm_sin_cos_f32
+params:
+  theta: 129.375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_441
+entry: arm_sin_cos_f32
+params:
+  theta: 130.078125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_442
+entry: arm_sin_cos_f32
+params:
+  theta: 130.78125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_443
+entry: arm_sin_cos_f32
+params:
+  theta: 131.484375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_444
+entry: arm_sin_cos_f32
+params:
+  theta: 132.1875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_445
+entry: arm_sin_cos_f32
+params:
+  theta: 132.890625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_446
+entry: arm_sin_cos_f32
+params:
+  theta: 133.59375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_447
+entry: arm_sin_cos_f32
+params:
+  theta: 134.296875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_448
+entry: arm_sin_cos_f32
+params:
+  theta: 135.0
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_449
+entry: arm_sin_cos_f32
+params:
+  theta: 135.703125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_450
+entry: arm_sin_cos_f32
+params:
+  theta: 136.40625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_451
+entry: arm_sin_cos_f32
+params:
+  theta: 137.109375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_452
+entry: arm_sin_cos_f32
+params:
+  theta: 137.8125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_453
+entry: arm_sin_cos_f32
+params:
+  theta: 138.515625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_454
+entry: arm_sin_cos_f32
+params:
+  theta: 139.21875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_455
+entry: arm_sin_cos_f32
+params:
+  theta: 139.921875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_456
+entry: arm_sin_cos_f32
+params:
+  theta: 140.625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_457
+entry: arm_sin_cos_f32
+params:
+  theta: 141.328125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_458
+entry: arm_sin_cos_f32
+params:
+  theta: 142.03125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_459
+entry: arm_sin_cos_f32
+params:
+  theta: 142.734375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_460
+entry: arm_sin_cos_f32
+params:
+  theta: 143.4375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_461
+entry: arm_sin_cos_f32
+params:
+  theta: 144.140625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_462
+entry: arm_sin_cos_f32
+params:
+  theta: 144.84375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_463
+entry: arm_sin_cos_f32
+params:
+  theta: 145.546875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_464
+entry: arm_sin_cos_f32
+params:
+  theta: 146.25
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_465
+entry: arm_sin_cos_f32
+params:
+  theta: 146.953125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_466
+entry: arm_sin_cos_f32
+params:
+  theta: 147.65625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_467
+entry: arm_sin_cos_f32
+params:
+  theta: 148.359375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_468
+entry: arm_sin_cos_f32
+params:
+  theta: 149.0625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_469
+entry: arm_sin_cos_f32
+params:
+  theta: 149.765625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_470
+entry: arm_sin_cos_f32
+params:
+  theta: 150.46875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_471
+entry: arm_sin_cos_f32
+params:
+  theta: 151.171875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_472
+entry: arm_sin_cos_f32
+params:
+  theta: 151.875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_473
+entry: arm_sin_cos_f32
+params:
+  theta: 152.578125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_474
+entry: arm_sin_cos_f32
+params:
+  theta: 153.28125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_475
+entry: arm_sin_cos_f32
+params:
+  theta: 153.984375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_476
+entry: arm_sin_cos_f32
+params:
+  theta: 154.6875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_477
+entry: arm_sin_cos_f32
+params:
+  theta: 155.390625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_478
+entry: arm_sin_cos_f32
+params:
+  theta: 156.09375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_479
+entry: arm_sin_cos_f32
+params:
+  theta: 156.796875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_480
+entry: arm_sin_cos_f32
+params:
+  theta: 157.5
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_481
+entry: arm_sin_cos_f32
+params:
+  theta: 158.203125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_482
+entry: arm_sin_cos_f32
+params:
+  theta: 158.90625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_483
+entry: arm_sin_cos_f32
+params:
+  theta: 159.609375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_484
+entry: arm_sin_cos_f32
+params:
+  theta: 160.3125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_485
+entry: arm_sin_cos_f32
+params:
+  theta: 161.015625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_486
+entry: arm_sin_cos_f32
+params:
+  theta: 161.71875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_487
+entry: arm_sin_cos_f32
+params:
+  theta: 162.421875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_488
+entry: arm_sin_cos_f32
+params:
+  theta: 163.125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_489
+entry: arm_sin_cos_f32
+params:
+  theta: 163.828125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_490
+entry: arm_sin_cos_f32
+params:
+  theta: 164.53125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_491
+entry: arm_sin_cos_f32
+params:
+  theta: 165.234375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_492
+entry: arm_sin_cos_f32
+params:
+  theta: 165.9375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_493
+entry: arm_sin_cos_f32
+params:
+  theta: 166.640625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_494
+entry: arm_sin_cos_f32
+params:
+  theta: 167.34375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_495
+entry: arm_sin_cos_f32
+params:
+  theta: 168.046875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_496
+entry: arm_sin_cos_f32
+params:
+  theta: 168.75
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_497
+entry: arm_sin_cos_f32
+params:
+  theta: 169.453125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_498
+entry: arm_sin_cos_f32
+params:
+  theta: 170.15625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_499
+entry: arm_sin_cos_f32
+params:
+  theta: 170.859375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_500
+entry: arm_sin_cos_f32
+params:
+  theta: 171.5625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_501
+entry: arm_sin_cos_f32
+params:
+  theta: 172.265625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_502
+entry: arm_sin_cos_f32
+params:
+  theta: 172.96875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_503
+entry: arm_sin_cos_f32
+params:
+  theta: 173.671875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_504
+entry: arm_sin_cos_f32
+params:
+  theta: 174.375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_505
+entry: arm_sin_cos_f32
+params:
+  theta: 175.078125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_506
+entry: arm_sin_cos_f32
+params:
+  theta: 175.78125
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_507
+entry: arm_sin_cos_f32
+params:
+  theta: 176.484375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_508
+entry: arm_sin_cos_f32
+params:
+  theta: 177.1875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_509
+entry: arm_sin_cos_f32
+params:
+  theta: 177.890625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_510
+entry: arm_sin_cos_f32
+params:
+  theta: 178.59375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_511
+entry: arm_sin_cos_f32
+params:
+  theta: 179.296875
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_node_512
+entry: arm_sin_cos_f32
+params:
+  theta: 180.0
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_mid_0
+entry: arm_sin_cos_f32
+params:
+  theta: -179.6484375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_mid_16
+entry: arm_sin_cos_f32
+params:
+  theta: -168.3984375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_mid_32
+entry: arm_sin_cos_f32
+params:
+  theta: -157.1484375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_mid_48
+entry: arm_sin_cos_f32
+params:
+  theta: -145.8984375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_mid_64
+entry: arm_sin_cos_f32
+params:
+  theta: -134.6484375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_mid_80
+entry: arm_sin_cos_f32
+params:
+  theta: -123.3984375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_mid_96
+entry: arm_sin_cos_f32
+params:
+  theta: -112.1484375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_mid_112
+entry: arm_sin_cos_f32
+params:
+  theta: -100.8984375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_mid_128
+entry: arm_sin_cos_f32
+params:
+  theta: -89.6484375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_mid_144
+entry: arm_sin_cos_f32
+params:
+  theta: -78.3984375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_mid_160
+entry: arm_sin_cos_f32
+params:
+  theta: -67.1484375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_mid_176
+entry: arm_sin_cos_f32
+params:
+  theta: -55.8984375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_mid_192
+entry: arm_sin_cos_f32
+params:
+  theta: -44.6484375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_mid_208
+entry: arm_sin_cos_f32
+params:
+  theta: -33.3984375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_mid_224
+entry: arm_sin_cos_f32
+params:
+  theta: -22.1484375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_mid_240
+entry: arm_sin_cos_f32
+params:
+  theta: -10.8984375
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_mid_256
+entry: arm_sin_cos_f32
+params:
+  theta: 0.3515625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_mid_272
+entry: arm_sin_cos_f32
+params:
+  theta: 11.6015625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_mid_288
+entry: arm_sin_cos_f32
+params:
+  theta: 22.8515625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_mid_304
+entry: arm_sin_cos_f32
+params:
+  theta: 34.1015625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_mid_320
+entry: arm_sin_cos_f32
+params:
+  theta: 45.3515625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_mid_336
+entry: arm_sin_cos_f32
+params:
+  theta: 56.6015625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_mid_352
+entry: arm_sin_cos_f32
+params:
+  theta: 67.8515625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_mid_368
+entry: arm_sin_cos_f32
+params:
+  theta: 79.1015625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_mid_384
+entry: arm_sin_cos_f32
+params:
+  theta: 90.3515625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_mid_400
+entry: arm_sin_cos_f32
+params:
+  theta: 101.6015625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_mid_416
+entry: arm_sin_cos_f32
+params:
+  theta: 112.8515625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_mid_432
+entry: arm_sin_cos_f32
+params:
+  theta: 124.1015625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_mid_448
+entry: arm_sin_cos_f32
+params:
+  theta: 135.3515625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_mid_464
+entry: arm_sin_cos_f32
+params:
+  theta: 146.6015625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_mid_480
+entry: arm_sin_cos_f32
+params:
+  theta: 157.8515625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_mid_496
+entry: arm_sin_cos_f32
+params:
+  theta: 169.1015625
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_quadrant_0_below
+entry: arm_sin_cos_f32
+params:
+  theta: -180.00001525878906
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_quadrant_0_above
+entry: arm_sin_cos_f32
+params:
+  theta: -179.99998474121094
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_quadrant_1_below
+entry: arm_sin_cos_f32
+params:
+  theta: -90.00001525878906
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_quadrant_1_above
+entry: arm_sin_cos_f32
+params:
+  theta: -89.99998474121094
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_quadrant_2_below
+entry: arm_sin_cos_f32
+params:
+  theta: -1.52587890625e-05
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_quadrant_2_above
+entry: arm_sin_cos_f32
+params:
+  theta: 1.52587890625e-05
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_quadrant_3_below
+entry: arm_sin_cos_f32
+params:
+  theta: 89.99998474121094
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_quadrant_3_above
+entry: arm_sin_cos_f32
+params:
+  theta: 90.00001525878906
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_quadrant_4_below
+entry: arm_sin_cos_f32
+params:
+  theta: 179.99998474121094
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_quadrant_4_above
+entry: arm_sin_cos_f32
+params:
+  theta: 180.00001525878906
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_negative_zero
+entry: arm_sin_cos_f32
+params:
+  theta: -0.0
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_minus720
+entry: arm_sin_cos_f32
+params:
+  theta: -720.0
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_minus360
+entry: arm_sin_cos_f32
+params:
+  theta: -360.0
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_plus360
+entry: arm_sin_cos_f32
+params:
+  theta: 360.0
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_plus720
+entry: arm_sin_cos_f32
+params:
+  theta: 720.0
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_draw_0
+entry: arm_sin_cos_f32
+params:
+  draw: 0
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_draw_1
+entry: arm_sin_cos_f32
+params:
+  draw: 1
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_draw_2
+entry: arm_sin_cos_f32
+params:
+  draw: 2
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_draw_3
+entry: arm_sin_cos_f32
+params:
+  draw: 3
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_draw_4
+entry: arm_sin_cos_f32
+params:
+  draw: 4
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_draw_5
+entry: arm_sin_cos_f32
+params:
+  draw: 5
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_draw_6
+entry: arm_sin_cos_f32
+params:
+  draw: 6
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_draw_7
+entry: arm_sin_cos_f32
+params:
+  draw: 7
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_draw_8
+entry: arm_sin_cos_f32
+params:
+  draw: 8
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_draw_9
+entry: arm_sin_cos_f32
+params:
+  draw: 9
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_draw_10
+entry: arm_sin_cos_f32
+params:
+  draw: 10
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_draw_11
+entry: arm_sin_cos_f32
+params:
+  draw: 11
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_draw_12
+entry: arm_sin_cos_f32
+params:
+  draw: 12
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_draw_13
+entry: arm_sin_cos_f32
+params:
+  draw: 13
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_draw_14
+entry: arm_sin_cos_f32
+params:
+  draw: 14
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_f32_draw_15
+entry: arm_sin_cos_f32
+params:
+  draw: 15
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_0
+entry: arm_sin_cos_q31
+params:
+  theta: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_1
+entry: arm_sin_cos_q31
+params:
+  theta: -2139095040
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_2
+entry: arm_sin_cos_q31
+params:
+  theta: -2130706432
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_3
+entry: arm_sin_cos_q31
+params:
+  theta: -2122317824
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_4
+entry: arm_sin_cos_q31
+params:
+  theta: -2113929216
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_5
+entry: arm_sin_cos_q31
+params:
+  theta: -2105540608
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_6
+entry: arm_sin_cos_q31
+params:
+  theta: -2097152000
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_7
+entry: arm_sin_cos_q31
+params:
+  theta: -2088763392
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_8
+entry: arm_sin_cos_q31
+params:
+  theta: -2080374784
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_9
+entry: arm_sin_cos_q31
+params:
+  theta: -2071986176
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_10
+entry: arm_sin_cos_q31
+params:
+  theta: -2063597568
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_11
+entry: arm_sin_cos_q31
+params:
+  theta: -2055208960
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_12
+entry: arm_sin_cos_q31
+params:
+  theta: -2046820352
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_13
+entry: arm_sin_cos_q31
+params:
+  theta: -2038431744
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_14
+entry: arm_sin_cos_q31
+params:
+  theta: -2030043136
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_15
+entry: arm_sin_cos_q31
+params:
+  theta: -2021654528
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_16
+entry: arm_sin_cos_q31
+params:
+  theta: -2013265920
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_17
+entry: arm_sin_cos_q31
+params:
+  theta: -2004877312
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_18
+entry: arm_sin_cos_q31
+params:
+  theta: -1996488704
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_19
+entry: arm_sin_cos_q31
+params:
+  theta: -1988100096
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_20
+entry: arm_sin_cos_q31
+params:
+  theta: -1979711488
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_21
+entry: arm_sin_cos_q31
+params:
+  theta: -1971322880
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_22
+entry: arm_sin_cos_q31
+params:
+  theta: -1962934272
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_23
+entry: arm_sin_cos_q31
+params:
+  theta: -1954545664
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_24
+entry: arm_sin_cos_q31
+params:
+  theta: -1946157056
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_25
+entry: arm_sin_cos_q31
+params:
+  theta: -1937768448
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_26
+entry: arm_sin_cos_q31
+params:
+  theta: -1929379840
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_27
+entry: arm_sin_cos_q31
+params:
+  theta: -1920991232
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_28
+entry: arm_sin_cos_q31
+params:
+  theta: -1912602624
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_29
+entry: arm_sin_cos_q31
+params:
+  theta: -1904214016
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_30
+entry: arm_sin_cos_q31
+params:
+  theta: -1895825408
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_31
+entry: arm_sin_cos_q31
+params:
+  theta: -1887436800
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_32
+entry: arm_sin_cos_q31
+params:
+  theta: -1879048192
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_33
+entry: arm_sin_cos_q31
+params:
+  theta: -1870659584
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_34
+entry: arm_sin_cos_q31
+params:
+  theta: -1862270976
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_35
+entry: arm_sin_cos_q31
+params:
+  theta: -1853882368
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_36
+entry: arm_sin_cos_q31
+params:
+  theta: -1845493760
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_37
+entry: arm_sin_cos_q31
+params:
+  theta: -1837105152
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_38
+entry: arm_sin_cos_q31
+params:
+  theta: -1828716544
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_39
+entry: arm_sin_cos_q31
+params:
+  theta: -1820327936
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_40
+entry: arm_sin_cos_q31
+params:
+  theta: -1811939328
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_41
+entry: arm_sin_cos_q31
+params:
+  theta: -1803550720
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_42
+entry: arm_sin_cos_q31
+params:
+  theta: -1795162112
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_43
+entry: arm_sin_cos_q31
+params:
+  theta: -1786773504
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_44
+entry: arm_sin_cos_q31
+params:
+  theta: -1778384896
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_45
+entry: arm_sin_cos_q31
+params:
+  theta: -1769996288
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_46
+entry: arm_sin_cos_q31
+params:
+  theta: -1761607680
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_47
+entry: arm_sin_cos_q31
+params:
+  theta: -1753219072
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_48
+entry: arm_sin_cos_q31
+params:
+  theta: -1744830464
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_49
+entry: arm_sin_cos_q31
+params:
+  theta: -1736441856
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_50
+entry: arm_sin_cos_q31
+params:
+  theta: -1728053248
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_51
+entry: arm_sin_cos_q31
+params:
+  theta: -1719664640
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_52
+entry: arm_sin_cos_q31
+params:
+  theta: -1711276032
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_53
+entry: arm_sin_cos_q31
+params:
+  theta: -1702887424
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_54
+entry: arm_sin_cos_q31
+params:
+  theta: -1694498816
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_55
+entry: arm_sin_cos_q31
+params:
+  theta: -1686110208
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_56
+entry: arm_sin_cos_q31
+params:
+  theta: -1677721600
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_57
+entry: arm_sin_cos_q31
+params:
+  theta: -1669332992
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_58
+entry: arm_sin_cos_q31
+params:
+  theta: -1660944384
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_59
+entry: arm_sin_cos_q31
+params:
+  theta: -1652555776
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_60
+entry: arm_sin_cos_q31
+params:
+  theta: -1644167168
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_61
+entry: arm_sin_cos_q31
+params:
+  theta: -1635778560
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_62
+entry: arm_sin_cos_q31
+params:
+  theta: -1627389952
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_63
+entry: arm_sin_cos_q31
+params:
+  theta: -1619001344
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_64
+entry: arm_sin_cos_q31
+params:
+  theta: -1610612736
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_65
+entry: arm_sin_cos_q31
+params:
+  theta: -1602224128
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_66
+entry: arm_sin_cos_q31
+params:
+  theta: -1593835520
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_67
+entry: arm_sin_cos_q31
+params:
+  theta: -1585446912
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_68
+entry: arm_sin_cos_q31
+params:
+  theta: -1577058304
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_69
+entry: arm_sin_cos_q31
+params:
+  theta: -1568669696
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_70
+entry: arm_sin_cos_q31
+params:
+  theta: -1560281088
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_71
+entry: arm_sin_cos_q31
+params:
+  theta: -1551892480
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_72
+entry: arm_sin_cos_q31
+params:
+  theta: -1543503872
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_73
+entry: arm_sin_cos_q31
+params:
+  theta: -1535115264
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_74
+entry: arm_sin_cos_q31
+params:
+  theta: -1526726656
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_75
+entry: arm_sin_cos_q31
+params:
+  theta: -1518338048
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_76
+entry: arm_sin_cos_q31
+params:
+  theta: -1509949440
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_77
+entry: arm_sin_cos_q31
+params:
+  theta: -1501560832
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_78
+entry: arm_sin_cos_q31
+params:
+  theta: -1493172224
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_79
+entry: arm_sin_cos_q31
+params:
+  theta: -1484783616
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_80
+entry: arm_sin_cos_q31
+params:
+  theta: -1476395008
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_81
+entry: arm_sin_cos_q31
+params:
+  theta: -1468006400
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_82
+entry: arm_sin_cos_q31
+params:
+  theta: -1459617792
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_83
+entry: arm_sin_cos_q31
+params:
+  theta: -1451229184
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_84
+entry: arm_sin_cos_q31
+params:
+  theta: -1442840576
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_85
+entry: arm_sin_cos_q31
+params:
+  theta: -1434451968
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_86
+entry: arm_sin_cos_q31
+params:
+  theta: -1426063360
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_87
+entry: arm_sin_cos_q31
+params:
+  theta: -1417674752
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_88
+entry: arm_sin_cos_q31
+params:
+  theta: -1409286144
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_89
+entry: arm_sin_cos_q31
+params:
+  theta: -1400897536
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_90
+entry: arm_sin_cos_q31
+params:
+  theta: -1392508928
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_91
+entry: arm_sin_cos_q31
+params:
+  theta: -1384120320
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_92
+entry: arm_sin_cos_q31
+params:
+  theta: -1375731712
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_93
+entry: arm_sin_cos_q31
+params:
+  theta: -1367343104
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_94
+entry: arm_sin_cos_q31
+params:
+  theta: -1358954496
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_95
+entry: arm_sin_cos_q31
+params:
+  theta: -1350565888
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_96
+entry: arm_sin_cos_q31
+params:
+  theta: -1342177280
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_97
+entry: arm_sin_cos_q31
+params:
+  theta: -1333788672
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_98
+entry: arm_sin_cos_q31
+params:
+  theta: -1325400064
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_99
+entry: arm_sin_cos_q31
+params:
+  theta: -1317011456
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_100
+entry: arm_sin_cos_q31
+params:
+  theta: -1308622848
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_101
+entry: arm_sin_cos_q31
+params:
+  theta: -1300234240
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_102
+entry: arm_sin_cos_q31
+params:
+  theta: -1291845632
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_103
+entry: arm_sin_cos_q31
+params:
+  theta: -1283457024
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_104
+entry: arm_sin_cos_q31
+params:
+  theta: -1275068416
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_105
+entry: arm_sin_cos_q31
+params:
+  theta: -1266679808
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_106
+entry: arm_sin_cos_q31
+params:
+  theta: -1258291200
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_107
+entry: arm_sin_cos_q31
+params:
+  theta: -1249902592
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_108
+entry: arm_sin_cos_q31
+params:
+  theta: -1241513984
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_109
+entry: arm_sin_cos_q31
+params:
+  theta: -1233125376
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_110
+entry: arm_sin_cos_q31
+params:
+  theta: -1224736768
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_111
+entry: arm_sin_cos_q31
+params:
+  theta: -1216348160
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_112
+entry: arm_sin_cos_q31
+params:
+  theta: -1207959552
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_113
+entry: arm_sin_cos_q31
+params:
+  theta: -1199570944
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_114
+entry: arm_sin_cos_q31
+params:
+  theta: -1191182336
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_115
+entry: arm_sin_cos_q31
+params:
+  theta: -1182793728
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_116
+entry: arm_sin_cos_q31
+params:
+  theta: -1174405120
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_117
+entry: arm_sin_cos_q31
+params:
+  theta: -1166016512
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_118
+entry: arm_sin_cos_q31
+params:
+  theta: -1157627904
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_119
+entry: arm_sin_cos_q31
+params:
+  theta: -1149239296
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_120
+entry: arm_sin_cos_q31
+params:
+  theta: -1140850688
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_121
+entry: arm_sin_cos_q31
+params:
+  theta: -1132462080
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_122
+entry: arm_sin_cos_q31
+params:
+  theta: -1124073472
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_123
+entry: arm_sin_cos_q31
+params:
+  theta: -1115684864
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_124
+entry: arm_sin_cos_q31
+params:
+  theta: -1107296256
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_125
+entry: arm_sin_cos_q31
+params:
+  theta: -1098907648
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_126
+entry: arm_sin_cos_q31
+params:
+  theta: -1090519040
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_127
+entry: arm_sin_cos_q31
+params:
+  theta: -1082130432
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_128
+entry: arm_sin_cos_q31
+params:
+  theta: -1073741824
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_129
+entry: arm_sin_cos_q31
+params:
+  theta: -1065353216
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_130
+entry: arm_sin_cos_q31
+params:
+  theta: -1056964608
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_131
+entry: arm_sin_cos_q31
+params:
+  theta: -1048576000
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_132
+entry: arm_sin_cos_q31
+params:
+  theta: -1040187392
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_133
+entry: arm_sin_cos_q31
+params:
+  theta: -1031798784
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_134
+entry: arm_sin_cos_q31
+params:
+  theta: -1023410176
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_135
+entry: arm_sin_cos_q31
+params:
+  theta: -1015021568
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_136
+entry: arm_sin_cos_q31
+params:
+  theta: -1006632960
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_137
+entry: arm_sin_cos_q31
+params:
+  theta: -998244352
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_138
+entry: arm_sin_cos_q31
+params:
+  theta: -989855744
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_139
+entry: arm_sin_cos_q31
+params:
+  theta: -981467136
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_140
+entry: arm_sin_cos_q31
+params:
+  theta: -973078528
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_141
+entry: arm_sin_cos_q31
+params:
+  theta: -964689920
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_142
+entry: arm_sin_cos_q31
+params:
+  theta: -956301312
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_143
+entry: arm_sin_cos_q31
+params:
+  theta: -947912704
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_144
+entry: arm_sin_cos_q31
+params:
+  theta: -939524096
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_145
+entry: arm_sin_cos_q31
+params:
+  theta: -931135488
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_146
+entry: arm_sin_cos_q31
+params:
+  theta: -922746880
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_147
+entry: arm_sin_cos_q31
+params:
+  theta: -914358272
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_148
+entry: arm_sin_cos_q31
+params:
+  theta: -905969664
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_149
+entry: arm_sin_cos_q31
+params:
+  theta: -897581056
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_150
+entry: arm_sin_cos_q31
+params:
+  theta: -889192448
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_151
+entry: arm_sin_cos_q31
+params:
+  theta: -880803840
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_152
+entry: arm_sin_cos_q31
+params:
+  theta: -872415232
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_153
+entry: arm_sin_cos_q31
+params:
+  theta: -864026624
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_154
+entry: arm_sin_cos_q31
+params:
+  theta: -855638016
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_155
+entry: arm_sin_cos_q31
+params:
+  theta: -847249408
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_156
+entry: arm_sin_cos_q31
+params:
+  theta: -838860800
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_157
+entry: arm_sin_cos_q31
+params:
+  theta: -830472192
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_158
+entry: arm_sin_cos_q31
+params:
+  theta: -822083584
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_159
+entry: arm_sin_cos_q31
+params:
+  theta: -813694976
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_160
+entry: arm_sin_cos_q31
+params:
+  theta: -805306368
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_161
+entry: arm_sin_cos_q31
+params:
+  theta: -796917760
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_162
+entry: arm_sin_cos_q31
+params:
+  theta: -788529152
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_163
+entry: arm_sin_cos_q31
+params:
+  theta: -780140544
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_164
+entry: arm_sin_cos_q31
+params:
+  theta: -771751936
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_165
+entry: arm_sin_cos_q31
+params:
+  theta: -763363328
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_166
+entry: arm_sin_cos_q31
+params:
+  theta: -754974720
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_167
+entry: arm_sin_cos_q31
+params:
+  theta: -746586112
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_168
+entry: arm_sin_cos_q31
+params:
+  theta: -738197504
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_169
+entry: arm_sin_cos_q31
+params:
+  theta: -729808896
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_170
+entry: arm_sin_cos_q31
+params:
+  theta: -721420288
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_171
+entry: arm_sin_cos_q31
+params:
+  theta: -713031680
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_172
+entry: arm_sin_cos_q31
+params:
+  theta: -704643072
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_173
+entry: arm_sin_cos_q31
+params:
+  theta: -696254464
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_174
+entry: arm_sin_cos_q31
+params:
+  theta: -687865856
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_175
+entry: arm_sin_cos_q31
+params:
+  theta: -679477248
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_176
+entry: arm_sin_cos_q31
+params:
+  theta: -671088640
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_177
+entry: arm_sin_cos_q31
+params:
+  theta: -662700032
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_178
+entry: arm_sin_cos_q31
+params:
+  theta: -654311424
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_179
+entry: arm_sin_cos_q31
+params:
+  theta: -645922816
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_180
+entry: arm_sin_cos_q31
+params:
+  theta: -637534208
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_181
+entry: arm_sin_cos_q31
+params:
+  theta: -629145600
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_182
+entry: arm_sin_cos_q31
+params:
+  theta: -620756992
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_183
+entry: arm_sin_cos_q31
+params:
+  theta: -612368384
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_184
+entry: arm_sin_cos_q31
+params:
+  theta: -603979776
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_185
+entry: arm_sin_cos_q31
+params:
+  theta: -595591168
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_186
+entry: arm_sin_cos_q31
+params:
+  theta: -587202560
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_187
+entry: arm_sin_cos_q31
+params:
+  theta: -578813952
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_188
+entry: arm_sin_cos_q31
+params:
+  theta: -570425344
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_189
+entry: arm_sin_cos_q31
+params:
+  theta: -562036736
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_190
+entry: arm_sin_cos_q31
+params:
+  theta: -553648128
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_191
+entry: arm_sin_cos_q31
+params:
+  theta: -545259520
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_192
+entry: arm_sin_cos_q31
+params:
+  theta: -536870912
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_193
+entry: arm_sin_cos_q31
+params:
+  theta: -528482304
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_194
+entry: arm_sin_cos_q31
+params:
+  theta: -520093696
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_195
+entry: arm_sin_cos_q31
+params:
+  theta: -511705088
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_196
+entry: arm_sin_cos_q31
+params:
+  theta: -503316480
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_197
+entry: arm_sin_cos_q31
+params:
+  theta: -494927872
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_198
+entry: arm_sin_cos_q31
+params:
+  theta: -486539264
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_199
+entry: arm_sin_cos_q31
+params:
+  theta: -478150656
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_200
+entry: arm_sin_cos_q31
+params:
+  theta: -469762048
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_201
+entry: arm_sin_cos_q31
+params:
+  theta: -461373440
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_202
+entry: arm_sin_cos_q31
+params:
+  theta: -452984832
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_203
+entry: arm_sin_cos_q31
+params:
+  theta: -444596224
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_204
+entry: arm_sin_cos_q31
+params:
+  theta: -436207616
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_205
+entry: arm_sin_cos_q31
+params:
+  theta: -427819008
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_206
+entry: arm_sin_cos_q31
+params:
+  theta: -419430400
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_207
+entry: arm_sin_cos_q31
+params:
+  theta: -411041792
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_208
+entry: arm_sin_cos_q31
+params:
+  theta: -402653184
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_209
+entry: arm_sin_cos_q31
+params:
+  theta: -394264576
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_210
+entry: arm_sin_cos_q31
+params:
+  theta: -385875968
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_211
+entry: arm_sin_cos_q31
+params:
+  theta: -377487360
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_212
+entry: arm_sin_cos_q31
+params:
+  theta: -369098752
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_213
+entry: arm_sin_cos_q31
+params:
+  theta: -360710144
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_214
+entry: arm_sin_cos_q31
+params:
+  theta: -352321536
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_215
+entry: arm_sin_cos_q31
+params:
+  theta: -343932928
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_216
+entry: arm_sin_cos_q31
+params:
+  theta: -335544320
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_217
+entry: arm_sin_cos_q31
+params:
+  theta: -327155712
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_218
+entry: arm_sin_cos_q31
+params:
+  theta: -318767104
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_219
+entry: arm_sin_cos_q31
+params:
+  theta: -310378496
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_220
+entry: arm_sin_cos_q31
+params:
+  theta: -301989888
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_221
+entry: arm_sin_cos_q31
+params:
+  theta: -293601280
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_222
+entry: arm_sin_cos_q31
+params:
+  theta: -285212672
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_223
+entry: arm_sin_cos_q31
+params:
+  theta: -276824064
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_224
+entry: arm_sin_cos_q31
+params:
+  theta: -268435456
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_225
+entry: arm_sin_cos_q31
+params:
+  theta: -260046848
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_226
+entry: arm_sin_cos_q31
+params:
+  theta: -251658240
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_227
+entry: arm_sin_cos_q31
+params:
+  theta: -243269632
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_228
+entry: arm_sin_cos_q31
+params:
+  theta: -234881024
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_229
+entry: arm_sin_cos_q31
+params:
+  theta: -226492416
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_230
+entry: arm_sin_cos_q31
+params:
+  theta: -218103808
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_231
+entry: arm_sin_cos_q31
+params:
+  theta: -209715200
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_232
+entry: arm_sin_cos_q31
+params:
+  theta: -201326592
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_233
+entry: arm_sin_cos_q31
+params:
+  theta: -192937984
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_234
+entry: arm_sin_cos_q31
+params:
+  theta: -184549376
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_235
+entry: arm_sin_cos_q31
+params:
+  theta: -176160768
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_236
+entry: arm_sin_cos_q31
+params:
+  theta: -167772160
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_237
+entry: arm_sin_cos_q31
+params:
+  theta: -159383552
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_238
+entry: arm_sin_cos_q31
+params:
+  theta: -150994944
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_239
+entry: arm_sin_cos_q31
+params:
+  theta: -142606336
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_240
+entry: arm_sin_cos_q31
+params:
+  theta: -134217728
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_241
+entry: arm_sin_cos_q31
+params:
+  theta: -125829120
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_242
+entry: arm_sin_cos_q31
+params:
+  theta: -117440512
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_243
+entry: arm_sin_cos_q31
+params:
+  theta: -109051904
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_244
+entry: arm_sin_cos_q31
+params:
+  theta: -100663296
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_245
+entry: arm_sin_cos_q31
+params:
+  theta: -92274688
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_246
+entry: arm_sin_cos_q31
+params:
+  theta: -83886080
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_247
+entry: arm_sin_cos_q31
+params:
+  theta: -75497472
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_248
+entry: arm_sin_cos_q31
+params:
+  theta: -67108864
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_249
+entry: arm_sin_cos_q31
+params:
+  theta: -58720256
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_250
+entry: arm_sin_cos_q31
+params:
+  theta: -50331648
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_251
+entry: arm_sin_cos_q31
+params:
+  theta: -41943040
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_252
+entry: arm_sin_cos_q31
+params:
+  theta: -33554432
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_253
+entry: arm_sin_cos_q31
+params:
+  theta: -25165824
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_254
+entry: arm_sin_cos_q31
+params:
+  theta: -16777216
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_255
+entry: arm_sin_cos_q31
+params:
+  theta: -8388608
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_256
+entry: arm_sin_cos_q31
+params:
+  theta: 0
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_257
+entry: arm_sin_cos_q31
+params:
+  theta: 8388608
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_258
+entry: arm_sin_cos_q31
+params:
+  theta: 16777216
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_259
+entry: arm_sin_cos_q31
+params:
+  theta: 25165824
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_260
+entry: arm_sin_cos_q31
+params:
+  theta: 33554432
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_261
+entry: arm_sin_cos_q31
+params:
+  theta: 41943040
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_262
+entry: arm_sin_cos_q31
+params:
+  theta: 50331648
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_263
+entry: arm_sin_cos_q31
+params:
+  theta: 58720256
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_264
+entry: arm_sin_cos_q31
+params:
+  theta: 67108864
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_265
+entry: arm_sin_cos_q31
+params:
+  theta: 75497472
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_266
+entry: arm_sin_cos_q31
+params:
+  theta: 83886080
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_267
+entry: arm_sin_cos_q31
+params:
+  theta: 92274688
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_268
+entry: arm_sin_cos_q31
+params:
+  theta: 100663296
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_269
+entry: arm_sin_cos_q31
+params:
+  theta: 109051904
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_270
+entry: arm_sin_cos_q31
+params:
+  theta: 117440512
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_271
+entry: arm_sin_cos_q31
+params:
+  theta: 125829120
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_272
+entry: arm_sin_cos_q31
+params:
+  theta: 134217728
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_273
+entry: arm_sin_cos_q31
+params:
+  theta: 142606336
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_274
+entry: arm_sin_cos_q31
+params:
+  theta: 150994944
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_275
+entry: arm_sin_cos_q31
+params:
+  theta: 159383552
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_276
+entry: arm_sin_cos_q31
+params:
+  theta: 167772160
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_277
+entry: arm_sin_cos_q31
+params:
+  theta: 176160768
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_278
+entry: arm_sin_cos_q31
+params:
+  theta: 184549376
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_279
+entry: arm_sin_cos_q31
+params:
+  theta: 192937984
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_280
+entry: arm_sin_cos_q31
+params:
+  theta: 201326592
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_281
+entry: arm_sin_cos_q31
+params:
+  theta: 209715200
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_282
+entry: arm_sin_cos_q31
+params:
+  theta: 218103808
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_283
+entry: arm_sin_cos_q31
+params:
+  theta: 226492416
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_284
+entry: arm_sin_cos_q31
+params:
+  theta: 234881024
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_285
+entry: arm_sin_cos_q31
+params:
+  theta: 243269632
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_286
+entry: arm_sin_cos_q31
+params:
+  theta: 251658240
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_287
+entry: arm_sin_cos_q31
+params:
+  theta: 260046848
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_288
+entry: arm_sin_cos_q31
+params:
+  theta: 268435456
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_289
+entry: arm_sin_cos_q31
+params:
+  theta: 276824064
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_290
+entry: arm_sin_cos_q31
+params:
+  theta: 285212672
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_291
+entry: arm_sin_cos_q31
+params:
+  theta: 293601280
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_292
+entry: arm_sin_cos_q31
+params:
+  theta: 301989888
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_293
+entry: arm_sin_cos_q31
+params:
+  theta: 310378496
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_294
+entry: arm_sin_cos_q31
+params:
+  theta: 318767104
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_295
+entry: arm_sin_cos_q31
+params:
+  theta: 327155712
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_296
+entry: arm_sin_cos_q31
+params:
+  theta: 335544320
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_297
+entry: arm_sin_cos_q31
+params:
+  theta: 343932928
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_298
+entry: arm_sin_cos_q31
+params:
+  theta: 352321536
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_299
+entry: arm_sin_cos_q31
+params:
+  theta: 360710144
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_300
+entry: arm_sin_cos_q31
+params:
+  theta: 369098752
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_301
+entry: arm_sin_cos_q31
+params:
+  theta: 377487360
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_302
+entry: arm_sin_cos_q31
+params:
+  theta: 385875968
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_303
+entry: arm_sin_cos_q31
+params:
+  theta: 394264576
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_304
+entry: arm_sin_cos_q31
+params:
+  theta: 402653184
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_305
+entry: arm_sin_cos_q31
+params:
+  theta: 411041792
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_306
+entry: arm_sin_cos_q31
+params:
+  theta: 419430400
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_307
+entry: arm_sin_cos_q31
+params:
+  theta: 427819008
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_308
+entry: arm_sin_cos_q31
+params:
+  theta: 436207616
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_309
+entry: arm_sin_cos_q31
+params:
+  theta: 444596224
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_310
+entry: arm_sin_cos_q31
+params:
+  theta: 452984832
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_311
+entry: arm_sin_cos_q31
+params:
+  theta: 461373440
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_312
+entry: arm_sin_cos_q31
+params:
+  theta: 469762048
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_313
+entry: arm_sin_cos_q31
+params:
+  theta: 478150656
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_314
+entry: arm_sin_cos_q31
+params:
+  theta: 486539264
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_315
+entry: arm_sin_cos_q31
+params:
+  theta: 494927872
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_316
+entry: arm_sin_cos_q31
+params:
+  theta: 503316480
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_317
+entry: arm_sin_cos_q31
+params:
+  theta: 511705088
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_318
+entry: arm_sin_cos_q31
+params:
+  theta: 520093696
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_319
+entry: arm_sin_cos_q31
+params:
+  theta: 528482304
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_320
+entry: arm_sin_cos_q31
+params:
+  theta: 536870912
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_321
+entry: arm_sin_cos_q31
+params:
+  theta: 545259520
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_322
+entry: arm_sin_cos_q31
+params:
+  theta: 553648128
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_323
+entry: arm_sin_cos_q31
+params:
+  theta: 562036736
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_324
+entry: arm_sin_cos_q31
+params:
+  theta: 570425344
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_325
+entry: arm_sin_cos_q31
+params:
+  theta: 578813952
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_326
+entry: arm_sin_cos_q31
+params:
+  theta: 587202560
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_327
+entry: arm_sin_cos_q31
+params:
+  theta: 595591168
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_328
+entry: arm_sin_cos_q31
+params:
+  theta: 603979776
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_329
+entry: arm_sin_cos_q31
+params:
+  theta: 612368384
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_330
+entry: arm_sin_cos_q31
+params:
+  theta: 620756992
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_331
+entry: arm_sin_cos_q31
+params:
+  theta: 629145600
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_332
+entry: arm_sin_cos_q31
+params:
+  theta: 637534208
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_333
+entry: arm_sin_cos_q31
+params:
+  theta: 645922816
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_334
+entry: arm_sin_cos_q31
+params:
+  theta: 654311424
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_335
+entry: arm_sin_cos_q31
+params:
+  theta: 662700032
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_336
+entry: arm_sin_cos_q31
+params:
+  theta: 671088640
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_337
+entry: arm_sin_cos_q31
+params:
+  theta: 679477248
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_338
+entry: arm_sin_cos_q31
+params:
+  theta: 687865856
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_339
+entry: arm_sin_cos_q31
+params:
+  theta: 696254464
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_340
+entry: arm_sin_cos_q31
+params:
+  theta: 704643072
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_341
+entry: arm_sin_cos_q31
+params:
+  theta: 713031680
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_342
+entry: arm_sin_cos_q31
+params:
+  theta: 721420288
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_343
+entry: arm_sin_cos_q31
+params:
+  theta: 729808896
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_344
+entry: arm_sin_cos_q31
+params:
+  theta: 738197504
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_345
+entry: arm_sin_cos_q31
+params:
+  theta: 746586112
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_346
+entry: arm_sin_cos_q31
+params:
+  theta: 754974720
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_347
+entry: arm_sin_cos_q31
+params:
+  theta: 763363328
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_348
+entry: arm_sin_cos_q31
+params:
+  theta: 771751936
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_349
+entry: arm_sin_cos_q31
+params:
+  theta: 780140544
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_350
+entry: arm_sin_cos_q31
+params:
+  theta: 788529152
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_351
+entry: arm_sin_cos_q31
+params:
+  theta: 796917760
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_352
+entry: arm_sin_cos_q31
+params:
+  theta: 805306368
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_353
+entry: arm_sin_cos_q31
+params:
+  theta: 813694976
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_354
+entry: arm_sin_cos_q31
+params:
+  theta: 822083584
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_355
+entry: arm_sin_cos_q31
+params:
+  theta: 830472192
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_356
+entry: arm_sin_cos_q31
+params:
+  theta: 838860800
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_357
+entry: arm_sin_cos_q31
+params:
+  theta: 847249408
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_358
+entry: arm_sin_cos_q31
+params:
+  theta: 855638016
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_359
+entry: arm_sin_cos_q31
+params:
+  theta: 864026624
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_360
+entry: arm_sin_cos_q31
+params:
+  theta: 872415232
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_361
+entry: arm_sin_cos_q31
+params:
+  theta: 880803840
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_362
+entry: arm_sin_cos_q31
+params:
+  theta: 889192448
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_363
+entry: arm_sin_cos_q31
+params:
+  theta: 897581056
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_364
+entry: arm_sin_cos_q31
+params:
+  theta: 905969664
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_365
+entry: arm_sin_cos_q31
+params:
+  theta: 914358272
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_366
+entry: arm_sin_cos_q31
+params:
+  theta: 922746880
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_367
+entry: arm_sin_cos_q31
+params:
+  theta: 931135488
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_368
+entry: arm_sin_cos_q31
+params:
+  theta: 939524096
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_369
+entry: arm_sin_cos_q31
+params:
+  theta: 947912704
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_370
+entry: arm_sin_cos_q31
+params:
+  theta: 956301312
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_371
+entry: arm_sin_cos_q31
+params:
+  theta: 964689920
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_372
+entry: arm_sin_cos_q31
+params:
+  theta: 973078528
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_373
+entry: arm_sin_cos_q31
+params:
+  theta: 981467136
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_374
+entry: arm_sin_cos_q31
+params:
+  theta: 989855744
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_375
+entry: arm_sin_cos_q31
+params:
+  theta: 998244352
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_376
+entry: arm_sin_cos_q31
+params:
+  theta: 1006632960
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_377
+entry: arm_sin_cos_q31
+params:
+  theta: 1015021568
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_378
+entry: arm_sin_cos_q31
+params:
+  theta: 1023410176
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_379
+entry: arm_sin_cos_q31
+params:
+  theta: 1031798784
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_380
+entry: arm_sin_cos_q31
+params:
+  theta: 1040187392
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_381
+entry: arm_sin_cos_q31
+params:
+  theta: 1048576000
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_382
+entry: arm_sin_cos_q31
+params:
+  theta: 1056964608
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_383
+entry: arm_sin_cos_q31
+params:
+  theta: 1065353216
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_384
+entry: arm_sin_cos_q31
+params:
+  theta: 1073741824
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_385
+entry: arm_sin_cos_q31
+params:
+  theta: 1082130432
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_386
+entry: arm_sin_cos_q31
+params:
+  theta: 1090519040
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_387
+entry: arm_sin_cos_q31
+params:
+  theta: 1098907648
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_388
+entry: arm_sin_cos_q31
+params:
+  theta: 1107296256
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_389
+entry: arm_sin_cos_q31
+params:
+  theta: 1115684864
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_390
+entry: arm_sin_cos_q31
+params:
+  theta: 1124073472
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_391
+entry: arm_sin_cos_q31
+params:
+  theta: 1132462080
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_392
+entry: arm_sin_cos_q31
+params:
+  theta: 1140850688
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_393
+entry: arm_sin_cos_q31
+params:
+  theta: 1149239296
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_394
+entry: arm_sin_cos_q31
+params:
+  theta: 1157627904
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_395
+entry: arm_sin_cos_q31
+params:
+  theta: 1166016512
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_396
+entry: arm_sin_cos_q31
+params:
+  theta: 1174405120
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_397
+entry: arm_sin_cos_q31
+params:
+  theta: 1182793728
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_398
+entry: arm_sin_cos_q31
+params:
+  theta: 1191182336
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_399
+entry: arm_sin_cos_q31
+params:
+  theta: 1199570944
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_400
+entry: arm_sin_cos_q31
+params:
+  theta: 1207959552
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_401
+entry: arm_sin_cos_q31
+params:
+  theta: 1216348160
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_402
+entry: arm_sin_cos_q31
+params:
+  theta: 1224736768
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_403
+entry: arm_sin_cos_q31
+params:
+  theta: 1233125376
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_404
+entry: arm_sin_cos_q31
+params:
+  theta: 1241513984
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_405
+entry: arm_sin_cos_q31
+params:
+  theta: 1249902592
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_406
+entry: arm_sin_cos_q31
+params:
+  theta: 1258291200
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_407
+entry: arm_sin_cos_q31
+params:
+  theta: 1266679808
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_408
+entry: arm_sin_cos_q31
+params:
+  theta: 1275068416
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_409
+entry: arm_sin_cos_q31
+params:
+  theta: 1283457024
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_410
+entry: arm_sin_cos_q31
+params:
+  theta: 1291845632
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_411
+entry: arm_sin_cos_q31
+params:
+  theta: 1300234240
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_412
+entry: arm_sin_cos_q31
+params:
+  theta: 1308622848
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_413
+entry: arm_sin_cos_q31
+params:
+  theta: 1317011456
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_414
+entry: arm_sin_cos_q31
+params:
+  theta: 1325400064
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_415
+entry: arm_sin_cos_q31
+params:
+  theta: 1333788672
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_416
+entry: arm_sin_cos_q31
+params:
+  theta: 1342177280
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_417
+entry: arm_sin_cos_q31
+params:
+  theta: 1350565888
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_418
+entry: arm_sin_cos_q31
+params:
+  theta: 1358954496
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_419
+entry: arm_sin_cos_q31
+params:
+  theta: 1367343104
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_420
+entry: arm_sin_cos_q31
+params:
+  theta: 1375731712
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_421
+entry: arm_sin_cos_q31
+params:
+  theta: 1384120320
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_422
+entry: arm_sin_cos_q31
+params:
+  theta: 1392508928
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_423
+entry: arm_sin_cos_q31
+params:
+  theta: 1400897536
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_424
+entry: arm_sin_cos_q31
+params:
+  theta: 1409286144
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_425
+entry: arm_sin_cos_q31
+params:
+  theta: 1417674752
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_426
+entry: arm_sin_cos_q31
+params:
+  theta: 1426063360
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_427
+entry: arm_sin_cos_q31
+params:
+  theta: 1434451968
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_428
+entry: arm_sin_cos_q31
+params:
+  theta: 1442840576
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_429
+entry: arm_sin_cos_q31
+params:
+  theta: 1451229184
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_430
+entry: arm_sin_cos_q31
+params:
+  theta: 1459617792
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_431
+entry: arm_sin_cos_q31
+params:
+  theta: 1468006400
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_432
+entry: arm_sin_cos_q31
+params:
+  theta: 1476395008
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_433
+entry: arm_sin_cos_q31
+params:
+  theta: 1484783616
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_434
+entry: arm_sin_cos_q31
+params:
+  theta: 1493172224
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_435
+entry: arm_sin_cos_q31
+params:
+  theta: 1501560832
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_436
+entry: arm_sin_cos_q31
+params:
+  theta: 1509949440
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_437
+entry: arm_sin_cos_q31
+params:
+  theta: 1518338048
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_438
+entry: arm_sin_cos_q31
+params:
+  theta: 1526726656
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_439
+entry: arm_sin_cos_q31
+params:
+  theta: 1535115264
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_440
+entry: arm_sin_cos_q31
+params:
+  theta: 1543503872
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_441
+entry: arm_sin_cos_q31
+params:
+  theta: 1551892480
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_442
+entry: arm_sin_cos_q31
+params:
+  theta: 1560281088
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_443
+entry: arm_sin_cos_q31
+params:
+  theta: 1568669696
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_444
+entry: arm_sin_cos_q31
+params:
+  theta: 1577058304
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_445
+entry: arm_sin_cos_q31
+params:
+  theta: 1585446912
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_446
+entry: arm_sin_cos_q31
+params:
+  theta: 1593835520
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_447
+entry: arm_sin_cos_q31
+params:
+  theta: 1602224128
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_448
+entry: arm_sin_cos_q31
+params:
+  theta: 1610612736
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_449
+entry: arm_sin_cos_q31
+params:
+  theta: 1619001344
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_450
+entry: arm_sin_cos_q31
+params:
+  theta: 1627389952
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_451
+entry: arm_sin_cos_q31
+params:
+  theta: 1635778560
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_452
+entry: arm_sin_cos_q31
+params:
+  theta: 1644167168
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_453
+entry: arm_sin_cos_q31
+params:
+  theta: 1652555776
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_454
+entry: arm_sin_cos_q31
+params:
+  theta: 1660944384
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_455
+entry: arm_sin_cos_q31
+params:
+  theta: 1669332992
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_456
+entry: arm_sin_cos_q31
+params:
+  theta: 1677721600
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_457
+entry: arm_sin_cos_q31
+params:
+  theta: 1686110208
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_458
+entry: arm_sin_cos_q31
+params:
+  theta: 1694498816
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_459
+entry: arm_sin_cos_q31
+params:
+  theta: 1702887424
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_460
+entry: arm_sin_cos_q31
+params:
+  theta: 1711276032
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_461
+entry: arm_sin_cos_q31
+params:
+  theta: 1719664640
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_462
+entry: arm_sin_cos_q31
+params:
+  theta: 1728053248
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_463
+entry: arm_sin_cos_q31
+params:
+  theta: 1736441856
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_464
+entry: arm_sin_cos_q31
+params:
+  theta: 1744830464
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_465
+entry: arm_sin_cos_q31
+params:
+  theta: 1753219072
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_466
+entry: arm_sin_cos_q31
+params:
+  theta: 1761607680
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_467
+entry: arm_sin_cos_q31
+params:
+  theta: 1769996288
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_468
+entry: arm_sin_cos_q31
+params:
+  theta: 1778384896
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_469
+entry: arm_sin_cos_q31
+params:
+  theta: 1786773504
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_470
+entry: arm_sin_cos_q31
+params:
+  theta: 1795162112
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_471
+entry: arm_sin_cos_q31
+params:
+  theta: 1803550720
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_472
+entry: arm_sin_cos_q31
+params:
+  theta: 1811939328
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_473
+entry: arm_sin_cos_q31
+params:
+  theta: 1820327936
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_474
+entry: arm_sin_cos_q31
+params:
+  theta: 1828716544
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_475
+entry: arm_sin_cos_q31
+params:
+  theta: 1837105152
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_476
+entry: arm_sin_cos_q31
+params:
+  theta: 1845493760
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_477
+entry: arm_sin_cos_q31
+params:
+  theta: 1853882368
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_478
+entry: arm_sin_cos_q31
+params:
+  theta: 1862270976
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_479
+entry: arm_sin_cos_q31
+params:
+  theta: 1870659584
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_480
+entry: arm_sin_cos_q31
+params:
+  theta: 1879048192
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_481
+entry: arm_sin_cos_q31
+params:
+  theta: 1887436800
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_482
+entry: arm_sin_cos_q31
+params:
+  theta: 1895825408
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_483
+entry: arm_sin_cos_q31
+params:
+  theta: 1904214016
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_484
+entry: arm_sin_cos_q31
+params:
+  theta: 1912602624
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_485
+entry: arm_sin_cos_q31
+params:
+  theta: 1920991232
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_486
+entry: arm_sin_cos_q31
+params:
+  theta: 1929379840
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_487
+entry: arm_sin_cos_q31
+params:
+  theta: 1937768448
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_488
+entry: arm_sin_cos_q31
+params:
+  theta: 1946157056
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_489
+entry: arm_sin_cos_q31
+params:
+  theta: 1954545664
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_490
+entry: arm_sin_cos_q31
+params:
+  theta: 1962934272
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_491
+entry: arm_sin_cos_q31
+params:
+  theta: 1971322880
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_492
+entry: arm_sin_cos_q31
+params:
+  theta: 1979711488
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_493
+entry: arm_sin_cos_q31
+params:
+  theta: 1988100096
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_494
+entry: arm_sin_cos_q31
+params:
+  theta: 1996488704
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_495
+entry: arm_sin_cos_q31
+params:
+  theta: 2004877312
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_496
+entry: arm_sin_cos_q31
+params:
+  theta: 2013265920
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_497
+entry: arm_sin_cos_q31
+params:
+  theta: 2021654528
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_498
+entry: arm_sin_cos_q31
+params:
+  theta: 2030043136
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_499
+entry: arm_sin_cos_q31
+params:
+  theta: 2038431744
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_500
+entry: arm_sin_cos_q31
+params:
+  theta: 2046820352
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_501
+entry: arm_sin_cos_q31
+params:
+  theta: 2055208960
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_502
+entry: arm_sin_cos_q31
+params:
+  theta: 2063597568
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_503
+entry: arm_sin_cos_q31
+params:
+  theta: 2071986176
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_504
+entry: arm_sin_cos_q31
+params:
+  theta: 2080374784
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_505
+entry: arm_sin_cos_q31
+params:
+  theta: 2088763392
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_506
+entry: arm_sin_cos_q31
+params:
+  theta: 2097152000
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_507
+entry: arm_sin_cos_q31
+params:
+  theta: 2105540608
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_508
+entry: arm_sin_cos_q31
+params:
+  theta: 2113929216
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_509
+entry: arm_sin_cos_q31
+params:
+  theta: 2122317824
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_510
+entry: arm_sin_cos_q31
+params:
+  theta: 2130706432
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_node_511
+entry: arm_sin_cos_q31
+params:
+  theta: 2139095040
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_mid_0
+entry: arm_sin_cos_q31
+params:
+  theta: -2143289344
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_mid_16
+entry: arm_sin_cos_q31
+params:
+  theta: -2009071616
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_mid_32
+entry: arm_sin_cos_q31
+params:
+  theta: -1874853888
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_mid_48
+entry: arm_sin_cos_q31
+params:
+  theta: -1740636160
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_mid_64
+entry: arm_sin_cos_q31
+params:
+  theta: -1606418432
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_mid_80
+entry: arm_sin_cos_q31
+params:
+  theta: -1472200704
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_mid_96
+entry: arm_sin_cos_q31
+params:
+  theta: -1337982976
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_mid_112
+entry: arm_sin_cos_q31
+params:
+  theta: -1203765248
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_mid_128
+entry: arm_sin_cos_q31
+params:
+  theta: -1069547520
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_mid_144
+entry: arm_sin_cos_q31
+params:
+  theta: -935329792
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_mid_160
+entry: arm_sin_cos_q31
+params:
+  theta: -801112064
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_mid_176
+entry: arm_sin_cos_q31
+params:
+  theta: -666894336
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_mid_192
+entry: arm_sin_cos_q31
+params:
+  theta: -532676608
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_mid_208
+entry: arm_sin_cos_q31
+params:
+  theta: -398458880
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_mid_224
+entry: arm_sin_cos_q31
+params:
+  theta: -264241152
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_mid_240
+entry: arm_sin_cos_q31
+params:
+  theta: -130023424
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_mid_256
+entry: arm_sin_cos_q31
+params:
+  theta: 4194304
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_mid_272
+entry: arm_sin_cos_q31
+params:
+  theta: 138412032
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_mid_288
+entry: arm_sin_cos_q31
+params:
+  theta: 272629760
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_mid_304
+entry: arm_sin_cos_q31
+params:
+  theta: 406847488
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_mid_320
+entry: arm_sin_cos_q31
+params:
+  theta: 541065216
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_mid_336
+entry: arm_sin_cos_q31
+params:
+  theta: 675282944
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_mid_352
+entry: arm_sin_cos_q31
+params:
+  theta: 809500672
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_mid_368
+entry: arm_sin_cos_q31
+params:
+  theta: 943718400
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_mid_384
+entry: arm_sin_cos_q31
+params:
+  theta: 1077936128
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_mid_400
+entry: arm_sin_cos_q31
+params:
+  theta: 1212153856
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_mid_416
+entry: arm_sin_cos_q31
+params:
+  theta: 1346371584
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_mid_432
+entry: arm_sin_cos_q31
+params:
+  theta: 1480589312
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_mid_448
+entry: arm_sin_cos_q31
+params:
+  theta: 1614807040
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_mid_464
+entry: arm_sin_cos_q31
+params:
+  theta: 1749024768
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_mid_480
+entry: arm_sin_cos_q31
+params:
+  theta: 1883242496
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_mid_496
+entry: arm_sin_cos_q31
+params:
+  theta: 2017460224
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_quadrant_0_above
+entry: arm_sin_cos_q31
+params:
+  theta: -2147483647
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_quadrant_1_below
+entry: arm_sin_cos_q31
+params:
+  theta: -1073741825
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_quadrant_1_above
+entry: arm_sin_cos_q31
+params:
+  theta: -1073741823
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_quadrant_2_below
+entry: arm_sin_cos_q31
+params:
+  theta: -1
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_quadrant_2_above
+entry: arm_sin_cos_q31
+params:
+  theta: 1
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_quadrant_3_below
+entry: arm_sin_cos_q31
+params:
+  theta: 1073741823
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_quadrant_3_above
+entry: arm_sin_cos_q31
+params:
+  theta: 1073741825
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_max
+entry: arm_sin_cos_q31
+params:
+  theta: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_derivative_overflow
+entry: arm_sin_cos_q31
+params:
+  theta: -1070596096
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_draw_0
+entry: arm_sin_cos_q31
+params:
+  draw: 0
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_draw_1
+entry: arm_sin_cos_q31
+params:
+  draw: 1
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_draw_2
+entry: arm_sin_cos_q31
+params:
+  draw: 2
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_draw_3
+entry: arm_sin_cos_q31
+params:
+  draw: 3
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_draw_4
+entry: arm_sin_cos_q31
+params:
+  draw: 4
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_draw_5
+entry: arm_sin_cos_q31
+params:
+  draw: 5
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_draw_6
+entry: arm_sin_cos_q31
+params:
+  draw: 6
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_draw_7
+entry: arm_sin_cos_q31
+params:
+  draw: 7
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_draw_8
+entry: arm_sin_cos_q31
+params:
+  draw: 8
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_draw_9
+entry: arm_sin_cos_q31
+params:
+  draw: 9
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_draw_10
+entry: arm_sin_cos_q31
+params:
+  draw: 10
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_draw_11
+entry: arm_sin_cos_q31
+params:
+  draw: 11
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_draw_12
+entry: arm_sin_cos_q31
+params:
+  draw: 12
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_draw_13
+entry: arm_sin_cos_q31
+params:
+  draw: 13
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_draw_14
+entry: arm_sin_cos_q31
+params:
+  draw: 14
+---
+schema: hct/descriptor/1
+name: controller_sin_cos_q31_draw_15
+entry: arm_sin_cos_q31
+params:
+  draw: 15
