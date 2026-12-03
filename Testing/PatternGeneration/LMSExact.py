@@ -52,6 +52,8 @@ def fixed(x, desired, coef, mu, shift, normal, bits, entries, blocks):
             y = signed(acc >> (bits - 1 - shift), 32)
             if bits == 16:
                 y = sat(y, 16)
+            else:
+                assert -(1 << 31) <= d - y < (1 << 31)
             e = signed(d - y, bits)
             if normal:
                 if bits == 16:
@@ -146,7 +148,7 @@ def main():
             c = [v * scale / 64 for v in c]
             if abs(edge) == 1:
                 x = [scale * (3 if shift else 1) / 4] * length
-                d = [edge * scale * 15 / 16] * length
+                d = [0 if bits == 32 and shift else edge * scale * 15 / 16] * length
                 c = [scale - 1 if edge > 0 else -scale]
             elif edge == 2:
                 x = [0] * length

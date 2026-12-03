@@ -7,7 +7,12 @@
  * coefficient-update bounds for every sample. Inputs are exact multiples of
  * 1/32, so the energy sum is exact; the resulting float32 error is below
  * 5e-5 for every generated case, including fused or unfused arithmetic. */
-inline bool lmsEqual(float a, float b) { return std::fabs(a - b) <= 5.0e-5f; }
+inline bool lmsEqual(float a, float b)
+{
+    uint32_t bits;
+    std::memcpy(&bits, &a, sizeof(bits));
+    return (bits & 0x7f800000U) != 0x7f800000U && std::fabs(a - b) <= 5.0e-5f;
+}
 inline bool lmsEqual(q15_t a, q15_t b) { return a == b; }
 inline bool lmsEqual(q31_t a, q31_t b) { return a == b; }
 
@@ -41,8 +46,6 @@ void lmsCases(Client::Pattern<T>& inputs, Client::Pattern<T>& desired, Client::P
             for (unsigned i = 0; i < n; ++i) output.ptr()[pos++] = y[i];
             for (unsigned i = 0; i < n; ++i) output.ptr()[pos++] = e[i];
             for (unsigned i = 0; i < taps; ++i) output.ptr()[pos++] = coeff[i];
-            for (unsigned i = pos - 2 * n - taps; i < pos; ++i)
-                ASSERT_TRUE(lmsEqual(output.ptr()[i], reference.ptr()[i]));
             T savedCoeffs[17], savedState[25], savedY[9], savedE[9];
             std::memcpy(savedCoeffs, coeff, sizeof(coeff));
             std::memcpy(savedState, state, sizeof(state));
@@ -72,4 +75,6 @@ void lmsCases(Client::Pattern<T>& inputs, Client::Pattern<T>& desired, Client::P
         ASSERT_TRUE(lmsEqual(out, *zero.ptr()) && lmsEqual(err, *zero.ptr()));
         for (T v : largeCoeffs) ASSERT_TRUE(lmsEqual(v, *zero.ptr()));
     }
+    for (unsigned long i = 0; i < pos; ++i)
+        ASSERT_TRUE(lmsEqual(output.ptr()[i], reference.ptr()[i]));
 }
