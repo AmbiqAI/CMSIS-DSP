@@ -1,0 +1,146 @@
+H
+72
+// random 0: Kp -5870
+0xE912
+// random 0: Ki -2198
+0xF76A
+// random 0: Kd 1128
+0x0468
+// random 1: Kp -3674
+0xF1A6
+// random 1: Ki 2723
+0x0AA3
+// random 1: Kd 5117
+0x13FD
+// random 2: Kp 5598
+0x15DE
+// random 2: Ki 4911
+0x132F
+// random 2: Kd -1849
+0xF8C7
+// random 3: Kp 5107
+0x13F3
+// random 3: Ki -1514
+0xFA16
+// random 3: Kd 5492
+0x1574
+// random 4: Kp -3775
+0xF141
+// random 4: Ki -6123
+0xE815
+// random 4: Kd -7764
+0xE1AC
+// random 5: Kp -2325
+0xF6EB
+// random 5: Ki -3929
+0xF0A7
+// random 5: Kd -3446
+0xF28A
+// zero: Kp 0
+0x0000
+// zero: Ki 0
+0x0000
+// zero: Kd 0
+0x0000
+// A0 saturates high: Kp 19661
+0x4CCD
+// A0 saturates high: Ki 19661
+0x4CCD
+// A0 saturates high: Kd 3277
+0x0CCD
+// A0 saturates low: Kp -19661
+0xB333
+// A0 saturates low: Ki -19661
+0xB333
+// A0 saturates low: Kd -3277
+0xF333
+// A1 = largest value: Kp 1
+0x0001
+// A1 = largest value: Ki 0
+0x0000
+// A1 = largest value: Kd -16384
+0xC000
+// all largest: Kp 32767
+0x7FFF
+// all largest: Ki 32767
+0x7FFF
+// all largest: Kd 32767
+0x7FFF
+// all smallest: Kp -32768
+0x8000
+// all smallest: Ki -32768
+0x8000
+// all smallest: Kd -32768
+0x8000
+// A0 in range after Kp + Ki saturates: Kp 24576
+0x6000
+// A0 in range after Kp + Ki saturates: Ki 24576
+0x6000
+// A0 in range after Kp + Ki saturates: Kd -24576
+0xA000
+// A1 in range after 2 Kd saturates: Kp -29491
+0x8CCD
+// A1 in range after 2 Kd saturates: Ki 0
+0x0000
+// A1 in range after 2 Kd saturates: Kd 24576
+0x6000
+// A1 = -smallest saturates: Kp 0
+0x0000
+// A1 = -smallest saturates: Ki 0
+0x0000
+// A1 = -smallest saturates: Kd -16384
+0xC000
+// saturating output: Kp 16384
+0x4000
+// saturating output: Ki 8192
+0x2000
+// saturating output: Kd 0
+0x0000
+// A0 = -1: Kp -1
+0xFFFF
+// A0 = -1: Ki 0
+0x0000
+// A0 = -1: Kd 0
+0x0000
+// accumulator wraps: Kp -328
+0xFEB8
+// accumulator wraps: Ki -16056
+0xC148
+// accumulator wraps: Kd -16056
+0xC148
+// A0 in range after Kp + Ki saturates low: Kp -24576
+0xA000
+// A0 in range after Kp + Ki saturates low: Ki -24576
+0xA000
+// A0 in range after Kp + Ki saturates low: Kd 24576
+0x6000
+// A0 = largest, Kp + Ki one above it: Kp 32767
+0x7FFF
+// A0 = largest, Kp + Ki one above it: Ki 1
+0x0001
+// A0 = largest, Kp + Ki one above it: Kd -1
+0xFFFF
+// A0 = smallest, Kp + Ki one below it: Kp -32768
+0x8000
+// A0 = smallest, Kp + Ki one below it: Ki -1
+0xFFFF
+// A0 = smallest, Kp + Ki one below it: Kd 1
+0x0001
+// A1 = smallest, 2 Kd one above the largest: Kp -1
+0xFFFF
+// A1 = smallest, 2 Kd one above the largest: Ki 0
+0x0000
+// A1 = smallest, 2 Kd one above the largest: Kd 16384
+0x4000
+// Kp = Kd = smallest: Kp -32768
+0x8000
+// Kp = Kd = smallest: Ki 0
+0x0000
+// Kp = Kd = smallest: Kd -32768
+0x8000
+// Kp = Kd = smallest, Ki largest: Kp -32768
+0x8000
+// Kp = Kd = smallest, Ki largest: Ki 32767
+0x7FFF
+// Kp = Kd = smallest, Ki largest: Kd -32768
+0x8000
