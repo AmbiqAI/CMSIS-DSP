@@ -377,10 +377,15 @@ __STATIC_FORCEINLINE q15_t arm_pid_q15(
     /* Implementation of PID controller */
 
     /* acc = A0 * x[n]  */
-    acc = (q31_t) __SMUAD((uint32_t)S->A0, (uint32_t)in);
+    acc = ((q31_t) S->A0) * in;
 
     /* acc += A1 * x[n-1] + A2 * x[n-2]  */
+#if defined(ARM_MATH_BIG_ENDIAN) && !defined(__ARM_FEATURE_UNALIGNED)
+    acc = (q63_t)__SMLALD((uint32_t)S->A1,
+                          ((uint32_t)(uint16_t)S->state[0] << 16) | (uint16_t)S->state[1], (uint64_t)acc);
+#else
     acc = (q63_t)__SMLALD((uint32_t)S->A1, (uint32_t)read_q15x2 (S->state), (uint64_t)acc);
+#endif
 #else
     /* acc = A0 * x[n]  */
     acc = ((q31_t) S->A0) * in;

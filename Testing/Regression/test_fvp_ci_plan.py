@@ -80,6 +80,9 @@ class Plan(unittest.TestCase):
         for own in ('Testing/Regression/pid_init_single_saturation.c',
                     'Testing/Regression/run_pid_init_single_saturation.py'):
             self.assertEqual(run_changed([own]), ['pid_init_single_saturation'])
+        self.assertEqual(run_changed(['Source/ControllerFunctions/arm_pid_reset_q15.c']), ['dsp_pid_q15_exact'])
+        self.assertEqual(run_changed(['Testing/Regression/dsp_pid_q15_exact.c']), ['dsp_pid_q15_exact'])
+        self.assertEqual(run_changed(['Testing/Regression/run_dsp_pid_q15_exact.py']), ['dsp_pid_q15_exact'])
         self.assertEqual(run_changed(['Source/StatisticsFunctions/arm_mse_q31.c']),
                          ['mve_mse_q31_exact', 'mve_tail_loads_fixed'])
         self.assertEqual(run_changed(['Source/ComplexMathFunctions/arm_cmplx_dot_prod_q31.c']),

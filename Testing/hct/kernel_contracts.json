@@ -2512,7 +2512,7 @@
     {
       "name": "arm_park_f32",
       "header": "Include/dsp/controller_functions.h",
-      "line": 453,
+      "line": 458,
       "guards": [],
       "returns": "void",
       "params": [
@@ -2551,7 +2551,7 @@
     {
       "name": "arm_park_q31",
       "header": "Include/dsp/controller_functions.h",
-      "line": 484,
+      "line": 489,
       "guards": [],
       "returns": "void",
       "params": [
@@ -2590,7 +2590,7 @@
     {
       "name": "arm_inv_park_f32",
       "header": "Include/dsp/controller_functions.h",
-      "line": 550,
+      "line": 555,
       "guards": [],
       "returns": "void",
       "params": [
@@ -2629,7 +2629,7 @@
     {
       "name": "arm_inv_park_q31",
       "header": "Include/dsp/controller_functions.h",
-      "line": 581,
+      "line": 586,
       "guards": [],
       "returns": "void",
       "params": [
@@ -2668,7 +2668,7 @@
     {
       "name": "arm_clarke_f32",
       "header": "Include/dsp/controller_functions.h",
-      "line": 649,
+      "line": 654,
       "guards": [],
       "returns": "void",
       "params": [
@@ -2697,7 +2697,7 @@
     {
       "name": "arm_clarke_q31",
       "header": "Include/dsp/controller_functions.h",
-      "line": 676,
+      "line": 681,
       "guards": [],
       "returns": "void",
       "params": [
@@ -2726,7 +2726,7 @@
     {
       "name": "arm_inv_clarke_f32",
       "header": "Include/dsp/controller_functions.h",
-      "line": 729,
+      "line": 734,
       "guards": [],
       "returns": "void",
       "params": [
@@ -2755,7 +2755,7 @@
     {
       "name": "arm_inv_clarke_q31",
       "header": "Include/dsp/controller_functions.h",
-      "line": 756,
+      "line": 761,
       "guards": [],
       "returns": "void",
       "params": [
