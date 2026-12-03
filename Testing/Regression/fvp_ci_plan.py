@@ -58,6 +58,10 @@ def mve_tail_loads(group, sources, control):
 
 
 RUNNERS = [
+    {'name': 'mve_sin_cos_q31', 'script': 'run_mve_sin_cos_q31.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [S + 'ControllerFunctions/arm_sin_cos_q31.c', CT + 'arm_common_tables.c'],
+     'control': ['--source', '@' + S + 'ControllerFunctions/arm_sin_cos_q31.c']},
     {'name': 'mve_q31_product_truncation', 'script': 'run_mve_q31_product_truncation.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH, 'paths': [BM + 'arm_dot_prod_q31.c', ST + 'arm_power_q31.c'],
      'control': ['--source', '@' + BM + 'arm_dot_prod_q31.c', '--source', '@' + ST + 'arm_power_q31.c']},
