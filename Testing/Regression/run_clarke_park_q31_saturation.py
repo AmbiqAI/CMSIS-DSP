@@ -21,13 +21,56 @@ def clip(x):
     return max(MIN, min(MAX, x))
 
 
-def reference(a, b, sine, cosine):
-    clarke = (a, clip(clip((a * 0x24F34E8B) >> 30) + clip((b * COEFF) >> 30)))
-    inv_clarke = (a, clip(clip((b * 0x6ED9EBA1) >> 31) - clip((a * 0x40000000) >> 31)))
-    ac, bs = clip((a * cosine) >> 31), clip((b * sine) >> 31)
-    ass, bc = clip((a * sine) >> 31), clip((b * cosine) >> 31)
-    return clarke + inv_clarke + (clip(ac + bs), clip(bc - ass),
-                                   clip(ac - bs), clip(bc + ass))
+def wrap(x):
+    """The upstream narrowing of a product: the (q31_t) cast, two's complement."""
+    return (x + (1 << 31)) % (1 << 32) - (1 << 31)
+
+
+# The model of the header, shared with PatternGeneration/ControllerClarkePark.py. Each product is
+# narrow((a * b) >> shift), then __QADD or __QSUB saturates the sum. narrow=wrap models the upstream header.
+# note(tag), when given, is called for each product out of the q31 range and each sum that saturates.
+
+
+def _product(a, b, shift, narrow, note, tag):
+    p = (a * b) >> shift
+    if note and not MIN <= p <= MAX:
+        note(tag + ' overflows')
+    return narrow(p)
+
+
+def _sat(x, note, tag):
+    if note and not MIN <= x <= MAX:
+        note(tag + ' saturates')
+    return clip(x)
+
+
+def clarke(a, b, narrow=clip, note=None):
+    return a, _sat(_product(a, 0x24F34E8B, 30, narrow, note, 'clarke p1')
+                   + _product(b, COEFF, 30, narrow, note, 'clarke p2'), note, 'clarke __QADD')
+
+
+def inv_clarke(alpha, beta, narrow=clip, note=None):
+    return alpha, _sat(_product(beta, 0x6ED9EBA1, 31, narrow, note, 'inv_clarke p2')
+                       - _product(alpha, 0x40000000, 31, narrow, note, 'inv_clarke p1'), note, 'inv_clarke __QSUB')
+
+
+def _rotate(a, b, sine, cosine, ops, name, narrow, note):
+    p1, p2 = (_product(a, cosine, 31, narrow, note, f'{name} p1'), _product(b, sine, 31, narrow, note, f'{name} p2'))
+    p3, p4 = (_product(a, sine, 31, narrow, note, f'{name} p3'), _product(b, cosine, 31, narrow, note, f'{name} p4'))
+    return (_sat(p1 + ops[0] * p2, note, f'{name} first'), _sat(p4 + ops[1] * p3, note, f'{name} second'))
+
+
+def park(alpha, beta, sine, cosine, narrow=clip, note=None):
+    return _rotate(alpha, beta, sine, cosine, (1, -1), 'park', narrow, note)
+
+
+def inv_park(d, q, sine, cosine, narrow=clip, note=None):
+    return _rotate(d, q, sine, cosine, (-1, 1), 'inv_park', narrow, note)
+
+
+def reference(a, b, sine, cosine, narrow=clip):
+    return (clarke(a, b, narrow) + inv_clarke(a, b, narrow) + park(a, b, sine, cosine, narrow)
+            + inv_park(a, b, sine, cosine, narrow))
 
 
 def cases():

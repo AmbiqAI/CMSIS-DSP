@@ -7,8 +7,9 @@ from pathlib import Path
 import sys
 import unittest
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import run_clarke_park_q31_saturation as runner
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import run_clarke_park_q31_saturation as runner  # noqa: E402
 
 
 class Saturation(unittest.TestCase):
@@ -44,6 +45,22 @@ class Saturation(unittest.TestCase):
         self.assertFalse(runner.verdict(failure + 'FAIL: arm_inv_clarke_q31', 0, True, expected))
         self.assertFalse(runner.verdict(failure, 1, True, expected))
 
+    def test_upstream_wrap_differs_where_a_product_overflows(self):
+        mx, mn = runner.MAX, runner.MIN
+        self.assertEqual(runner.clarke(0, mx), (0, mx))
+        self.assertLess(runner.clarke(0, mx, narrow=runner.wrap)[1], 0)
+        self.assertEqual(runner.park(mn, mn, mn, mn), (mx, 0))
+        self.assertEqual(runner.park(mn, mn, mn, mn, narrow=runner.wrap), (mn, 0))
+        self.assertEqual(runner.inv_park(mn, mn, mn, mn), (0, mx))
+        self.assertEqual(runner.inv_park(mn, mn, mn, mn, narrow=runner.wrap), (0, mn))
+        for a, b in itertools.product(runner.EDGES, repeat=2):
+            self.assertEqual(runner.inv_clarke(a, b), runner.inv_clarke(a, b, narrow=runner.wrap))
+
+    def test_events_are_noted(self):
+        events = set()
+        runner.park(runner.MIN, runner.MIN, runner.MIN, runner.MIN, note=events.add)
+        self.assertEqual(events, {'park p1 overflows', 'park p2 overflows', 'park p3 overflows',
+                                  'park p4 overflows', 'park first saturates'})
 
 if __name__ == '__main__':
     unittest.main()
