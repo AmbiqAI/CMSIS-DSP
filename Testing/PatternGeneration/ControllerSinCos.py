@@ -34,7 +34,7 @@ def sine_table():
 
 
 def interpolate_q31(f1, f2, d1, d2, fract):
-    """Each temp assignment is q63; Df and negated table derivatives are q31."""
+    """Each temp assignment is q63; Df is q31 and the negated table derivatives are q63."""
     dn = 0x1921FB5
     df = signed(f2 - f1, 32)
     temp = signed(dn * (d1 + d2), 64)
@@ -52,7 +52,7 @@ def model_q31(theta, table):
     index_c = (index_s + 128) & 511
     fract = (int(theta) & (STEP - 1)) << 8
     cosine = interpolate_q31(table[index_c], table[index_c + 1],
-                             signed(-table[index_s], 32), signed(-table[index_s + 1], 32), fract)
+                             -table[index_s], -table[index_s + 1], fract)
     sine = interpolate_q31(table[index_s], table[index_s + 1],
                            table[index_c], table[index_c + 1], fract)
     return sine, cosine

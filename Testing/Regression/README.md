@@ -1,3 +1,16 @@
+## Q31 sine and cosine regression
+
+`mve_sin_cos_q31.c` checks both outputs of `arm_sin_cos_q31` exactly against the integer interpolation model in
+`run_mve_sin_cos_q31.py`. The 4621 inputs include the two segments adjacent to the table's −1 entry, with 256
+fractional steps and endpoint neighbours, quadrant boundaries ±1 LSB, range endpoints, zero, the input
+`0xC0300000`, and 4096 seeded full-range samples. The runner also compares the model's cosine on those segments
+to float64 `cos`, with a bound of `(2π/512)^4/384 + 16/2^31` (cubic Hermite error plus quantization).
+It builds the plain C kernel for both `cortex-m55` and `cortex-m55+nomve` and requires
+`PASS: 4621 sin_cos_q31 cases (helium)` and `(scalar)`. It accepts the usual `--cmsis-core`, `--cortex-dfp`,
+`--fvp` or `--fvp-root`, `--compiler`, `--linker`, `--opt`, `--platform-linker` and `--build-dir` options.
+For a negative control, `--source` takes an upstream `arm_sin_cos_q31.c`; both images must report an overflow
+case and a failure summary. `test_run_mve_sin_cos_q31.py` pins the model's table, coverage, accuracy and verdict.
+
 # Standalone MVE matrix-tail regression
 
 `mve_matvec_tail.c` runs the handwritten f32 matrix-vector kernel with an
@@ -44,6 +57,34 @@ report `FAIL: matrix tail access rows=1 cols=1`; the patched source must report
 `PASS: 63 MVE matrix-tail cases`. The runner checks the output as well as the
 model status because UART-triggered shutdown alone does not encode pass/fail.
 This focused regression complements, rather than replaces, the upstream suites.
+
+## Q15 PID DSP exactness regression
+
+`dsp_pid_q15_exact.c` checks `arm_pid_q15` and `arm_pid_reset_q15` against
+the plain C arithmetic in `run_dsp_pid_q15_exact.py`. It sets the derived
+coefficients directly, independently of initialization, and checks each output
+and state in 1,138 sequences: every combination of -32768, -1, 0, 1 and
+32767 for A0, A1, A2 and the first input, a both-negative reproducer, and
+512 seeded full-range cases. Each sequence starts with a specified state,
+makes four calls, resets and checks all state words, then makes another call.
+Both saturation endpoints and state carry are covered.
+
+The runner builds Cortex-M55 DSP (`+nomve`, with and without unaligned
+access) and plain C (`+nomve+nodsp`) images with the same dependency options
+as above:
+
+```sh
+python3 Testing/Regression/run_dsp_pid_q15_exact.py <dependency options> --build-dir /path/to/build
+```
+
+For the negative control pass `--source /path/to/upstream/controller_functions.h`.
+The DSP image must report `FAIL: case=0 call=0 got=1 expected=0`; the runner
+checks that specific failure and returns success only when it is observed.
+This Corstone-300 model does not provide a Cortex-M4 execution target.
+A fourth DSP image, `dsp_be_packing`, defines `ARM_MATH_BIG_ENDIAN` with
+`-mno-unaligned-access` on the little-endian model, so it runs the big-endian
+packed-state branch against gains packed the big-endian way. It checks that
+branch's arithmetic only; no image runs on a big-endian target.
 
 ## Fixed-point companion
 
