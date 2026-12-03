@@ -2,6 +2,12 @@
 #include <string.h>
 #include "Error.h"
 
+#if defined(ARM_MATH_MVEI) && !defined(ARM_MATH_AUTOVECTORIZE)
+#define FWD_OUT(n) ((n) + 2U)
+#else
+#define FWD_OUT(n) (2U * (n))
+#endif
+
 /*
  * Ambiq: the per-size initialisers arm_rfft_init_{32..8192}_q15 (AMBIQ_PATCHES.md #7) against the generic
  * arm_rfft_init_q15: the parity of Regression/rfft_fixed_tables_parity.c in the framework. The per-size tables are
@@ -112,8 +118,9 @@ static q31_t differ(const q15_t *a, const q15_t *b, uint32_t from, uint32_t to)
         for (unsigned long r = 0; r < nbRows; r++, cfg += 4, out += 3)
         {
             const uint32_t n = cfg[0], ifft = cfg[1], bitrev = cfg[2], set = cfg[3];
-            /* The forward transform reads n samples and writes 2 n; the inverse reads n + 2 and writes n. */
-            const uint32_t nIn = ifft ? n + 2U : n, nOut = ifft ? n : 2U * n;
+            /* The forward transform reads n samples and writes 2 n (N + 2 on the handwritten Helium path,
+               Documentation/Doxygen/src/transformbuffers.md); the inverse reads n + 2 and writes n. */
+            const uint32_t nIn = ifft ? n + 2U : n, nOut = ifft ? n : FWD_OUT(n);
             arm_rfft_instance_q15 generic, fixed;
 
             ASSERT_TRUE(n >= 32U && n <= MAX_N && set < inputs.nbSamples() / POOL);
