@@ -269,6 +269,19 @@ class Shipped(unittest.TestCase):
         self.assertEqual(ci_plan.plan(self.inventory, self.enabled, ["Testing/Source/Tests/ComplexTestsF16.cpp"])[0],
                          ["ComplexTestsF16"])
 
+    def test_mfcc_per_size_initializers_run_their_suites(self):
+        for kind, suite in (("f32", "MFCCInitF32"), ("q31", "MFCCInitQ31"),
+                            ("q15", "MFCCInitQ15"), ("f16", "MFCCInitF16")):
+            with self.subTest(kind=kind):
+                path = f"Source/TransformFunctions/arm_mfcc_init_{kind}.c"
+                targets, mapped = ci_plan.plan(self.inventory, self.enabled, [path])
+                self.assertIn(suite, targets)
+                self.assertIn(suite, mapped[path])
+                for changed in (f"Testing/Source/Tests/{suite}.cpp",
+                                f"Testing/Include/Tests/{suite}.h",
+                                f"Testing/Patterns/DSP/Transform/{suite}/Inputs1_{kind}.txt"):
+                    self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [changed])[0], [suite])
+
     def test_float16_suite_sources_run_only_their_suite(self):
         for suite in sorted(set(FILTERING_F16.values())):
             for path in (f"Testing/Source/Tests/{suite}.cpp", f"Testing/Include/Tests/{suite}.h"):

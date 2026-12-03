@@ -88,6 +88,10 @@ project:
         - file: ../Source/Tests/mfccdata_f16.c
         - file: ../Source/Tests/MFCCF16.cpp
         - file: ../Source/Tests/MFCCF32.cpp
+        - file: ../Source/Tests/MFCCInitF16.cpp
+        - file: ../Source/Tests/MFCCInitF32.cpp
+        - file: ../Source/Tests/MFCCInitQ15.cpp
+        - file: ../Source/Tests/MFCCInitQ31.cpp
         - file: ../Source/Tests/MFCCQ15.cpp
         - file: ../Source/Tests/MFCCQ31.cpp
         - file: ../Source/Tests/MISCF16.cpp
@@ -352,4 +356,3 @@ project:
     - regions: linker_scripts/ARMCM0P/region_defs.h
       for-context:
         - +VHT_M0P
-

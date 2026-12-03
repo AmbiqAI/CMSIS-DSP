@@ -4211,6 +4211,39 @@ group Root {
 
             }
 
+           suite MFCC Init F32 {
+              class = MFCCInitF32
+              folder = MFCCInitF32
+
+              Pattern INPUTS_F32_ID : Inputs1_f32.txt
+
+              Functions {
+                 mfcc_init_f32:test_mfcc_init_f32
+              }
+            }
+
+           suite MFCC Init Q31 {
+              class = MFCCInitQ31
+              folder = MFCCInitQ31
+
+              Pattern INPUTS_Q31_ID : Inputs1_q31.txt
+
+              Functions {
+                 mfcc_init_q31:test_mfcc_init_q31
+              }
+            }
+
+           suite MFCC Init Q15 {
+              class = MFCCInitQ15
+              folder = MFCCInitQ15
+
+              Pattern INPUTS_Q15_ID : Inputs1_q15.txt
+
+              Functions {
+                 mfcc_init_q15:test_mfcc_init_q15
+              }
+            }
+
            suite Transform Complex F64 {
               class = TransformCF64
               folder = TransformF64

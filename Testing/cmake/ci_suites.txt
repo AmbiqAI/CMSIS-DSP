@@ -115,6 +115,11 @@ MFCCF32
 MFCCQ31
 MFCCQ15
 MFCCF16
+# Per-size MFCC initialization status, fields and output match the generic path
+MFCCInitF32
+MFCCInitQ31
+MFCCInitQ15
+MFCCInitF16
 # E25: Window
 WindowTestsF32
 WindowTestsF64
