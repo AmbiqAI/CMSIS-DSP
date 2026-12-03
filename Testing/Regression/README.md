@@ -58,6 +58,34 @@ report `FAIL: matrix tail access rows=1 cols=1`; the patched source must report
 model status because UART-triggered shutdown alone does not encode pass/fail.
 This focused regression complements, rather than replaces, the upstream suites.
 
+## Q15 PID DSP exactness regression
+
+`dsp_pid_q15_exact.c` checks `arm_pid_q15` and `arm_pid_reset_q15` against
+the plain C arithmetic in `run_dsp_pid_q15_exact.py`. It sets the derived
+coefficients directly, independently of initialization, and checks each output
+and state in 1,138 sequences: every combination of -32768, -1, 0, 1 and
+32767 for A0, A1, A2 and the first input, a both-negative reproducer, and
+512 seeded full-range cases. Each sequence starts with a specified state,
+makes four calls, resets and checks all state words, then makes another call.
+Both saturation endpoints and state carry are covered.
+
+The runner builds Cortex-M55 DSP (`+nomve`, with and without unaligned
+access) and plain C (`+nomve+nodsp`) images with the same dependency options
+as above:
+
+```sh
+python3 Testing/Regression/run_dsp_pid_q15_exact.py <dependency options> --build-dir /path/to/build
+```
+
+For the negative control pass `--source /path/to/upstream/controller_functions.h`.
+The DSP image must report `FAIL: case=0 call=0 got=1 expected=0`; the runner
+checks that specific failure and returns success only when it is observed.
+This Corstone-300 model does not provide a Cortex-M4 execution target.
+A fourth DSP image, `dsp_be_packing`, defines `ARM_MATH_BIG_ENDIAN` with
+`-mno-unaligned-access` on the little-endian model, so it runs the big-endian
+packed-state branch against gains packed the big-endian way. It checks that
+branch's arithmetic only; no image runs on a big-endian target.
+
 ## Fixed-point companion
 
 `mve_matvec_tail_fixed.c` applies the same MPU-guarded check to the Q7, Q15,
