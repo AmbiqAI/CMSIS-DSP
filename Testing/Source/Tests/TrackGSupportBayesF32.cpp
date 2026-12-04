@@ -180,7 +180,7 @@ void TrackGSupportBayesF32::test_arm_gaussian_naive_bayes_predict_f32_remainder_
     instance.classPriors = &params[6];
     instance.epsilon = params[9];
 
-    // Checks the 17-dimension output only; the MVE tail over-read is not detected by this framework suite.
+    // Checks the 17-dimension output only: a read past the buffers would not change it.
     prediction[0] = (int16_t)arm_gaussian_naive_bayes_predict_f32(&instance, x, output, temp);
     ASSERT_TRUE(prediction[0] == predictRef.ptr()[CASES - 1U]);
     for (uint32_t c = 0; c < 3U; c++)
