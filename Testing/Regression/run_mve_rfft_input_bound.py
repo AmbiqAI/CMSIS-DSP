@@ -19,7 +19,8 @@ images are built and run, Helium (-mcpu=cortex-m55) and scalar (-mcpu=cortex-m55
 
 For the negative control, pass unmodified upstream copies of arm_rfft_q31.c and arm_rfft_q15.c through --source;
 each replaces the checkout's file of the same name. The Helium image must then report every forward case of a
-replaced kernel as touching two elements past pSrc without writing them, and no wrong output (control_verdict);
+replaced kernel as touching two elements past pSrc without writing them, and as wrong outputs only those of the
+inverse split stages that negate a saturated -1 (control_verdict);
 the scalar image must still pass.
 """
 import argparse
@@ -98,10 +99,12 @@ def xorshift(state):
     return state
 
 
-def element(kind, word):
-    """The input a generator word stands for. A q31 has a magnitude below 2^30, so that the sum and the
-    difference of the first two, which the forward split stage halves, fit 32 bits."""
-    return (word >> 1) - 2**30 if kind == 'q31' else (word >> 16) - 2**15
+def element(kind, word, inverse):
+    """The input a generator word stands for: the full range, but a forward q31 has a magnitude below 2^30, so
+    that the sum and the difference of the first two, which the split stage halves, fit 32 bits."""
+    if kind == 'q15':
+        return (word >> 16) - 2**15
+    return word - 2**31 if inverse else (word >> 1) - 2**30
 
 
 def inputs(function, n, inverse):
@@ -111,7 +114,7 @@ def inputs(function, n, inverse):
     values = []
     for _ in range(input_length(n, inverse)):
         state = xorshift(state)
-        values.append(element(kind, state))
+        values.append(element(kind, state, inverse))
     return values
 
 
@@ -168,10 +171,11 @@ def split_forward(x, table_a, table_b, bits):
     return out + [wrap((x[0] - x[1]) >> 1, bits), 0]
 
 
-def split_inverse(x, table_a, table_b, bits):
+def split_inverse(x, table_a, table_b, bits, upstream=False):
     """The Helium arm_split_rifft_q31/_q15 on the len(x) - 2 real and imaginary parts of bins 0 to
     (len(x) - 2) / 2: the len(x) - 2 inputs of the half-length complex inverse transform. Bin i is the halved sum
-    of x[i] x conj(A[i]) and the conjugate (the imaginary part times -1, which wraps) of x[half - i] x B[i]."""
+    of x[i] x conj(A[i]) and the conjugate of x[half - i] x B[i]. The upstream kernels multiply the imaginary part
+    of the second product by -1, which leaves a saturated -1 as it is."""
     n = len(x) - 2
     half = n // 2
     step = len(table_a) // n
@@ -179,7 +183,7 @@ def split_inverse(x, table_a, table_b, bits):
     for i in range(half):
         p = cmplx_mult_conj(_pair(x, i), _pair(table_a, i * step), bits)
         q = cmplx_mult(_pair(x, half - i), _pair(table_b, i * step), bits)
-        out += [(p[0] + q[0]) >> 1, (p[1] + wrap(-q[1], bits)) >> 1]
+        out += [(p[0] + q[0]) >> 1, (p[1] + (wrap(-q[1], bits) if upstream else -q[1])) >> 1]
     return out
 
 
@@ -220,7 +224,9 @@ def passed(log, returncode, cases, image):
 
 
 FIRST_CASE = re.compile(r'FAIL: arm_\w+ fftLen=\d+ (forward|inverse) (sized|generic): touches \d+ elements past '
-                        r'pSrc \(\d+ written\), address 0x[0-9a-f]+, pc 0x[0-9a-f]+')
+                        r'pSrc \(\d+ written\), address 0x[0-9a-f]+, pc 0x[0-9a-f]+'
+                        r'|FAIL: arm_split_rifft_q\d+ fftLen=\d+ inverse (sized|generic): pDst is wrong '
+                        r'\(element \d+ is 0x[0-9a-f]+, expected 0x[0-9a-f]+\)')
 
 
 def upstream_reach(function, inverse, replaced):
@@ -230,7 +236,14 @@ def upstream_reach(function, inverse, replaced):
     return UPSTREAM_REACH if FUNCTIONS[function][1] in replaced and not inverse else 0
 
 
-def control_verdict(log, cases, replaced):
+def upstream_wraps(function, n, tables):
+    """Whether the upstream kernel gives a wrong output in an inverse split-stage case."""
+    kind = FUNCTIONS[function][1]
+    args = (inputs(function, n, 1), *tables[kind], BITS[kind])
+    return split_inverse(*args, upstream=True) != split_inverse(*args)
+
+
+def control_verdict(log, cases, replaced, tables):
     """Why a Helium image's log is not that of the upstream kernels in replaced (type names), or None when it
     is."""
     lines = [line.strip() for line in log.splitlines()]
@@ -243,6 +256,10 @@ def control_verdict(log, cases, replaced):
         if count:
             expected_lines.add(f'FAIL: {name} {count} of {len(mine)} cases touch up to {UPSTREAM_REACH} elements '
                                'past pSrc (0 written)')
+        wrong = [c for c in mine if f in SPLIT and c[2] and FUNCTIONS[f][1] in replaced
+                 and upstream_wraps(f, c[1], tables)]
+        if wrong:
+            expected_lines.add(f'FAIL: {name} {len(wrong)} of {len(mine)} cases give a wrong output')
     if not expected_lines:
         return 'the image runs none of the replaced kernels'
     summaries = {line for line in lines if line.startswith('FAIL:') and not FIRST_CASE.fullmatch(line)}
@@ -332,7 +349,7 @@ def main():
         # The UART shutdown path returns zero even when the test reports failure. The upstream scalar paths
         # load no vectors, so a control's scalar image passes.
         if image == 'helium' and replaced:
-            verdict = control_verdict(log, cases, replaced)
+            verdict = control_verdict(log, cases, replaced, tables)
             if verdict:
                 print(f'negative control did not fail as expected ({image}): {verdict}')
                 raise SystemExit(1)
