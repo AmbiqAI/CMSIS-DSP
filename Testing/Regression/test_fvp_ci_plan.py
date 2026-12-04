@@ -236,17 +236,18 @@ class Plan(unittest.TestCase):
         # The fixed-point MFCC hands its pSrc, which ends at a guard, to arm_rfft_q31 and arm_rfft_q15.
         for kind in ('q31', 'q15'):
             self.assertEqual(run_changed([f'Source/TransformFunctions/arm_rfft_{kind}.c']),
-                             ['mve_mfcc_tmp_buffer', 'mve_rfft_input_bound', 'mve_rfft_table_guards'])
+                             ['mve_fixed_fft_reference', 'mve_mfcc_tmp_buffer', 'mve_rfft_input_bound',
+                              'mve_rfft_table_guards'])
             self.assertEqual(run_changed([f'Source/TransformFunctions/arm_rfft_init_{kind}.c']),
-                             ['mve_rfft_input_bound'])
+                             ['mve_fixed_fft_reference', 'mve_rfft_input_bound'])
             for n in (32, 8192):
                 self.assertEqual(run_changed([f'Source/TransformFunctions/RFFTFixedTables/arm_rfft_init_{n}_{kind}.c']),
                                  ['mve_rfft_input_bound'])
         self.assertEqual(run_changed(['Source/CommonTables/arm_common_tables.c']),
                          ['mve_sin_cos_q31', 'cmplx_mag_mult_real_exact', 'mve_cmplx_mag_q31_exact', 'mve_fast_math_exact',
                           'mve_kullback_leibler_special', 'mve_cfft_q31_guard', 'mve_cfft_q15_unaligned',
-                          'mve_cfft_overread', 'mve_rfft_input_bound', 'mve_svm_predict_exact',
-                          'mve_rfft_table_guards'])
+                          'mve_cfft_overread', 'mve_fixed_fft_reference', 'mve_rfft_input_bound',
+                          'mve_svm_predict_exact', 'mve_rfft_table_guards'])
         self.assertEqual(run_changed(['Source/CommonTables/arm_common_tables_f16.c']),
                          ['mve_fast_math_f16_exact', 'mve_kullback_leibler_special', 'mve_cfft_overread',
                           'mve_svm_predict_exact'])
@@ -254,7 +255,10 @@ class Plan(unittest.TestCase):
                     'Testing/Regression/run_mve_rfft_input_bound.py'):
             self.assertEqual(run_changed([own]), ['mve_rfft_input_bound'])
         self.assertEqual(run_changed(['Source/TransformFunctions/arm_cfft_q15.c']),
-                         ['mve_cfft_q15_unaligned', 'mve_cfft_overread'])
+                         ['mve_cfft_q15_unaligned', 'mve_cfft_overread', 'mve_fixed_fft_reference'])
+        for own in ('arm_cfft_q15.c', 'arm_rfft_q31.c', 'fixed_fft.h'):
+            self.assertEqual(run_changed(['Testing/hct/host_reference/helium_order/' + own]),
+                             ['mve_fixed_fft_reference'])
         for own in ('Testing/Regression/mve_cfft_q15_unaligned.c',
                     'Testing/Regression/run_mve_cfft_q15_unaligned.py'):
             self.assertEqual(run_changed([own]), ['mve_cfft_q15_unaligned'])

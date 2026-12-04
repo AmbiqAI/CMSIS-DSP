@@ -1,15 +1,6 @@
 #include "LegacyCFFT.h"
 
-// The q15 kernels round differently with ARM_MATH_DSP and in plain C; #169 tracks which rounding stays.
-#if defined(ARM_MATH_DSP)
-#define Q15_REFS(RADIX) QUARTER_IDS(REF_RADIX##RADIX##_Q15_DSP)
-#define EXPECTED_Q15_FLAG0_ID EXPECTED_RADIX2_Q15_FLAG0_DSP_ID
-#define REF_Q15_FWD_REV_ID REF_RADIX2_Q15_DSP_FWD_REV_ID
-#else
 #define Q15_REFS(RADIX) QUARTER_IDS(REF_RADIX##RADIX##_Q15)
-#define EXPECTED_Q15_FLAG0_ID EXPECTED_RADIX2_Q15_FLAG0_ID
-#define REF_Q15_FWD_REV_ID REF_RADIX2_Q15_FWD_REV_ID
-#endif
 #define QUARTER_IDS(REF) REF##_FWD_NOREV_ID, REF##_FWD_REV_ID, REF##_INV_NOREV_ID, REF##_INV_REV_ID
 
 namespace
@@ -166,8 +157,8 @@ void LegacyCFFT::setUp(Testing::testID_t id, std::vector<Testing::param_t>& para
     if (id == TEST_ARM_CFFT_RADIX2_Q15_DEFECT_1_25)
     {
         inputQ15.reload(INPUT_Q15_ID, mgr);
-        refQ15.reload(REF_Q15_FWD_REV_ID, mgr);
-        expectedRadix2Q15Flag0.reload(EXPECTED_Q15_FLAG0_ID, mgr);
+        refQ15.reload(REF_RADIX2_Q15_FWD_REV_ID, mgr);
+        expectedRadix2Q15Flag0.reload(EXPECTED_RADIX2_Q15_FLAG0_ID, mgr);
         outputQ15.create(32, OUT_Q15_ID, mgr);
         return;
     }

@@ -650,8 +650,8 @@ ARM_DSP_ATTRIBUTE void arm_radix4_butterfly_q15(
     /*  writing the butterfly processed i0 sample */
     /* ya' = ya + yb + yc + yd */
     /* xa' = xa + xb + xc + xd */
-    pSrc16[i0 * 2U] = (R0 >> 1U) + (T0 >> 1U);
-    pSrc16[(i0 * 2U) + 1U] = (R1 >> 1U) + (T1 >> 1U);
+    pSrc16[i0 * 2U] = (R0 + T0) >> 1U;
+    pSrc16[(i0 * 2U) + 1U] = (R1 + T1) >> 1U;
 
     /* R0 = (ya + yc) - (yb + yd) */
     /* R1 = (xa + xc) - (xb + xd) */
@@ -803,15 +803,15 @@ ARM_DSP_ATTRIBUTE void arm_radix4_butterfly_q15(
 
         /* xa' = xa + xb + xc + xd */
         /* ya' = ya + yb + yc + yd */
-        out1 = ((R0 >> 1U) + (T0 >> 1U)) >> 1U;
-        out2 = ((R1 >> 1U) + (T1 >> 1U)) >> 1U;
+        out1 = ((R0 + T0) >> 1U) >> 1U;
+        out2 = ((R1 + T1) >> 1U) >> 1U;
 
         pSrc16[i0 * 2U] = out1;
         pSrc16[(2U * i0) + 1U] = out2;
 
         /* R0 = (ya + yc) - (yb + yd), R1 = (xa + xc) - (xb + xd) */
-        R0 = (R0 >> 1U) - (T0 >> 1U);
-        R1 = (R1 >> 1U) - (T1 >> 1U);
+        R0 = (R0 - T0) >> 1U;
+        R1 = (R1 - T1) >> 1U;
 
         /* (ya-yb+yc-yd)* (si2) + (xa-xb+xc-xd)* co2 */
         out1 = (q15_t) ((Co2 * R0 + Si2 * R1) >> 16U);
@@ -841,12 +841,12 @@ ARM_DSP_ATTRIBUTE void arm_radix4_butterfly_q15(
         T1 = __SSAT(T1 - U1, 16);
 
         /* R0 = (ya-yc) + (xb- xd), R1 = (xa-xc) - (yb-yd)) */
-        R0 = (S0 >> 1U) - (T1 >> 1U);
-        R1 = (S1 >> 1U) + (T0 >> 1U);
+        R0 = (S0 - T1) >> 1U;
+        R1 = (S1 + T0) >> 1U;
 
         /* S0 = (ya-yc) - (xb- xd), S1 = (xa-xc) + (yb-yd)) */
-        S0 = (S0 >> 1U) + (T1 >> 1U);
-        S1 = (S1 >> 1U) - (T0 >> 1U);
+        S0 = (S0 + T1) >> 1U;
+        S1 = (S1 - T0) >> 1U;
 
         /*  Butterfly process for the i0+fftLen/2 sample */
         out1 = (q15_t) ((Co1 * S0 + Si1 * S1) >> 16U);
@@ -926,12 +926,12 @@ ARM_DSP_ATTRIBUTE void arm_radix4_butterfly_q15(
     /*  writing the butterfly processed i0 sample */
     /* xa' = xa + xb + xc + xd */
     /* ya' = ya + yb + yc + yd */
-    pSrc16[i0 * 2U] = (R0 >> 1U) + (T0 >> 1U);
-    pSrc16[(i0 * 2U) + 1U] = (R1 >> 1U) + (T1 >> 1U);
+    pSrc16[i0 * 2U] = (R0 + T0) >> 1U;
+    pSrc16[(i0 * 2U) + 1U] = (R1 + T1) >> 1U;
 
     /* R0 = (ya + yc) - (yb + yd), R1 = (xa + xc) - (xb + xd) */
-    R0 = (R0 >> 1U) - (T0 >> 1U);
-    R1 = (R1 >> 1U) - (T1 >> 1U);
+    R0 = (R0 - T0) >> 1U;
+    R1 = (R1 - T1) >> 1U;
     /* Read yb (real), xb(imag) input */
     T0 = pSrc16[i1 * 2U];
     T1 = pSrc16[(i1 * 2U) + 1U];
@@ -952,14 +952,14 @@ ARM_DSP_ATTRIBUTE void arm_radix4_butterfly_q15(
     /*  writing the butterfly processed i0 + fftLen/2 sample */
     /* xb' = (xa+yb-xc-yd) */
     /* yb' = (ya-xb-yc+xd) */
-    pSrc16[i2 * 2U] = (S0 >> 1U) + (T1 >> 1U);
-    pSrc16[(i2 * 2U) + 1U] = (S1 >> 1U) - (T0 >> 1U);
+    pSrc16[i2 * 2U] = (S0 + T1) >> 1U;
+    pSrc16[(i2 * 2U) + 1U] = (S1 - T0) >> 1U;
 
     /*  writing the butterfly processed i0 + 3fftLen/4 sample */
     /* xd' = (xa-yb-xc+yd) */
     /* yd' = (ya+xb-yc-xd) */
-    pSrc16[i3 * 2U] = (S0 >> 1U) - (T1 >> 1U);
-    pSrc16[(i3 * 2U) + 1U] = (S1 >> 1U) + (T0 >> 1U);
+    pSrc16[i3 * 2U] = (S0 - T1) >> 1U;
+    pSrc16[(i3 * 2U) + 1U] = (S1 + T0) >> 1U;
 
   }
 
@@ -1506,8 +1506,8 @@ ARM_DSP_ATTRIBUTE void arm_radix4_butterfly_inverse_q15(
     /*  writing the butterfly processed i0 sample */
     /* xa' = xa + xb + xc + xd */
     /* ya' = ya + yb + yc + yd */
-    pSrc16[i0 * 2U] = (R0 >> 1U) + (T0 >> 1U);
-    pSrc16[(i0 * 2U) + 1U] = (R1 >> 1U) + (T1 >> 1U);
+    pSrc16[i0 * 2U] = (R0 + T0) >> 1U;
+    pSrc16[(i0 * 2U) + 1U] = (R1 + T1) >> 1U;
 
     /* R0 = (ya + yc) - (yb + yd), R1 = (xa + xc)- (xb + xd) */
     R0 = __SSAT(R0 - T0, 16U);
@@ -1652,12 +1652,12 @@ ARM_DSP_ATTRIBUTE void arm_radix4_butterfly_inverse_q15(
         /*  writing the butterfly processed i0 sample */
         /* xa' = xa + xb + xc + xd */
         /* ya' = ya + yb + yc + yd */
-        pSrc16[i0 * 2U] = ((R0 >> 1U) + (T0 >> 1U)) >> 1U;
-        pSrc16[(i0 * 2U) + 1U] = ((R1 >> 1U) + (T1 >> 1U)) >> 1U;
+        pSrc16[i0 * 2U] = ((R0 + T0) >> 1U) >> 1U;
+        pSrc16[(i0 * 2U) + 1U] = ((R1 + T1) >> 1U) >> 1U;
 
         /* R0 = (ya + yc) - (yb + yd), R1 = (xa + xc) - (xb + xd) */
-        R0 = (R0 >> 1U) - (T0 >> 1U);
-        R1 = (R1 >> 1U) - (T1 >> 1U);
+        R0 = (R0 - T0) >> 1U;
+        R1 = (R1 - T1) >> 1U;
 
         /* (ya-yb+yc-yd)* (si2) - (xa-xb+xc-xd)* co2 */
         out1 = (q15_t) ((Co2 * R0 - Si2 * R1) >> 16);
@@ -1685,12 +1685,12 @@ ARM_DSP_ATTRIBUTE void arm_radix4_butterfly_inverse_q15(
         T1 = __SSAT(T1 - U1, 16U);
 
         /* R0 = (ya-yc) - (xb- xd) , R1 = (xa-xc) + (yb-yd) */
-        R0 = (S0 >> 1U) + (T1 >> 1U);
-        R1 = (S1 >> 1U) - (T0 >> 1U);
+        R0 = (S0 + T1) >> 1U;
+        R1 = (S1 - T0) >> 1U;
 
         /* S1 = (ya-yc) + (xb- xd), S1 = (xa-xc) - (yb-yd) */
-        S0 = (S0 >> 1U) - (T1 >> 1U);
-        S1 = (S1 >> 1U) + (T0 >> 1U);
+        S0 = (S0 - T1) >> 1U;
+        S1 = (S1 + T0) >> 1U;
 
         /*  Butterfly process for the i0+fftLen/2 sample */
         out1 = (q15_t) ((Co1 * S0 - Si1 * S1) >> 16U);
@@ -1769,12 +1769,12 @@ ARM_DSP_ATTRIBUTE void arm_radix4_butterfly_inverse_q15(
     /*  writing the butterfly processed i0 sample */
     /* xa' = xa + xb + xc + xd */
     /* ya' = ya + yb + yc + yd */
-    pSrc16[i0 * 2U] = (R0 >> 1U) + (T0 >> 1U);
-    pSrc16[(i0 * 2U) + 1U] = (R1 >> 1U) + (T1 >> 1U);
+    pSrc16[i0 * 2U] = (R0 + T0) >> 1U;
+    pSrc16[(i0 * 2U) + 1U] = (R1 + T1) >> 1U;
 
     /* R0 = (ya + yc) - (yb + yd), R1 = (xa + xc) - (xb + xd) */
-    R0 = (R0 >> 1U) - (T0 >> 1U);
-    R1 = (R1 >> 1U) - (T1 >> 1U);
+    R0 = (R0 - T0) >> 1U;
+    R1 = (R1 - T1) >> 1U;
 
     /* Read yb (real), xb(imag) input */
     T0 = pSrc16[i1 * 2U];
@@ -1796,15 +1796,15 @@ ARM_DSP_ATTRIBUTE void arm_radix4_butterfly_inverse_q15(
     /*  writing the butterfly processed i0 + fftLen/2 sample */
     /* xb' = (xa-yb-xc+yd) */
     /* yb' = (ya+xb-yc-xd) */
-    pSrc16[i2 * 2U] = (S0 >> 1U) - (T1 >> 1U);
-    pSrc16[(i2 * 2U) + 1U] = (S1 >> 1U) + (T0 >> 1U);
+    pSrc16[i2 * 2U] = (S0 - T1) >> 1U;
+    pSrc16[(i2 * 2U) + 1U] = (S1 + T0) >> 1U;
 
 
     /*  writing the butterfly processed i0 + 3fftLen/4 sample */
     /* xd' = (xa+yb-xc-yd) */
     /* yd' = (ya-xb-yc+xd) */
-    pSrc16[i3 * 2U] = (S0 >> 1U) + (T1 >> 1U);
-    pSrc16[(i3 * 2U) + 1U] = (S1 >> 1U) - (T0 >> 1U);
+    pSrc16[i3 * 2U] = (S0 + T1) >> 1U;
+    pSrc16[(i3 * 2U) + 1U] = (S1 - T0) >> 1U;
   }
   /* end of last stage  process */
 

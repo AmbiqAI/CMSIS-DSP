@@ -799,11 +799,9 @@ ARM_DSP_ATTRIBUTE void arm_cfft_radix4by2_q15(
      yt =               (pSrc[2 * i + 1] >> 1U) - (pSrc[2 * l + 1] >> 1U);
      pSrc[2 * i + 1] = ((pSrc[2 * l + 1] >> 1U) + (pSrc[2 * i + 1] >> 1U)) >> 1U;
 
-     pSrc[2 * l]     = (((int16_t) (((q31_t) xt * cosVal) >> 16U)) +
-                        ((int16_t) (((q31_t) yt * sinVal) >> 16U))  );
+     pSrc[2 * l]     = (int16_t) (((q31_t) xt * cosVal + (q31_t) yt * sinVal) >> 16U);
 
-     pSrc[2 * l + 1] = (((int16_t) (((q31_t) yt * cosVal) >> 16U)) -
-                        ((int16_t) (((q31_t) xt * sinVal) >> 16U))   );
+     pSrc[2 * l + 1] = (int16_t) (((q31_t) yt * cosVal - (q31_t) xt * sinVal) >> 16U);
   }
 
 #endif /* #if defined (ARM_MATH_DSP) */
@@ -898,11 +896,9 @@ ARM_DSP_ATTRIBUTE void arm_cfft_radix4by2_inverse_q15(
      yt =               (pSrc[2 * i + 1] >> 1U) - (pSrc[2 * l + 1] >> 1U);
      pSrc[2 * i + 1] = ((pSrc[2 * l + 1] >> 1U) + (pSrc[2 * i + 1] >> 1U)) >> 1U;
 
-     pSrc[2 * l]      = (((int16_t) (((q31_t) xt * cosVal) >> 16U)) -
-                         ((int16_t) (((q31_t) yt * sinVal) >> 16U))  );
+     pSrc[2 * l]      = (int16_t) (((q31_t) xt * cosVal - (q31_t) yt * sinVal) >> 16U);
 
-     pSrc[2 * l + 1] = (((int16_t) (((q31_t) yt * cosVal) >> 16U)) +
-                        ((int16_t) (((q31_t) xt * sinVal) >> 16U))  );
+     pSrc[2 * l + 1] = (int16_t) (((q31_t) yt * cosVal + (q31_t) xt * sinVal) >> 16U);
   }
 
 #endif /* #if defined (ARM_MATH_DSP) */

@@ -250,10 +250,10 @@ ARM_DSP_ATTRIBUTE void arm_split_rfft_q31(
         blkCnt -= 4;
     }
 
-    pDst[2 * fftLen] = (pSrc[0] - pSrc[1]) >> 1U;
+    pDst[2 * fftLen] = (q31_t) (((q63_t) pSrc[0] - pSrc[1]) >> 1U);
     pDst[2 * fftLen + 1] = 0;
 
-    pDst[0] = (pSrc[0] + pSrc[1]) >> 1U;
+    pDst[0] = (q31_t) (((q63_t) pSrc[0] + pSrc[1]) >> 1U);
     pDst[1] = 0;
 }
 #elif !defined(ARM_MATH_NEON)
@@ -336,10 +336,10 @@ ARM_DSP_ATTRIBUTE void arm_split_rfft_q31(
      i--;
   }
 
-  pDst[2 * fftLen]     = (pSrc[0] - pSrc[1]) >> 1U;
+  pDst[2 * fftLen]     = (q31_t) (((q63_t) pSrc[0] - pSrc[1]) >> 1U);
   pDst[2 * fftLen + 1] = 0;
 
-  pDst[0] = (pSrc[0] + pSrc[1]) >> 1U;
+  pDst[0] = (q31_t) (((q63_t) pSrc[0] + pSrc[1]) >> 1U);
   pDst[1] = 0;
 }
 #endif /* defined(ARM_MATH_MVEI) */

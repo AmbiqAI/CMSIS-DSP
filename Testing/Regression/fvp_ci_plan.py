@@ -40,12 +40,15 @@ SPLINE_SORT = [IN + 'arm_spline_interp_f32.c'] + [SU + f'arm_{k}_sort_f32.c' for
                                                                                      'bitonic')]
 FAST_MATH_F16 = ['arm_vlog_f16.c', 'arm_vexp_f16.c']
 KULLBACK_LEIBLER_TYPES = ['f16', 'f32']
-# The kernels the helium-order host reference stands for (Testing/hct/host_reference/CMakeLists.txt).
+# The kernels the helium-order host reference stands for (Testing/hct/host_reference/CMakeLists.txt): float, then
+# fixed-point FFTs.
 HELIUM_ORDER = [CM + 'arm_cmplx_mult_cmplx_f32.c', MA + 'arm_mat_cmplx_mult_f32.c', MA + 'arm_mat_vec_mult_f32.c']
+HELIUM_FFT = [f'arm_{k}_{t}.c' for t in ('q15', 'q31') for k in ('cfft', 'rfft')]
 CMPLX_MULT_TYPES = ['f32', 'f16', 'q31', 'q15']
 MULT_TYPES = ['q31', 'opt_q31', 'q15', 'q7']
 RFFT_TYPES = ['q31', 'q15']
 SVM = S + 'SVMFunctions/'
+HO = 'Testing/hct/host_reference/helium_order/'
 SVM_KERNELS = [f'arm_svm_{k}_predict_{t}.c' for t in ('f32', 'f16') for k in ('polynomial', 'rbf', 'sigmoid')]
 BAYES = S + 'BayesFunctions/'
 BAYES_KERNELS = [f'arm_gaussian_naive_bayes_predict_{t}.c' for t in ('f32', 'f16')]
@@ -192,8 +195,14 @@ RUNNERS = [
      'control': [a for t in CFFT_TYPES for a in ('--source', '@' + TR + f'arm_cfft_{t}.c')]},
     # The plain C sources helia-core-tester records the cortex-m55 goldens from, against the Helium kernels.
     {'name': 'mve_helium_order_reference', 'script': 'run_mve_helium_order_reference.py', 'args': [],
-     'opts': O2_O3, 'compilers': BOTH, 'paths': HELIUM_ORDER + ['Testing/hct/host_reference/helium_order/*.c'],
+     'opts': O2_O3, 'compilers': BOTH, 'paths': HELIUM_ORDER + [HO + f.rsplit('/', 1)[1] for f in HELIUM_ORDER],
      'control': ['--control', 'source-order']},
+    {'name': 'mve_fixed_fft_reference', 'script': 'run_mve_fixed_fft_reference.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [TR + f for f in HELIUM_FFT] + [HO + f for f in HELIUM_FFT + ['fixed_fft.h']]
+     + [TR + f'arm_{k}_init_{t}.c' for t in ('q15', 'q31') for k in ('cfft', 'rfft')]
+     + [CT + f for f in ('arm_common_tables.c', 'arm_mve_tables.c')],
+     'control': ['--control', 'planted']},
     {'name': 'mve_matvec_tail', 'script': 'run_mve_matvec_tail.py', 'args': [],
      'opts': FIXED, 'compilers': GCC, 'paths': [MA + 'arm_mat_vec_mult_f32.c'],
      'control': ['--matrix-source', '@' + MA + 'arm_mat_vec_mult_f32.c']},

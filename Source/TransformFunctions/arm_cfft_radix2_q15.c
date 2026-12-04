@@ -307,11 +307,9 @@ ARM_DSP_ATTRIBUTE void arm_radix2_butterfly_q15(
       pSrc[2 * i + 1] = ((pSrc[2 * l + 1] >> 1U) +
                          (pSrc[2 * i + 1] >> 1U)  ) >> 1U;
 
-      pSrc[2 * l] = (((int16_t) (((q31_t) xt * cosVal) >> 16)) +
-                     ((int16_t) (((q31_t) yt * sinVal) >> 16)));
+      pSrc[2 * l] = (q15_t) (((q31_t) xt * cosVal + (q31_t) yt * sinVal) >> 16);
 
-      pSrc[2U * l + 1] = (((int16_t) (((q31_t) yt * cosVal) >> 16)) -
-                          ((int16_t) (((q31_t) xt * sinVal) >> 16)));
+      pSrc[2U * l + 1] = (q15_t) (((q31_t) yt * cosVal - (q31_t) xt * sinVal) >> 16);
 
     } /* butterfly loop end */
 
@@ -337,17 +335,15 @@ ARM_DSP_ATTRIBUTE void arm_radix2_butterfly_q15(
       for (i = j; i < fftLen; i += n1)
       {
         l = i + n2;
-        xt = pSrc[2 * i] - pSrc[2 * l];
+        xt = (q15_t) __SSAT(pSrc[2 * i] - pSrc[2 * l], 16);
         pSrc[2 * i] = (pSrc[2 * i] + pSrc[2 * l]) >> 1U;
 
-        yt = pSrc[2 * i + 1] - pSrc[2 * l + 1];
+        yt = (q15_t) __SSAT(pSrc[2 * i + 1] - pSrc[2 * l + 1], 16);
         pSrc[2 * i + 1] = (pSrc[2 * l + 1] + pSrc[2 * i + 1]) >> 1U;
 
-        pSrc[2 * l] = (((int16_t) (((q31_t) xt * cosVal) >> 16)) +
-                       ((int16_t) (((q31_t) yt * sinVal) >> 16)));
+        pSrc[2 * l] = (q15_t) (((q31_t) xt * cosVal + (q31_t) yt * sinVal) >> 16);
 
-        pSrc[2U * l + 1] = (((int16_t) (((q31_t) yt * cosVal) >> 16)) -
-                            ((int16_t) (((q31_t) xt * sinVal) >> 16)));
+        pSrc[2U * l + 1] = (q15_t) (((q31_t) yt * cosVal - (q31_t) xt * sinVal) >> 16);
 
       } /* butterfly loop end */
 
@@ -372,11 +368,11 @@ ARM_DSP_ATTRIBUTE void arm_radix2_butterfly_q15(
     for (i = j; i < fftLen; i += n1)
     {
       l = i + n2;
-      xt = pSrc[2 * i] - pSrc[2 * l];
-      pSrc[2 * i] = (pSrc[2 * i] + pSrc[2 * l]);
+      xt = (q15_t) __SSAT(pSrc[2 * i] - pSrc[2 * l], 16);
+      pSrc[2 * i] = (q15_t) __SSAT(pSrc[2 * i] + pSrc[2 * l], 16);
 
-      yt = pSrc[2 * i + 1] - pSrc[2 * l + 1];
-      pSrc[2 * i + 1] = (pSrc[2 * l + 1] + pSrc[2 * i + 1]);
+      yt = (q15_t) __SSAT(pSrc[2 * i + 1] - pSrc[2 * l + 1], 16);
+      pSrc[2 * i + 1] = (q15_t) __SSAT(pSrc[2 * l + 1] + pSrc[2 * i + 1], 16);
 
       pSrc[2 * l] = xt;
 
@@ -608,11 +604,9 @@ ARM_DSP_ATTRIBUTE void arm_radix2_butterfly_inverse_q15(
       pSrc[2 * i + 1] = ((pSrc[2 * l + 1] >> 1U) +
                          (pSrc[2 * i + 1] >> 1U)  ) >> 1U;
 
-      pSrc[2 * l] = (((int16_t) (((q31_t) xt * cosVal) >> 16)) -
-                     ((int16_t) (((q31_t) yt * sinVal) >> 16)));
+      pSrc[2 * l] = (q15_t) (((q31_t) xt * cosVal - (q31_t) yt * sinVal) >> 16);
 
-      pSrc[2 * l + 1] = (((int16_t) (((q31_t) yt * cosVal) >> 16)) +
-                         ((int16_t) (((q31_t) xt * sinVal) >> 16)));
+      pSrc[2 * l + 1] = (q15_t) (((q31_t) yt * cosVal + (q31_t) xt * sinVal) >> 16);
 
     } /* butterfly loop end */
 
@@ -638,17 +632,15 @@ ARM_DSP_ATTRIBUTE void arm_radix2_butterfly_inverse_q15(
       for (i = j; i < fftLen; i += n1)
       {
         l = i + n2;
-        xt = pSrc[2 * i] - pSrc[2 * l];
+        xt = (q15_t) __SSAT(pSrc[2 * i] - pSrc[2 * l], 16);
         pSrc[2 * i] = (pSrc[2 * i] + pSrc[2 * l]) >> 1U;
 
-        yt = pSrc[2 * i + 1] - pSrc[2 * l + 1];
+        yt = (q15_t) __SSAT(pSrc[2 * i + 1] - pSrc[2 * l + 1], 16);
         pSrc[2 * i + 1] = (pSrc[2 * l + 1] + pSrc[2 * i + 1]) >> 1U;
 
-        pSrc[2 * l] = (((int16_t) (((q31_t) xt * cosVal) >> 16)) -
-                       ((int16_t) (((q31_t) yt * sinVal) >> 16))  );
+        pSrc[2 * l] = (q15_t) (((q31_t) xt * cosVal - (q31_t) yt * sinVal) >> 16);
 
-        pSrc[2 * l + 1] = (((int16_t) (((q31_t) yt * cosVal) >> 16)) +
-                           ((int16_t) (((q31_t) xt * sinVal) >> 16))  );
+        pSrc[2 * l + 1] = (q15_t) (((q31_t) yt * cosVal + (q31_t) xt * sinVal) >> 16);
 
       } /* butterfly loop end */
 
@@ -670,11 +662,11 @@ ARM_DSP_ATTRIBUTE void arm_radix2_butterfly_inverse_q15(
   for (i = 0; i < fftLen; i += n1)
   {
     l = i + n2;
-    xt = pSrc[2 * i] - pSrc[2 * l];
-    pSrc[2 * i] = (pSrc[2 * i] + pSrc[2 * l]);
+    xt = (q15_t) __SSAT(pSrc[2 * i] - pSrc[2 * l], 16);
+    pSrc[2 * i] = (q15_t) __SSAT(pSrc[2 * i] + pSrc[2 * l], 16);
 
-    yt = pSrc[2 * i + 1] - pSrc[2 * l + 1];
-    pSrc[2 * i + 1] = (pSrc[2 * l + 1] + pSrc[2 * i + 1]);
+    yt = (q15_t) __SSAT(pSrc[2 * i + 1] - pSrc[2 * l + 1], 16);
+    pSrc[2 * i + 1] = (q15_t) __SSAT(pSrc[2 * l + 1] + pSrc[2 * i + 1], 16);
 
     pSrc[2 * l] = xt;
 

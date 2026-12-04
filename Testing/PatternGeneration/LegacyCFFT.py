@@ -5,8 +5,7 @@
 Run from anywhere with ``python Testing/PatternGeneration/LegacyCFFT.py``.  Inputs are generated
 with NumPy's fixed seed.  Floating-point references use NumPy's float64 FFT.  The integer models follow
 the kernels' stage shifts and Q-format multiplies, including their truncation points, so fixed
-references are exact.  The q15 kernels round differently with ARM_MATH_DSP, so q15 has a reference
-set for each branch; ``dsp=True`` follows the SIMD instructions of that branch.
+references are exact.  The DSP and plain C paths of the q15 kernels give the same results.
 """
 import math
 import os
@@ -53,17 +52,12 @@ def sat16(value):
     return max(-32768, min(32767, value))
 
 
-def q15mul(a, b):
-    return (a * b) >> 16
+def half_add(a, b):
+    return (a + b) >> 1
 
 
-def half_add(a, b, dsp):
-    """SHADD16 halves the sum; plain C halves each operand first."""
-    return (a + b) >> 1 if dsp else (a >> 1) + (b >> 1)
-
-
-def half_sub(a, b, dsp):
-    return (a - b) >> 1 if dsp else (a >> 1) - (b >> 1)
+def half_sub(a, b):
+    return (a - b) >> 1
 
 
 def q31mul(a, b, rounded=False):
@@ -87,7 +81,7 @@ def q31_complex_mul(real, imag, index, stride, inverse):
             q31mul(imag, c) - q31mul(real, s))
 
 
-def radix2_fixed(values, bits, inverse, dsp=False):
+def radix2_fixed(values, bits, inverse):
     out = list(values)
     length = len(out) // 2
     for span in (length >> shift for shift in range(length.bit_length())):
@@ -107,26 +101,15 @@ def radix2_fixed(values, bits, inverse, dsp=False):
                         out[2*a+1] = ((ai0 + bi0) >> 1)
                         dr, di = ar0 - br0, ai0 - bi0
                     elif last:
-                        last_stage = (ar + br, ai + bi, ar - br, ai - bi)
-                        if dsp:
-                            last_stage = [sat16(x) for x in last_stage]
+                        last_stage = [sat16(x) for x in (ar + br, ai + bi, ar - br, ai - bi)]
                         out[2*a:2*a+2], out[2*b:2*b+2] = last_stage[:2], last_stage[2:]
                         continue
                     else:
                         out[2*a], out[2*a+1] = (ar + br) >> 1, (ai + bi) >> 1
                         dr, di = ar - br, ai - bi
                     ci = j * (4096 // span)
-                    if dsp:
-                        # QSUB16, then SMUAD/SMUSDX or SMUSD/SMUADX: one truncation of the sum of products.
-                        out[2*b:2*b+2] = q15_complex_mul(sat16(dr), sat16(di), ci, 1, inverse)
-                        continue
-                    c, s = TWIDDLE15[2*ci:2*ci+2]
-                    if inverse:
-                        out[2*b] = q15mul(dr, c) - q15mul(di, s)
-                        out[2*b+1] = q15mul(di, c) + q15mul(dr, s)
-                    else:
-                        out[2*b] = q15mul(dr, c) + q15mul(di, s)
-                        out[2*b+1] = q15mul(di, c) - q15mul(dr, s)
+                    # One truncation of the sum of products.
+                    out[2*b:2*b+2] = q15_complex_mul(sat16(dr), sat16(di), ci, 1, inverse)
                 else:
                     if first:
                         ar0, ai0, br0, bi0 = ar >> 1, ai >> 1, br >> 1, bi >> 1
@@ -151,7 +134,7 @@ def radix2_fixed(values, bits, inverse, dsp=False):
     return out
 
 
-def radix4_q15(values, inverse, dsp=False):
+def radix4_q15(values, inverse):
     out = list(values)
     length = len(out) // 2
     span = length
@@ -170,7 +153,7 @@ def radix4_q15(values, inverse, dsp=False):
                 t0, t1 = sat16(yr+wr), sat16(yi+wi)
                 u0, u1 = sat16(yr-wr), sat16(yi-wi)
                 if first:
-                    y0 = half_add(r0, t0, dsp), half_add(r1, t1, dsp)
+                    y0 = half_add(r0, t0), half_add(r1, t1)
                     a0, a1 = r0-t0, r1-t1
                     if inverse:
                         br, bi = s0-u1, s1+u0
@@ -179,14 +162,14 @@ def radix4_q15(values, inverse, dsp=False):
                         br, bi = s0+u1, s1-u0
                         cr, ci = s0-u1, s1+u0
                 else:
-                    y0 = half_add(r0, t0, dsp) >> 1, half_add(r1, t1, dsp) >> 1
-                    a0, a1 = half_sub(r0, t0, dsp), half_sub(r1, t1, dsp)
+                    y0 = half_add(r0, t0) >> 1, half_add(r1, t1) >> 1
+                    a0, a1 = half_sub(r0, t0), half_sub(r1, t1)
                     if inverse:
-                        br, bi = half_sub(s0, u1, dsp), half_add(s1, u0, dsp)
-                        cr, ci = half_add(s0, u1, dsp), half_sub(s1, u0, dsp)
+                        br, bi = half_sub(s0, u1), half_add(s1, u0)
+                        cr, ci = half_add(s0, u1), half_sub(s1, u0)
                     else:
-                        br, bi = half_add(s0, u1, dsp), half_sub(s1, u0, dsp)
-                        cr, ci = half_sub(s0, u1, dsp), half_add(s1, u0, dsp)
+                        br, bi = half_add(s0, u1), half_sub(s1, u0)
+                        cr, ci = half_sub(s0, u1), half_add(s1, u0)
                 step = 4096 // span
                 y2 = q15_complex_mul(a0, a1, 2*j, step, inverse)
                 y1 = q15_complex_mul(br, bi, j, step, inverse)
@@ -205,14 +188,14 @@ def radix4_q15(values, inverse, dsp=False):
         s0, s1 = sat16(x0-x2), sat16(y0-y2)
         t0, t1 = sat16(x1+x3), sat16(y1+y3)
         u0, u1 = sat16(x1-x3), sat16(y1-y3)
-        z0 = half_add(r0, t0, dsp), half_add(r1, t1, dsp)
-        z2 = half_sub(r0, t0, dsp), half_sub(r1, t1, dsp)
+        z0 = half_add(r0, t0), half_add(r1, t1)
+        z2 = half_sub(r0, t0), half_sub(r1, t1)
         if inverse:
-            z1 = half_sub(s0, u1, dsp), half_add(s1, u0, dsp)
-            z3 = half_add(s0, u1, dsp), half_sub(s1, u0, dsp)
+            z1 = half_sub(s0, u1), half_add(s1, u0)
+            z3 = half_add(s0, u1), half_sub(s1, u0)
         else:
-            z1 = half_add(s0, u1, dsp), half_sub(s1, u0, dsp)
-            z3 = half_sub(s0, u1, dsp), half_add(s1, u0, dsp)
+            z1 = half_add(s0, u1), half_sub(s1, u0)
+            z3 = half_sub(s0, u1), half_add(s1, u0)
         for i, z in zip((base, base+1, base+2, base+3), (z0, z2, z1, z3)):
             out[2*i], out[2*i+1] = z
     return out
@@ -346,7 +329,7 @@ def decode_inputs(values, kind):
     return values
 
 
-def reference(values, kind, radix, n, inverse, bitreverse, dsp=False):
+def reference(values, kind, radix, n, inverse, bitreverse):
     if kind in ("f32", "f16"):
         samples = np.asarray(values, dtype=np.float64).reshape(n, 2)
         complex_input = samples[:, 0] + 1j*samples[:, 1]
@@ -359,8 +342,8 @@ def reference(values, kind, radix, n, inverse, bitreverse, dsp=False):
             output = np.asarray(output).reshape(n,2)[order].reshape(-1)
         return output.tolist()
     source = list(values)
-    output = (radix2_fixed(source, 15 if kind == "q15" else 31, inverse, dsp) if radix == 2 else
-              radix4_q15(source, inverse, dsp) if kind == "q15" else radix4_q31(source, inverse))
+    output = (radix2_fixed(source, 15 if kind == "q15" else 31, inverse) if radix == 2 else
+              radix4_q15(source, inverse) if kind == "q15" else radix4_q31(source, inverse))
     # The deprecated fixed-point radix-2 wrappers always call bit reversal, even
     # when their instance flag is zero; radix-4 honors the flag.
     if radix == 2 or bitreverse:
@@ -390,7 +373,7 @@ def patterns():
         configs[radix] = [(n, offsets[n]) for n in lengths]
         files[f"SizesRadix{radix}_u32.txt"] = render("u32", [x for row in configs[radix] for x in row])
 
-    for kind, dsp in (("f32",False),("f16",False),("q15",False),("q15",True),("q31",False)):
+    for kind in ("f32", "f16", "q15", "q31"):
         raw = inputs[kind]
         decoded = decode_inputs(raw, kind)
         for radix,lengths in ((2,RADIX2),(4,RADIX4)):
@@ -400,18 +383,18 @@ def patterns():
                     for n in lengths:
                         offset=offsets[n]
                         source=decoded[offset:offset+2*n]
-                        encoded.extend(reference(source,kind,radix,n,inverse,bitreverse,dsp))
+                        encoded.extend(reference(source,kind,radix,n,inverse,bitreverse))
                     if kind == "f32":
                         encoded = [f32_bits(value) for value in encoded]
                     elif kind == "f16":
                         encoded = [f16_bits(value) for value in encoded]
                     quarter = ("Inv" if inverse else "Fwd") + ("Rev" if bitreverse else "NoRev")
-                    files[f"RefRadix{radix}{'Dsp' if dsp else ''}{quarter}_{kind}.txt"] = render(kind, encoded)
-    for kind, bits, dsp in (("q15", 15, False), ("q15", 15, True), ("q31", 31, False)):
+                    files[f"RefRadix{radix}{quarter}_{kind}.txt"] = render(kind, encoded)
+    for kind, bits in (("q15", 15), ("q31", 31)):
         offset = offsets[16]
         source = inputs[kind][offset:offset+32]
-        contract = radix2_fixed(source, bits, False, dsp)
-        files[f"ExpectedRadix2Flag0{'Dsp' if dsp else ''}_{kind}.txt"] = render(kind, contract)
+        contract = radix2_fixed(source, bits, False)
+        files[f"ExpectedRadix2Flag0_{kind}.txt"] = render(kind, contract)
     return files
 
 

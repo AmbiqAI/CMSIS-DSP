@@ -20,6 +20,7 @@
 #define SRC_LEN (MAX_N + 2U + 8U)
 #define DST_LEN (2U * MAX_N + 8U)
 #define CANARY ((q31_t)0x5A5A5A5A)
+#define FULL_SCALE_LSB 32
 
 static q31_t srcGeneric[SRC_LEN], srcFixed[SRC_LEN], dstGeneric[DST_LEN], dstFixed[DST_LEN];
 
@@ -136,6 +137,35 @@ static q31_t differ(const q31_t *a, const q31_t *b, uint32_t from, uint32_t to)
 #endif
     }
 
+    /* A full-scale DC or Nyquist input gives a full-scale bin 0 or bin n / 2: the sum or difference of two full-scale
+       values must not overflow. FULL_SCALE_LSB covers the transform's own rounding. */
+    void TransformRFFTFixedQ31::test_rfft_full_scale_q31()
+    {
+#if !defined(ARM_MATH_NEON)
+        for (uint32_t n = 32U; n <= MAX_N; n *= 2U)
+        {
+            for (uint32_t nyquist = 0U; nyquist < 2U; nyquist++)
+            {
+                arm_rfft_instance_q31 S;
+
+                ASSERT_TRUE(arm_rfft_init_q31(&S, n, 0U, 1U) == ARM_MATH_SUCCESS);
+                for (uint32_t i = 0U; i < n; i++)
+                {
+                    srcGeneric[i] = (nyquist && (i & 1U)) ? INT32_MIN : INT32_MAX;
+                }
+                arm_rfft_q31(&S, srcGeneric, dstGeneric);
+                for (uint32_t i = 0U; i < n + 2U; i++)
+                {
+                    const q63_t expected = (i == (nyquist ? n : 0U)) ? INT32_MAX : 0;
+                    const q63_t error = dstGeneric[i] - expected;
+
+                    ASSERT_TRUE(error >= -FULL_SCALE_LSB && error <= FULL_SCALE_LSB);
+                }
+            }
+        }
+#endif
+    }
+
     void TransformRFFTFixedQ31::setUp(Testing::testID_t id,std::vector<Testing::param_t>& params,Client::PatternMgr *mgr)
     {
         (void)params;
@@ -160,6 +190,9 @@ static q31_t differ(const q31_t *a, const q31_t *b, uint32_t from, uint32_t to)
 #endif
         switch(id)
         {
+            case TransformRFFTFixedQ31::TEST_RFFT_FULL_SCALE_Q31_3:
+               output.create(1,TransformRFFTFixedQ31::OUT_S32_ID,mgr);
+            return;
             case TransformRFFTFixedQ31::TEST_RFFT_FIXED_INIT_Q31_1:
                configs.reload(TransformRFFTFixedQ31::INITCONFIGS_U32_ID,mgr);
                ref.reload(TransformRFFTFixedQ31::INITREFS_S32_ID,mgr);
