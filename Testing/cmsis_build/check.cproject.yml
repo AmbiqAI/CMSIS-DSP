@@ -371,3 +371,4 @@ project:
     - regions: linker_scripts/ARMCM0P/region_defs.h
       for-context:
         - +VHT_M0P
+
