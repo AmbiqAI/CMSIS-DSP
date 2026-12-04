@@ -129,6 +129,10 @@ class Plan(unittest.TestCase):
         for own in ('Testing/Regression/mve_svm_predict_exact.c', 'Testing/Regression/run_mve_svm_predict_exact.py'):
             self.assertEqual(run_changed([own]), ['mve_svm_predict_exact'])
         self.assertEqual(run_changed(['Source/SVMFunctions/SVMFunctions.c']), [])
+        for changed in ('Source/BayesFunctions/arm_gaussian_naive_bayes_predict_f32.c',
+                        'Source/BayesFunctions/arm_gaussian_naive_bayes_predict_f16.c',
+                        'Testing/Regression/mve_bayes_tail.c', 'Testing/Regression/run_mve_bayes_tail.py'):
+            self.assertEqual(run_changed([changed]), ['mve_bayes_tail'])
         for kind in ('f16', 'f32'):
             self.assertEqual(run_changed([f'Source/StatisticsFunctions/arm_kullback_leibler_{kind}.c']),
                              ['mve_kullback_leibler_special', f'mve_tail_loads_{kind}'])
@@ -260,7 +264,7 @@ class Plan(unittest.TestCase):
             self.assertEqual(run_changed([own]), ['mve_cfft_q15_unaligned'])
 
     def test_unrelated_change_selects_nothing(self):
-        self.assertEqual(run_changed(['README.md', 'Source/BayesFunctions/arm_gaussian_naive_bayes_predict_f32.c']), [])
+        self.assertEqual(run_changed(['README.md', 'Source/DistanceFunctions/DistanceFunctions.c']), [])
         self.assertEqual(run_changed([]), [])
 
     def test_shared_change_selects_everything(self):

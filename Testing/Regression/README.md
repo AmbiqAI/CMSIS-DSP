@@ -1667,3 +1667,16 @@ the first full-scale case failing for forward Clarke and both Park transforms, a
 Clarke's products cannot exceed the Q31 range. `test_run_clarke_park_q31_saturation.py` pins the model, case
 plan, boundary thresholds and control verdict, and checks that wherever no product of a transform overflows the
 model gives the bits of the upstream header (`wrap`) and of per-product saturation (`clip`).
+
+## Gaussian Bayes tail regression
+
+`mve_bayes_tail.c` checks that the Helium `arm_gaussian_naive_bayes_predict_f32` and `_f16` read no element past
+their buffers. The input, theta and sigma in turn end at an MPU guard, for every `vectorDimension` below two vectors
+that leaves a partial one (float32 1-3 and 5-7, float16 1-7 and 9-15): 60 cases. There are two classes, and the
+second one's row of theta and sigma touches the guard. The classes differ in their last element only, so the
+predicted class, which is checked too, depends on the partial vector.
+
+`run_mve_bayes_tail.py` takes the common Corstone-300 options, `--compiler`, `--linker`, `--opt` and `--source`, and
+expects `PASS: 60 Gaussian Bayes tail cases`. For the negative control, pass the upstream kernels through `--source`:
+every case of a replaced kernel must print `FAIL: <type> vectorDimension=<n> <buffer> read past its end` (18 for
+float32, 42 for float16), with no other `FAIL:` line and no `PASS:`. `test_run_mve_bayes_tail.py` pins the verdict.
