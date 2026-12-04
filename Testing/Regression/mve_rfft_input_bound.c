@@ -294,7 +294,7 @@ static void fill(const bound_case_t *c, uint8_t *p)
         const uint32_t word = next(&state);
         if (is_q31(c->function))
         {
-            const q31_t v = (q31_t)(word >> 1) - 0x40000000;
+            const q31_t v = c->inverse ? (q31_t)(word ^ 0x80000000U) : (q31_t)(word >> 1) - 0x40000000;
             memcpy(p + i * sizeof(v), &v, sizeof(v));
         }
         else
