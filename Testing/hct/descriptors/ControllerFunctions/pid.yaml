@@ -1,0 +1,917 @@
+schema: hct/descriptor/1
+name: controller_pid_f32_full_0
+entry: arm_pid_f32
+params:
+  values: full
+  draw: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_f32_full_1
+entry: arm_pid_f32
+params:
+  values: full
+  draw: 1
+---
+schema: hct/descriptor/1
+name: controller_pid_f32_full_2
+entry: arm_pid_f32
+params:
+  values: full
+  draw: 2
+---
+schema: hct/descriptor/1
+name: controller_pid_f32_full_3
+entry: arm_pid_f32
+params:
+  values: full
+  draw: 3
+---
+schema: hct/descriptor/1
+name: controller_pid_f32_full_4
+entry: arm_pid_f32
+params:
+  values: full
+  draw: 4
+---
+schema: hct/descriptor/1
+name: controller_pid_f32_full_5
+entry: arm_pid_f32
+params:
+  values: full
+  draw: 5
+---
+schema: hct/descriptor/1
+name: controller_pid_f32_full_6
+entry: arm_pid_f32
+params:
+  values: full
+  draw: 6
+---
+schema: hct/descriptor/1
+name: controller_pid_f32_full_7
+entry: arm_pid_f32
+params:
+  values: full
+  draw: 7
+---
+schema: hct/descriptor/1
+name: controller_pid_f32_small_0
+entry: arm_pid_f32
+params:
+  values: small
+  draw: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_f32_small_1
+entry: arm_pid_f32
+params:
+  values: small
+  draw: 1
+---
+schema: hct/descriptor/1
+name: controller_pid_f32_small_2
+entry: arm_pid_f32
+params:
+  values: small
+  draw: 2
+---
+schema: hct/descriptor/1
+name: controller_pid_f32_small_3
+entry: arm_pid_f32
+params:
+  values: small
+  draw: 3
+---
+schema: hct/descriptor/1
+name: controller_pid_f32_small_4
+entry: arm_pid_f32
+params:
+  values: small
+  draw: 4
+---
+schema: hct/descriptor/1
+name: controller_pid_f32_small_5
+entry: arm_pid_f32
+params:
+  values: small
+  draw: 5
+---
+schema: hct/descriptor/1
+name: controller_pid_f32_small_6
+entry: arm_pid_f32
+params:
+  values: small
+  draw: 6
+---
+schema: hct/descriptor/1
+name: controller_pid_f32_small_7
+entry: arm_pid_f32
+params:
+  values: small
+  draw: 7
+---
+schema: hct/descriptor/1
+name: controller_pid_f32_edges_0
+entry: arm_pid_f32
+params:
+  values: edges
+  draw: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_f32_edges_1
+entry: arm_pid_f32
+params:
+  values: edges
+  draw: 1
+---
+schema: hct/descriptor/1
+name: controller_pid_f32_edges_2
+entry: arm_pid_f32
+params:
+  values: edges
+  draw: 2
+---
+schema: hct/descriptor/1
+name: controller_pid_f32_edges_3
+entry: arm_pid_f32
+params:
+  values: edges
+  draw: 3
+---
+schema: hct/descriptor/1
+name: controller_pid_f32_edges_4
+entry: arm_pid_f32
+params:
+  values: edges
+  draw: 4
+---
+schema: hct/descriptor/1
+name: controller_pid_f32_edges_5
+entry: arm_pid_f32
+params:
+  values: edges
+  draw: 5
+---
+schema: hct/descriptor/1
+name: controller_pid_f32_edges_6
+entry: arm_pid_f32
+params:
+  values: edges
+  draw: 6
+---
+schema: hct/descriptor/1
+name: controller_pid_f32_edges_7
+entry: arm_pid_f32
+params:
+  values: edges
+  draw: 7
+---
+schema: hct/descriptor/1
+name: controller_pid_init_f32_full_r0_0
+entry: arm_pid_init_f32
+params:
+  values: full
+  draw: 0
+  reset: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_init_f32_full_r0_1
+entry: arm_pid_init_f32
+params:
+  values: full
+  draw: 1
+  reset: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_init_f32_full_r1_0
+entry: arm_pid_init_f32
+params:
+  values: full
+  draw: 0
+  reset: 1
+---
+schema: hct/descriptor/1
+name: controller_pid_init_f32_full_r1_1
+entry: arm_pid_init_f32
+params:
+  values: full
+  draw: 1
+  reset: 1
+---
+schema: hct/descriptor/1
+name: controller_pid_init_f32_small_r0_0
+entry: arm_pid_init_f32
+params:
+  values: small
+  draw: 0
+  reset: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_init_f32_small_r0_1
+entry: arm_pid_init_f32
+params:
+  values: small
+  draw: 1
+  reset: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_init_f32_small_r1_0
+entry: arm_pid_init_f32
+params:
+  values: small
+  draw: 0
+  reset: 1
+---
+schema: hct/descriptor/1
+name: controller_pid_init_f32_small_r1_1
+entry: arm_pid_init_f32
+params:
+  values: small
+  draw: 1
+  reset: 1
+---
+schema: hct/descriptor/1
+name: controller_pid_init_f32_edges_r0_0
+entry: arm_pid_init_f32
+params:
+  values: edges
+  draw: 0
+  reset: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_init_f32_edges_r0_1
+entry: arm_pid_init_f32
+params:
+  values: edges
+  draw: 1
+  reset: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_init_f32_edges_r1_0
+entry: arm_pid_init_f32
+params:
+  values: edges
+  draw: 0
+  reset: 1
+---
+schema: hct/descriptor/1
+name: controller_pid_init_f32_edges_r1_1
+entry: arm_pid_init_f32
+params:
+  values: edges
+  draw: 1
+  reset: 1
+---
+schema: hct/descriptor/1
+name: controller_pid_reset_f32_full_0
+entry: arm_pid_reset_f32
+params:
+  values: full
+  draw: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_reset_f32_full_1
+entry: arm_pid_reset_f32
+params:
+  values: full
+  draw: 1
+---
+schema: hct/descriptor/1
+name: controller_pid_reset_f32_small_0
+entry: arm_pid_reset_f32
+params:
+  values: small
+  draw: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_reset_f32_small_1
+entry: arm_pid_reset_f32
+params:
+  values: small
+  draw: 1
+---
+schema: hct/descriptor/1
+name: controller_pid_reset_f32_edges_0
+entry: arm_pid_reset_f32
+params:
+  values: edges
+  draw: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_reset_f32_edges_1
+entry: arm_pid_reset_f32
+params:
+  values: edges
+  draw: 1
+---
+schema: hct/descriptor/1
+name: controller_pid_q31_full_0
+entry: arm_pid_q31
+params:
+  values: full
+  draw: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_q31_full_1
+entry: arm_pid_q31
+params:
+  values: full
+  draw: 1
+---
+schema: hct/descriptor/1
+name: controller_pid_q31_full_2
+entry: arm_pid_q31
+params:
+  values: full
+  draw: 2
+---
+schema: hct/descriptor/1
+name: controller_pid_q31_full_3
+entry: arm_pid_q31
+params:
+  values: full
+  draw: 3
+---
+schema: hct/descriptor/1
+name: controller_pid_q31_full_4
+entry: arm_pid_q31
+params:
+  values: full
+  draw: 4
+---
+schema: hct/descriptor/1
+name: controller_pid_q31_full_5
+entry: arm_pid_q31
+params:
+  values: full
+  draw: 5
+---
+schema: hct/descriptor/1
+name: controller_pid_q31_full_6
+entry: arm_pid_q31
+params:
+  values: full
+  draw: 6
+---
+schema: hct/descriptor/1
+name: controller_pid_q31_full_7
+entry: arm_pid_q31
+params:
+  values: full
+  draw: 7
+---
+schema: hct/descriptor/1
+name: controller_pid_q31_small_0
+entry: arm_pid_q31
+params:
+  values: small
+  draw: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_q31_small_1
+entry: arm_pid_q31
+params:
+  values: small
+  draw: 1
+---
+schema: hct/descriptor/1
+name: controller_pid_q31_small_2
+entry: arm_pid_q31
+params:
+  values: small
+  draw: 2
+---
+schema: hct/descriptor/1
+name: controller_pid_q31_small_3
+entry: arm_pid_q31
+params:
+  values: small
+  draw: 3
+---
+schema: hct/descriptor/1
+name: controller_pid_q31_small_4
+entry: arm_pid_q31
+params:
+  values: small
+  draw: 4
+---
+schema: hct/descriptor/1
+name: controller_pid_q31_small_5
+entry: arm_pid_q31
+params:
+  values: small
+  draw: 5
+---
+schema: hct/descriptor/1
+name: controller_pid_q31_small_6
+entry: arm_pid_q31
+params:
+  values: small
+  draw: 6
+---
+schema: hct/descriptor/1
+name: controller_pid_q31_small_7
+entry: arm_pid_q31
+params:
+  values: small
+  draw: 7
+---
+schema: hct/descriptor/1
+name: controller_pid_q31_edges_0
+entry: arm_pid_q31
+params:
+  values: edges
+  draw: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_q31_edges_1
+entry: arm_pid_q31
+params:
+  values: edges
+  draw: 1
+---
+schema: hct/descriptor/1
+name: controller_pid_q31_edges_2
+entry: arm_pid_q31
+params:
+  values: edges
+  draw: 2
+---
+schema: hct/descriptor/1
+name: controller_pid_q31_edges_3
+entry: arm_pid_q31
+params:
+  values: edges
+  draw: 3
+---
+schema: hct/descriptor/1
+name: controller_pid_q31_edges_4
+entry: arm_pid_q31
+params:
+  values: edges
+  draw: 4
+---
+schema: hct/descriptor/1
+name: controller_pid_q31_edges_5
+entry: arm_pid_q31
+params:
+  values: edges
+  draw: 5
+---
+schema: hct/descriptor/1
+name: controller_pid_q31_edges_6
+entry: arm_pid_q31
+params:
+  values: edges
+  draw: 6
+---
+schema: hct/descriptor/1
+name: controller_pid_q31_edges_7
+entry: arm_pid_q31
+params:
+  values: edges
+  draw: 7
+---
+schema: hct/descriptor/1
+name: controller_pid_init_q31_full_r0_0
+entry: arm_pid_init_q31
+params:
+  values: full
+  draw: 0
+  reset: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_init_q31_full_r0_1
+entry: arm_pid_init_q31
+params:
+  values: full
+  draw: 1
+  reset: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_init_q31_full_r1_0
+entry: arm_pid_init_q31
+params:
+  values: full
+  draw: 0
+  reset: 1
+---
+schema: hct/descriptor/1
+name: controller_pid_init_q31_full_r1_1
+entry: arm_pid_init_q31
+params:
+  values: full
+  draw: 1
+  reset: 1
+---
+schema: hct/descriptor/1
+name: controller_pid_init_q31_small_r0_0
+entry: arm_pid_init_q31
+params:
+  values: small
+  draw: 0
+  reset: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_init_q31_small_r0_1
+entry: arm_pid_init_q31
+params:
+  values: small
+  draw: 1
+  reset: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_init_q31_small_r1_0
+entry: arm_pid_init_q31
+params:
+  values: small
+  draw: 0
+  reset: 1
+---
+schema: hct/descriptor/1
+name: controller_pid_init_q31_small_r1_1
+entry: arm_pid_init_q31
+params:
+  values: small
+  draw: 1
+  reset: 1
+---
+schema: hct/descriptor/1
+name: controller_pid_init_q31_edges_r0_0
+entry: arm_pid_init_q31
+params:
+  values: edges
+  draw: 0
+  reset: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_init_q31_edges_r0_1
+entry: arm_pid_init_q31
+params:
+  values: edges
+  draw: 1
+  reset: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_init_q31_edges_r1_0
+entry: arm_pid_init_q31
+params:
+  values: edges
+  draw: 0
+  reset: 1
+---
+schema: hct/descriptor/1
+name: controller_pid_init_q31_edges_r1_1
+entry: arm_pid_init_q31
+params:
+  values: edges
+  draw: 1
+  reset: 1
+---
+schema: hct/descriptor/1
+name: controller_pid_reset_q31_full_0
+entry: arm_pid_reset_q31
+params:
+  values: full
+  draw: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_reset_q31_full_1
+entry: arm_pid_reset_q31
+params:
+  values: full
+  draw: 1
+---
+schema: hct/descriptor/1
+name: controller_pid_reset_q31_small_0
+entry: arm_pid_reset_q31
+params:
+  values: small
+  draw: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_reset_q31_small_1
+entry: arm_pid_reset_q31
+params:
+  values: small
+  draw: 1
+---
+schema: hct/descriptor/1
+name: controller_pid_reset_q31_edges_0
+entry: arm_pid_reset_q31
+params:
+  values: edges
+  draw: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_reset_q31_edges_1
+entry: arm_pid_reset_q31
+params:
+  values: edges
+  draw: 1
+---
+schema: hct/descriptor/1
+name: controller_pid_q15_full_0
+entry: arm_pid_q15
+params:
+  values: full
+  draw: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_q15_full_1
+entry: arm_pid_q15
+params:
+  values: full
+  draw: 1
+---
+schema: hct/descriptor/1
+name: controller_pid_q15_full_2
+entry: arm_pid_q15
+params:
+  values: full
+  draw: 2
+---
+schema: hct/descriptor/1
+name: controller_pid_q15_full_3
+entry: arm_pid_q15
+params:
+  values: full
+  draw: 3
+---
+schema: hct/descriptor/1
+name: controller_pid_q15_full_4
+entry: arm_pid_q15
+params:
+  values: full
+  draw: 4
+---
+schema: hct/descriptor/1
+name: controller_pid_q15_full_5
+entry: arm_pid_q15
+params:
+  values: full
+  draw: 5
+---
+schema: hct/descriptor/1
+name: controller_pid_q15_full_6
+entry: arm_pid_q15
+params:
+  values: full
+  draw: 6
+---
+schema: hct/descriptor/1
+name: controller_pid_q15_full_7
+entry: arm_pid_q15
+params:
+  values: full
+  draw: 7
+---
+schema: hct/descriptor/1
+name: controller_pid_q15_small_0
+entry: arm_pid_q15
+params:
+  values: small
+  draw: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_q15_small_1
+entry: arm_pid_q15
+params:
+  values: small
+  draw: 1
+---
+schema: hct/descriptor/1
+name: controller_pid_q15_small_2
+entry: arm_pid_q15
+params:
+  values: small
+  draw: 2
+---
+schema: hct/descriptor/1
+name: controller_pid_q15_small_3
+entry: arm_pid_q15
+params:
+  values: small
+  draw: 3
+---
+schema: hct/descriptor/1
+name: controller_pid_q15_small_4
+entry: arm_pid_q15
+params:
+  values: small
+  draw: 4
+---
+schema: hct/descriptor/1
+name: controller_pid_q15_small_5
+entry: arm_pid_q15
+params:
+  values: small
+  draw: 5
+---
+schema: hct/descriptor/1
+name: controller_pid_q15_small_6
+entry: arm_pid_q15
+params:
+  values: small
+  draw: 6
+---
+schema: hct/descriptor/1
+name: controller_pid_q15_small_7
+entry: arm_pid_q15
+params:
+  values: small
+  draw: 7
+---
+schema: hct/descriptor/1
+name: controller_pid_q15_edges_0
+entry: arm_pid_q15
+params:
+  values: edges
+  draw: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_q15_edges_1
+entry: arm_pid_q15
+params:
+  values: edges
+  draw: 1
+---
+schema: hct/descriptor/1
+name: controller_pid_q15_edges_2
+entry: arm_pid_q15
+params:
+  values: edges
+  draw: 2
+---
+schema: hct/descriptor/1
+name: controller_pid_q15_edges_3
+entry: arm_pid_q15
+params:
+  values: edges
+  draw: 3
+---
+schema: hct/descriptor/1
+name: controller_pid_q15_edges_4
+entry: arm_pid_q15
+params:
+  values: edges
+  draw: 4
+---
+schema: hct/descriptor/1
+name: controller_pid_q15_edges_5
+entry: arm_pid_q15
+params:
+  values: edges
+  draw: 5
+---
+schema: hct/descriptor/1
+name: controller_pid_q15_edges_6
+entry: arm_pid_q15
+params:
+  values: edges
+  draw: 6
+---
+schema: hct/descriptor/1
+name: controller_pid_q15_edges_7
+entry: arm_pid_q15
+params:
+  values: edges
+  draw: 7
+---
+schema: hct/descriptor/1
+name: controller_pid_init_q15_full_r0_0
+entry: arm_pid_init_q15
+params:
+  values: full
+  draw: 0
+  reset: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_init_q15_full_r0_1
+entry: arm_pid_init_q15
+params:
+  values: full
+  draw: 1
+  reset: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_init_q15_full_r1_0
+entry: arm_pid_init_q15
+params:
+  values: full
+  draw: 0
+  reset: 1
+---
+schema: hct/descriptor/1
+name: controller_pid_init_q15_full_r1_1
+entry: arm_pid_init_q15
+params:
+  values: full
+  draw: 1
+  reset: 1
+---
+schema: hct/descriptor/1
+name: controller_pid_init_q15_small_r0_0
+entry: arm_pid_init_q15
+params:
+  values: small
+  draw: 0
+  reset: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_init_q15_small_r0_1
+entry: arm_pid_init_q15
+params:
+  values: small
+  draw: 1
+  reset: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_init_q15_small_r1_0
+entry: arm_pid_init_q15
+params:
+  values: small
+  draw: 0
+  reset: 1
+---
+schema: hct/descriptor/1
+name: controller_pid_init_q15_small_r1_1
+entry: arm_pid_init_q15
+params:
+  values: small
+  draw: 1
+  reset: 1
+---
+schema: hct/descriptor/1
+name: controller_pid_init_q15_edges_r0_0
+entry: arm_pid_init_q15
+params:
+  values: edges
+  draw: 0
+  reset: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_init_q15_edges_r0_1
+entry: arm_pid_init_q15
+params:
+  values: edges
+  draw: 1
+  reset: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_init_q15_edges_r1_0
+entry: arm_pid_init_q15
+params:
+  values: edges
+  draw: 0
+  reset: 1
+---
+schema: hct/descriptor/1
+name: controller_pid_init_q15_edges_r1_1
+entry: arm_pid_init_q15
+params:
+  values: edges
+  draw: 1
+  reset: 1
+---
+schema: hct/descriptor/1
+name: controller_pid_reset_q15_full_0
+entry: arm_pid_reset_q15
+params:
+  values: full
+  draw: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_reset_q15_full_1
+entry: arm_pid_reset_q15
+params:
+  values: full
+  draw: 1
+---
+schema: hct/descriptor/1
+name: controller_pid_reset_q15_small_0
+entry: arm_pid_reset_q15
+params:
+  values: small
+  draw: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_reset_q15_small_1
+entry: arm_pid_reset_q15
+params:
+  values: small
+  draw: 1
+---
+schema: hct/descriptor/1
+name: controller_pid_reset_q15_edges_0
+entry: arm_pid_reset_q15
+params:
+  values: edges
+  draw: 0
+---
+schema: hct/descriptor/1
+name: controller_pid_reset_q15_edges_1
+entry: arm_pid_reset_q15
+params:
+  values: edges
+  draw: 1
