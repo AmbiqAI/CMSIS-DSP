@@ -87,6 +87,7 @@ add_executable(test main.cpp
     Source/Tests/FastMathQ31.cpp
     Source/Tests/FastMathQ63.cpp
     Source/Tests/FIRF32.cpp
+    Source/Tests/LatticeFilters.cpp
     Source/Tests/FIRF64.cpp
     Source/Tests/FIRQ7.cpp
     Source/Tests/FIRQ15.cpp
@@ -107,6 +108,9 @@ add_executable(test main.cpp
     Source/Tests/MatInit.cpp
     Source/Tests/mfccdata.c
     Source/Tests/MFCCF32.cpp
+    Source/Tests/MFCCInitF32.cpp
+    Source/Tests/MFCCInitQ15.cpp
+    Source/Tests/MFCCInitQ31.cpp
     Source/Tests/MFCCQ15.cpp
     Source/Tests/MFCCQ31.cpp
     Source/Tests/MISCF32.cpp
@@ -183,8 +187,10 @@ if (NOT DISABLEFLOAT16)
            Source/Tests/FIRF16.cpp
            Source/Tests/InterpolationTestsF16.cpp
            Source/Tests/MatInitF16.cpp
+           Source/Tests/MatrixTrackGF16.cpp
            Source/Tests/mfccdata_f16.c
            Source/Tests/MFCCF16.cpp
+           Source/Tests/MFCCInitF16.cpp
            Source/Tests/MISCF16.cpp
            Source/Tests/StatsClassF16.cpp
            Source/Tests/StatsTestsF16.cpp

@@ -72,6 +72,8 @@ UnaryTestsF32
 UnaryTestsQ31
 UnaryTestsQ15
 UnaryTestsQ7
+# Float16 matrix operations on well-conditioned inputs, including non-fused arithmetic
+MatrixTrackGF16
 # #148: each SVM prediction at 0 to 9 support vectors, on inputs whose class is exact
 SVMExactF32
 SVMExactF16
@@ -104,6 +106,8 @@ BIQUADF32
 BIQUADF64
 BIQUADQ31
 BIQUADQ15
+# #171: the FIR and IIR lattice filters f32, q15 and q31, with the state carried across calls
+LatticeFilters
 # #109: the Helium q31 FIR, interpolator and biquad against their scalar paths, bit for bit
 FilterExactQ31
 # #130: arm_biquad_cascade_df1_q15 against its plain C path, bit for bit, at every blockSize
@@ -137,6 +141,11 @@ MFCCF32
 MFCCQ31
 MFCCQ15
 MFCCF16
+# Per-size MFCC initialization status, fields and output match the generic path
+MFCCInitF32
+MFCCInitQ31
+MFCCInitQ15
+MFCCInitF16
 # E25: Window
 WindowTestsF32
 WindowTestsF64
