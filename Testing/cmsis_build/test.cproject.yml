@@ -97,6 +97,7 @@ project:
         - file: ../Source/Tests/InterpolationTestsQ31.cpp
         - file: ../Source/Tests/MatInit.cpp
         - file: ../Source/Tests/MatInitF16.cpp
+        - file: ../Source/Tests/MatrixTrackGF16.cpp
         - file: ../Source/Tests/mfccdata.c
         - file: ../Source/Tests/mfccdata_f16.c
         - file: ../Source/Tests/MFCCF16.cpp

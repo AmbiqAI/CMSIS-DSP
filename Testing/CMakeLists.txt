@@ -187,6 +187,7 @@ if (NOT DISABLEFLOAT16)
            Source/Tests/FIRF16.cpp
            Source/Tests/InterpolationTestsF16.cpp
            Source/Tests/MatInitF16.cpp
+           Source/Tests/MatrixTrackGF16.cpp
            Source/Tests/mfccdata_f16.c
            Source/Tests/MFCCF16.cpp
            Source/Tests/MFCCInitF16.cpp

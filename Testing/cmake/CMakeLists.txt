@@ -359,6 +359,10 @@ function(add_dsp_test_suite suite)
     target_include_directories(${name} BEFORE PRIVATE ${gen}/GeneratedInclude)
     target_include_directories(${name} PRIVATE ${TESTING_DIR}/Include/Tests)
     target_compile_options(${name} PRIVATE ${dsp_test_opt})
+    if(MATRIXCHECK)
+        # Private to CMSISDSP; the suites need it to know whether the kernels check sizes.
+        target_compile_definitions(${name} PRIVATE ARM_MATH_MATRIX_CHECK)
+    endif()
     target_link_libraries(${name} PRIVATE dsp_test_framework)
     add_dependencies(${name} dsp_gen_${suite})
 
