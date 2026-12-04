@@ -1402,8 +1402,13 @@ outputs that `run_mve_rfft_input_bound.py` computes in Python integers from the 
 `Source/CommonTables/arm_common_tables.c` (read with `Scripts/genFixedRFFTTwiddleCoefs.py`): a bin is the halved
 sum (`vhaddq`) of two complex products, each part of which is the doubled sum or difference of two products, its
 high half, saturated (`vqdmladhq`, `vqdmlsdhq` and their exchanging forms). The image and the runner share the
-generator of the inputs; a q31 input is below 2^30 in magnitude, so that the sum and the difference of the first
-two, which the forward stage halves, fit 32 bits.
+generator of the inputs, which take the full range; a forward q31 input is below 2^30 in magnitude, so that the sum
+and the difference of the first two, which that stage halves, fit 32 bits.
+
+The inverse stages add the conjugate of the second product. Upstream multiplies its imaginary part by −1, and a
+product saturated at −1 stays −1: the output is off by half the range, as bins with a magnitude above 1 (both parts
+large) reach from length 128 on with these inputs. The kernels now take that part from a halved difference
+(`vhsubq_m`). Every other output keeps its bits. Such products still saturate at ±1, which plain C does not do.
 
 A MemManage fault is recovered. A case that faults past `pSrc` runs again with four more bytes (one q31 element,
 two q15 elements) of canary between `pSrc` and its guard, up to 16 elements, so one run reports how far past `pSrc`
@@ -1419,13 +1424,15 @@ It builds and runs two images, Helium (`-mcpu=cortex-m55`) and scalar (`-mcpu=co
 options of the min/max runner (`--compiler`, `--linker`, `--opt`, `--source`). The negative control passes the
 upstream `arm_rfft_q31.c` and `arm_rfft_q15.c` through `--source`. The runner accepts it only if the scalar image
 passes (the plain C stages load no vectors) and the Helium image reports every forward case of a replaced kernel,
-and no other, with correct outputs once it has the room:
+and no other, with correct outputs once it has the room, and the inverse split stages' cases with a saturated −1:
 
 ```
 FAIL: arm_rfft_q31 18 of 36 cases touch up to 2 elements past pSrc (0 written)
 FAIL: arm_rfft_q15 18 of 36 cases touch up to 2 elements past pSrc (0 written)
 FAIL: arm_split_rfft_q31 18 of 18 cases touch up to 2 elements past pSrc (0 written)
 FAIL: arm_split_rfft_q15 18 of 18 cases touch up to 2 elements past pSrc (0 written)
+FAIL: arm_split_rifft_q31 14 of 18 cases give a wrong output
+FAIL: arm_split_rifft_q15 14 of 18 cases give a wrong output
 ```
 
 The first case printed is
