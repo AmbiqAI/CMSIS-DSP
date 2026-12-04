@@ -5,6 +5,136 @@ group Root {
         class = DSPTests
         folder = DSP
 
+        group Controller Tests {
+           class = ControllerTests
+           folder = Controller
+
+           suite Controller sine cosine F32 {
+              class = ControllerSinCosF32
+              folder = ControllerSinCosF32
+              Pattern INPUTS_F32_ID : Inputs1_f32.txt
+              Pattern REFS_F64_ID : Refs1_f64.txt
+              Output OUT_F32_ID : Output
+              Functions {
+                arm_sin_cos_f32:test_sin_cos_f32
+              }
+           }
+
+           suite Controller sine cosine Q31 {
+              class = ControllerSinCosQ31
+              folder = ControllerSinCosQ31
+              Pattern INPUTS_Q31_ID : Inputs1_q31.txt
+              Pattern REFS_F64_ID : Refs1_f64.txt
+              Pattern EXACT_Q31_ID : Exact1_q31.txt
+              Output OUT_Q31_ID : Output
+              Functions {
+                arm_sin_cos_q31:test_sin_cos_q31
+              }
+           }
+
+           // Ambiq: arm_pid_init, arm_pid_reset and arm_pid (PatternGeneration/ControllerPID.py).
+           suite Controller PID F32 {
+              class = ControllerPIDF32
+              folder = ControllerPIDF32
+              Pattern GAINS_F32_ID : Gains1_f32.txt
+              Pattern INITREFS_F32_ID : InitRefs1_f32.txt
+              Pattern INPUTS_F32_ID : Inputs1_f32.txt
+              Pattern CONFIGS_U32_ID : Configs1_u32.txt
+              Pattern REFS_F32_ID : Refs1_f32.txt
+              Output  OUT_F32_ID : Output
+              Functions {
+                arm_pid_init_f32:test_pid_init_f32
+                arm_pid_f32:test_pid_f32
+              }
+           }
+
+           suite Controller PID Q31 {
+              class = ControllerPIDQ31
+              folder = ControllerPIDQ31
+              Pattern GAINS_Q31_ID : Gains1_q31.txt
+              Pattern INITREFS_Q31_ID : InitRefs1_q31.txt
+              Pattern INPUTS_Q31_ID : Inputs1_q31.txt
+              Pattern CONFIGS_U32_ID : Configs1_u32.txt
+              Pattern REFS_Q31_ID : Refs1_q31.txt
+              Output  OUT_Q31_ID : Output
+              Functions {
+                arm_pid_init_q31:test_pid_init_q31
+                arm_pid_q31:test_pid_q31
+              }
+           }
+
+           suite Controller PID Q15 {
+              class = ControllerPIDQ15
+              folder = ControllerPIDQ15
+              Pattern GAINS_Q15_ID : Gains1_q15.txt
+              Pattern INITREFS_Q15_ID : InitRefs1_q15.txt
+              Pattern INPUTS_Q15_ID : Inputs1_q15.txt
+              Pattern CONFIGS_U32_ID : Configs1_u32.txt
+              Pattern REFS_Q15_ID : Refs1_q15.txt
+              Output  OUT_Q15_ID : Output
+              Functions {
+                arm_pid_init_q15:test_pid_init_q15
+                arm_pid_q15:test_pid_q15
+              }
+           }
+
+           suite Clarke Park F32 {
+              class = ControllerClarkeParkF32
+              folder = ControllerClarkeParkF32
+
+              Pattern PAIRS_F32_ID : Pairs1_f32.txt
+              Pattern QUADS_F32_ID : Quads1_f32.txt
+              Pattern CLARKEREFS_F64_ID : ClarkeRefs1_f64.txt
+              Pattern CLARKEBOUNDS_F64_ID : ClarkeBounds1_f64.txt
+              Pattern INVCLARKEREFS_F64_ID : InvClarkeRefs1_f64.txt
+              Pattern INVCLARKEBOUNDS_F64_ID : InvClarkeBounds1_f64.txt
+              Pattern PARKREFS_F64_ID : ParkRefs1_f64.txt
+              Pattern PARKBOUNDS_F64_ID : ParkBounds1_f64.txt
+              Pattern INVPARKREFS_F64_ID : InvParkRefs1_f64.txt
+              Pattern INVPARKBOUNDS_F64_ID : InvParkBounds1_f64.txt
+              Pattern CLARKEROUNDBOUNDS_F64_ID : ClarkeRoundBounds1_f64.txt
+              Pattern PARKROUNDBOUNDS_F64_ID : ParkRoundBounds1_f64.txt
+
+              Output  OUT_F32_ID : Output
+
+              Functions {
+                arm_clarke_f32:test_clarke_f32
+                arm_inv_clarke_f32:test_inv_clarke_f32
+                arm_park_f32:test_park_f32
+                arm_inv_park_f32:test_inv_park_f32
+                arm_clarke_f32:test_clarke_round_trip_f32
+                arm_park_f32:test_park_round_trip_f32
+              }
+           }
+
+           suite Clarke Park Q31 {
+              class = ControllerClarkeParkQ31
+              folder = ControllerClarkeParkQ31
+
+              Pattern PAIRS_Q31_ID : Pairs1_q31.txt
+              Pattern QUADS_Q31_ID : Quads1_q31.txt
+              Pattern CLARKEREFS_Q31_ID : ClarkeRefs1_q31.txt
+              Pattern INVCLARKEREFS_Q31_ID : InvClarkeRefs1_q31.txt
+              Pattern PARKREFS_Q31_ID : ParkRefs1_q31.txt
+              Pattern INVPARKREFS_Q31_ID : InvParkRefs1_q31.txt
+              Pattern ROUNDPAIRS_Q31_ID : RoundPairs1_q31.txt
+              Pattern ROUNDQUADS_Q31_ID : RoundQuads1_q31.txt
+              Pattern CLARKEROUNDBOUNDS_U32_ID : ClarkeRoundBounds1_u32.txt
+              Pattern PARKROUNDBOUNDS_U32_ID : ParkRoundBounds1_u32.txt
+
+              Output  OUT_Q31_ID : Output
+
+              Functions {
+                arm_clarke_q31:test_clarke_q31
+                arm_inv_clarke_q31:test_inv_clarke_q31
+                arm_park_q31:test_park_q31
+                arm_inv_park_q31:test_inv_park_q31
+                arm_clarke_q31:test_clarke_round_trip_q31
+                arm_park_q31:test_park_round_trip_q31
+              }
+           }
+        }
+
         group Dsp Operators Tests {
            class = DspOp
            folder = DspOps
@@ -859,6 +989,39 @@ group Root {
                 arm_float_to_q31:test_float_to_q31
               }
 
+           }
+
+           suite Track G Support Bayes F32 {
+              class = TrackGSupportBayesF32
+              folder = TrackGSupportBayesF32
+
+              Pattern INPUTS_F32_ID : Inputs1_f32.txt
+              Pattern WEIGHTS_F32_ID : Weights1_f32.txt
+              Pattern SIZES_S16_ID : Sizes1_s16.txt
+              Pattern COPY_REF_F32_ID : CopyRef1_f32.txt
+              Pattern FILL_REF_F32_ID : FillRef1_f32.txt
+              Pattern CONVERT_REF_F64_ID : ConvertRef1_f64.txt
+              Pattern AVERAGE_REF_F64_ID : AverageRef1_f64.txt
+              Pattern BAYES_PARAMS_F32_ID : BayesParams1_f32.txt
+              Pattern BAYES_REF_F64_ID : BayesRef1_f64.txt
+              Pattern PREDICT_REF_S16_ID : PredictRef1_s16.txt
+
+              Output COPY_OUTPUT_ID : CopyOutput
+              Output FILL_OUTPUT_ID : FillOutput
+              Output CONVERT_OUTPUT_ID : ConvertOutput
+              Output AVERAGE_OUTPUT_ID : AverageOutput
+              Output BAYES_OUTPUT_ID : BayesOutput
+              Output BAYES_TEMP_ID : BayesTemp
+              Output PREDICT_OUTPUT_ID : PredictOutput
+
+              Functions {
+                arm_copy_f32:test_support_remainders_f32
+                arm_fill_f32:test_support_remainders_f32
+                arm_float_to_f64:test_support_remainders_f32
+                arm_weighted_average_f32:test_support_remainders_f32
+                arm_gaussian_naive_bayes_predict_f32:test_gaussian_naive_bayes_remainders_f32
+                arm_gaussian_naive_bayes_predict_f32:test_arm_gaussian_naive_bayes_predict_f32_remainder_17_output_only
+              }
            }
 
            suite Support Tests Q31 {
@@ -3462,6 +3625,38 @@ group Root {
              }
            }
 
+           suite Sparse FIR {
+              class = SparseFIR
+              folder = SparseFIR
+
+              Pattern CONFIGS_U32_ID : Configs1_u32.txt
+              Pattern TAPDELAYS_S32_ID : TapDelays1_s32.txt
+              Pattern INPUTS_F32_ID : Inputs1_f32.txt
+              Pattern COEFS_F32_ID : Coefs1_f32.txt
+              Pattern REFS_F32_ID : Refs1_f32.txt
+              Pattern INPUTS_Q31_ID : Inputs1_q31.txt
+              Pattern COEFS_Q31_ID : Coefs1_q31.txt
+              Pattern REFS_Q31_ID : Refs1_q31.txt
+              Pattern INPUTS_Q15_ID : Inputs1_q15.txt
+              Pattern COEFS_Q15_ID : Coefs1_q15.txt
+              Pattern REFS_Q15_ID : Refs1_q15.txt
+              Pattern INPUTS_Q7_ID : Inputs1_q7.txt
+              Pattern COEFS_Q7_ID : Coefs1_q7.txt
+              Pattern REFS_Q7_ID : Refs1_q7.txt
+
+              Output OUT_F32_ID : Output
+              Output OUT_Q31_ID : Output
+              Output OUT_Q15_ID : Output
+              Output OUT_Q7_ID : Output
+
+              Functions {
+                Test sparse_f32:test_sparse_f32
+                Test sparse_q31:test_sparse_q31
+                Test sparse_q15:test_sparse_q15
+                Test sparse_q7:test_sparse_q7
+              }
+           }
+
            group BIQUAD {
              class = BIQUAD 
              folder = BIQUAD
@@ -3553,10 +3748,100 @@ group Root {
              }
            }
 
+           // #171: the FIR and IIR lattice filters, state carried across calls, with float64 and plain C fixed-point references.
+           suite Lattice Filters {
+              class = LatticeFilters
+              folder = LatticeFilters
+
+              Pattern CONFIGS_U32_ID : Configs1_u32.txt
+              Pattern COEFS_F32_ID : Coefs1_f32.txt
+              Pattern LADDER_F32_ID : Ladder1_f32.txt
+              Pattern INPUTSFIR_F32_ID : InputsFir1_f32.txt
+              Pattern INPUTSIIR_F32_ID : InputsIir1_f32.txt
+              Pattern REFSFIR_F32_ID : RefsFir1_f32.txt
+              Pattern REFSIIR_F32_ID : RefsIir1_f32.txt
+              Pattern COEFS_Q15_ID : Coefs1_q15.txt
+              Pattern LADDER_Q15_ID : Ladder1_q15.txt
+              Pattern INPUTSFIR_Q15_ID : InputsFir1_q15.txt
+              Pattern INPUTSIIR_Q15_ID : InputsIir1_q15.txt
+              Pattern REFSFIR_Q15_ID : RefsFir1_q15.txt
+              Pattern REFSIIR_Q15_ID : RefsIir1_q15.txt
+              Pattern COEFS_Q31_ID : Coefs1_q31.txt
+              Pattern LADDER_Q31_ID : Ladder1_q31.txt
+              Pattern INPUTSFIR_Q31_ID : InputsFir1_q31.txt
+              Pattern INPUTSIIR_Q31_ID : InputsIir1_q31.txt
+              Pattern REFSFIR_Q31_ID : RefsFir1_q31.txt
+              Pattern REFSIIR_Q31_ID : RefsIir1_q31.txt
+
+              Output OUT_F32_ID : Output
+              Output OUT_Q15_ID : Output
+              Output OUT_Q31_ID : Output
+
+              Functions {
+                Test arm_fir_lattice_f32:test_fir_f32
+                Test arm_iir_lattice_f32:test_iir_f32
+                Test arm_fir_lattice_q15:test_fir_q15
+                Test arm_iir_lattice_q15:test_iir_q15
+                Test arm_fir_lattice_q31:test_fir_q31
+                Test arm_iir_lattice_q31:test_iir_q31
+              }
+           }
+
            // Ambiq: the Helium q31 filters against their scalar paths, bit for bit (AMBIQ_PATCHES.md #109).
            group EXACT {
              class = EXACT
              folder = EXACT
+
+             suite LMS F32 {
+                class = LMSF32
+                folder = LMSF32
+                Pattern INPUTS_ID : Inputs1_f32.txt
+                Pattern DESIRED_ID : Desired1_f32.txt
+                Pattern COEFS_ID : Coefs1_f32.txt
+                Pattern CONFIGS_ID : Configs1_u32.txt
+                Pattern REFS_ID : Refs1_f32.txt
+                Pattern NORMREFS_ID : NormRefs1_f32.txt
+                Pattern ZERO_ID : Zero1_f32.txt
+                Output OUT_ID : Output
+                Functions {
+                  arm_lms_f32:test_lms_f32
+                  arm_lms_norm_f32:test_lms_norm_f32
+                }
+             }
+
+             suite LMS Q15 {
+                class = LMSQ15
+                folder = LMSQ15
+                Pattern INPUTS_ID : Inputs1_q15.txt
+                Pattern DESIRED_ID : Desired1_q15.txt
+                Pattern COEFS_ID : Coefs1_q15.txt
+                Pattern CONFIGS_ID : Configs1_u32.txt
+                Pattern REFS_ID : Refs1_q15.txt
+                Pattern NORMREFS_ID : NormRefs1_q15.txt
+                Pattern ZERO_ID : Zero1_q15.txt
+                Output OUT_ID : Output
+                Functions {
+                  arm_lms_q15:test_lms_q15
+                  arm_lms_norm_q15:test_lms_norm_q15
+                }
+             }
+
+             suite LMS Q31 {
+                class = LMSQ31
+                folder = LMSQ31
+                Pattern INPUTS_ID : Inputs1_q31.txt
+                Pattern DESIRED_ID : Desired1_q31.txt
+                Pattern COEFS_ID : Coefs1_q31.txt
+                Pattern CONFIGS_ID : Configs1_u32.txt
+                Pattern REFS_ID : Refs1_q31.txt
+                Pattern NORMREFS_ID : NormRefs1_q31.txt
+                Pattern ZERO_ID : Zero1_q31.txt
+                Output OUT_ID : Output
+                Functions {
+                  arm_lms_q31:test_lms_q31
+                  arm_lms_norm_q31:test_lms_norm_q31
+                }
+             }
 
              suite Filter exact Q31 {
                 class = FilterExactQ31
@@ -3628,6 +3913,61 @@ group Root {
 
                 Functions {
                   arm_fir_q7:test_fir_q7
+                }
+             }
+
+             // Fast and opt fixed-point filters against integer models, with scratch and state checks.
+             suite Filter Fast Opt {
+                class = FilterFastOpt
+                folder = FilterFastOpt
+
+                Pattern INPUTS_Q15_ID : InputsQ15.txt
+                Pattern INPUTS_Q31_ID : InputsQ31.txt
+                Pattern INPUTS_Q7_ID : InputsQ7.txt
+                Pattern COEFS_Q15_ID : CoefsQ15.txt
+                Pattern COEFS_Q31_ID : CoefsQ31.txt
+                Pattern BIQUADCOEFS_Q15_ID : BiquadCoefsQ15.txt
+                Pattern BIQUADCOEFS_Q31_ID : BiquadCoefsQ31.txt
+                Pattern PAIRS_U32_ID : Pairs_u32.txt
+
+                Pattern CONVFASTQ15REFS_Q15_ID : ConvFastQ15Refs_q15.txt
+                Pattern CONVFASTOPTQ15REFS_Q15_ID : ConvFastOptQ15Refs_q15.txt
+                Pattern CONVOPTQ15REFS_Q15_ID : ConvOptQ15Refs_q15.txt
+                Pattern CONVFASTQ31REFS_Q31_ID : ConvFastQ31Refs_q31.txt
+                Pattern CONVOPTQ7REFS_Q7_ID : ConvOptQ7Refs_q7.txt
+                Pattern CORRELATEFASTQ15REFS_Q15_ID : CorrelateFastQ15Refs_q15.txt
+                Pattern CORRELATEFASTOPTQ15REFS_Q15_ID : CorrelateFastOptQ15Refs_q15.txt
+                Pattern CORRELATEOPTQ15REFS_Q15_ID : CorrelateOptQ15Refs_q15.txt
+                Pattern CORRELATEFASTQ31REFS_Q31_ID : CorrelateFastQ31Refs_q31.txt
+                Pattern CORRELATEOPTQ7REFS_Q7_ID : CorrelateOptQ7Refs_q7.txt
+                Pattern FIRFASTQ15REFS_Q15_ID : FirFastQ15Refs_q15.txt
+                Pattern FIRFASTQ31REFS_Q31_ID : FirFastQ31Refs_q31.txt
+                Pattern DECIMATEFASTQ15REFS_Q15_ID : DecimateFastQ15Refs_q15.txt
+                Pattern DECIMATEFASTQ31REFS_Q31_ID : DecimateFastQ31Refs_q31.txt
+                Pattern BIQUADFASTQ15REFS_Q15_ID : BiquadFastQ15Refs_q15.txt
+                Pattern BIQUADFASTQ31REFS_Q31_ID : BiquadFastQ31Refs_q31.txt
+
+                Output OUT_Q15_ID : OutputQ15
+                Output OUT_Q31_ID : OutputQ31
+                Output OUT_Q7_ID : OutputQ7
+
+                Functions {
+                  arm_conv_fast_q15:test_arm_conv_fast_q15
+                  arm_conv_fast_opt_q15:test_arm_conv_fast_opt_q15
+                  arm_conv_opt_q15:test_arm_conv_opt_q15
+                  arm_conv_fast_q31:test_arm_conv_fast_q31
+                  arm_conv_opt_q7:test_arm_conv_opt_q7
+                  arm_correlate_fast_q15:test_arm_correlate_fast_q15
+                  arm_correlate_fast_opt_q15:test_arm_correlate_fast_opt_q15
+                  arm_correlate_opt_q15:test_arm_correlate_opt_q15
+                  arm_correlate_fast_q31:test_arm_correlate_fast_q31
+                  arm_correlate_opt_q7:test_arm_correlate_opt_q7
+                  arm_fir_fast_q15:test_arm_fir_fast_q15
+                  arm_fir_fast_q31:test_arm_fir_fast_q31
+                  arm_fir_decimate_fast_q15:test_arm_fir_decimate_fast_q15
+                  arm_fir_decimate_fast_q31:test_arm_fir_decimate_fast_q31
+                  arm_biquad_cascade_df1_fast_q15:test_arm_biquad_cascade_df1_fast_q15
+                  arm_biquad_cascade_df1_fast_q31:test_arm_biquad_cascade_df1_fast_q31
                 }
              }
            }
@@ -3738,6 +4078,7 @@ group Root {
                  test matrix LDL decomposition SDPO:test_mat_ldl_f32
                  test householder:test_householder_f32
                  test QR decomposition:test_mat_qr_f32
+                 test QR decomposition of a tall matrix:test_mat_qr_tall_f32
                 }
 
               }
@@ -3934,6 +4275,7 @@ group Root {
                  test matrix LDL decomposition SDPO:test_mat_ldl_f64
                  test householder:test_householder_f64
                  test QR decomposition:test_mat_qr_f64
+                 test QR decomposition of a tall matrix:test_mat_qr_tall_f64
                 }
 
               }
@@ -4211,6 +4553,39 @@ group Root {
 
             }
 
+           suite MFCC Init F32 {
+              class = MFCCInitF32
+              folder = MFCCInitF32
+
+              Pattern INPUTS_F32_ID : Inputs1_f32.txt
+
+              Functions {
+                 mfcc_init_f32:test_mfcc_init_f32
+              }
+            }
+
+           suite MFCC Init Q31 {
+              class = MFCCInitQ31
+              folder = MFCCInitQ31
+
+              Pattern INPUTS_Q31_ID : Inputs1_q31.txt
+
+              Functions {
+                 mfcc_init_q31:test_mfcc_init_q31
+              }
+            }
+
+           suite MFCC Init Q15 {
+              class = MFCCInitQ15
+              folder = MFCCInitQ15
+
+              Pattern INPUTS_Q15_ID : Inputs1_q15.txt
+
+              Functions {
+                 mfcc_init_q15:test_mfcc_init_q15
+              }
+            }
+
            suite Transform Complex F64 {
               class = TransformCF64
               folder = TransformF64
@@ -4438,6 +4813,75 @@ group Root {
 
             }
            
+
+           suite Legacy Complex FFT {
+              class = LegacyCFFT
+              folder = LegacyCFFT
+
+              Pattern INPUT_F32_ID : Inputs1_f32.txt
+              Pattern INPUT_Q15_ID : Inputs1_q15.txt
+              Pattern INPUT_Q31_ID : Inputs1_q31.txt
+              Pattern SIZES_RADIX2_U32_ID : SizesRadix2_u32.txt
+              Pattern SIZES_RADIX4_U32_ID : SizesRadix4_u32.txt
+              Pattern REF_RADIX2_F32_FWD_NOREV_ID : RefRadix2FwdNoRev_f32.txt
+              Pattern REF_RADIX2_F32_FWD_REV_ID : RefRadix2FwdRev_f32.txt
+              Pattern REF_RADIX2_F32_INV_NOREV_ID : RefRadix2InvNoRev_f32.txt
+              Pattern REF_RADIX2_F32_INV_REV_ID : RefRadix2InvRev_f32.txt
+              Pattern REF_RADIX4_F32_FWD_NOREV_ID : RefRadix4FwdNoRev_f32.txt
+              Pattern REF_RADIX4_F32_FWD_REV_ID : RefRadix4FwdRev_f32.txt
+              Pattern REF_RADIX4_F32_INV_NOREV_ID : RefRadix4InvNoRev_f32.txt
+              Pattern REF_RADIX4_F32_INV_REV_ID : RefRadix4InvRev_f32.txt
+              Pattern REF_RADIX2_Q15_FWD_NOREV_ID : RefRadix2FwdNoRev_q15.txt
+              Pattern REF_RADIX2_Q15_FWD_REV_ID : RefRadix2FwdRev_q15.txt
+              Pattern REF_RADIX2_Q15_INV_NOREV_ID : RefRadix2InvNoRev_q15.txt
+              Pattern REF_RADIX2_Q15_INV_REV_ID : RefRadix2InvRev_q15.txt
+              Pattern REF_RADIX4_Q15_FWD_NOREV_ID : RefRadix4FwdNoRev_q15.txt
+              Pattern REF_RADIX4_Q15_FWD_REV_ID : RefRadix4FwdRev_q15.txt
+              Pattern REF_RADIX4_Q15_INV_NOREV_ID : RefRadix4InvNoRev_q15.txt
+              Pattern REF_RADIX4_Q15_INV_REV_ID : RefRadix4InvRev_q15.txt
+              Pattern REF_RADIX2_Q31_FWD_NOREV_ID : RefRadix2FwdNoRev_q31.txt
+              Pattern REF_RADIX2_Q31_FWD_REV_ID : RefRadix2FwdRev_q31.txt
+              Pattern REF_RADIX2_Q31_INV_NOREV_ID : RefRadix2InvNoRev_q31.txt
+              Pattern REF_RADIX2_Q31_INV_REV_ID : RefRadix2InvRev_q31.txt
+              Pattern REF_RADIX4_Q31_FWD_NOREV_ID : RefRadix4FwdNoRev_q31.txt
+              Pattern REF_RADIX4_Q31_FWD_REV_ID : RefRadix4FwdRev_q31.txt
+              Pattern REF_RADIX4_Q31_INV_NOREV_ID : RefRadix4InvNoRev_q31.txt
+              Pattern REF_RADIX4_Q31_INV_REV_ID : RefRadix4InvRev_q31.txt
+              Pattern EXPECTED_RADIX2_Q15_FLAG0_ID : ExpectedRadix2Flag0_q15.txt
+              Pattern EXPECTED_RADIX2_Q31_FLAG0_ID : ExpectedRadix2Flag0_q31.txt
+              Output OUT_F32_ID : Output
+              Output OUT_Q15_ID : Output
+              Output OUT_Q31_ID : Output
+
+              Functions {
+                 Legacy radix2 F32 forward no bit reversal:test_radix2_f32
+                 Legacy radix2 F32 forward:test_radix2_f32
+                 Legacy radix2 F32 inverse no bit reversal:test_radix2_f32
+                 Legacy radix2 F32 inverse:test_radix2_f32
+                 Legacy radix4 F32 forward no bit reversal:test_radix4_f32
+                 Legacy radix4 F32 forward:test_radix4_f32
+                 Legacy radix4 F32 inverse no bit reversal:test_radix4_f32
+                 Legacy radix4 F32 inverse:test_radix4_f32
+                 Legacy radix2 Q15 forward no bit reversal:test_radix2_q15
+                 Legacy radix2 Q15 forward:test_radix2_q15
+                 Legacy radix2 Q15 inverse no bit reversal:test_radix2_q15
+                 Legacy radix2 Q15 inverse:test_radix2_q15
+                 Legacy radix4 Q15 forward no bit reversal:test_radix4_q15
+                 Legacy radix4 Q15 forward:test_radix4_q15
+                 Legacy radix4 Q15 inverse no bit reversal:test_radix4_q15
+                 Legacy radix4 Q15 inverse:test_radix4_q15
+                 Legacy radix2 Q31 forward no bit reversal:test_radix2_q31
+                 Legacy radix2 Q31 forward:test_radix2_q31
+                 Legacy radix2 Q31 inverse no bit reversal:test_radix2_q31
+                 Legacy radix2 Q31 inverse:test_radix2_q31
+                 Legacy radix4 Q31 forward no bit reversal:test_radix4_q31
+                 Legacy radix4 Q31 forward:test_radix4_q31
+                 Legacy radix4 Q31 inverse no bit reversal:test_radix4_q31
+                 Legacy radix4 Q31 inverse:test_radix4_q31
+                 test_arm_cfft_radix2_q15_defect_1:test_arm_cfft_radix2_q15_defect_1
+                 test_arm_cfft_radix2_q31_defect_1:test_arm_cfft_radix2_q31_defect_1
+              }
+           }
 
            suite Transform Complex F32 {
               class = TransformCF32
@@ -5177,6 +5621,44 @@ group Root {
                  mfcc_nyquist_bin_f32:test_mfcc_nyquist_bin_f32
               }
             }
+
+           // Ambiq: per-size arm_rfft_init_N_q15 against the generic one; patterns from PatternGeneration/RFFTFixedInit.py
+           suite Transform RFFT Fixed Q15 {
+              class = TransformRFFTFixedQ15
+              folder = TransformRFFTFixedQ15
+
+              Pattern INITCONFIGS_U32_ID : InitConfigs1_u32.txt
+              Pattern INITREFS_S32_ID : InitRefs1_s32.txt
+              Pattern INPUTS_Q15_ID : Inputs1_q15.txt
+              Pattern CONFIGS_U32_ID : Configs1_u32.txt
+              Pattern REFS_S32_ID : Refs1_s32.txt
+
+              Output  OUT_S32_ID : Output
+
+              Functions {
+                arm_rfft_init_N_q15 against arm_rfft_init_q15:test_rfft_fixed_init_q15
+                arm_rfft_q15 with per size and generic instances:test_rfft_fixed_q15
+              }
+            }
+
+           // Ambiq: per-size arm_rfft_init_N_q31 against the generic one; patterns from PatternGeneration/RFFTFixedInit.py
+           suite Transform RFFT Fixed Q31 {
+              class = TransformRFFTFixedQ31
+              folder = TransformRFFTFixedQ31
+
+              Pattern INITCONFIGS_U32_ID : InitConfigs1_u32.txt
+              Pattern INITREFS_S32_ID : InitRefs1_s32.txt
+              Pattern INPUTS_Q31_ID : Inputs1_q31.txt
+              Pattern CONFIGS_U32_ID : Configs1_u32.txt
+              Pattern REFS_S32_ID : Refs1_s32.txt
+
+              Output  OUT_S32_ID : Output
+
+              Functions {
+                arm_rfft_init_N_q31 against arm_rfft_init_q31:test_rfft_fixed_init_q31
+                arm_rfft_q31 with per size and generic instances:test_rfft_fixed_q31
+              }
+            }
         }
 
         group Window Tests {
@@ -5292,6 +5774,8 @@ group Root {
            }
         }
 
+        // Ambiq: the Clarke and Park transforms of Include/dsp/controller_functions.h and their inverses, with
+        // sin and cos as inputs (PatternGeneration/ControllerClarkePark.py).
     }
 
     group Example Tests {

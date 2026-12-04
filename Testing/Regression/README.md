@@ -1,3 +1,16 @@
+## Q31 sine and cosine regression
+
+`mve_sin_cos_q31.c` checks both outputs of `arm_sin_cos_q31` exactly against the integer interpolation model in
+`run_mve_sin_cos_q31.py`. The 4621 inputs include the two segments adjacent to the table's −1 entry, with 256
+fractional steps and endpoint neighbours, quadrant boundaries ±1 LSB, range endpoints, zero, the input
+`0xC0300000`, and 4096 seeded full-range samples. The runner also compares the model's cosine on those segments
+to float64 `cos`, with a bound of `(2π/512)^4/384 + 16/2^31` (cubic Hermite error plus quantization).
+It builds the plain C kernel for both `cortex-m55` and `cortex-m55+nomve` and requires
+`PASS: 4621 sin_cos_q31 cases (helium)` and `(scalar)`. It accepts the usual `--cmsis-core`, `--cortex-dfp`,
+`--fvp` or `--fvp-root`, `--compiler`, `--linker`, `--opt`, `--platform-linker` and `--build-dir` options.
+For a negative control, `--source` takes an upstream `arm_sin_cos_q31.c`; both images must report an overflow
+case and a failure summary. `test_run_mve_sin_cos_q31.py` pins the model's table, coverage, accuracy and verdict.
+
 # Standalone MVE matrix-tail regression
 
 `mve_matvec_tail.c` runs the handwritten f32 matrix-vector kernel with an
@@ -45,6 +58,25 @@ report `FAIL: matrix tail access rows=1 cols=1`; the patched source must report
 model status because UART-triggered shutdown alone does not encode pass/fail.
 This focused regression complements, rather than replaces, the upstream suites.
 
+## PID initialization single-saturation regression
+
+`run_pid_init_single_saturation.py` generates exact Python integer references for
+`arm_pid_init_q31` and `arm_pid_init_q15`: A0 is the saturated sum of Kp, Ki and Kd,
+A1 the saturated negation of Kp + 2Kd, and A2 is Kd. Each type has the D1 and D2
+cases from #152, all combinations of the two extrema, all 729 combinations of
+MIN, MIN+1, −0.5, −1 LSB, zero, 1 LSB, 0.5, MAX−1 and MAX, and 512 seeded
+gain triples. Both reset flags are checked with initially nonzero state.
+
+The runner builds Cortex-M55 DSP (`+nomve`) and plain C (`+nomve+nodsp`) images,
+and a DSP image with `ARM_MATH_BIG_ENDIAN` defined to check the other q15 packed
+coefficient layout. This last image tests the packing branch, not native
+big-endian execution. Each image must report `PASS: 5008 PID initialization
+cases (<image>)`. It accepts the same dependency, compiler, linker and
+optimization options as the matrix-tail runners. With `--source` naming the
+upstream `arm_pid_init_q31.c`, the negative control must report
+`FAIL: q31 D1 flag=0 A0 case=0 ...` in each image; the runner accepts the control
+only when that failure occurs and no PASS is printed.
+
 ## Q15 PID DSP exactness regression
 
 `dsp_pid_q15_exact.c` checks `arm_pid_q15` and `arm_pid_reset_q15` against
@@ -72,6 +104,37 @@ A fourth DSP image, `dsp_be_packing`, defines `ARM_MATH_BIG_ENDIAN` with
 `-mno-unaligned-access` on the little-endian model, so it runs the big-endian
 packed-state branch against gains packed the big-endian way. It checks that
 branch's arithmetic only; no image runs on a big-endian target.
+
+## IIR lattice state copy regression
+
+`iir_lattice_state_copy.c` checks `arm_iir_lattice_q15` and
+`arm_iir_lattice_q31` against the plain C arithmetic in
+`run_iir_lattice_state_copy.py`. Each case initializes one instance, sets a
+specified state and makes three consecutive calls; after each call it checks
+every output and the whole state buffer (`numStages + blockSize` entries)
+exactly, with guard words after the output and the state. There are 126 cases
+per type: numStages 1, 2, 3, 4, 5, 8 and 9 by blockSize 1, 2, 3, 4, 5 and 7,
+each with seeded full-range, endpoint (including -32768 and INT32_MIN) and
+scaled data. The q31 ladder coefficients stay within 2^27 so the 64-bit
+accumulator cannot wrap.
+
+The runner builds three Cortex-M55 images with the same dependency options as
+above: DSP with loop unrolling (`dsp_unroll`, `+nomve` with
+`-DARM_MATH_LOOPUNROLL`), DSP without it (`dsp`, `+nomve`) and plain C
+(`plain_c`, `+nomve+nodsp`). Each image stops at compile time if
+`ARM_MATH_DSP` or `ARM_MATH_LOOPUNROLL` is not what its name says.
+
+```sh
+python3 Testing/Regression/run_iir_lattice_state_copy.py <dependency options> --build-dir /path/to/build
+```
+
+For the negative control pass `--source /path/to/upstream/arm_iir_lattice_q15.c`
+and/or `--source /path/to/upstream/arm_iir_lattice_q31.c`. The upstream DSP
+path without loop unrolling moves back `numStages - 1` state entries, so the
+`dsp` image must print exactly the FAIL lines the model of that copy gives
+(starting `FAIL: q15 case=0 stages=1 block=1 call=0 state=0`, 252 cases with
+both files), and `dsp_unroll` and `plain_c` must pass; the runner returns
+success only then.
 
 ## Fixed-point companion
 
@@ -1196,6 +1259,21 @@ its unused lanes zeroed, so one partial sum takes +0 * +0; the source models tha
 it. (Before the tail loads were predicated, the kernel loaded a whole vector of A there and the sign of such a
 zero depended on what followed the row.)
 
+## Fixed-point FFT host reference regression
+
+`mve_fixed_fft_reference.c` does the same for the fixed-point FFTs: `arm_cfft_q15`, `arm_cfft_q31`, `arm_rfft_q15`
+and `arm_rfft_q31`. The DSP and plain C paths of these kernels agree bit for bit. The Helium paths round at other
+places (they halve at every addition, saturate each doubled complex product and use twiddles rounded to nearest) and
+differ from them by a few LSB, so helia-core-tester records the cortex-m55 goldens from plain C sources that round
+as Helium does.
+
+The image runs each source next to its kernel at every length (complex 16 to 4096, real 32 to 8192), forward and
+inverse, with and without bit reversal, on full-range, near-zero and extreme inputs, and compares every element of
+the output and input buffers, two past their end included. It must report
+`PASS: 432 fixed-point FFT cases, 784896 elements`. `run_mve_fixed_fft_reference.py` takes `--compiler`, `--linker`
+and `--opt` like the runner above. Its negative control (`--control planted`) changes one element of every output of
+the sources; every case of every kernel must then fail.
+
 ## Complex matrix-product tail regression
 
 `mve_mat_cmplx_mult_tail.c` runs `arm_mat_cmplx_mult_f32`, `arm_mat_cmplx_mult_f16`, `arm_mat_cmplx_mult_q31` and
@@ -1370,8 +1448,13 @@ outputs that `run_mve_rfft_input_bound.py` computes in Python integers from the 
 `Source/CommonTables/arm_common_tables.c` (read with `Scripts/genFixedRFFTTwiddleCoefs.py`): a bin is the halved
 sum (`vhaddq`) of two complex products, each part of which is the doubled sum or difference of two products, its
 high half, saturated (`vqdmladhq`, `vqdmlsdhq` and their exchanging forms). The image and the runner share the
-generator of the inputs; a q31 input is below 2^30 in magnitude, so that the sum and the difference of the first
-two, which the forward stage halves, fit 32 bits.
+generator of the inputs, which take the full range; a forward q31 input is below 2^30 in magnitude, so that the sum
+and the difference of the first two, which that stage halves, fit 32 bits.
+
+The inverse stages add the conjugate of the second product. Upstream multiplies its imaginary part by −1, and a
+product saturated at −1 stays −1: the output is off by half the range, as bins with a magnitude above 1 (both parts
+large) reach from length 128 on with these inputs. The kernels now take that part from a halved difference
+(`vhsubq_m`). Every other output keeps its bits. Such products still saturate at ±1, which plain C does not do.
 
 A MemManage fault is recovered. A case that faults past `pSrc` runs again with four more bytes (one q31 element,
 two q15 elements) of canary between `pSrc` and its guard, up to 16 elements, so one run reports how far past `pSrc`
@@ -1387,13 +1470,15 @@ It builds and runs two images, Helium (`-mcpu=cortex-m55`) and scalar (`-mcpu=co
 options of the min/max runner (`--compiler`, `--linker`, `--opt`, `--source`). The negative control passes the
 upstream `arm_rfft_q31.c` and `arm_rfft_q15.c` through `--source`. The runner accepts it only if the scalar image
 passes (the plain C stages load no vectors) and the Helium image reports every forward case of a replaced kernel,
-and no other, with correct outputs once it has the room:
+and no other, with correct outputs once it has the room, and the inverse split stages' cases with a saturated −1:
 
 ```
 FAIL: arm_rfft_q31 18 of 36 cases touch up to 2 elements past pSrc (0 written)
 FAIL: arm_rfft_q15 18 of 36 cases touch up to 2 elements past pSrc (0 written)
 FAIL: arm_split_rfft_q31 18 of 18 cases touch up to 2 elements past pSrc (0 written)
 FAIL: arm_split_rfft_q15 18 of 18 cases touch up to 2 elements past pSrc (0 written)
+FAIL: arm_split_rifft_q31 14 of 18 cases give a wrong output
+FAIL: arm_split_rifft_q15 14 of 18 cases give a wrong output
 ```
 
 The first case printed is
@@ -1563,3 +1648,22 @@ The coverage gate reads the framework suites only. `StatsClassF16` and `StatsCla
 kernel with every special pair in a lane of a vector, in the tail after a vector, alone, and in a lane of a second
 vector (780 and 832 calls); both are in `Testing/cmake/ci_suites.txt` and, with Arm's `StatsTestsF16` and
 `StatsTestsF32`, run every changed line of the two kernels on the Helium variant.
+
+## Q31 Clarke and Park sum saturation
+
+`clarke_park_q31_saturation.c` checks both outputs of the four Q31 Clarke and Park transforms against the
+Python integer model in `run_clarke_park_q31_saturation.py`. The model shifts each product as the kernel does,
+keeps it in 64 bits, adds or subtracts the two products of an output in 64 bits and saturates the result once to
+1.31. The 7644 input quadruples include the Cartesian product of nine full-scale and small values for each input
+and sine/cosine, the five `CANCELLATION` cases (one per output of forward Clarke, Park and inverse Park where a
+product leaves the Q31 range and the sum does not, among them `arm_clarke_q31(-0x40000000, 0x7fffffff)`, beta
+1859775391, which saturating the product first gives as 1527558516), both signs of the first forward Clarke
+product overflow and their immediate neighbors, and 1024 seeded quadruples. Each image checks 30576 calls.
+
+The runner takes the common Corstone-300 options, `--compiler`, `--linker`, `--opt`, and `--source`. It builds
+two Cortex-M55 `+nomve` images: one with DSP intrinsics, and one using the plain C implementations. Both must
+pass. With an unmodified upstream `controller_functions.h` passed through `--source`, both images must report
+the first full-scale case failing for forward Clarke and both Park transforms, and no other failure. Inverse
+Clarke's products cannot exceed the Q31 range. `test_run_clarke_park_q31_saturation.py` pins the model, case
+plan, boundary thresholds and control verdict, and checks that wherever no product of a transform overflows the
+model gives the bits of the upstream header (`wrap`) and of per-product saturation (`clip`).

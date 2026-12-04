@@ -40,12 +40,15 @@ SPLINE_SORT = [IN + 'arm_spline_interp_f32.c'] + [SU + f'arm_{k}_sort_f32.c' for
                                                                                      'bitonic')]
 FAST_MATH_F16 = ['arm_vlog_f16.c', 'arm_vexp_f16.c']
 KULLBACK_LEIBLER_TYPES = ['f16', 'f32']
-# The kernels the helium-order host reference stands for (Testing/hct/host_reference/CMakeLists.txt).
+# The kernels the helium-order host reference stands for (Testing/hct/host_reference/CMakeLists.txt): float, then
+# fixed-point FFTs.
 HELIUM_ORDER = [CM + 'arm_cmplx_mult_cmplx_f32.c', MA + 'arm_mat_cmplx_mult_f32.c', MA + 'arm_mat_vec_mult_f32.c']
+HELIUM_FFT = [f'arm_{k}_{t}.c' for t in ('q15', 'q31') for k in ('cfft', 'rfft')]
 CMPLX_MULT_TYPES = ['f32', 'f16', 'q31', 'q15']
 MULT_TYPES = ['q31', 'opt_q31', 'q15', 'q7']
 RFFT_TYPES = ['q31', 'q15']
 SVM = S + 'SVMFunctions/'
+HO = 'Testing/hct/host_reference/helium_order/'
 SVM_KERNELS = [f'arm_svm_{k}_predict_{t}.c' for t in ('f32', 'f16') for k in ('polynomial', 'rbf', 'sigmoid')]
 BIQUADF16 = 'Testing/Patterns/DSP/Filtering/BIQUAD/BIQUADF16/'
 BIQUADF16_COEFS = ['BiquadCoefs1_f16.txt', 'AllBiquadCoefs2_f16.txt']
@@ -58,9 +61,24 @@ def mve_tail_loads(group, sources, control):
 
 
 RUNNERS = [
+    {'name': 'mve_sin_cos_q31', 'script': 'run_mve_sin_cos_q31.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [S + 'ControllerFunctions/arm_sin_cos_q31.c', CT + 'arm_common_tables.c'],
+     'control': ['--source', '@' + S + 'ControllerFunctions/arm_sin_cos_q31.c']},
+    {'name': 'pid_init_single_saturation', 'script': 'run_pid_init_single_saturation.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [S + f'ControllerFunctions/arm_pid_init_{t}.c' for t in ('q31', 'q15')],
+     'control': ['--source', '@' + S + 'ControllerFunctions/arm_pid_init_q31.c']},
+    {'name': 'clarke_park_q31_saturation', 'script': 'run_clarke_park_q31_saturation.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH, 'paths': ['Include/dsp/controller_functions.h'],
+     'control': ['--source', '@Include/dsp/controller_functions.h']},
     {'name': 'dsp_pid_q15_exact', 'script': 'run_dsp_pid_q15_exact.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH, 'paths': [S + 'ControllerFunctions/arm_pid_reset_q15.c'],
      'control': ['--source', '@Include/dsp/controller_functions.h']},
+    {'name': 'iir_lattice_state_copy', 'script': 'run_iir_lattice_state_copy.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH, 'paths': [FI + f'arm_iir_lattice{i}_{t}.c' for t in ('q15', 'q31')
+                                                 for i in ('', '_init')],
+     'control': [a for t in ('q15', 'q31') for a in ('--source', '@' + FI + f'arm_iir_lattice_{t}.c')]},
     {'name': 'mve_q31_product_truncation', 'script': 'run_mve_q31_product_truncation.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH, 'paths': [BM + 'arm_dot_prod_q31.c', ST + 'arm_power_q31.c'],
      'control': ['--source', '@' + BM + 'arm_dot_prod_q31.c', '--source', '@' + ST + 'arm_power_q31.c']},
@@ -175,8 +193,14 @@ RUNNERS = [
      'control': [a for t in CFFT_TYPES for a in ('--source', '@' + TR + f'arm_cfft_{t}.c')]},
     # The plain C sources helia-core-tester records the cortex-m55 goldens from, against the Helium kernels.
     {'name': 'mve_helium_order_reference', 'script': 'run_mve_helium_order_reference.py', 'args': [],
-     'opts': O2_O3, 'compilers': BOTH, 'paths': HELIUM_ORDER + ['Testing/hct/host_reference/helium_order/*.c'],
+     'opts': O2_O3, 'compilers': BOTH, 'paths': HELIUM_ORDER + [HO + f.rsplit('/', 1)[1] for f in HELIUM_ORDER],
      'control': ['--control', 'source-order']},
+    {'name': 'mve_fixed_fft_reference', 'script': 'run_mve_fixed_fft_reference.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [TR + f for f in HELIUM_FFT] + [HO + f for f in HELIUM_FFT + ['fixed_fft.h']]
+     + [TR + f'arm_{k}_init_{t}.c' for t in ('q15', 'q31') for k in ('cfft', 'rfft')]
+     + [CT + f for f in ('arm_common_tables.c', 'arm_mve_tables.c')],
+     'control': ['--control', 'planted']},
     {'name': 'mve_matvec_tail', 'script': 'run_mve_matvec_tail.py', 'args': [],
      'opts': FIXED, 'compilers': GCC, 'paths': [MA + 'arm_mat_vec_mult_f32.c'],
      'control': ['--matrix-source', '@' + MA + 'arm_mat_vec_mult_f32.c']},

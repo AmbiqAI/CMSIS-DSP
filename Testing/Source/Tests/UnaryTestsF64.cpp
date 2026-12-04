@@ -1,5 +1,7 @@
 #include "UnaryTestsF64.h"
 #include "Error.h"
+#include <math.h>
+#include <string.h>
 
 #define SNR_THRESHOLD 250
 
@@ -283,6 +285,38 @@ void UnaryTestsF64::test_mat_qr_f64()
    ASSERT_CLOSE_ERROR(refQ,outputQ,ABS_QR_ERROR,REL_QR_ERROR);
    ASSERT_CLOSE_ERROR(refR,outputR,ABS_QR_ERROR,REL_QR_ERROR);
    ASSERT_CLOSE_ERROR(refTau,outputTau,ABS_QR_ERROR,REL_QR_ERROR);
+}
+
+// Q is m x m, R has m*n elements and tau has n: with m > n, Q must not depend on the words after R and tau.
+// A = [3 4 0]^T has one reflector, (1, 1/2, 0) with tau = 8/5. tau and the rounded expected values are the inexact
+// ones: |error| <= 2u + u/2 + u/2 with u = 2^-53.
+void UnaryTestsF64::test_mat_qr_tall_f64()
+{
+   const float64_t expected[9] = {-0.6, -0.8, 0.0, -0.8, 0.6, 0.0, 0.0, 0.0, 1.0};
+   const double bound = 3.0 / 9007199254740992.0;
+   float64_t src[8] = {3, 4, 0}, r[8], q[16] = {0}, tau[8], tmpA[8] = {0}, tmpB[8] = {0};
+
+   for (int i = 0; i < 8; i++)
+   {
+      r[i] = 1;
+      tau[i] = 1;
+   }
+
+   arm_matrix_instance_f64 mSrc = {3, 1, src}, mR = {3, 1, r}, mQ = {3, 3, q};
+   ASSERT_TRUE(arm_mat_qr_f64(&mSrc, 0, &mR, &mQ, tau, tmpA, tmpB) == ARM_MATH_SUCCESS);
+
+   for (int i = 0; i < 9; i++)
+   {
+      // The bit test rejects infinities and NaNs, which -ffast-math lets the comparison accept.
+      uint64_t bits;
+      memcpy(&bits, &q[i], sizeof(bits));
+      ASSERT_TRUE((bits & 0x7ff0000000000000ULL) != 0x7ff0000000000000ULL);
+      ASSERT_TRUE(fabs((double)q[i] - expected[i]) <= bound);
+   }
+   for (int i = 3; i < 8; i++)
+      ASSERT_TRUE(r[i] == 1);
+   for (int i = 1; i < 8; i++)
+      ASSERT_TRUE(tau[i] == 1);
 }
 
 void UnaryTestsF64::test_mat_sub_f64()

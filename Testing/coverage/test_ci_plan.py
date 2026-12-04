@@ -198,10 +198,10 @@ FLOAT16 = {
                                               "euclidean_distance jensenshannon_distance minkowski_distance"},
     "FastMathFunctions": {"FastMathF16": "atan2 vexp vinverse vlog"},
     "InterpolationFunctions": {"InterpolationTestsF16": "bilinear_interp linear_interp"},
-    "MatrixFunctions": {"BinaryTestsF16": "mat_cmplx_mult mat_mult",
-                        "UnaryTestsF16": "householder mat_add mat_cholesky mat_cmplx_trans mat_inverse mat_qr "
-                                         "mat_scale mat_solve_lower_triangular mat_solve_upper_triangular mat_sub "
-                                         "mat_trans mat_vec_mult"},
+    "MatrixFunctions": {"BinaryExactF16": "mat_cmplx_mult",
+                        "MatrixTrackGF16": "householder mat_add mat_cholesky mat_cmplx_trans mat_inverse mat_mult "
+                                           "mat_qr mat_scale mat_solve_lower_triangular mat_solve_upper_triangular "
+                                           "mat_sub mat_trans mat_vec_mult"},
     "SVMFunctions": {"SVMF16": "svm_linear_init svm_linear_predict svm_polynomial_init svm_polynomial_predict "
                                "svm_rbf_init svm_rbf_predict svm_sigmoid_init svm_sigmoid_predict"},
     "StatisticsFunctions": {"StatsTestsF16": "absmax absmax_no_idx absmin absmin_no_idx accumulate entropy "
@@ -210,25 +210,22 @@ FLOAT16 = {
     "SupportFunctions": {"SupportBarTestsF16": "barycenter",
                          "SupportTestsF16": "copy fill weighted_average"},
     "TransformFunctions": {"MFCCF16": "mfcc mfcc_init",
+                           "LegacyCFFTF16": "bitreversal cfft_radix2 cfft_radix2_init cfft_radix4_init",
                            "TransformCF16": "cfft cfft_init cfft_radix4",
                            "TransformRF16": "rfft_fast rfft_fast_init"},
 }
 FLOAT16_CONVERSIONS = ("arm_f16_to_f64.c", "arm_f16_to_float.c", "arm_f16_to_q15.c", "arm_f64_to_f16.c",
                        "arm_float_to_f16.c", "arm_q15_to_f16.c")
-# No test reaches these: the deprecated radix-2 transform, the deprecated radix-4 init and their bit reversal,
-# the radix-8 butterfly, which arm_cfft_f16 does not use, and arm_mat_init_f16, which MatInitF16 passes to a
-# helper instead of calling.
+# The matrix initializer is passed to a helper instead of called. Deprecated public CFFT APIs are
+# exercised by LegacyCFFT and LegacyCFFTF16.
+# This standalone radix-8 helper has no in-tree caller; public f16 CFFTs use radix-4 kernels.
 FLOAT16_UNREACHED = (
     "Source/MatrixFunctions/arm_mat_init_f16.c",
-    "Source/TransformFunctions/arm_bitreversal_f16.c",
-    "Source/TransformFunctions/arm_cfft_radix2_f16.c",
-    "Source/TransformFunctions/arm_cfft_radix2_init_f16.c",
-    "Source/TransformFunctions/arm_cfft_radix4_init_f16.c",
     "Source/TransformFunctions/arm_cfft_radix8_f16.c",
 )
 E02 = ("BasicTestsF16", "StatsTestsF16", "SupportTestsF16", "SupportBarTestsF16", "InterpolationTestsF16", "SVMF16",
        "BayesF16", "DistanceTestsF16", "TransformCF16", "TransformRF16")
-# UnaryTestsF16 and BinaryTestsF16 fail on F and H at -O0, so the kernels only they reach run no suite yet.
+# UnaryTestsF16 and BinaryTestsF16 fail on F and H at -O0; other suites test their kernels.
 FLOAT16_SUITES_LEFT_OUT = ("BinaryTestsF16", "UnaryTestsF16")
 
 
@@ -251,6 +248,53 @@ class Shipped(unittest.TestCase):
     def test_suites_file_names_suites(self):
         self.assertTrue(self.enabled)
 
+    def test_lms_kernels_run_their_suite(self):
+        for kind in ("f32", "q15", "q31"):
+            suite = "LMS" + kind.upper()
+            for name in ("lms", "lms_init", "lms_norm", "lms_norm_init"):
+                path = f"Source/FilteringFunctions/arm_{name}_{kind}.c"
+                with self.subTest(path=path):
+                    self.assertIn(suite, ci_plan.plan(self.inventory, self.enabled, [path])[0])
+
+    def test_legacy_cfft_kernel_files_map_to_ci_suites(self):
+        cases = {
+            "arm_cfft_radix2_f32.c": ["LegacyCFFT"],
+            "arm_cfft_radix4_f32.c": ["LegacyCFFT"],
+            "arm_cfft_radix2_init_f32.c": ["LegacyCFFT"],
+            "arm_cfft_radix4_init_f32.c": ["LegacyCFFT"],
+            "arm_cfft_radix2_q15.c": ["LegacyCFFT"],
+            "arm_cfft_radix4_q15.c": ["LegacyCFFT"],
+            "arm_cfft_radix2_init_q15.c": ["LegacyCFFT"],
+            "arm_cfft_radix4_init_q15.c": ["LegacyCFFT"],
+            "arm_cfft_radix2_q31.c": ["LegacyCFFT"],
+            "arm_cfft_radix4_q31.c": ["LegacyCFFT"],
+            "arm_cfft_radix2_init_q31.c": ["LegacyCFFT"],
+            "arm_cfft_radix4_init_q31.c": ["LegacyCFFT"],
+            "arm_cfft_radix2_f16.c": ["LegacyCFFTF16"],
+            "arm_cfft_radix4_f16.c": ["LegacyCFFTF16"],
+            "arm_cfft_radix2_init_f16.c": ["LegacyCFFTF16"],
+            "arm_cfft_radix4_init_f16.c": ["LegacyCFFTF16"],
+            "arm_bitreversal_f16.c": ["LegacyCFFTF16"],
+        }
+        for kernel, suites in cases.items():
+            path = f"Source/TransformFunctions/{kernel}"
+            with self.subTest(kernel=kernel):
+                targets, _ = ci_plan.plan(self.inventory, self.enabled, [path])
+                self.assertTrue(set(suites).issubset(targets))
+        targets, _ = ci_plan.plan(self.inventory, self.enabled,
+                                  ["Source/TransformFunctions/arm_bitreversal.c"])
+        self.assertIn("LegacyCFFT", targets)
+
+    def test_legacy_cfft_patterns_map_to_their_suites(self):
+        for path, suites in (
+                ("Testing/Patterns/DSP/Transform/LegacyCFFT/Inputs1_f32.txt", ["LegacyCFFT", "LegacyCFFTF16"]),
+                ("Testing/Patterns/DSP/Transform/LegacyCFFT/RefRadix4FwdRev_q31.txt", ["LegacyCFFT", "LegacyCFFTF16"]),
+                ("Testing/Patterns/DSP/Transform/LegacyCFFT/Inputs1_f16.txt", ["LegacyCFFT", "LegacyCFFTF16"]),
+                ("Testing/Patterns/DSP/Transform/LegacyCFFT/ExpectedRadix2Flag0_q15.txt", ["LegacyCFFT", "LegacyCFFTF16"]),
+                ("Testing/Patterns/DSP/Transform/LegacyCFFT/ExpectedRadix2Flag0_q31.txt", ["LegacyCFFT", "LegacyCFFTF16"])):
+            with self.subTest(path=path):
+                self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], suites)
+
     def test_float16_filtering_kernels_run_their_suites(self):
         folder = "Source/FilteringFunctions"
         kernels = sorted(name for name in os.listdir(os.path.join(self.root, folder)) if name.endswith("_f16.c"))
@@ -268,6 +312,19 @@ class Shipped(unittest.TestCase):
         self.assertIn("MFCCF16", targets)
         self.assertEqual(ci_plan.plan(self.inventory, self.enabled, ["Testing/Source/Tests/ComplexTestsF16.cpp"])[0],
                          ["ComplexTestsF16"])
+
+    def test_mfcc_per_size_initializers_run_their_suites(self):
+        for kind, suite in (("f32", "MFCCInitF32"), ("q31", "MFCCInitQ31"),
+                            ("q15", "MFCCInitQ15"), ("f16", "MFCCInitF16")):
+            with self.subTest(kind=kind):
+                path = f"Source/TransformFunctions/arm_mfcc_init_{kind}.c"
+                targets, mapped = ci_plan.plan(self.inventory, self.enabled, [path])
+                self.assertIn(suite, targets)
+                self.assertIn(suite, mapped[path])
+                for changed in (f"Testing/Source/Tests/{suite}.cpp",
+                                f"Testing/Include/Tests/{suite}.h",
+                                f"Testing/Patterns/DSP/Transform/{suite}/Inputs1_{kind}.txt"):
+                    self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [changed])[0], [suite])
 
     def test_float16_suite_sources_run_only_their_suite(self):
         for suite in sorted(set(FILTERING_F16.values())):
@@ -325,11 +382,7 @@ class Shipped(unittest.TestCase):
         for path, suite in kernels.items():
             with self.subTest(kernel=path):
                 targets, _ = ci_plan.plan(self.inventory, self.enabled, [path])
-                if suite in FLOAT16_SUITES_LEFT_OUT:
-                    self.assertIn(suite, self.inventory.suites_for(path)[0])
-                    self.assertNotIn(suite, targets)
-                else:
-                    self.assertIn(suite, targets)
+                self.assertIn(suite, targets)
                 self.assertEqual([name for name in targets if not name.endswith("F16")], [])
 
     def test_float16_kernel_no_test_reaches_runs_no_suite(self):
@@ -340,8 +393,8 @@ class Shipped(unittest.TestCase):
     def test_float16_kernels_shared_by_several_suites(self):
         for kernel, suites in (
                 ("BasicMathFunctions/arm_add_f16.c", ["BasicTestsF16", "StatsTestsF16"]),
-                ("BasicMathFunctions/arm_dot_prod_f16.c", ["MFCCF16", "TransformBufferSizesF16", "BasicTestsF16",
-                                                          "DistanceTestsF16"]),
+                ("BasicMathFunctions/arm_dot_prod_f16.c", ["MatrixTrackGF16", "MFCCF16", "TransformBufferSizesF16",
+                                                          "BasicTestsF16", "DistanceTestsF16"]),
                 ("StatisticsFunctions/arm_max_f16.c", ["StatsTestsF16", "BayesF16"]),
                 ("StatisticsFunctions/arm_mean_f16.c", ["StatsTestsF16", "DistanceTestsF16"]),
                 ("SupportFunctions/arm_f16_to_q15.c", ["SupportExactF16", "SupportTestsF16"]),
@@ -388,6 +441,19 @@ class Shipped(unittest.TestCase):
             targets, _ = ci_plan.plan(inventory, enabled, [f"Source/SupportFunctions/arm_float_to_{kernel}.c"])
             self.assertEqual(targets, ["SupportExactF32"])
 
+    def test_track_g_support_bayes_kernels_run_remainder_suite(self):
+        root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        inventory = ci_plan.Inventory(root)
+        enabled = ci_plan.read_suites(os.path.join(root, "Testing", "cmake", "ci_suites.txt"), inventory)
+        for path in ("Source/SupportFunctions/arm_copy_f32.c",
+                     "Source/SupportFunctions/arm_fill_f32.c",
+                     "Source/SupportFunctions/arm_float_to_f64.c",
+                     "Source/SupportFunctions/arm_weighted_average_f32.c",
+                     "Source/BayesFunctions/arm_gaussian_naive_bayes_predict_f32.c"):
+            with self.subTest(path=path):
+                targets, _ = ci_plan.plan(inventory, enabled, [path])
+                self.assertIn("TrackGSupportBayesF32", targets)
+
     def test_sort_and_spline_kernels_run_a_ci_suite(self):
         root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         inventory = ci_plan.Inventory(root)
@@ -400,6 +466,30 @@ class Shipped(unittest.TestCase):
                               ("InterpolationFunctions/arm_spline_interp_f32.c", "InterpolationTestsF32")):
             targets, _ = ci_plan.plan(inventory, enabled, ["Source/" + kernel])
             self.assertEqual(targets, [suite], kernel)
+
+    def test_fast_and_opt_filter_kernels_run_their_suite(self):
+        kernels = (
+            "arm_biquad_cascade_df1_fast_q15.c", "arm_biquad_cascade_df1_fast_q31.c",
+            "arm_conv_fast_q15.c", "arm_conv_fast_q31.c", "arm_conv_fast_opt_q15.c",
+            "arm_conv_opt_q15.c", "arm_conv_opt_q7.c", "arm_correlate_fast_q15.c",
+            "arm_correlate_fast_q31.c", "arm_correlate_fast_opt_q15.c", "arm_correlate_opt_q15.c",
+            "arm_correlate_opt_q7.c", "arm_fir_fast_q15.c", "arm_fir_fast_q31.c",
+            "arm_fir_decimate_fast_q15.c", "arm_fir_decimate_fast_q31.c",
+        )
+        for kernel in kernels:
+            path = "Source/FilteringFunctions/" + kernel
+            with self.subTest(kernel=kernel):
+                targets, _ = ci_plan.plan(self.inventory, self.enabled, [path])
+                self.assertEqual(targets, ["FilterFastOpt"])
+        for path in ("Testing/Source/Tests/FilterFastOpt.cpp", "Testing/Include/Tests/FilterFastOpt.h"):
+            self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], ["FilterFastOpt"])
+
+    def test_sparse_fir_kernels_run_the_sparse_suite(self):
+        for kind in ("f32", "q31", "q15", "q7"):
+            for name in (f"arm_fir_sparse_{kind}.c", f"arm_fir_sparse_init_{kind}.c"):
+                path = f"Source/FilteringFunctions/{name}"
+                with self.subTest(path=path):
+                    self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], ["SparseFIR"])
 
     def test_complex_matrix_products_run_a_ci_suite(self):
         # BinaryTestsF16 is not enabled, so the float16 kernel runs the exact suite alone.
@@ -414,6 +504,19 @@ class Shipped(unittest.TestCase):
                      "Testing/Patterns/DSP/Matrix/Binary/BinaryExactF16/Refs1_f16.txt"):
             self.assertEqual(ci_plan.plan(inventory, enabled, [path])[0], ["BinaryExactF16"], path)
 
+    def test_controller_sin_cos_kernels_run_their_suites(self):
+        for kind in ("f32", "q31"):
+            suite = f"ControllerSinCos{kind.upper()}"
+            for path in (f"Source/ControllerFunctions/arm_sin_cos_{kind}.c",
+                         f"Testing/Source/Tests/{suite}.cpp", f"Testing/Include/Tests/{suite}.h",
+                         f"Testing/Patterns/DSP/Controller/{suite}/Inputs1_{kind}.txt",
+                         f"Testing/Patterns/DSP/Controller/{suite}/Refs1_f64.txt"):
+                with self.subTest(path=path):
+                    self.assertTrue(os.path.isfile(os.path.join(self.root, path)), path)
+                    self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], [suite])
+        path = "Testing/Patterns/DSP/Controller/ControllerSinCosQ31/Exact1_q31.txt"
+        self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], ["ControllerSinCosQ31"])
+
     def test_svm_kernels_run_their_exact_suites(self):
         # SVMF32 is not enabled, so the float32 kernels run the exact suite alone.
         for kernel in ("linear", "polynomial", "rbf", "sigmoid"):
@@ -427,6 +530,58 @@ class Shipped(unittest.TestCase):
                          f"Testing/Patterns/DSP/SVM/SVMExact{kind}/InputsLinear1_{kind.lower()}.txt"):
                 self.assertTrue(os.path.isfile(os.path.join(self.root, path)), path)
                 self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], [f"SVMExact{kind}"], path)
+
+    def test_fixed_rfft_initialisers_run_their_suites(self):
+        # TransformBufferSizes calls some of the initialisers too, so it may run alongside.
+        for kind in ("Q15", "Q31"):
+            suite = f"TransformRFFTFixed{kind}"
+            for n in (32, 64, 128, 256, 512, 1024, 2048, 4096, 8192):
+                path = f"Source/TransformFunctions/RFFTFixedTables/arm_rfft_init_{n}_{kind.lower()}.c"
+                self.assertTrue(os.path.isfile(os.path.join(self.root, path)), path)
+                self.assertIn(suite, ci_plan.plan(self.inventory, self.enabled, [path])[0], path)
+            for path in (f"Testing/Source/Tests/{suite}.cpp", f"Testing/Include/Tests/{suite}.h",
+                         f"Testing/Patterns/DSP/Transform/{suite}/InitRefs1_s32.txt",
+                         f"Testing/Patterns/DSP/Transform/{suite}/Inputs1_{kind.lower()}.txt"):
+                self.assertTrue(os.path.isfile(os.path.join(self.root, path)), path)
+                self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], [suite], path)
+
+    def test_pid_kernels_run_the_controller_suites(self):
+        for kind in ("F32", "Q31", "Q15"):
+            for step in ("init", "reset"):
+                path = f"Source/ControllerFunctions/arm_pid_{step}_{kind.lower()}.c"
+                self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], [f"ControllerPID{kind}"], path)
+            for path in (f"Testing/Source/Tests/ControllerPID{kind}.cpp", f"Testing/Include/Tests/ControllerPID{kind}.h",
+                         f"Testing/Patterns/DSP/Controller/ControllerPID{kind}/Refs1_{kind.lower()}.txt"):
+                self.assertTrue(os.path.isfile(os.path.join(self.root, path)), path)
+                self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], [f"ControllerPID{kind}"], path)
+
+
+    def test_clarke_park_header_runs_its_suites(self):
+        # The transforms are inline in the header, which every suite includes: each suite calls its four.
+        targets, _ = ci_plan.plan(self.inventory, self.enabled, ["Include/dsp/controller_functions.h"])
+        for kind in ("F32", "Q31"):
+            suite = f"ControllerClarkePark{kind}"
+            self.assertIn(suite, targets)
+            self.assertEqual(sorted(self.inventory.suites[suite].calls),
+                             [f"arm_{name}_{kind.lower()}" for name in ("clarke", "inv_clarke", "inv_park", "park")])
+            for path in (f"Testing/Source/Tests/{suite}.cpp", f"Testing/Include/Tests/{suite}.h",
+                         f"Testing/Patterns/DSP/Controller/{suite}/Pairs1_{kind.lower()}.txt",
+                         f"Testing/Patterns/DSP/Controller/{suite}/ParkRefs1_{'f64' if kind == 'F32' else 'q31'}.txt"):
+                self.assertTrue(os.path.isfile(os.path.join(self.root, path)), path)
+                self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], [suite], path)
+
+    def test_lattice_filter_kernels_run_their_suite(self):
+        for kind in ("f32", "q15", "q31"):
+            for family in ("fir", "iir"):
+                for function in (f"arm_{family}_lattice_{kind}", f"arm_{family}_lattice_init_{kind}"):
+                    path = f"Source/FilteringFunctions/{function}.c"
+                    self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0],
+                                     ["LatticeFilters"], path)
+        for path in ("Testing/Source/Tests/LatticeFilters.cpp",
+                     "Testing/Include/Tests/LatticeFilters.h",
+                     "Testing/Patterns/DSP/Filtering/LatticeFilters/RefsFir1_q15.txt"):
+            self.assertTrue(os.path.isfile(os.path.join(self.root, path)), path)
+            self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], ["LatticeFilters"], path)
 
 
 if __name__ == "__main__":

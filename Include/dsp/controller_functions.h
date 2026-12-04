@@ -482,9 +482,9 @@ __STATIC_FORCEINLINE q15_t arm_pid_q15(
   @param[in]  cosVal  cosine value of rotation angle theta
 
   \par Scaling and Overflow Behavior
-         The function is implemented using an internal 32-bit accumulator.
-         The accumulator maintains 1.31 format by truncating lower 31 bits of the intermediate multiplication in 2.62 format.
-         There is saturation on the addition and subtraction, hence there is no risk of overflow.
+         Each intermediate multiplication gives a 2.62 product, which is shifted right by 31 bits (truncated) and kept in 64 bits.
+         The two shifted products of an output are added or subtracted in 64 bits and the result is saturated once to 1.31,
+         hence there is no risk of overflow. Where no shifted product exceeds the 1.31 range, this equals the saturating addition or subtraction of the products in 1.31.
  */
 __STATIC_FORCEINLINE void arm_park_q31(
   q31_t Ialpha,
@@ -494,27 +494,27 @@ __STATIC_FORCEINLINE void arm_park_q31(
   q31_t sinVal,
   q31_t cosVal)
   {
-    q31_t product1, product2;                    /* Temporary variables used to store intermediate results */
-    q31_t product3, product4;                    /* Temporary variables used to store intermediate results */
+    q63_t product1, product2;                    /* Temporary variables used to store intermediate results */
+    q63_t product3, product4;                    /* Temporary variables used to store intermediate results */
 
     /* Intermediate product is calculated by (Ialpha * cosVal) */
-    product1 = (q31_t) (((q63_t) (Ialpha) * (cosVal)) >> 31);
+    product1 = ((q63_t) (Ialpha) * (cosVal)) >> 31;
 
     /* Intermediate product is calculated by (Ibeta * sinVal) */
-    product2 = (q31_t) (((q63_t) (Ibeta) * (sinVal)) >> 31);
+    product2 = ((q63_t) (Ibeta) * (sinVal)) >> 31;
 
 
     /* Intermediate product is calculated by (Ialpha * sinVal) */
-    product3 = (q31_t) (((q63_t) (Ialpha) * (sinVal)) >> 31);
+    product3 = ((q63_t) (Ialpha) * (sinVal)) >> 31;
 
     /* Intermediate product is calculated by (Ibeta * cosVal) */
-    product4 = (q31_t) (((q63_t) (Ibeta) * (cosVal)) >> 31);
+    product4 = ((q63_t) (Ibeta) * (cosVal)) >> 31;
 
     /* Calculate pId by adding the two intermediate products 1 and 2 */
-    *pId = __QADD(product1, product2);
+    *pId = clip_q63_to_q31(product1 + product2);
 
     /* Calculate pIq by subtracting the two intermediate products 3 from 4 */
-    *pIq = __QSUB(product4, product3);
+    *pIq = clip_q63_to_q31(product4 - product3);
   }
 
 
@@ -579,9 +579,9 @@ __STATIC_FORCEINLINE void arm_park_q31(
   @param[in]  cosVal   cosine value of rotation angle theta
 
   @par Scaling and Overflow Behavior
-         The function is implemented using an internal 32-bit accumulator.
-         The accumulator maintains 1.31 format by truncating lower 31 bits of the intermediate multiplication in 2.62 format.
-         There is saturation on the addition, hence there is no risk of overflow.
+         Each intermediate multiplication gives a 2.62 product, which is shifted right by 31 bits (truncated) and kept in 64 bits.
+         The two shifted products of an output are added or subtracted in 64 bits and the result is saturated once to 1.31,
+         hence there is no risk of overflow. Where no shifted product exceeds the 1.31 range, this equals the saturating addition or subtraction of the products in 1.31.
  */
 __STATIC_FORCEINLINE void arm_inv_park_q31(
   q31_t Id,
@@ -591,27 +591,27 @@ __STATIC_FORCEINLINE void arm_inv_park_q31(
   q31_t sinVal,
   q31_t cosVal)
   {
-    q31_t product1, product2;                    /* Temporary variables used to store intermediate results */
-    q31_t product3, product4;                    /* Temporary variables used to store intermediate results */
+    q63_t product1, product2;                    /* Temporary variables used to store intermediate results */
+    q63_t product3, product4;                    /* Temporary variables used to store intermediate results */
 
     /* Intermediate product is calculated by (Id * cosVal) */
-    product1 = (q31_t) (((q63_t) (Id) * (cosVal)) >> 31);
+    product1 = ((q63_t) (Id) * (cosVal)) >> 31;
 
     /* Intermediate product is calculated by (Iq * sinVal) */
-    product2 = (q31_t) (((q63_t) (Iq) * (sinVal)) >> 31);
+    product2 = ((q63_t) (Iq) * (sinVal)) >> 31;
 
 
     /* Intermediate product is calculated by (Id * sinVal) */
-    product3 = (q31_t) (((q63_t) (Id) * (sinVal)) >> 31);
+    product3 = ((q63_t) (Id) * (sinVal)) >> 31;
 
     /* Intermediate product is calculated by (Iq * cosVal) */
-    product4 = (q31_t) (((q63_t) (Iq) * (cosVal)) >> 31);
+    product4 = ((q63_t) (Iq) * (cosVal)) >> 31;
 
     /* Calculate pIalpha by using the two intermediate products 1 and 2 */
-    *pIalpha = __QSUB(product1, product2);
+    *pIalpha = clip_q63_to_q31(product1 - product2);
 
     /* Calculate pIbeta by using the two intermediate products 3 and 4 */
-    *pIbeta = __QADD(product4, product3);
+    *pIbeta = clip_q63_to_q31(product4 + product3);
   }
 
 
@@ -674,9 +674,9 @@ __STATIC_FORCEINLINE void arm_inv_park_q31(
   @param[out] pIbeta   points to output two-phase orthogonal vector axis beta
 
   \par Scaling and Overflow Behavior
-         The function is implemented using an internal 32-bit accumulator.
-         The accumulator maintains 1.31 format by truncating lower 31 bits of the intermediate multiplication in 2.62 format.
-         There is saturation on the addition, hence there is no risk of overflow.
+         Each intermediate multiplication gives a 2.62 product, which is shifted right by 30 bits (truncated) and kept in 64 bits.
+         The two shifted products of an output are added in 64 bits and the result is saturated once to 1.31,
+         hence there is no risk of overflow. Where no shifted product exceeds the 1.31 range, this equals the saturating addition of the products in 1.31.
  */
 __STATIC_FORCEINLINE void arm_clarke_q31(
   q31_t Ia,
@@ -684,19 +684,19 @@ __STATIC_FORCEINLINE void arm_clarke_q31(
   q31_t * pIalpha,
   q31_t * pIbeta)
   {
-    q31_t product1, product2;                    /* Temporary variables used to store intermediate results */
+    q63_t product1, product2;                    /* Temporary variables used to store intermediate results */
 
     /* Calculating pIalpha from Ia by equation pIalpha = Ia */
     *pIalpha = Ia;
 
     /* Intermediate product is calculated by (1/(sqrt(3)) * Ia) */
-    product1 = (q31_t) (((q63_t) Ia * 0x24F34E8B) >> 30);
+    product1 = ((q63_t) Ia * 0x24F34E8B) >> 30;
 
     /* Intermediate product is calculated by (2/sqrt(3) * Ib) */
-    product2 = (q31_t) (((q63_t) Ib * 0x49E69D16) >> 30);
+    product2 = ((q63_t) Ib * 0x49E69D16) >> 30;
 
     /* pIbeta is calculated by adding the intermediate products */
-    *pIbeta = __QADD(product1, product2);
+    *pIbeta = clip_q63_to_q31(product1 + product2);
   }
 
 
@@ -754,9 +754,9 @@ __STATIC_FORCEINLINE void arm_clarke_q31(
   @param[out] pIb     points to output three-phase coordinate <code>b</code>
 
   \par Scaling and Overflow Behavior
-         The function is implemented using an internal 32-bit accumulator.
-         The accumulator maintains 1.31 format by truncating lower 31 bits of the intermediate multiplication in 2.62 format.
-         There is saturation on the subtraction, hence there is no risk of overflow.
+         Each intermediate multiplication gives a 2.62 product, which is shifted right by 31 bits (truncated) and kept in 64 bits.
+         The two shifted products of an output are subtracted in 64 bits and the result is saturated once to 1.31,
+         hence there is no risk of overflow. Where no shifted product exceeds the 1.31 range, this equals the saturating subtraction of the products in 1.31.
  */
 __STATIC_FORCEINLINE void arm_inv_clarke_q31(
   q31_t Ialpha,
@@ -764,19 +764,19 @@ __STATIC_FORCEINLINE void arm_inv_clarke_q31(
   q31_t * pIa,
   q31_t * pIb)
   {
-    q31_t product1, product2;                    /* Temporary variables used to store intermediate results */
+    q63_t product1, product2;                    /* Temporary variables used to store intermediate results */
 
     /* Calculating pIa from Ialpha by equation pIa = Ialpha */
     *pIa = Ialpha;
 
     /* Intermediate product is calculated by (1/(2*sqrt(3)) * Ia) */
-    product1 = (q31_t) (((q63_t) (Ialpha) * (0x40000000)) >> 31);
+    product1 = ((q63_t) (Ialpha) * (0x40000000)) >> 31;
 
     /* Intermediate product is calculated by (1/sqrt(3) * pIb) */
-    product2 = (q31_t) (((q63_t) (Ibeta) * (0x6ED9EBA1)) >> 31);
+    product2 = ((q63_t) (Ibeta) * (0x6ED9EBA1)) >> 31;
 
     /* pIb is calculated by subtracting the products */
-    *pIb = __QSUB(product2, product1);
+    *pIb = clip_q63_to_q31(product2 - product1);
   }
 
 

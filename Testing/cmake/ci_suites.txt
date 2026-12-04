@@ -8,6 +8,8 @@ BasicTestsF32
 BasicTestsQ31
 BasicTestsQ15
 BasicTestsQ7
+ControllerSinCosF32 # G02: degree inputs, table nodes and neighbors against NumPy
+ControllerSinCosQ31 # G02: scaled angles against NumPy and plain C q31 arithmetic, exactly
 # E03: Complex Math
 ComplexTestsF64
 ComplexTestsF32
@@ -60,6 +62,8 @@ SupportBarTestsF32
 # rounded on variant C)
 SupportExactF32
 SupportExactF16
+# Track G: support and Gaussian Bayes block remainders, including Helium paths on variant G
+TrackGSupportBayesF32
 # #135: every sort algorithm at each blockSize from 0, exactly
 SortExactF32
 # E18: Matrix Unary
@@ -68,15 +72,30 @@ UnaryTestsF32
 UnaryTestsQ31
 UnaryTestsQ15
 UnaryTestsQ7
+# Float16 matrix operations on well-conditioned inputs, including non-fused arithmetic
+MatrixTrackGF16
 # #148: each SVM prediction at 0 to 9 support vectors, on inputs whose class is exact
 SVMExactF32
 SVMExactF16
+# #159: arm_pid init, reset and process, with the state carried across calls and gain changes
+ControllerPIDF32
+ControllerPIDQ31
+ControllerPIDQ15
+# #160: arm_clarke, arm_inv_clarke, arm_park and arm_inv_park f32 and q31 (q31 sums saturated once), edges, round trips
+ControllerClarkeParkF32
+ControllerClarkeParkQ31
 # E15: FIR
 FIRF64
 FIRF32
 FIRQ31
 FIRQ15
 FIRQ7
+# Sparse FIR f32, q31, q15 and q7 with varied tap delays and state carry
+SparseFIR
+# LMS and normalized LMS outputs, errors and coefficients across calls
+LMSF32
+LMSQ15
+LMSQ31
 # E13: Decimate and interpolate
 DECIMF64
 DECIMF32
@@ -87,6 +106,8 @@ BIQUADF32
 BIQUADF64
 BIQUADQ31
 BIQUADQ15
+# #171: the FIR and IIR lattice filters f32, q15 and q31, with the state carried across calls
+LatticeFilters
 # #109: the Helium q31 FIR, interpolator and biquad against their scalar paths, bit for bit
 FilterExactQ31
 # #130: arm_biquad_cascade_df1_q15 against its plain C path, bit for bit, at every blockSize
@@ -94,6 +115,8 @@ FilterExactQ15
 # The Helium Q15 and Q7 FIR against their plain C paths, bit for bit: over 32 and 64 taps too
 FirExactQ15
 FirExactQ7
+# Reduced-precision fast paths and scratch-buffer variants, compared with seeded integer models.
+FilterFastOpt
 # E14: Filtering misc (conv, correlate, levinson and others)
 MISCF64
 MISCF32
@@ -101,6 +124,9 @@ MISCQ31
 MISCQ15
 MISCQ7
 # E21: Transform complex
+# Legacy CFFT API coverage, including initialization, bit reversal and butterfly paths
+LegacyCFFT
+LegacyCFFTF16
 TransformCF64
 TransformCF32
 TransformCQ31
@@ -110,11 +136,19 @@ TransformRF64
 TransformRF32
 TransformRQ31
 TransformRQ15
+# G18: per-size fixed-point RFFT initialisers against the generic ones
+TransformRFFTFixedQ15
+TransformRFFTFixedQ31
 # E23: MFCC
 MFCCF32
 MFCCQ31
 MFCCQ15
 MFCCF16
+# Per-size MFCC initialization status, fields and output match the generic path
+MFCCInitF32
+MFCCInitQ31
+MFCCInitQ15
+MFCCInitF16
 # E25: Window
 WindowTestsF32
 WindowTestsF64

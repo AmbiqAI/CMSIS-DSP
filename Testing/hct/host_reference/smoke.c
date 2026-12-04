@@ -1,6 +1,6 @@
 /* Calls a few families of the host reference, compiled and linked only from what its manifest says.
    Exits 0 when every result is the exact expected value. With HOST_REFERENCE_ORDER_HELIUM defined it expects
-   the helium-order build (CMSISDSP_HOST_REFERENCE_ORDER=helium), whose three float kernels round and sum as
+   the helium-order build (CMSISDSP_HOST_REFERENCE_ORDER=helium), whose replaced kernels round and sum as
    their Helium paths do. */
 #include <math.h>
 #include <stdio.h>
@@ -60,6 +60,40 @@ static void basic_math(void)
     float32_t fdot;
     arm_dot_prod_f32(fa, fb, 2, &fdot);
     expect(fdot == 0x1p-46f, "arm_dot_prod_f32 fuses a*b + c");
+}
+
+/* A constant of 1 LSB: plain C shifts the inputs right first and loses it, Helium halves sums of equal values and
+   keeps it in bin 0. */
+#if defined(HOST_REFERENCE_ORDER_HELIUM)
+#define FFT_BIN0 1
+#define FFT_ROUNDING " halves as Helium does"
+#else
+#define FFT_BIN0 0
+#define FFT_ROUNDING " halves as plain C does"
+#endif
+#define FIXED_FFT_SMOKE(T)                                                                        \
+    do {                                                                                          \
+        arm_cfft_instance_##T cfft;                                                               \
+        arm_rfft_instance_##T rfft;                                                               \
+        T##_t in[32], out[64];                                                                    \
+        for (int i = 0; i < 32; i++) {                                                            \
+            in[i] = 1;                                                                            \
+        }                                                                                         \
+        expect(arm_cfft_init_##T(&cfft, 16) == ARM_MATH_SUCCESS, "arm_cfft_init_" #T);            \
+        arm_cfft_##T(&cfft, in, 0, 1);                                                            \
+        expect(in[0] == FFT_BIN0 && in[1] == FFT_BIN0, "arm_cfft_" #T FFT_ROUNDING);              \
+        for (int i = 0; i < 32; i++) {                                                            \
+            in[i] = 1;                                                                            \
+        }                                                                                         \
+        expect(arm_rfft_init_##T(&rfft, 32, 0, 1) == ARM_MATH_SUCCESS, "arm_rfft_init_" #T);      \
+        arm_rfft_##T(&rfft, in, out);                                                             \
+        expect(out[0] == FFT_BIN0 && out[1] == 0, "arm_rfft_" #T FFT_ROUNDING);                   \
+    } while (0)
+
+static void fixed_transform(void)
+{
+    FIXED_FFT_SMOKE(q15);
+    FIXED_FFT_SMOKE(q31);
 }
 
 static void matrix(void)
@@ -205,6 +239,7 @@ int main(void)
 {
     basic_math();
     matrix();
+    fixed_transform();
     complex_math();
     filtering();
     transform();

@@ -62,6 +62,11 @@ add_executable(test main.cpp
     Source/Tests/ComplexTestsF64.cpp
     Source/Tests/ComplexTestsQ15.cpp
     Source/Tests/ComplexTestsQ31.cpp
+    Source/Tests/ControllerPIDF32.cpp
+    Source/Tests/ControllerPIDQ15.cpp
+    Source/Tests/ControllerPIDQ31.cpp
+    Source/Tests/ControllerClarkeParkF32.cpp
+    Source/Tests/ControllerClarkeParkQ31.cpp
     Source/Tests/DECIMF64.cpp
     Source/Tests/DECIMF32.cpp
     Source/Tests/DECIMQ15.cpp
@@ -69,6 +74,8 @@ add_executable(test main.cpp
     Source/Tests/DistanceTestsF32.cpp
     Source/Tests/DistanceTestsF64.cpp
     Source/Tests/DistanceTestsU32.cpp
+    Source/Tests/ControllerSinCosF32.cpp
+    Source/Tests/ControllerSinCosQ31.cpp
     Source/Tests/DspOpTests.cpp
     Source/Tests/ExampleCategoryF32.cpp
     Source/Tests/ExampleCategoryQ7.cpp
@@ -80,21 +87,31 @@ add_executable(test main.cpp
     Source/Tests/FastMathQ31.cpp
     Source/Tests/FastMathQ63.cpp
     Source/Tests/FIRF32.cpp
+    Source/Tests/LatticeFilters.cpp
     Source/Tests/FIRF64.cpp
     Source/Tests/FIRQ7.cpp
     Source/Tests/FIRQ15.cpp
     Source/Tests/FIRQ31.cpp
+    Source/Tests/SparseFIR.cpp
     Source/Tests/FilterExactQ31.cpp
     Source/Tests/FilterExactQ15.cpp
+    Source/Tests/FilterFastOpt.cpp
+    Source/Tests/LMSF32.cpp
+    Source/Tests/LMSQ15.cpp
+    Source/Tests/LMSQ31.cpp
     Source/Tests/FirExactQ15.cpp
     Source/Tests/FirExactQ7.cpp
     Source/Tests/InterpolationTestsF32.cpp
     Source/Tests/InterpolationTestsQ7.cpp
     Source/Tests/InterpolationTestsQ15.cpp
     Source/Tests/InterpolationTestsQ31.cpp
+    Source/Tests/LegacyCFFT.cpp
     Source/Tests/MatInit.cpp
     Source/Tests/mfccdata.c
     Source/Tests/MFCCF32.cpp
+    Source/Tests/MFCCInitF32.cpp
+    Source/Tests/MFCCInitQ15.cpp
+    Source/Tests/MFCCInitQ31.cpp
     Source/Tests/MFCCQ15.cpp
     Source/Tests/MFCCQ31.cpp
     Source/Tests/MISCF32.cpp
@@ -112,6 +129,7 @@ add_executable(test main.cpp
     Source/Tests/StatsTestsQ31.cpp
     Source/Tests/SupportBarTestsF32.cpp
     Source/Tests/SupportExactF32.cpp
+    Source/Tests/TrackGSupportBayesF32.cpp
     Source/Tests/SupportTestsF32.cpp
     Source/Tests/SupportTestsF64.cpp
     Source/Tests/SupportTestsQ7.cpp
@@ -125,6 +143,8 @@ add_executable(test main.cpp
     Source/Tests/TransformCQ31.cpp
     Source/Tests/TransformRF32.cpp
     Source/Tests/TransformRF64.cpp
+    Source/Tests/TransformRFFTFixedQ15.cpp
+    Source/Tests/TransformRFFTFixedQ31.cpp
     Source/Tests/TransformRQ15.cpp
     Source/Tests/TransformRQ31.cpp
     Source/Tests/UnaryTestsF32.cpp
@@ -168,8 +188,10 @@ if (NOT DISABLEFLOAT16)
            Source/Tests/FIRF16.cpp
            Source/Tests/InterpolationTestsF16.cpp
            Source/Tests/MatInitF16.cpp
+           Source/Tests/MatrixTrackGF16.cpp
            Source/Tests/mfccdata_f16.c
            Source/Tests/MFCCF16.cpp
+           Source/Tests/MFCCInitF16.cpp
            Source/Tests/MISCF16.cpp
            Source/Tests/StatsClassF16.cpp
            Source/Tests/StatsTestsF16.cpp
@@ -179,6 +201,7 @@ if (NOT DISABLEFLOAT16)
            Source/Tests/SVMExactF16.cpp
            Source/Tests/SVMF16.cpp
            Source/Tests/TransformCF16.cpp
+           Source/Tests/LegacyCFFTF16.cpp
            Source/Tests/TransformRF16.cpp
            Source/Tests/UnaryTestsF16.cpp
                 )

@@ -6,11 +6,15 @@ Needs PyYAML. helia-core-tester checks the profile's form (`contract validate`);
 this repository can: that its status codes are arm_status and that its paths exist.
 """
 
+import importlib.util
 import json
 import os
 import re
+import sys
+import types
 import unittest
 from itertools import product
+from unittest import mock
 
 import yaml
 
@@ -160,8 +164,8 @@ class ProfileTest(unittest.TestCase):
         self.assertGreater(found, 0)
 
     def test_the_helium_cpus_record_from_the_helium_order_reference(self):
-        # A CPU built with Helium sums a few float kernels in lane order; its goldens come from the host
-        # reference built in that order, and every other CPU's from the plain one.
+        # A CPU built with Helium sums a few float kernels in lane order and rounds the fixed-point FFTs at other
+        # places; its goldens come from the host reference built that way, and every other CPU's from the plain one.
         variants = self.profile["host_reference"]["variants"]
         self.assertEqual(variants, {"helium_order": {"definitions": {"CMSISDSP_HOST_REFERENCE_ORDER": "helium"},
                                                      "cpus": ["cortex-m55"]}})
@@ -174,13 +178,13 @@ class ProfileTest(unittest.TestCase):
         self.assertIn('CMSISDSP_HOST_REFERENCE_ORDER MATCHES "^(source|helium)$"', text)
         self.assertIn('\\"reference_definitions\\": {${reference_definitions}}', text)
         kernels = re.search(r"set\(HOST_REFERENCE_HELIUM_ORDER_KERNELS\s+([^)]*)\)", text).group(1).split()
-        self.assertEqual(len(kernels), 3)
+        self.assertEqual(len(kernels), 7)
         for kernel in kernels:
             self.assertTrue(os.path.isfile(os.path.join(self.root, "Source", kernel + ".c")), kernel)
             self.assertTrue(os.path.isfile(os.path.join(project, "helium_order", os.path.basename(kernel) + ".c")),
                             kernel)
         self.assertEqual(sorted(os.listdir(os.path.join(project, "helium_order"))),
-                         sorted(os.path.basename(kernel) + ".c" for kernel in kernels))
+                         sorted([os.path.basename(kernel) + ".c" for kernel in kernels] + ["fixed_fft.h"]))
 
     def test_build_names_a_target_and_options_of_this_checkout(self):
         build = self.profile["build"]
@@ -231,6 +235,56 @@ class ProfileTest(unittest.TestCase):
                    doc["params"]["bitrev"], doc["params"]["values"]) for doc in docs}
         self.assertEqual(len(docs), len(expected))
         self.assertEqual(actual, expected)
+
+
+class ControllerSinCosTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        pack = types.ModuleType("helia_core_tester.pack")
+        pack.CaseSpec = lambda **kwargs: kwargs
+        pack.PackError = ValueError
+        spec = importlib.util.spec_from_file_location("controller_sin_cos", os.path.join(HERE, "controller_sin_cos.py"))
+        cls.module = importlib.util.module_from_spec(spec)
+        with mock.patch.dict(sys.modules, {"helia_core_tester": types.ModuleType("helia_core_tester"),
+                                           "helia_core_tester.pack": pack}):
+            spec.loader.exec_module(cls.module)
+
+    def test_descriptors_match_source_and_cover_angles(self):
+        module = self.module
+        contracts = types.SimpleNamespace(functions=dict.fromkeys(module.ENTRIES))
+        docs = module.descriptors(contracts)["ControllerFunctions/sin_cos.yaml"]
+        path = os.path.join(HERE, "descriptors", "ControllerFunctions", "sin_cos.yaml")
+        with open(path, encoding="utf-8") as handle:
+            text = handle.read()
+        self.assertEqual(text, "---\n".join(yaml.safe_dump(d, sort_keys=False, default_flow_style=False,
+                                                           allow_unicode=True) for d in docs))
+        self.assertEqual(len({d["name"] for d in docs}), len(docs))
+        for entry in module.ENTRIES:
+            values = [d["params"]["theta"] for d in docs if d["entry"] == entry and "theta" in d["params"]]
+            nodes = ([i * 45.0 / 64 for i in range(-256, 257)] if entry.endswith("f32")
+                     else [i * (1 << 23) for i in range(-256, 256)])
+            self.assertTrue(set(nodes).issubset(values), entry)
+            self.assertEqual(sum("draw" in d["params"] for d in docs if d["entry"] == entry), module.DRAWS)
+        fixed = [d["params"].get("theta") for d in docs if d["entry"] == module.ENTRIES[1]]
+        self.assertTrue({-(1 << 31), (1 << 31) - 1, -1070596096}.issubset(fixed))
+
+    def test_both_outputs_and_scalar_validation(self):
+        module = self.module
+        with open(os.path.join(HERE, "kernel_contracts.json"), encoding="utf-8") as handle:
+            contracts = {f["name"]: f for f in json.load(handle)["functions"]}
+        for entry, theta in ((module.ENTRIES[0], -90.0), (module.ENTRIES[1], -1070596096)):
+            self.assertEqual([(p["name"], p["direction"]) for p in contracts[entry]["params"]],
+                             [("theta", "in"), ("pSinVal", "out"), ("pCosVal", "out")])
+            case = types.SimpleNamespace(entry=entry, name="case", values={"theta": theta})
+            result = module.sin_cos(case)
+            self.assertEqual(result["outputs"], {"pSinVal": 1, "pCosVal": 1})
+            self.assertEqual(result["scalars"], {"theta": theta})
+            case.values = {"draw": 0}
+            case.rng = types.SimpleNamespace(uniform=lambda low, high: 12.5, integers=lambda low, high: -123)
+            self.assertEqual(module.sin_cos(case)["scalars"]["theta"], 12.5 if entry.endswith("f32") else -123)
+        for entry, theta in ((module.ENTRIES[0], float("inf")), (module.ENTRIES[1], 1 << 31)):
+            with self.assertRaises(ValueError):
+                module.sin_cos(types.SimpleNamespace(entry=entry, name="case", values={"theta": theta}))
 
 
 if __name__ == "__main__":

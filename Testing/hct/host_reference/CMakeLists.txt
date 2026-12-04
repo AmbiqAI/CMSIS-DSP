@@ -17,9 +17,10 @@
 # -DCMSISDSP_HOST_REFERENCE_ORDER=helium builds the variant the cortex-m55 goldens are recorded from (the
 # profile's host_reference.variants). It differs in the kernels of HOST_REFERENCE_HELIUM_ORDER_KERNELS only: their
 # Helium paths sum floats in lane order, which the plain C kernels cannot match within the float tolerance on
-# wide inputs. Each is built from helium_order/<kernel>.c, plain C that rounds and sums as the Helium path
-# does (Testing/Regression/run_mve_helium_order_reference.py holds each to its kernel bit for bit on the
-# Corstone-300 model), and the plain C kernel stays in the archive as <kernel>_source_order. The manifest's
+# wide inputs, or round a fixed-point FFT at other places. Each is built from helium_order/<kernel>.c, plain C that
+# rounds and sums as the Helium path does (run_mve_helium_order_reference.py and run_mve_fixed_fft_reference.py of
+# Testing/Regression hold each to its kernel bit for bit on the Corstone-300 model), and the plain C kernel stays in
+# the archive as <kernel>_source_order. The manifest's
 # reference_definitions says which build it describes.
 cmake_minimum_required(VERSION 3.23)
 project(cmsis_dsp_host_reference LANGUAGES C)
@@ -59,7 +60,9 @@ set(CMSISDSP_HOST_REFERENCE_ORDER "source" CACHE STRING
     "The order float sums take: source (the plain C kernels) or helium (as the Helium paths of a few kernels)")
 set(HOST_REFERENCE_HELIUM_ORDER_KERNELS
     ComplexMathFunctions/arm_cmplx_mult_cmplx_f32 MatrixFunctions/arm_mat_cmplx_mult_f32
-    MatrixFunctions/arm_mat_vec_mult_f32)
+    MatrixFunctions/arm_mat_vec_mult_f32
+    TransformFunctions/arm_cfft_q15 TransformFunctions/arm_cfft_q31
+    TransformFunctions/arm_rfft_q15 TransformFunctions/arm_rfft_q31)
 if(NOT CMSISDSP_HOST_REFERENCE_ORDER MATCHES "^(source|helium)$")
   host_reference_fail("CMSISDSP_HOST_REFERENCE_ORDER names no order this project builds (source or helium)")
 endif()
@@ -332,18 +335,17 @@ if(CMSISDSP_HOST_REFERENCE_ORDER STREQUAL "helium")
     get_filename_component(name "${kernel}" NAME)
     set(plain_c "${DSP_ROOT}/Source/${kernel}.c")
     set(helium_order "${CMAKE_CURRENT_LIST_DIR}/helium_order/${name}.c")
-    # Exactly one source of the library must be the kernel: a second definition of <kernel> in the archive
-    # would not fail the link, and which one a caller got would depend on the order of the members.
-    set(matches 0)
+    # Without its plain C source in the library, the kernel would not be renamed and the archive could define it
+    # twice. CMake compiles a file once however often it is listed, as the fixed-point FFTs are.
+    set(found FALSE)
     foreach(source IN LISTS library_sources)
       get_filename_component(source "${source}" ABSOLUTE BASE_DIR "${library_source_dir}")
       if(source STREQUAL plain_c)
-        math(EXPR matches "${matches} + 1")
+        set(found TRUE)
       endif()
     endforeach()
-    if(NOT matches EQUAL 1)
-      host_reference_fail("the helium order replaces ${kernel}.c, which the library lists ${matches} times; "
-                          "it must build that file exactly once")
+    if(NOT found)
+      host_reference_fail("the helium order replaces ${kernel}.c, which the library does not build")
     endif()
     if(NOT EXISTS "${helium_order}")
       host_reference_fail("no helium-order source for ${name} (${helium_order})")

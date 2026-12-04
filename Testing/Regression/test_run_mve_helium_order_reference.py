@@ -12,6 +12,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 import fvp_ci_plan as plan  # noqa: E402
+import run_mve_fixed_fft_reference as fft  # noqa: E402
 import run_mve_helium_order_reference as ho  # noqa: E402
 
 TEST_C = (HERE / 'mve_helium_order_reference.c').read_text()
@@ -54,10 +55,10 @@ class Plan(unittest.TestCase):
 
     def test_the_kernels_are_the_ones_the_host_reference_replaces(self):
         listed = re.search(r'set\(HOST_REFERENCE_HELIUM_ORDER_KERNELS\s+([^)]*)\)', HOST_REFERENCE).group(1).split()
-        self.assertEqual(sorted(listed), sorted(f'{family}/{kernel}' for family, kernel in ho.KERNELS))
+        self.assertEqual(sorted(listed), sorted(f'{family}/{kernel}' for family, kernel in ho.KERNELS + fft.KERNELS))
         self.assertEqual(sorted(plan.HELIUM_ORDER),
                          sorted(f'Source/{family}/{kernel}.c' for family, kernel in ho.KERNELS))
-        self.assertEqual(sorted(p.name for p in MODELS.glob('*.c')), sorted(f'{k}.c' for _, k in ho.KERNELS))
+        self.assertEqual(sorted(p.name for p in MODELS.glob('*.c')), sorted(f'{k}.c' for _, k in ho.KERNELS + fft.KERNELS))
         for family, kernel in ho.KERNELS:
             self.assertTrue((REPO / 'Source' / family / f'{kernel}.c').is_file(), kernel)
             model = (MODELS / f'{kernel}.c').read_text()

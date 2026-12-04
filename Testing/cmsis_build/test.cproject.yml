@@ -47,6 +47,13 @@ project:
         - file: ../Source/Tests/ComplexTestsF64.cpp
         - file: ../Source/Tests/ComplexTestsQ15.cpp
         - file: ../Source/Tests/ComplexTestsQ31.cpp
+        - file: ../Source/Tests/ControllerSinCosF32.cpp
+        - file: ../Source/Tests/ControllerSinCosQ31.cpp
+        - file: ../Source/Tests/ControllerPIDF32.cpp
+        - file: ../Source/Tests/ControllerPIDQ15.cpp
+        - file: ../Source/Tests/ControllerPIDQ31.cpp
+        - file: ../Source/Tests/ControllerClarkeParkF32.cpp
+        - file: ../Source/Tests/ControllerClarkeParkQ31.cpp
         - file: ../Source/Tests/DECIMF64.cpp
         - file: ../Source/Tests/DECIMF32.cpp
         - file: ../Source/Tests/DECIMQ15.cpp
@@ -69,12 +76,18 @@ project:
         - file: ../Source/Tests/FastMathQ63.cpp
         - file: ../Source/Tests/FIRF16.cpp
         - file: ../Source/Tests/FIRF32.cpp
+        - file: ../Source/Tests/LatticeFilters.cpp
         - file: ../Source/Tests/FIRF64.cpp
         - file: ../Source/Tests/FIRQ7.cpp
         - file: ../Source/Tests/FIRQ15.cpp
         - file: ../Source/Tests/FIRQ31.cpp
+        - file: ../Source/Tests/SparseFIR.cpp
         - file: ../Source/Tests/FilterExactQ31.cpp
         - file: ../Source/Tests/FilterExactQ15.cpp
+        - file: ../Source/Tests/FilterFastOpt.cpp
+        - file: ../Source/Tests/LMSF32.cpp
+        - file: ../Source/Tests/LMSQ15.cpp
+        - file: ../Source/Tests/LMSQ31.cpp
         - file: ../Source/Tests/FirExactQ15.cpp
         - file: ../Source/Tests/FirExactQ7.cpp
         - file: ../Source/Tests/InterpolationTestsF16.cpp
@@ -82,12 +95,19 @@ project:
         - file: ../Source/Tests/InterpolationTestsQ7.cpp
         - file: ../Source/Tests/InterpolationTestsQ15.cpp
         - file: ../Source/Tests/InterpolationTestsQ31.cpp
+        - file: ../Source/Tests/LegacyCFFT.cpp
+        - file: ../Source/Tests/LegacyCFFTF16.cpp
         - file: ../Source/Tests/MatInit.cpp
         - file: ../Source/Tests/MatInitF16.cpp
+        - file: ../Source/Tests/MatrixTrackGF16.cpp
         - file: ../Source/Tests/mfccdata.c
         - file: ../Source/Tests/mfccdata_f16.c
         - file: ../Source/Tests/MFCCF16.cpp
         - file: ../Source/Tests/MFCCF32.cpp
+        - file: ../Source/Tests/MFCCInitF16.cpp
+        - file: ../Source/Tests/MFCCInitF32.cpp
+        - file: ../Source/Tests/MFCCInitQ15.cpp
+        - file: ../Source/Tests/MFCCInitQ31.cpp
         - file: ../Source/Tests/MFCCQ15.cpp
         - file: ../Source/Tests/MFCCQ31.cpp
         - file: ../Source/Tests/MISCF16.cpp
@@ -110,6 +130,7 @@ project:
         - file: ../Source/Tests/SupportExactF16.cpp
         - file: ../Source/Tests/SupportBarTestsF32.cpp
         - file: ../Source/Tests/SupportExactF32.cpp
+        - file: ../Source/Tests/TrackGSupportBayesF32.cpp
         - file: ../Source/Tests/SupportTestsF16.cpp
         - file: ../Source/Tests/SupportTestsF32.cpp
         - file: ../Source/Tests/SupportTestsF64.cpp
@@ -130,6 +151,8 @@ project:
         - file: ../Source/Tests/TransformRF64.cpp
         - file: ../Source/Tests/TransformRQ15.cpp
         - file: ../Source/Tests/TransformRQ31.cpp
+        - file: ../Source/Tests/TransformRFFTFixedQ15.cpp
+        - file: ../Source/Tests/TransformRFFTFixedQ31.cpp
         - file: ../Source/Tests/TransformBufferSizes.cpp
         - file: ../Source/Tests/TransformBufferSizesF16.cpp
         - file: ../Source/Tests/UnaryTestsF16.cpp
