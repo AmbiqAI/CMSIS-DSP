@@ -105,6 +105,37 @@ A fourth DSP image, `dsp_be_packing`, defines `ARM_MATH_BIG_ENDIAN` with
 packed-state branch against gains packed the big-endian way. It checks that
 branch's arithmetic only; no image runs on a big-endian target.
 
+## IIR lattice state copy regression
+
+`iir_lattice_state_copy.c` checks `arm_iir_lattice_q15` and
+`arm_iir_lattice_q31` against the plain C arithmetic in
+`run_iir_lattice_state_copy.py`. Each case initializes one instance, sets a
+specified state and makes three consecutive calls; after each call it checks
+every output and the whole state buffer (`numStages + blockSize` entries)
+exactly, with guard words after the output and the state. There are 126 cases
+per type: numStages 1, 2, 3, 4, 5, 8 and 9 by blockSize 1, 2, 3, 4, 5 and 7,
+each with seeded full-range, endpoint (including -32768 and INT32_MIN) and
+scaled data. The q31 ladder coefficients stay within 2^27 so the 64-bit
+accumulator cannot wrap.
+
+The runner builds three Cortex-M55 images with the same dependency options as
+above: DSP with loop unrolling (`dsp_unroll`, `+nomve` with
+`-DARM_MATH_LOOPUNROLL`), DSP without it (`dsp`, `+nomve`) and plain C
+(`plain_c`, `+nomve+nodsp`). Each image stops at compile time if
+`ARM_MATH_DSP` or `ARM_MATH_LOOPUNROLL` is not what its name says.
+
+```sh
+python3 Testing/Regression/run_iir_lattice_state_copy.py <dependency options> --build-dir /path/to/build
+```
+
+For the negative control pass `--source /path/to/upstream/arm_iir_lattice_q15.c`
+and/or `--source /path/to/upstream/arm_iir_lattice_q31.c`. The upstream DSP
+path without loop unrolling moves back `numStages - 1` state entries, so the
+`dsp` image must print exactly the FAIL lines the model of that copy gives
+(starting `FAIL: q15 case=0 stages=1 block=1 call=0 state=0`, 252 cases with
+both files), and `dsp_unroll` and `plain_c` must pass; the runner returns
+success only then.
+
 ## Fixed-point companion
 
 `mve_matvec_tail_fixed.c` applies the same MPU-guarded check to the Q7, Q15,
@@ -1402,8 +1433,13 @@ outputs that `run_mve_rfft_input_bound.py` computes in Python integers from the 
 `Source/CommonTables/arm_common_tables.c` (read with `Scripts/genFixedRFFTTwiddleCoefs.py`): a bin is the halved
 sum (`vhaddq`) of two complex products, each part of which is the doubled sum or difference of two products, its
 high half, saturated (`vqdmladhq`, `vqdmlsdhq` and their exchanging forms). The image and the runner share the
-generator of the inputs; a q31 input is below 2^30 in magnitude, so that the sum and the difference of the first
-two, which the forward stage halves, fit 32 bits.
+generator of the inputs, which take the full range; a forward q31 input is below 2^30 in magnitude, so that the sum
+and the difference of the first two, which that stage halves, fit 32 bits.
+
+The inverse stages add the conjugate of the second product. Upstream multiplies its imaginary part by −1, and a
+product saturated at −1 stays −1: the output is off by half the range, as bins with a magnitude above 1 (both parts
+large) reach from length 128 on with these inputs. The kernels now take that part from a halved difference
+(`vhsubq_m`). Every other output keeps its bits. Such products still saturate at ±1, which plain C does not do.
 
 A MemManage fault is recovered. A case that faults past `pSrc` runs again with four more bytes (one q31 element,
 two q15 elements) of canary between `pSrc` and its guard, up to 16 elements, so one run reports how far past `pSrc`
@@ -1419,13 +1455,15 @@ It builds and runs two images, Helium (`-mcpu=cortex-m55`) and scalar (`-mcpu=co
 options of the min/max runner (`--compiler`, `--linker`, `--opt`, `--source`). The negative control passes the
 upstream `arm_rfft_q31.c` and `arm_rfft_q15.c` through `--source`. The runner accepts it only if the scalar image
 passes (the plain C stages load no vectors) and the Helium image reports every forward case of a replaced kernel,
-and no other, with correct outputs once it has the room:
+and no other, with correct outputs once it has the room, and the inverse split stages' cases with a saturated −1:
 
 ```
 FAIL: arm_rfft_q31 18 of 36 cases touch up to 2 elements past pSrc (0 written)
 FAIL: arm_rfft_q15 18 of 36 cases touch up to 2 elements past pSrc (0 written)
 FAIL: arm_split_rfft_q31 18 of 18 cases touch up to 2 elements past pSrc (0 written)
 FAIL: arm_split_rfft_q15 18 of 18 cases touch up to 2 elements past pSrc (0 written)
+FAIL: arm_split_rifft_q31 14 of 18 cases give a wrong output
+FAIL: arm_split_rifft_q15 14 of 18 cases give a wrong output
 ```
 
 The first case printed is

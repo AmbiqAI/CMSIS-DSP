@@ -369,7 +369,7 @@ ARM_DSP_ATTRIBUTE void arm_split_rifft_q31(
     q31_t          *pIn1;
     uint32x4_t      offset = { 2, 3, 0, 1 };
     uint32x4_t      offsetCoef = { 0, 1, modifier * 2, modifier * 2 + 1 };
-    int32x4_t       conj = { 1, -1, 1, -1 };
+    const mve_pred16_t imagLanes = 0xF0F0;
 
     offset = offset + (2 * fftLen - 2);
 
@@ -391,9 +391,10 @@ ARM_DSP_ATTRIBUTE void arm_split_rifft_q31(
         q31x4_t         coefA = vldrwq_gather_shifted_offset_s32(pCoefAb, offsetCoef);
         q31x4_t         coefB = vldrwq_gather_shifted_offset_s32(pCoefBb, offsetCoef);
 
-        /* can we avoid the conjugate here ? */
-        q31x4_t         out = vhaddq_s32(MVE_CMPLX_MULT_FX_AxConjB(in1, coefA, q31x4_t),
-                                         vmulq_s32(conj, MVE_CMPLX_MULT_FX_AxB(in2, coefB, q31x4_t)));
+        q31x4_t         prodA = MVE_CMPLX_MULT_FX_AxConjB(in1, coefA, q31x4_t);
+        q31x4_t         prodB = MVE_CMPLX_MULT_FX_AxB(in2, coefB, q31x4_t);
+        /* prodA + conj(prodB): subtracted, as the negation of a saturated -1 wraps */
+        q31x4_t         out = vhsubq_m_s32(vhaddq_s32(prodA, prodB), prodA, prodB, imagLanes);
 
         vst1q_s32(pDst, out);
         pDst += 4;

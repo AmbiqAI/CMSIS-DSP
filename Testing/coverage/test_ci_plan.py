@@ -198,10 +198,10 @@ FLOAT16 = {
                                               "euclidean_distance jensenshannon_distance minkowski_distance"},
     "FastMathFunctions": {"FastMathF16": "atan2 vexp vinverse vlog"},
     "InterpolationFunctions": {"InterpolationTestsF16": "bilinear_interp linear_interp"},
-    "MatrixFunctions": {"BinaryTestsF16": "mat_cmplx_mult mat_mult",
-                        "UnaryTestsF16": "householder mat_add mat_cholesky mat_cmplx_trans mat_inverse mat_qr "
-                                         "mat_scale mat_solve_lower_triangular mat_solve_upper_triangular mat_sub "
-                                         "mat_trans mat_vec_mult"},
+    "MatrixFunctions": {"BinaryExactF16": "mat_cmplx_mult",
+                        "MatrixTrackGF16": "householder mat_add mat_cholesky mat_cmplx_trans mat_inverse mat_mult "
+                                           "mat_qr mat_scale mat_solve_lower_triangular mat_solve_upper_triangular "
+                                           "mat_sub mat_trans mat_vec_mult"},
     "SVMFunctions": {"SVMF16": "svm_linear_init svm_linear_predict svm_polynomial_init svm_polynomial_predict "
                                "svm_rbf_init svm_rbf_predict svm_sigmoid_init svm_sigmoid_predict"},
     "StatisticsFunctions": {"StatsTestsF16": "absmax absmax_no_idx absmin absmin_no_idx accumulate entropy "
@@ -225,7 +225,7 @@ FLOAT16_UNREACHED = (
 )
 E02 = ("BasicTestsF16", "StatsTestsF16", "SupportTestsF16", "SupportBarTestsF16", "InterpolationTestsF16", "SVMF16",
        "BayesF16", "DistanceTestsF16", "TransformCF16", "TransformRF16")
-# UnaryTestsF16 and BinaryTestsF16 fail on F and H at -O0, so the kernels only they reach run no suite yet.
+# UnaryTestsF16 and BinaryTestsF16 fail on F and H at -O0; other suites test their kernels.
 FLOAT16_SUITES_LEFT_OUT = ("BinaryTestsF16", "UnaryTestsF16")
 
 
@@ -313,6 +313,19 @@ class Shipped(unittest.TestCase):
         self.assertEqual(ci_plan.plan(self.inventory, self.enabled, ["Testing/Source/Tests/ComplexTestsF16.cpp"])[0],
                          ["ComplexTestsF16"])
 
+    def test_mfcc_per_size_initializers_run_their_suites(self):
+        for kind, suite in (("f32", "MFCCInitF32"), ("q31", "MFCCInitQ31"),
+                            ("q15", "MFCCInitQ15"), ("f16", "MFCCInitF16")):
+            with self.subTest(kind=kind):
+                path = f"Source/TransformFunctions/arm_mfcc_init_{kind}.c"
+                targets, mapped = ci_plan.plan(self.inventory, self.enabled, [path])
+                self.assertIn(suite, targets)
+                self.assertIn(suite, mapped[path])
+                for changed in (f"Testing/Source/Tests/{suite}.cpp",
+                                f"Testing/Include/Tests/{suite}.h",
+                                f"Testing/Patterns/DSP/Transform/{suite}/Inputs1_{kind}.txt"):
+                    self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [changed])[0], [suite])
+
     def test_float16_suite_sources_run_only_their_suite(self):
         for suite in sorted(set(FILTERING_F16.values())):
             for path in (f"Testing/Source/Tests/{suite}.cpp", f"Testing/Include/Tests/{suite}.h"):
@@ -369,11 +382,7 @@ class Shipped(unittest.TestCase):
         for path, suite in kernels.items():
             with self.subTest(kernel=path):
                 targets, _ = ci_plan.plan(self.inventory, self.enabled, [path])
-                if suite in FLOAT16_SUITES_LEFT_OUT:
-                    self.assertIn(suite, self.inventory.suites_for(path)[0])
-                    self.assertNotIn(suite, targets)
-                else:
-                    self.assertIn(suite, targets)
+                self.assertIn(suite, targets)
                 self.assertEqual([name for name in targets if not name.endswith("F16")], [])
 
     def test_float16_kernel_no_test_reaches_runs_no_suite(self):
@@ -384,8 +393,8 @@ class Shipped(unittest.TestCase):
     def test_float16_kernels_shared_by_several_suites(self):
         for kernel, suites in (
                 ("BasicMathFunctions/arm_add_f16.c", ["BasicTestsF16", "StatsTestsF16"]),
-                ("BasicMathFunctions/arm_dot_prod_f16.c", ["MFCCF16", "TransformBufferSizesF16", "BasicTestsF16",
-                                                          "DistanceTestsF16"]),
+                ("BasicMathFunctions/arm_dot_prod_f16.c", ["MatrixTrackGF16", "MFCCF16", "TransformBufferSizesF16",
+                                                          "BasicTestsF16", "DistanceTestsF16"]),
                 ("StatisticsFunctions/arm_max_f16.c", ["StatsTestsF16", "BayesF16"]),
                 ("StatisticsFunctions/arm_mean_f16.c", ["StatsTestsF16", "DistanceTestsF16"]),
                 ("SupportFunctions/arm_f16_to_q15.c", ["SupportExactF16", "SupportTestsF16"]),
@@ -560,6 +569,19 @@ class Shipped(unittest.TestCase):
                          f"Testing/Patterns/DSP/Controller/{suite}/ParkRefs1_{'f64' if kind == 'F32' else 'q31'}.txt"):
                 self.assertTrue(os.path.isfile(os.path.join(self.root, path)), path)
                 self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], [suite], path)
+
+    def test_lattice_filter_kernels_run_their_suite(self):
+        for kind in ("f32", "q15", "q31"):
+            for family in ("fir", "iir"):
+                for function in (f"arm_{family}_lattice_{kind}", f"arm_{family}_lattice_init_{kind}"):
+                    path = f"Source/FilteringFunctions/{function}.c"
+                    self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0],
+                                     ["LatticeFilters"], path)
+        for path in ("Testing/Source/Tests/LatticeFilters.cpp",
+                     "Testing/Include/Tests/LatticeFilters.h",
+                     "Testing/Patterns/DSP/Filtering/LatticeFilters/RefsFir1_q15.txt"):
+            self.assertTrue(os.path.isfile(os.path.join(self.root, path)), path)
+            self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], ["LatticeFilters"], path)
 
 
 if __name__ == "__main__":

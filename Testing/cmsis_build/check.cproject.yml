@@ -78,6 +78,7 @@ project:
         - file: ../Source/Tests/FastMathQ63.cpp
         - file: ../Source/Tests/FIRF16.cpp
         - file: ../Source/Tests/FIRF32.cpp
+        - file: ../Source/Tests/LatticeFilters.cpp
         - file: ../Source/Tests/FIRF64.cpp
         - file: ../Source/Tests/FIRQ7.cpp
         - file: ../Source/Tests/FIRQ15.cpp
@@ -100,10 +101,15 @@ project:
         - file: ../Source/Tests/LegacyCFFTF16.cpp
         - file: ../Source/Tests/MatInit.cpp
         - file: ../Source/Tests/MatInitF16.cpp
+        - file: ../Source/Tests/MatrixTrackGF16.cpp
         - file: ../Source/Tests/mfccdata.c
         - file: ../Source/Tests/mfccdata_f16.c
         - file: ../Source/Tests/MFCCF16.cpp
         - file: ../Source/Tests/MFCCF32.cpp
+        - file: ../Source/Tests/MFCCInitF16.cpp
+        - file: ../Source/Tests/MFCCInitF32.cpp
+        - file: ../Source/Tests/MFCCInitQ15.cpp
+        - file: ../Source/Tests/MFCCInitQ31.cpp
         - file: ../Source/Tests/MFCCQ15.cpp
         - file: ../Source/Tests/MFCCQ31.cpp
         - file: ../Source/Tests/MISCF16.cpp
