@@ -119,7 +119,7 @@ def build():
     rng = np.random.default_rng(20261203)
     q15 = [int(x) for x in rng.integers(-1000, 1001, 73)]
     q15 += [int(x) for x in rng.integers(-700, 701, 132)]
-    q15 += [8192] * 8 + [-32768, -32768]
+    q15 += [9000] * 4 + [-9000] * 4 + [-32768, -32768]  # Four taps of 32767 saturate both ways.
 
     q31 = [int(x) for x in rng.integers(-(1 << 24), 1 << 24, 73)]
     q31 += [int(x) for x in rng.integers(-(1 << 23), 1 << 23, 132)]
