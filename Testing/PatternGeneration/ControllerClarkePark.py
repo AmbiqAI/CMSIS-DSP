@@ -184,6 +184,13 @@ def first(pred, lo, hi):
     return lo
 
 
+def saturates(fn, tag, *args):
+    """Whether the model's 64-bit sum named tag leaves the q31 range (not merely equals a bound)."""
+    notes = []
+    fn(*args, note=notes.append)
+    return f'{tag} saturates' in notes
+
+
 def near(x):
     return [v for v in (x - 1, x, x + 1) if INT_MIN <= v <= INT_MAX]
 
@@ -194,10 +201,10 @@ def q31_pairs(rng):
                     *near(-overflows)})
     pairs = [(a, b) for a in edges for b in edges] + [model.CANCELLATION[0][:2]]
     # Where the sums start to saturate, with the other input at an edge.
-    pairs += [(INT_MAX, b) for b in near(first(lambda b: clarke(INT_MAX, b)[1] == INT_MAX, 0, overflows - 1))]
-    pairs += [(INT_MIN, b) for b in near(first(lambda b: clarke(INT_MIN, b)[1] > INT_MIN, -overflows + 1, 0))]
-    pairs += [(a, INT_MAX) for a in near(first(lambda a: inv_clarke(a, INT_MAX)[1] < INT_MAX, INT_MIN, 0))]
-    pairs += [(a, INT_MIN) for a in near(first(lambda a: inv_clarke(a, INT_MIN)[1] == INT_MIN, 0, INT_MAX))]
+    pairs += [(INT_MAX, b) for b in near(first(lambda b: saturates(model.clarke, 'clarke sum', INT_MAX, b), 0, overflows - 1))]
+    pairs += [(INT_MIN, b) for b in near(first(lambda b: not saturates(model.clarke, 'clarke sum', INT_MIN, b), -overflows + 1, 0))]
+    pairs += [(a, INT_MAX) for a in near(first(lambda a: not saturates(model.inv_clarke, 'inv_clarke sum', a, INT_MAX), INT_MIN, 0))]
+    pairs += [(a, INT_MIN) for a in near(first(lambda a: saturates(model.inv_clarke, 'inv_clarke sum', a, INT_MIN), 0, INT_MAX))]
     return pairs + [tuple(int(v) for v in p) for p in rng.integers(INT_MIN, INT_MAX, size=(64, 2), endpoint=True)]
 
 
@@ -209,10 +216,10 @@ def q31_quads(rng):
     values = [INT_MAX, INT_MIN, 0, 2**30, -1]
     trig = [INT_MAX, INT_MIN, 0, 0x5A82799A, -0x5A82799A]
     quads = [(a, b, s, c) for a in values for b in values for s in trig for c in trig] + list(model.CANCELLATION[1:])
-    quads += [(INT_MAX, INT_MAX, s, INT_MAX) for s in near(first(lambda s: park(INT_MAX, INT_MAX, s, INT_MAX)[0]
-                                                                   == INT_MAX, 0, INT_MAX))]
-    quads += [(INT_MAX, INT_MAX, s, INT_MAX) for s in near(first(lambda s: park(INT_MAX, INT_MAX, s, INT_MAX)[1]
-                                                                   < INT_MAX, INT_MIN, 0))]
+    quads += [(INT_MAX, INT_MAX, s, INT_MAX) for s in near(first(lambda s: saturates(model.park, 'park first', INT_MAX, INT_MAX, s,
+                                                                             INT_MAX), 0, INT_MAX))]
+    quads += [(INT_MAX, INT_MAX, s, INT_MAX) for s in near(first(lambda s: not saturates(model.park, 'park second', INT_MAX, INT_MAX, s,
+                                                                                 INT_MAX), INT_MIN, 0))]
     quads += [tuple(int(v) for v in q) for q in rng.integers(INT_MIN, INT_MAX, size=(32, 4), endpoint=True)]
     for theta in rng.uniform(-math.pi, math.pi, size=32):
         quads.append(tuple(int(v) for v in rng.integers(INT_MIN, INT_MAX, size=2, endpoint=True)) +

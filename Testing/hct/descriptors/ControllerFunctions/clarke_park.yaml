@@ -1,0 +1,9153 @@
+schema: hct/descriptor/1
+name: controller_clarke_f32_edge0
+entry: arm_clarke_f32
+params:
+  Ia: 0.0
+  Ib: 0.0
+---
+schema: hct/descriptor/1
+name: controller_clarke_f32_edge1
+entry: arm_clarke_f32
+params:
+  Ia: -0.0
+  Ib: 0.0
+---
+schema: hct/descriptor/1
+name: controller_clarke_f32_edge2
+entry: arm_clarke_f32
+params:
+  Ia: 0.0
+  Ib: -0.0
+---
+schema: hct/descriptor/1
+name: controller_clarke_f32_edge3
+entry: arm_clarke_f32
+params:
+  Ia: 1.0
+  Ib: -1.0
+---
+schema: hct/descriptor/1
+name: controller_clarke_f32_edge4
+entry: arm_clarke_f32
+params:
+  Ia: -1.0
+  Ib: 1.0
+---
+schema: hct/descriptor/1
+name: controller_clarke_f32_edge5
+entry: arm_clarke_f32
+params:
+  Ia: 0.5
+  Ib: 0.25
+---
+schema: hct/descriptor/1
+name: controller_clarke_f32_edge6
+entry: arm_clarke_f32
+params:
+  Ia: 1.0e-30
+  Ib: -1.0e-30
+---
+schema: hct/descriptor/1
+name: controller_clarke_f32_edge7
+entry: arm_clarke_f32
+params:
+  Ia: 1.0e+30
+  Ib: -1.0e+30
+---
+schema: hct/descriptor/1
+name: controller_clarke_f32_unit0
+entry: arm_clarke_f32
+params:
+  values: unit
+  draw: 0
+---
+schema: hct/descriptor/1
+name: controller_clarke_f32_unit1
+entry: arm_clarke_f32
+params:
+  values: unit
+  draw: 1
+---
+schema: hct/descriptor/1
+name: controller_clarke_f32_unit2
+entry: arm_clarke_f32
+params:
+  values: unit
+  draw: 2
+---
+schema: hct/descriptor/1
+name: controller_clarke_f32_unit3
+entry: arm_clarke_f32
+params:
+  values: unit
+  draw: 3
+---
+schema: hct/descriptor/1
+name: controller_clarke_f32_unit4
+entry: arm_clarke_f32
+params:
+  values: unit
+  draw: 4
+---
+schema: hct/descriptor/1
+name: controller_clarke_f32_unit5
+entry: arm_clarke_f32
+params:
+  values: unit
+  draw: 5
+---
+schema: hct/descriptor/1
+name: controller_clarke_f32_unit6
+entry: arm_clarke_f32
+params:
+  values: unit
+  draw: 6
+---
+schema: hct/descriptor/1
+name: controller_clarke_f32_unit7
+entry: arm_clarke_f32
+params:
+  values: unit
+  draw: 7
+---
+schema: hct/descriptor/1
+name: controller_clarke_f32_wide0
+entry: arm_clarke_f32
+params:
+  values: wide
+  draw: 0
+---
+schema: hct/descriptor/1
+name: controller_clarke_f32_wide1
+entry: arm_clarke_f32
+params:
+  values: wide
+  draw: 1
+---
+schema: hct/descriptor/1
+name: controller_clarke_f32_wide2
+entry: arm_clarke_f32
+params:
+  values: wide
+  draw: 2
+---
+schema: hct/descriptor/1
+name: controller_clarke_f32_wide3
+entry: arm_clarke_f32
+params:
+  values: wide
+  draw: 3
+---
+schema: hct/descriptor/1
+name: controller_clarke_f32_wide4
+entry: arm_clarke_f32
+params:
+  values: wide
+  draw: 4
+---
+schema: hct/descriptor/1
+name: controller_clarke_f32_wide5
+entry: arm_clarke_f32
+params:
+  values: wide
+  draw: 5
+---
+schema: hct/descriptor/1
+name: controller_clarke_f32_wide6
+entry: arm_clarke_f32
+params:
+  values: wide
+  draw: 6
+---
+schema: hct/descriptor/1
+name: controller_clarke_f32_wide7
+entry: arm_clarke_f32
+params:
+  values: wide
+  draw: 7
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge0
+entry: arm_clarke_q31
+params:
+  Ia: -2147483648
+  Ib: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge1
+entry: arm_clarke_q31
+params:
+  Ia: -2147483648
+  Ib: -2147483647
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge2
+entry: arm_clarke_q31
+params:
+  Ia: -2147483648
+  Ib: -1073741824
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge3
+entry: arm_clarke_q31
+params:
+  Ia: -2147483648
+  Ib: -1
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge4
+entry: arm_clarke_q31
+params:
+  Ia: -2147483648
+  Ib: 0
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge5
+entry: arm_clarke_q31
+params:
+  Ia: -2147483648
+  Ib: 1
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge6
+entry: arm_clarke_q31
+params:
+  Ia: -2147483648
+  Ib: 1073741824
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge7
+entry: arm_clarke_q31
+params:
+  Ia: -2147483648
+  Ib: 2147483646
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge8
+entry: arm_clarke_q31
+params:
+  Ia: -2147483648
+  Ib: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge9
+entry: arm_clarke_q31
+params:
+  Ia: -2147483647
+  Ib: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge10
+entry: arm_clarke_q31
+params:
+  Ia: -2147483647
+  Ib: -2147483647
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge11
+entry: arm_clarke_q31
+params:
+  Ia: -2147483647
+  Ib: -1073741824
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge12
+entry: arm_clarke_q31
+params:
+  Ia: -2147483647
+  Ib: -1
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge13
+entry: arm_clarke_q31
+params:
+  Ia: -2147483647
+  Ib: 0
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge14
+entry: arm_clarke_q31
+params:
+  Ia: -2147483647
+  Ib: 1
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge15
+entry: arm_clarke_q31
+params:
+  Ia: -2147483647
+  Ib: 1073741824
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge16
+entry: arm_clarke_q31
+params:
+  Ia: -2147483647
+  Ib: 2147483646
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge17
+entry: arm_clarke_q31
+params:
+  Ia: -2147483647
+  Ib: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge18
+entry: arm_clarke_q31
+params:
+  Ia: -1073741824
+  Ib: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge19
+entry: arm_clarke_q31
+params:
+  Ia: -1073741824
+  Ib: -2147483647
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge20
+entry: arm_clarke_q31
+params:
+  Ia: -1073741824
+  Ib: -1073741824
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge21
+entry: arm_clarke_q31
+params:
+  Ia: -1073741824
+  Ib: -1
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge22
+entry: arm_clarke_q31
+params:
+  Ia: -1073741824
+  Ib: 0
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge23
+entry: arm_clarke_q31
+params:
+  Ia: -1073741824
+  Ib: 1
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge24
+entry: arm_clarke_q31
+params:
+  Ia: -1073741824
+  Ib: 1073741824
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge25
+entry: arm_clarke_q31
+params:
+  Ia: -1073741824
+  Ib: 2147483646
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge26
+entry: arm_clarke_q31
+params:
+  Ia: -1073741824
+  Ib: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge27
+entry: arm_clarke_q31
+params:
+  Ia: -1
+  Ib: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge28
+entry: arm_clarke_q31
+params:
+  Ia: -1
+  Ib: -2147483647
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge29
+entry: arm_clarke_q31
+params:
+  Ia: -1
+  Ib: -1073741824
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge30
+entry: arm_clarke_q31
+params:
+  Ia: -1
+  Ib: -1
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge31
+entry: arm_clarke_q31
+params:
+  Ia: -1
+  Ib: 0
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge32
+entry: arm_clarke_q31
+params:
+  Ia: -1
+  Ib: 1
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge33
+entry: arm_clarke_q31
+params:
+  Ia: -1
+  Ib: 1073741824
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge34
+entry: arm_clarke_q31
+params:
+  Ia: -1
+  Ib: 2147483646
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge35
+entry: arm_clarke_q31
+params:
+  Ia: -1
+  Ib: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge36
+entry: arm_clarke_q31
+params:
+  Ia: 0
+  Ib: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge37
+entry: arm_clarke_q31
+params:
+  Ia: 0
+  Ib: -2147483647
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge38
+entry: arm_clarke_q31
+params:
+  Ia: 0
+  Ib: -1073741824
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge39
+entry: arm_clarke_q31
+params:
+  Ia: 0
+  Ib: -1
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge40
+entry: arm_clarke_q31
+params:
+  Ia: 0
+  Ib: 0
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge41
+entry: arm_clarke_q31
+params:
+  Ia: 0
+  Ib: 1
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge42
+entry: arm_clarke_q31
+params:
+  Ia: 0
+  Ib: 1073741824
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge43
+entry: arm_clarke_q31
+params:
+  Ia: 0
+  Ib: 2147483646
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge44
+entry: arm_clarke_q31
+params:
+  Ia: 0
+  Ib: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge45
+entry: arm_clarke_q31
+params:
+  Ia: 1
+  Ib: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge46
+entry: arm_clarke_q31
+params:
+  Ia: 1
+  Ib: -2147483647
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge47
+entry: arm_clarke_q31
+params:
+  Ia: 1
+  Ib: -1073741824
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge48
+entry: arm_clarke_q31
+params:
+  Ia: 1
+  Ib: -1
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge49
+entry: arm_clarke_q31
+params:
+  Ia: 1
+  Ib: 0
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge50
+entry: arm_clarke_q31
+params:
+  Ia: 1
+  Ib: 1
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge51
+entry: arm_clarke_q31
+params:
+  Ia: 1
+  Ib: 1073741824
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge52
+entry: arm_clarke_q31
+params:
+  Ia: 1
+  Ib: 2147483646
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge53
+entry: arm_clarke_q31
+params:
+  Ia: 1
+  Ib: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge54
+entry: arm_clarke_q31
+params:
+  Ia: 1073741824
+  Ib: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge55
+entry: arm_clarke_q31
+params:
+  Ia: 1073741824
+  Ib: -2147483647
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge56
+entry: arm_clarke_q31
+params:
+  Ia: 1073741824
+  Ib: -1073741824
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge57
+entry: arm_clarke_q31
+params:
+  Ia: 1073741824
+  Ib: -1
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge58
+entry: arm_clarke_q31
+params:
+  Ia: 1073741824
+  Ib: 0
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge59
+entry: arm_clarke_q31
+params:
+  Ia: 1073741824
+  Ib: 1
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge60
+entry: arm_clarke_q31
+params:
+  Ia: 1073741824
+  Ib: 1073741824
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge61
+entry: arm_clarke_q31
+params:
+  Ia: 1073741824
+  Ib: 2147483646
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge62
+entry: arm_clarke_q31
+params:
+  Ia: 1073741824
+  Ib: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge63
+entry: arm_clarke_q31
+params:
+  Ia: 2147483646
+  Ib: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge64
+entry: arm_clarke_q31
+params:
+  Ia: 2147483646
+  Ib: -2147483647
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge65
+entry: arm_clarke_q31
+params:
+  Ia: 2147483646
+  Ib: -1073741824
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge66
+entry: arm_clarke_q31
+params:
+  Ia: 2147483646
+  Ib: -1
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge67
+entry: arm_clarke_q31
+params:
+  Ia: 2147483646
+  Ib: 0
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge68
+entry: arm_clarke_q31
+params:
+  Ia: 2147483646
+  Ib: 1
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge69
+entry: arm_clarke_q31
+params:
+  Ia: 2147483646
+  Ib: 1073741824
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge70
+entry: arm_clarke_q31
+params:
+  Ia: 2147483646
+  Ib: 2147483646
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge71
+entry: arm_clarke_q31
+params:
+  Ia: 2147483646
+  Ib: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge72
+entry: arm_clarke_q31
+params:
+  Ia: 2147483647
+  Ib: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge73
+entry: arm_clarke_q31
+params:
+  Ia: 2147483647
+  Ib: -2147483647
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge74
+entry: arm_clarke_q31
+params:
+  Ia: 2147483647
+  Ib: -1073741824
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge75
+entry: arm_clarke_q31
+params:
+  Ia: 2147483647
+  Ib: -1
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge76
+entry: arm_clarke_q31
+params:
+  Ia: 2147483647
+  Ib: 0
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge77
+entry: arm_clarke_q31
+params:
+  Ia: 2147483647
+  Ib: 1
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge78
+entry: arm_clarke_q31
+params:
+  Ia: 2147483647
+  Ib: 1073741824
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge79
+entry: arm_clarke_q31
+params:
+  Ia: 2147483647
+  Ib: 2147483646
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge80
+entry: arm_clarke_q31
+params:
+  Ia: 2147483647
+  Ib: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge81
+entry: arm_clarke_q31
+params:
+  Ia: 0
+  Ib: 1859775393
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge82
+entry: arm_clarke_q31
+params:
+  Ia: 0
+  Ib: 1859775394
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge83
+entry: arm_clarke_q31
+params:
+  Ia: 0
+  Ib: 1859775395
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge84
+entry: arm_clarke_q31
+params:
+  Ia: 0
+  Ib: -1859775395
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge85
+entry: arm_clarke_q31
+params:
+  Ia: 0
+  Ib: -1859775394
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge86
+entry: arm_clarke_q31
+params:
+  Ia: 0
+  Ib: -1859775393
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge87
+entry: arm_clarke_q31
+params:
+  Ia: 2147483647
+  Ib: 786033570
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge88
+entry: arm_clarke_q31
+params:
+  Ia: 2147483647
+  Ib: 786033571
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge89
+entry: arm_clarke_q31
+params:
+  Ia: 2147483647
+  Ib: 786033572
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge90
+entry: arm_clarke_q31
+params:
+  Ia: -2147483648
+  Ib: -786033569
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge91
+entry: arm_clarke_q31
+params:
+  Ia: -2147483648
+  Ib: -786033570
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_edge92
+entry: arm_clarke_q31
+params:
+  Ia: -2147483648
+  Ib: -786033571
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_full0
+entry: arm_clarke_q31
+params:
+  values: full
+  draw: 0
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_full1
+entry: arm_clarke_q31
+params:
+  values: full
+  draw: 1
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_full2
+entry: arm_clarke_q31
+params:
+  values: full
+  draw: 2
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_full3
+entry: arm_clarke_q31
+params:
+  values: full
+  draw: 3
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_full4
+entry: arm_clarke_q31
+params:
+  values: full
+  draw: 4
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_full5
+entry: arm_clarke_q31
+params:
+  values: full
+  draw: 5
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_full6
+entry: arm_clarke_q31
+params:
+  values: full
+  draw: 6
+---
+schema: hct/descriptor/1
+name: controller_clarke_q31_full7
+entry: arm_clarke_q31
+params:
+  values: full
+  draw: 7
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_f32_edge0
+entry: arm_inv_clarke_f32
+params:
+  Ialpha: 0.0
+  Ibeta: 0.0
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_f32_edge1
+entry: arm_inv_clarke_f32
+params:
+  Ialpha: -0.0
+  Ibeta: 0.0
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_f32_edge2
+entry: arm_inv_clarke_f32
+params:
+  Ialpha: 0.0
+  Ibeta: -0.0
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_f32_edge3
+entry: arm_inv_clarke_f32
+params:
+  Ialpha: 1.0
+  Ibeta: -1.0
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_f32_edge4
+entry: arm_inv_clarke_f32
+params:
+  Ialpha: -1.0
+  Ibeta: 1.0
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_f32_edge5
+entry: arm_inv_clarke_f32
+params:
+  Ialpha: 0.5
+  Ibeta: 0.25
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_f32_edge6
+entry: arm_inv_clarke_f32
+params:
+  Ialpha: 1.0e-30
+  Ibeta: -1.0e-30
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_f32_edge7
+entry: arm_inv_clarke_f32
+params:
+  Ialpha: 1.0e+30
+  Ibeta: -1.0e+30
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_f32_unit0
+entry: arm_inv_clarke_f32
+params:
+  values: unit
+  draw: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_f32_unit1
+entry: arm_inv_clarke_f32
+params:
+  values: unit
+  draw: 1
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_f32_unit2
+entry: arm_inv_clarke_f32
+params:
+  values: unit
+  draw: 2
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_f32_unit3
+entry: arm_inv_clarke_f32
+params:
+  values: unit
+  draw: 3
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_f32_unit4
+entry: arm_inv_clarke_f32
+params:
+  values: unit
+  draw: 4
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_f32_unit5
+entry: arm_inv_clarke_f32
+params:
+  values: unit
+  draw: 5
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_f32_unit6
+entry: arm_inv_clarke_f32
+params:
+  values: unit
+  draw: 6
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_f32_unit7
+entry: arm_inv_clarke_f32
+params:
+  values: unit
+  draw: 7
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_f32_wide0
+entry: arm_inv_clarke_f32
+params:
+  values: wide
+  draw: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_f32_wide1
+entry: arm_inv_clarke_f32
+params:
+  values: wide
+  draw: 1
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_f32_wide2
+entry: arm_inv_clarke_f32
+params:
+  values: wide
+  draw: 2
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_f32_wide3
+entry: arm_inv_clarke_f32
+params:
+  values: wide
+  draw: 3
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_f32_wide4
+entry: arm_inv_clarke_f32
+params:
+  values: wide
+  draw: 4
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_f32_wide5
+entry: arm_inv_clarke_f32
+params:
+  values: wide
+  draw: 5
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_f32_wide6
+entry: arm_inv_clarke_f32
+params:
+  values: wide
+  draw: 6
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_f32_wide7
+entry: arm_inv_clarke_f32
+params:
+  values: wide
+  draw: 7
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge0
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge1
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: -2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge2
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: -1073741824
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge3
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: -1
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge4
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge5
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: 1
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge6
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: 1073741824
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge7
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: 2147483646
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge8
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge9
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge10
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: -2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge11
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: -1073741824
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge12
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: -1
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge13
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge14
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: 1
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge15
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: 1073741824
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge16
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: 2147483646
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge17
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge18
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -1073741824
+  Ibeta: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge19
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -1073741824
+  Ibeta: -2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge20
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -1073741824
+  Ibeta: -1073741824
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge21
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -1073741824
+  Ibeta: -1
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge22
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -1073741824
+  Ibeta: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge23
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -1073741824
+  Ibeta: 1
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge24
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -1073741824
+  Ibeta: 1073741824
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge25
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -1073741824
+  Ibeta: 2147483646
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge26
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -1073741824
+  Ibeta: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge27
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -1
+  Ibeta: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge28
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -1
+  Ibeta: -2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge29
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -1
+  Ibeta: -1073741824
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge30
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -1
+  Ibeta: -1
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge31
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -1
+  Ibeta: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge32
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -1
+  Ibeta: 1
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge33
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -1
+  Ibeta: 1073741824
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge34
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -1
+  Ibeta: 2147483646
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge35
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -1
+  Ibeta: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge36
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 0
+  Ibeta: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge37
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 0
+  Ibeta: -2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge38
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 0
+  Ibeta: -1073741824
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge39
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 0
+  Ibeta: -1
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge40
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 0
+  Ibeta: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge41
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 0
+  Ibeta: 1
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge42
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 0
+  Ibeta: 1073741824
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge43
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 0
+  Ibeta: 2147483646
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge44
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 0
+  Ibeta: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge45
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 1
+  Ibeta: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge46
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 1
+  Ibeta: -2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge47
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 1
+  Ibeta: -1073741824
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge48
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 1
+  Ibeta: -1
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge49
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 1
+  Ibeta: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge50
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 1
+  Ibeta: 1
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge51
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 1
+  Ibeta: 1073741824
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge52
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 1
+  Ibeta: 2147483646
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge53
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 1
+  Ibeta: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge54
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 1073741824
+  Ibeta: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge55
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 1073741824
+  Ibeta: -2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge56
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 1073741824
+  Ibeta: -1073741824
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge57
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 1073741824
+  Ibeta: -1
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge58
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 1073741824
+  Ibeta: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge59
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 1073741824
+  Ibeta: 1
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge60
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 1073741824
+  Ibeta: 1073741824
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge61
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 1073741824
+  Ibeta: 2147483646
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge62
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 1073741824
+  Ibeta: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge63
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge64
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: -2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge65
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: -1073741824
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge66
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: -1
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge67
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge68
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: 1
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge69
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: 1073741824
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge70
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: 2147483646
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge71
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge72
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge73
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: -2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge74
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: -1073741824
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge75
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: -1
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge76
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge77
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: 1
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge78
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: 1073741824
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge79
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: 2147483646
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge80
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge81
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -575416510
+  Ibeta: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge82
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -575416511
+  Ibeta: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge83
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: -575416512
+  Ibeta: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge84
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 575416511
+  Ibeta: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge85
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 575416512
+  Ibeta: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_edge86
+entry: arm_inv_clarke_q31
+params:
+  Ialpha: 575416513
+  Ibeta: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_full0
+entry: arm_inv_clarke_q31
+params:
+  values: full
+  draw: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_full1
+entry: arm_inv_clarke_q31
+params:
+  values: full
+  draw: 1
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_full2
+entry: arm_inv_clarke_q31
+params:
+  values: full
+  draw: 2
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_full3
+entry: arm_inv_clarke_q31
+params:
+  values: full
+  draw: 3
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_full4
+entry: arm_inv_clarke_q31
+params:
+  values: full
+  draw: 4
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_full5
+entry: arm_inv_clarke_q31
+params:
+  values: full
+  draw: 5
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_full6
+entry: arm_inv_clarke_q31
+params:
+  values: full
+  draw: 6
+---
+schema: hct/descriptor/1
+name: controller_inv_clarke_q31_full7
+entry: arm_inv_clarke_q31
+params:
+  values: full
+  draw: 7
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge0
+entry: arm_park_f32
+params:
+  Ialpha: 0.0
+  Ibeta: 0.0
+  sinVal: 0.0
+  cosVal: 1.0
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge1
+entry: arm_park_f32
+params:
+  Ialpha: 0.0
+  Ibeta: 0.0
+  sinVal: 1.0
+  cosVal: 0.0
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge2
+entry: arm_park_f32
+params:
+  Ialpha: 0.0
+  Ibeta: 0.0
+  sinVal: -1.0
+  cosVal: 0.0
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge3
+entry: arm_park_f32
+params:
+  Ialpha: 0.0
+  Ibeta: 0.0
+  sinVal: 0.0
+  cosVal: -1.0
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge4
+entry: arm_park_f32
+params:
+  Ialpha: 0.0
+  Ibeta: 0.0
+  sinVal: 0.70710677
+  cosVal: 0.70710677
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge5
+entry: arm_park_f32
+params:
+  Ialpha: -0.0
+  Ibeta: 0.0
+  sinVal: 0.0
+  cosVal: 1.0
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge6
+entry: arm_park_f32
+params:
+  Ialpha: -0.0
+  Ibeta: 0.0
+  sinVal: 1.0
+  cosVal: 0.0
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge7
+entry: arm_park_f32
+params:
+  Ialpha: -0.0
+  Ibeta: 0.0
+  sinVal: -1.0
+  cosVal: 0.0
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge8
+entry: arm_park_f32
+params:
+  Ialpha: -0.0
+  Ibeta: 0.0
+  sinVal: 0.0
+  cosVal: -1.0
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge9
+entry: arm_park_f32
+params:
+  Ialpha: -0.0
+  Ibeta: 0.0
+  sinVal: 0.70710677
+  cosVal: 0.70710677
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge10
+entry: arm_park_f32
+params:
+  Ialpha: 0.0
+  Ibeta: -0.0
+  sinVal: 0.0
+  cosVal: 1.0
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge11
+entry: arm_park_f32
+params:
+  Ialpha: 0.0
+  Ibeta: -0.0
+  sinVal: 1.0
+  cosVal: 0.0
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge12
+entry: arm_park_f32
+params:
+  Ialpha: 0.0
+  Ibeta: -0.0
+  sinVal: -1.0
+  cosVal: 0.0
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge13
+entry: arm_park_f32
+params:
+  Ialpha: 0.0
+  Ibeta: -0.0
+  sinVal: 0.0
+  cosVal: -1.0
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge14
+entry: arm_park_f32
+params:
+  Ialpha: 0.0
+  Ibeta: -0.0
+  sinVal: 0.70710677
+  cosVal: 0.70710677
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge15
+entry: arm_park_f32
+params:
+  Ialpha: 1.0
+  Ibeta: -1.0
+  sinVal: 0.0
+  cosVal: 1.0
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge16
+entry: arm_park_f32
+params:
+  Ialpha: 1.0
+  Ibeta: -1.0
+  sinVal: 1.0
+  cosVal: 0.0
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge17
+entry: arm_park_f32
+params:
+  Ialpha: 1.0
+  Ibeta: -1.0
+  sinVal: -1.0
+  cosVal: 0.0
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge18
+entry: arm_park_f32
+params:
+  Ialpha: 1.0
+  Ibeta: -1.0
+  sinVal: 0.0
+  cosVal: -1.0
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge19
+entry: arm_park_f32
+params:
+  Ialpha: 1.0
+  Ibeta: -1.0
+  sinVal: 0.70710677
+  cosVal: 0.70710677
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge20
+entry: arm_park_f32
+params:
+  Ialpha: -1.0
+  Ibeta: 1.0
+  sinVal: 0.0
+  cosVal: 1.0
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge21
+entry: arm_park_f32
+params:
+  Ialpha: -1.0
+  Ibeta: 1.0
+  sinVal: 1.0
+  cosVal: 0.0
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge22
+entry: arm_park_f32
+params:
+  Ialpha: -1.0
+  Ibeta: 1.0
+  sinVal: -1.0
+  cosVal: 0.0
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge23
+entry: arm_park_f32
+params:
+  Ialpha: -1.0
+  Ibeta: 1.0
+  sinVal: 0.0
+  cosVal: -1.0
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge24
+entry: arm_park_f32
+params:
+  Ialpha: -1.0
+  Ibeta: 1.0
+  sinVal: 0.70710677
+  cosVal: 0.70710677
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge25
+entry: arm_park_f32
+params:
+  Ialpha: 0.5
+  Ibeta: 0.25
+  sinVal: 0.0
+  cosVal: 1.0
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge26
+entry: arm_park_f32
+params:
+  Ialpha: 0.5
+  Ibeta: 0.25
+  sinVal: 1.0
+  cosVal: 0.0
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge27
+entry: arm_park_f32
+params:
+  Ialpha: 0.5
+  Ibeta: 0.25
+  sinVal: -1.0
+  cosVal: 0.0
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge28
+entry: arm_park_f32
+params:
+  Ialpha: 0.5
+  Ibeta: 0.25
+  sinVal: 0.0
+  cosVal: -1.0
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge29
+entry: arm_park_f32
+params:
+  Ialpha: 0.5
+  Ibeta: 0.25
+  sinVal: 0.70710677
+  cosVal: 0.70710677
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge30
+entry: arm_park_f32
+params:
+  Ialpha: 1.0e-30
+  Ibeta: -1.0e-30
+  sinVal: 0.0
+  cosVal: 1.0
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge31
+entry: arm_park_f32
+params:
+  Ialpha: 1.0e-30
+  Ibeta: -1.0e-30
+  sinVal: 1.0
+  cosVal: 0.0
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge32
+entry: arm_park_f32
+params:
+  Ialpha: 1.0e-30
+  Ibeta: -1.0e-30
+  sinVal: -1.0
+  cosVal: 0.0
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge33
+entry: arm_park_f32
+params:
+  Ialpha: 1.0e-30
+  Ibeta: -1.0e-30
+  sinVal: 0.0
+  cosVal: -1.0
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge34
+entry: arm_park_f32
+params:
+  Ialpha: 1.0e-30
+  Ibeta: -1.0e-30
+  sinVal: 0.70710677
+  cosVal: 0.70710677
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge35
+entry: arm_park_f32
+params:
+  Ialpha: 1.0e+30
+  Ibeta: -1.0e+30
+  sinVal: 0.0
+  cosVal: 1.0
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge36
+entry: arm_park_f32
+params:
+  Ialpha: 1.0e+30
+  Ibeta: -1.0e+30
+  sinVal: 1.0
+  cosVal: 0.0
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge37
+entry: arm_park_f32
+params:
+  Ialpha: 1.0e+30
+  Ibeta: -1.0e+30
+  sinVal: -1.0
+  cosVal: 0.0
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge38
+entry: arm_park_f32
+params:
+  Ialpha: 1.0e+30
+  Ibeta: -1.0e+30
+  sinVal: 0.0
+  cosVal: -1.0
+---
+schema: hct/descriptor/1
+name: controller_park_f32_edge39
+entry: arm_park_f32
+params:
+  Ialpha: 1.0e+30
+  Ibeta: -1.0e+30
+  sinVal: 0.70710677
+  cosVal: 0.70710677
+---
+schema: hct/descriptor/1
+name: controller_park_f32_unit0
+entry: arm_park_f32
+params:
+  values: unit
+  draw: 0
+---
+schema: hct/descriptor/1
+name: controller_park_f32_unit1
+entry: arm_park_f32
+params:
+  values: unit
+  draw: 1
+---
+schema: hct/descriptor/1
+name: controller_park_f32_unit2
+entry: arm_park_f32
+params:
+  values: unit
+  draw: 2
+---
+schema: hct/descriptor/1
+name: controller_park_f32_unit3
+entry: arm_park_f32
+params:
+  values: unit
+  draw: 3
+---
+schema: hct/descriptor/1
+name: controller_park_f32_unit4
+entry: arm_park_f32
+params:
+  values: unit
+  draw: 4
+---
+schema: hct/descriptor/1
+name: controller_park_f32_unit5
+entry: arm_park_f32
+params:
+  values: unit
+  draw: 5
+---
+schema: hct/descriptor/1
+name: controller_park_f32_unit6
+entry: arm_park_f32
+params:
+  values: unit
+  draw: 6
+---
+schema: hct/descriptor/1
+name: controller_park_f32_unit7
+entry: arm_park_f32
+params:
+  values: unit
+  draw: 7
+---
+schema: hct/descriptor/1
+name: controller_park_f32_wide0
+entry: arm_park_f32
+params:
+  values: wide
+  draw: 0
+---
+schema: hct/descriptor/1
+name: controller_park_f32_wide1
+entry: arm_park_f32
+params:
+  values: wide
+  draw: 1
+---
+schema: hct/descriptor/1
+name: controller_park_f32_wide2
+entry: arm_park_f32
+params:
+  values: wide
+  draw: 2
+---
+schema: hct/descriptor/1
+name: controller_park_f32_wide3
+entry: arm_park_f32
+params:
+  values: wide
+  draw: 3
+---
+schema: hct/descriptor/1
+name: controller_park_f32_wide4
+entry: arm_park_f32
+params:
+  values: wide
+  draw: 4
+---
+schema: hct/descriptor/1
+name: controller_park_f32_wide5
+entry: arm_park_f32
+params:
+  values: wide
+  draw: 5
+---
+schema: hct/descriptor/1
+name: controller_park_f32_wide6
+entry: arm_park_f32
+params:
+  values: wide
+  draw: 6
+---
+schema: hct/descriptor/1
+name: controller_park_f32_wide7
+entry: arm_park_f32
+params:
+  values: wide
+  draw: 7
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge0
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: -2147483648
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge1
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: -2147483648
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge2
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: -2147483648
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge3
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: -2147483648
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge4
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: -2147483648
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge5
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: -2147483648
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge6
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: -2147483648
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge7
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: -2147483647
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge8
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: -2147483647
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge9
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: -2147483647
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge10
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: -2147483647
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge11
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: -2147483647
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge12
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: -2147483647
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge13
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: -2147483647
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge14
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: -1
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge15
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: -1
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge16
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: -1
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge17
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: -1
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge18
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: -1
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge19
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: -1
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge20
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: -1
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge21
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: 0
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge22
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: 0
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge23
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: 0
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge24
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: 0
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge25
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: 0
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge26
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: 0
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge27
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: 0
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge28
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: 1
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge29
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: 1
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge30
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: 1
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge31
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: 1
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge32
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: 1
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge33
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: 1
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge34
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: 1
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge35
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: 2147483646
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge36
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: 2147483646
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge37
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: 2147483646
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge38
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: 2147483646
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge39
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: 2147483646
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge40
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: 2147483646
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge41
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: 2147483646
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge42
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: 2147483647
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge43
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: 2147483647
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge44
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: 2147483647
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge45
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: 2147483647
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge46
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: 2147483647
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge47
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: 2147483647
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge48
+entry: arm_park_q31
+params:
+  Ialpha: -2147483648
+  Ibeta: 2147483647
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge49
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: -2147483648
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge50
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: -2147483648
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge51
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: -2147483648
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge52
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: -2147483648
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge53
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: -2147483648
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge54
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: -2147483648
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge55
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: -2147483648
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge56
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: -2147483647
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge57
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: -2147483647
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge58
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: -2147483647
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge59
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: -2147483647
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge60
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: -2147483647
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge61
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: -2147483647
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge62
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: -2147483647
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge63
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: -1
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge64
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: -1
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge65
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: -1
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge66
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: -1
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge67
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: -1
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge68
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: -1
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge69
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: -1
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge70
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: 0
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge71
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: 0
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge72
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: 0
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge73
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: 0
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge74
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: 0
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge75
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: 0
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge76
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: 0
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge77
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: 1
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge78
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: 1
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge79
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: 1
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge80
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: 1
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge81
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: 1
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge82
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: 1
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge83
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: 1
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge84
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: 2147483646
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge85
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: 2147483646
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge86
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: 2147483646
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge87
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: 2147483646
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge88
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: 2147483646
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge89
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: 2147483646
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge90
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: 2147483646
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge91
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: 2147483647
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge92
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: 2147483647
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge93
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: 2147483647
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge94
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: 2147483647
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge95
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: 2147483647
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge96
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: 2147483647
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge97
+entry: arm_park_q31
+params:
+  Ialpha: -2147483647
+  Ibeta: 2147483647
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge98
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: -2147483648
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge99
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: -2147483648
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge100
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: -2147483648
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge101
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: -2147483648
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge102
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: -2147483648
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge103
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: -2147483648
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge104
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: -2147483648
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge105
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: -2147483647
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge106
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: -2147483647
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge107
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: -2147483647
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge108
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: -2147483647
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge109
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: -2147483647
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge110
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: -2147483647
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge111
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: -2147483647
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge112
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: -1
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge113
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: -1
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge114
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: -1
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge115
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: -1
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge116
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: -1
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge117
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: -1
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge118
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: -1
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge119
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: 0
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge120
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: 0
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge121
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: 0
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge122
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: 0
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge123
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: 0
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge124
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: 0
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge125
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: 0
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge126
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: 1
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge127
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: 1
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge128
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: 1
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge129
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: 1
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge130
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: 1
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge131
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: 1
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge132
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: 1
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge133
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: 2147483646
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge134
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: 2147483646
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge135
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: 2147483646
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge136
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: 2147483646
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge137
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: 2147483646
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge138
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: 2147483646
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge139
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: 2147483646
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge140
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: 2147483647
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge141
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: 2147483647
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge142
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: 2147483647
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge143
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: 2147483647
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge144
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: 2147483647
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge145
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: 2147483647
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge146
+entry: arm_park_q31
+params:
+  Ialpha: -1
+  Ibeta: 2147483647
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge147
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: -2147483648
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge148
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: -2147483648
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge149
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: -2147483648
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge150
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: -2147483648
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge151
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: -2147483648
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge152
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: -2147483648
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge153
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: -2147483648
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge154
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: -2147483647
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge155
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: -2147483647
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge156
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: -2147483647
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge157
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: -2147483647
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge158
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: -2147483647
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge159
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: -2147483647
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge160
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: -2147483647
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge161
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: -1
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge162
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: -1
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge163
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: -1
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge164
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: -1
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge165
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: -1
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge166
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: -1
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge167
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: -1
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge168
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: 0
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge169
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: 0
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge170
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: 0
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge171
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: 0
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge172
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: 0
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge173
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: 0
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge174
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: 0
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge175
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: 1
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge176
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: 1
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge177
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: 1
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge178
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: 1
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge179
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: 1
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge180
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: 1
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge181
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: 1
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge182
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: 2147483646
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge183
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: 2147483646
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge184
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: 2147483646
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge185
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: 2147483646
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge186
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: 2147483646
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge187
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: 2147483646
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge188
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: 2147483646
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge189
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: 2147483647
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge190
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: 2147483647
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge191
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: 2147483647
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge192
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: 2147483647
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge193
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: 2147483647
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge194
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: 2147483647
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge195
+entry: arm_park_q31
+params:
+  Ialpha: 0
+  Ibeta: 2147483647
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge196
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: -2147483648
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge197
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: -2147483648
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge198
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: -2147483648
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge199
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: -2147483648
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge200
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: -2147483648
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge201
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: -2147483648
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge202
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: -2147483648
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge203
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: -2147483647
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge204
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: -2147483647
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge205
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: -2147483647
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge206
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: -2147483647
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge207
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: -2147483647
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge208
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: -2147483647
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge209
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: -2147483647
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge210
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: -1
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge211
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: -1
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge212
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: -1
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge213
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: -1
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge214
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: -1
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge215
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: -1
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge216
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: -1
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge217
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: 0
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge218
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: 0
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge219
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: 0
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge220
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: 0
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge221
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: 0
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge222
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: 0
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge223
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: 0
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge224
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: 1
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge225
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: 1
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge226
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: 1
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge227
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: 1
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge228
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: 1
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge229
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: 1
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge230
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: 1
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge231
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: 2147483646
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge232
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: 2147483646
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge233
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: 2147483646
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge234
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: 2147483646
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge235
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: 2147483646
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge236
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: 2147483646
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge237
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: 2147483646
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge238
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: 2147483647
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge239
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: 2147483647
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge240
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: 2147483647
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge241
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: 2147483647
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge242
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: 2147483647
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge243
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: 2147483647
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge244
+entry: arm_park_q31
+params:
+  Ialpha: 1
+  Ibeta: 2147483647
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge245
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: -2147483648
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge246
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: -2147483648
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge247
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: -2147483648
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge248
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: -2147483648
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge249
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: -2147483648
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge250
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: -2147483648
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge251
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: -2147483648
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge252
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: -2147483647
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge253
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: -2147483647
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge254
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: -2147483647
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge255
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: -2147483647
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge256
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: -2147483647
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge257
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: -2147483647
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge258
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: -2147483647
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge259
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: -1
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge260
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: -1
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge261
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: -1
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge262
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: -1
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge263
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: -1
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge264
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: -1
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge265
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: -1
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge266
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: 0
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge267
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: 0
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge268
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: 0
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge269
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: 0
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge270
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: 0
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge271
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: 0
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge272
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: 0
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge273
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: 1
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge274
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: 1
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge275
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: 1
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge276
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: 1
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge277
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: 1
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge278
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: 1
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge279
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: 1
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge280
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: 2147483646
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge281
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: 2147483646
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge282
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: 2147483646
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge283
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: 2147483646
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge284
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: 2147483646
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge285
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: 2147483646
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge286
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: 2147483646
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge287
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: 2147483647
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge288
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: 2147483647
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge289
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: 2147483647
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge290
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: 2147483647
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge291
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: 2147483647
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge292
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: 2147483647
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge293
+entry: arm_park_q31
+params:
+  Ialpha: 2147483646
+  Ibeta: 2147483647
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge294
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: -2147483648
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge295
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: -2147483648
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge296
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: -2147483648
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge297
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: -2147483648
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge298
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: -2147483648
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge299
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: -2147483648
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge300
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: -2147483648
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge301
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: -2147483647
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge302
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: -2147483647
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge303
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: -2147483647
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge304
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: -2147483647
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge305
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: -2147483647
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge306
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: -2147483647
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge307
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: -2147483647
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge308
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: -1
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge309
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: -1
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge310
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: -1
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge311
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: -1
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge312
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: -1
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge313
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: -1
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge314
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: -1
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge315
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: 0
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge316
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: 0
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge317
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: 0
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge318
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: 0
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge319
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: 0
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge320
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: 0
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge321
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: 0
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge322
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: 1
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge323
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: 1
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge324
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: 1
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge325
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: 1
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge326
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: 1
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge327
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: 1
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge328
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: 1
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge329
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: 2147483646
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge330
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: 2147483646
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge331
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: 2147483646
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge332
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: 2147483646
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge333
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: 2147483646
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge334
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: 2147483646
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge335
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: 2147483646
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge336
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: 2147483647
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge337
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: 2147483647
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge338
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: 2147483647
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge339
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: 2147483647
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge340
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: 2147483647
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge341
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: 2147483647
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge342
+entry: arm_park_q31
+params:
+  Ialpha: 2147483647
+  Ibeta: 2147483647
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge343
+entry: arm_park_q31
+params:
+  Ialpha: 1073741824
+  Ibeta: -1073741825
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge344
+entry: arm_park_q31
+params:
+  Ialpha: 1073741824
+  Ibeta: -1073741826
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge345
+entry: arm_park_q31
+params:
+  Ialpha: 1073741824
+  Ibeta: -1073741827
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge346
+entry: arm_park_q31
+params:
+  Ialpha: 1073741824
+  Ibeta: 1073741825
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge347
+entry: arm_park_q31
+params:
+  Ialpha: 1073741824
+  Ibeta: 1073741826
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge348
+entry: arm_park_q31
+params:
+  Ialpha: 1073741824
+  Ibeta: 1073741827
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge349
+entry: arm_park_q31
+params:
+  Ialpha: -1073741824
+  Ibeta: -1073741824
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge350
+entry: arm_park_q31
+params:
+  Ialpha: -1073741824
+  Ibeta: -1073741825
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge351
+entry: arm_park_q31
+params:
+  Ialpha: -1073741824
+  Ibeta: -1073741826
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge352
+entry: arm_park_q31
+params:
+  Ialpha: -1073741824
+  Ibeta: 1073741824
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge353
+entry: arm_park_q31
+params:
+  Ialpha: -1073741824
+  Ibeta: 1073741825
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_edge354
+entry: arm_park_q31
+params:
+  Ialpha: -1073741824
+  Ibeta: 1073741826
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_park_q31_full0
+entry: arm_park_q31
+params:
+  values: full
+  draw: 0
+---
+schema: hct/descriptor/1
+name: controller_park_q31_full1
+entry: arm_park_q31
+params:
+  values: full
+  draw: 1
+---
+schema: hct/descriptor/1
+name: controller_park_q31_full2
+entry: arm_park_q31
+params:
+  values: full
+  draw: 2
+---
+schema: hct/descriptor/1
+name: controller_park_q31_full3
+entry: arm_park_q31
+params:
+  values: full
+  draw: 3
+---
+schema: hct/descriptor/1
+name: controller_park_q31_full4
+entry: arm_park_q31
+params:
+  values: full
+  draw: 4
+---
+schema: hct/descriptor/1
+name: controller_park_q31_full5
+entry: arm_park_q31
+params:
+  values: full
+  draw: 5
+---
+schema: hct/descriptor/1
+name: controller_park_q31_full6
+entry: arm_park_q31
+params:
+  values: full
+  draw: 6
+---
+schema: hct/descriptor/1
+name: controller_park_q31_full7
+entry: arm_park_q31
+params:
+  values: full
+  draw: 7
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge0
+entry: arm_inv_park_f32
+params:
+  Id: 0.0
+  Iq: 0.0
+  sinVal: 0.0
+  cosVal: 1.0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge1
+entry: arm_inv_park_f32
+params:
+  Id: 0.0
+  Iq: 0.0
+  sinVal: 1.0
+  cosVal: 0.0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge2
+entry: arm_inv_park_f32
+params:
+  Id: 0.0
+  Iq: 0.0
+  sinVal: -1.0
+  cosVal: 0.0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge3
+entry: arm_inv_park_f32
+params:
+  Id: 0.0
+  Iq: 0.0
+  sinVal: 0.0
+  cosVal: -1.0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge4
+entry: arm_inv_park_f32
+params:
+  Id: 0.0
+  Iq: 0.0
+  sinVal: 0.70710677
+  cosVal: 0.70710677
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge5
+entry: arm_inv_park_f32
+params:
+  Id: -0.0
+  Iq: 0.0
+  sinVal: 0.0
+  cosVal: 1.0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge6
+entry: arm_inv_park_f32
+params:
+  Id: -0.0
+  Iq: 0.0
+  sinVal: 1.0
+  cosVal: 0.0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge7
+entry: arm_inv_park_f32
+params:
+  Id: -0.0
+  Iq: 0.0
+  sinVal: -1.0
+  cosVal: 0.0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge8
+entry: arm_inv_park_f32
+params:
+  Id: -0.0
+  Iq: 0.0
+  sinVal: 0.0
+  cosVal: -1.0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge9
+entry: arm_inv_park_f32
+params:
+  Id: -0.0
+  Iq: 0.0
+  sinVal: 0.70710677
+  cosVal: 0.70710677
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge10
+entry: arm_inv_park_f32
+params:
+  Id: 0.0
+  Iq: -0.0
+  sinVal: 0.0
+  cosVal: 1.0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge11
+entry: arm_inv_park_f32
+params:
+  Id: 0.0
+  Iq: -0.0
+  sinVal: 1.0
+  cosVal: 0.0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge12
+entry: arm_inv_park_f32
+params:
+  Id: 0.0
+  Iq: -0.0
+  sinVal: -1.0
+  cosVal: 0.0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge13
+entry: arm_inv_park_f32
+params:
+  Id: 0.0
+  Iq: -0.0
+  sinVal: 0.0
+  cosVal: -1.0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge14
+entry: arm_inv_park_f32
+params:
+  Id: 0.0
+  Iq: -0.0
+  sinVal: 0.70710677
+  cosVal: 0.70710677
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge15
+entry: arm_inv_park_f32
+params:
+  Id: 1.0
+  Iq: -1.0
+  sinVal: 0.0
+  cosVal: 1.0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge16
+entry: arm_inv_park_f32
+params:
+  Id: 1.0
+  Iq: -1.0
+  sinVal: 1.0
+  cosVal: 0.0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge17
+entry: arm_inv_park_f32
+params:
+  Id: 1.0
+  Iq: -1.0
+  sinVal: -1.0
+  cosVal: 0.0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge18
+entry: arm_inv_park_f32
+params:
+  Id: 1.0
+  Iq: -1.0
+  sinVal: 0.0
+  cosVal: -1.0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge19
+entry: arm_inv_park_f32
+params:
+  Id: 1.0
+  Iq: -1.0
+  sinVal: 0.70710677
+  cosVal: 0.70710677
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge20
+entry: arm_inv_park_f32
+params:
+  Id: -1.0
+  Iq: 1.0
+  sinVal: 0.0
+  cosVal: 1.0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge21
+entry: arm_inv_park_f32
+params:
+  Id: -1.0
+  Iq: 1.0
+  sinVal: 1.0
+  cosVal: 0.0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge22
+entry: arm_inv_park_f32
+params:
+  Id: -1.0
+  Iq: 1.0
+  sinVal: -1.0
+  cosVal: 0.0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge23
+entry: arm_inv_park_f32
+params:
+  Id: -1.0
+  Iq: 1.0
+  sinVal: 0.0
+  cosVal: -1.0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge24
+entry: arm_inv_park_f32
+params:
+  Id: -1.0
+  Iq: 1.0
+  sinVal: 0.70710677
+  cosVal: 0.70710677
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge25
+entry: arm_inv_park_f32
+params:
+  Id: 0.5
+  Iq: 0.25
+  sinVal: 0.0
+  cosVal: 1.0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge26
+entry: arm_inv_park_f32
+params:
+  Id: 0.5
+  Iq: 0.25
+  sinVal: 1.0
+  cosVal: 0.0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge27
+entry: arm_inv_park_f32
+params:
+  Id: 0.5
+  Iq: 0.25
+  sinVal: -1.0
+  cosVal: 0.0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge28
+entry: arm_inv_park_f32
+params:
+  Id: 0.5
+  Iq: 0.25
+  sinVal: 0.0
+  cosVal: -1.0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge29
+entry: arm_inv_park_f32
+params:
+  Id: 0.5
+  Iq: 0.25
+  sinVal: 0.70710677
+  cosVal: 0.70710677
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge30
+entry: arm_inv_park_f32
+params:
+  Id: 1.0e-30
+  Iq: -1.0e-30
+  sinVal: 0.0
+  cosVal: 1.0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge31
+entry: arm_inv_park_f32
+params:
+  Id: 1.0e-30
+  Iq: -1.0e-30
+  sinVal: 1.0
+  cosVal: 0.0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge32
+entry: arm_inv_park_f32
+params:
+  Id: 1.0e-30
+  Iq: -1.0e-30
+  sinVal: -1.0
+  cosVal: 0.0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge33
+entry: arm_inv_park_f32
+params:
+  Id: 1.0e-30
+  Iq: -1.0e-30
+  sinVal: 0.0
+  cosVal: -1.0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge34
+entry: arm_inv_park_f32
+params:
+  Id: 1.0e-30
+  Iq: -1.0e-30
+  sinVal: 0.70710677
+  cosVal: 0.70710677
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge35
+entry: arm_inv_park_f32
+params:
+  Id: 1.0e+30
+  Iq: -1.0e+30
+  sinVal: 0.0
+  cosVal: 1.0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge36
+entry: arm_inv_park_f32
+params:
+  Id: 1.0e+30
+  Iq: -1.0e+30
+  sinVal: 1.0
+  cosVal: 0.0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge37
+entry: arm_inv_park_f32
+params:
+  Id: 1.0e+30
+  Iq: -1.0e+30
+  sinVal: -1.0
+  cosVal: 0.0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge38
+entry: arm_inv_park_f32
+params:
+  Id: 1.0e+30
+  Iq: -1.0e+30
+  sinVal: 0.0
+  cosVal: -1.0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_edge39
+entry: arm_inv_park_f32
+params:
+  Id: 1.0e+30
+  Iq: -1.0e+30
+  sinVal: 0.70710677
+  cosVal: 0.70710677
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_unit0
+entry: arm_inv_park_f32
+params:
+  values: unit
+  draw: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_unit1
+entry: arm_inv_park_f32
+params:
+  values: unit
+  draw: 1
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_unit2
+entry: arm_inv_park_f32
+params:
+  values: unit
+  draw: 2
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_unit3
+entry: arm_inv_park_f32
+params:
+  values: unit
+  draw: 3
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_unit4
+entry: arm_inv_park_f32
+params:
+  values: unit
+  draw: 4
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_unit5
+entry: arm_inv_park_f32
+params:
+  values: unit
+  draw: 5
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_unit6
+entry: arm_inv_park_f32
+params:
+  values: unit
+  draw: 6
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_unit7
+entry: arm_inv_park_f32
+params:
+  values: unit
+  draw: 7
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_wide0
+entry: arm_inv_park_f32
+params:
+  values: wide
+  draw: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_wide1
+entry: arm_inv_park_f32
+params:
+  values: wide
+  draw: 1
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_wide2
+entry: arm_inv_park_f32
+params:
+  values: wide
+  draw: 2
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_wide3
+entry: arm_inv_park_f32
+params:
+  values: wide
+  draw: 3
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_wide4
+entry: arm_inv_park_f32
+params:
+  values: wide
+  draw: 4
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_wide5
+entry: arm_inv_park_f32
+params:
+  values: wide
+  draw: 5
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_wide6
+entry: arm_inv_park_f32
+params:
+  values: wide
+  draw: 6
+---
+schema: hct/descriptor/1
+name: controller_inv_park_f32_wide7
+entry: arm_inv_park_f32
+params:
+  values: wide
+  draw: 7
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge0
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: -2147483648
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge1
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: -2147483648
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge2
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: -2147483648
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge3
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: -2147483648
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge4
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: -2147483648
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge5
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: -2147483648
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge6
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: -2147483648
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge7
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: -2147483647
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge8
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: -2147483647
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge9
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: -2147483647
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge10
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: -2147483647
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge11
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: -2147483647
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge12
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: -2147483647
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge13
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: -2147483647
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge14
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: -1
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge15
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: -1
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge16
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: -1
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge17
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: -1
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge18
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: -1
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge19
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: -1
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge20
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: -1
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge21
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: 0
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge22
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: 0
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge23
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: 0
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge24
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: 0
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge25
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: 0
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge26
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: 0
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge27
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: 0
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge28
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: 1
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge29
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: 1
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge30
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: 1
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge31
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: 1
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge32
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: 1
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge33
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: 1
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge34
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: 1
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge35
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: 2147483646
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge36
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: 2147483646
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge37
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: 2147483646
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge38
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: 2147483646
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge39
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: 2147483646
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge40
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: 2147483646
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge41
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: 2147483646
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge42
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: 2147483647
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge43
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: 2147483647
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge44
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: 2147483647
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge45
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: 2147483647
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge46
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: 2147483647
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge47
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: 2147483647
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge48
+entry: arm_inv_park_q31
+params:
+  Id: -2147483648
+  Iq: 2147483647
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge49
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: -2147483648
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge50
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: -2147483648
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge51
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: -2147483648
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge52
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: -2147483648
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge53
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: -2147483648
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge54
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: -2147483648
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge55
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: -2147483648
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge56
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: -2147483647
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge57
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: -2147483647
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge58
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: -2147483647
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge59
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: -2147483647
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge60
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: -2147483647
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge61
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: -2147483647
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge62
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: -2147483647
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge63
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: -1
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge64
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: -1
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge65
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: -1
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge66
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: -1
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge67
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: -1
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge68
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: -1
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge69
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: -1
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge70
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: 0
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge71
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: 0
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge72
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: 0
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge73
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: 0
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge74
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: 0
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge75
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: 0
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge76
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: 0
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge77
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: 1
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge78
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: 1
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge79
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: 1
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge80
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: 1
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge81
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: 1
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge82
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: 1
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge83
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: 1
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge84
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: 2147483646
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge85
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: 2147483646
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge86
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: 2147483646
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge87
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: 2147483646
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge88
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: 2147483646
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge89
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: 2147483646
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge90
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: 2147483646
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge91
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: 2147483647
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge92
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: 2147483647
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge93
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: 2147483647
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge94
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: 2147483647
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge95
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: 2147483647
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge96
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: 2147483647
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge97
+entry: arm_inv_park_q31
+params:
+  Id: -2147483647
+  Iq: 2147483647
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge98
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: -2147483648
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge99
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: -2147483648
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge100
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: -2147483648
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge101
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: -2147483648
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge102
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: -2147483648
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge103
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: -2147483648
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge104
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: -2147483648
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge105
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: -2147483647
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge106
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: -2147483647
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge107
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: -2147483647
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge108
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: -2147483647
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge109
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: -2147483647
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge110
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: -2147483647
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge111
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: -2147483647
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge112
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: -1
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge113
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: -1
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge114
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: -1
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge115
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: -1
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge116
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: -1
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge117
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: -1
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge118
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: -1
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge119
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: 0
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge120
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: 0
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge121
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: 0
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge122
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: 0
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge123
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: 0
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge124
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: 0
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge125
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: 0
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge126
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: 1
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge127
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: 1
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge128
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: 1
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge129
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: 1
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge130
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: 1
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge131
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: 1
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge132
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: 1
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge133
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: 2147483646
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge134
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: 2147483646
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge135
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: 2147483646
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge136
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: 2147483646
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge137
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: 2147483646
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge138
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: 2147483646
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge139
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: 2147483646
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge140
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: 2147483647
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge141
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: 2147483647
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge142
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: 2147483647
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge143
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: 2147483647
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge144
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: 2147483647
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge145
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: 2147483647
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge146
+entry: arm_inv_park_q31
+params:
+  Id: -1
+  Iq: 2147483647
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge147
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: -2147483648
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge148
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: -2147483648
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge149
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: -2147483648
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge150
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: -2147483648
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge151
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: -2147483648
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge152
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: -2147483648
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge153
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: -2147483648
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge154
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: -2147483647
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge155
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: -2147483647
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge156
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: -2147483647
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge157
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: -2147483647
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge158
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: -2147483647
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge159
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: -2147483647
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge160
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: -2147483647
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge161
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: -1
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge162
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: -1
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge163
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: -1
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge164
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: -1
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge165
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: -1
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge166
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: -1
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge167
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: -1
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge168
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: 0
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge169
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: 0
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge170
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: 0
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge171
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: 0
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge172
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: 0
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge173
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: 0
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge174
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: 0
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge175
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: 1
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge176
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: 1
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge177
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: 1
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge178
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: 1
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge179
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: 1
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge180
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: 1
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge181
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: 1
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge182
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: 2147483646
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge183
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: 2147483646
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge184
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: 2147483646
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge185
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: 2147483646
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge186
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: 2147483646
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge187
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: 2147483646
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge188
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: 2147483646
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge189
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: 2147483647
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge190
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: 2147483647
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge191
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: 2147483647
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge192
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: 2147483647
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge193
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: 2147483647
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge194
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: 2147483647
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge195
+entry: arm_inv_park_q31
+params:
+  Id: 0
+  Iq: 2147483647
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge196
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: -2147483648
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge197
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: -2147483648
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge198
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: -2147483648
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge199
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: -2147483648
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge200
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: -2147483648
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge201
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: -2147483648
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge202
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: -2147483648
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge203
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: -2147483647
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge204
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: -2147483647
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge205
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: -2147483647
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge206
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: -2147483647
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge207
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: -2147483647
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge208
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: -2147483647
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge209
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: -2147483647
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge210
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: -1
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge211
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: -1
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge212
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: -1
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge213
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: -1
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge214
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: -1
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge215
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: -1
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge216
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: -1
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge217
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: 0
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge218
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: 0
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge219
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: 0
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge220
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: 0
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge221
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: 0
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge222
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: 0
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge223
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: 0
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge224
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: 1
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge225
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: 1
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge226
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: 1
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge227
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: 1
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge228
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: 1
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge229
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: 1
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge230
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: 1
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge231
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: 2147483646
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge232
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: 2147483646
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge233
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: 2147483646
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge234
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: 2147483646
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge235
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: 2147483646
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge236
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: 2147483646
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge237
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: 2147483646
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge238
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: 2147483647
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge239
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: 2147483647
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge240
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: 2147483647
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge241
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: 2147483647
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge242
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: 2147483647
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge243
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: 2147483647
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge244
+entry: arm_inv_park_q31
+params:
+  Id: 1
+  Iq: 2147483647
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge245
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: -2147483648
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge246
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: -2147483648
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge247
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: -2147483648
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge248
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: -2147483648
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge249
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: -2147483648
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge250
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: -2147483648
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge251
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: -2147483648
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge252
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: -2147483647
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge253
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: -2147483647
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge254
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: -2147483647
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge255
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: -2147483647
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge256
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: -2147483647
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge257
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: -2147483647
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge258
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: -2147483647
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge259
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: -1
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge260
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: -1
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge261
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: -1
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge262
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: -1
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge263
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: -1
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge264
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: -1
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge265
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: -1
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge266
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: 0
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge267
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: 0
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge268
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: 0
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge269
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: 0
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge270
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: 0
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge271
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: 0
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge272
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: 0
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge273
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: 1
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge274
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: 1
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge275
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: 1
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge276
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: 1
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge277
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: 1
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge278
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: 1
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge279
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: 1
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge280
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: 2147483646
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge281
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: 2147483646
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge282
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: 2147483646
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge283
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: 2147483646
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge284
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: 2147483646
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge285
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: 2147483646
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge286
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: 2147483646
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge287
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: 2147483647
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge288
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: 2147483647
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge289
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: 2147483647
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge290
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: 2147483647
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge291
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: 2147483647
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge292
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: 2147483647
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge293
+entry: arm_inv_park_q31
+params:
+  Id: 2147483646
+  Iq: 2147483647
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge294
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: -2147483648
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge295
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: -2147483648
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge296
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: -2147483648
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge297
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: -2147483648
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge298
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: -2147483648
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge299
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: -2147483648
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge300
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: -2147483648
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge301
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: -2147483647
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge302
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: -2147483647
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge303
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: -2147483647
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge304
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: -2147483647
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge305
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: -2147483647
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge306
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: -2147483647
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge307
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: -2147483647
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge308
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: -1
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge309
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: -1
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge310
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: -1
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge311
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: -1
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge312
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: -1
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge313
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: -1
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge314
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: -1
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge315
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: 0
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge316
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: 0
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge317
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: 0
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge318
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: 0
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge319
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: 0
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge320
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: 0
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge321
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: 0
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge322
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: 1
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge323
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: 1
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge324
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: 1
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge325
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: 1
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge326
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: 1
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge327
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: 1
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge328
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: 1
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge329
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: 2147483646
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge330
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: 2147483646
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge331
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: 2147483646
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge332
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: 2147483646
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge333
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: 2147483646
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge334
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: 2147483646
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge335
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: 2147483646
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge336
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: 2147483647
+  sinVal: 0
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge337
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: 2147483647
+  sinVal: 2147483647
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge338
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: 2147483647
+  sinVal: 0
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge339
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: 2147483647
+  sinVal: -2147483648
+  cosVal: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge340
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: 2147483647
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge341
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: 2147483647
+  sinVal: -2147483648
+  cosVal: -2147483648
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge342
+entry: arm_inv_park_q31
+params:
+  Id: 2147483647
+  Iq: 2147483647
+  sinVal: 1518500250
+  cosVal: 1518500250
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge343
+entry: arm_inv_park_q31
+params:
+  Id: 1073741824
+  Iq: -1073741824
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge344
+entry: arm_inv_park_q31
+params:
+  Id: 1073741824
+  Iq: -1073741825
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge345
+entry: arm_inv_park_q31
+params:
+  Id: 1073741824
+  Iq: -1073741826
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge346
+entry: arm_inv_park_q31
+params:
+  Id: 1073741824
+  Iq: 1073741825
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge347
+entry: arm_inv_park_q31
+params:
+  Id: 1073741824
+  Iq: 1073741826
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge348
+entry: arm_inv_park_q31
+params:
+  Id: 1073741824
+  Iq: 1073741827
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge349
+entry: arm_inv_park_q31
+params:
+  Id: -1073741824
+  Iq: -1073741824
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge350
+entry: arm_inv_park_q31
+params:
+  Id: -1073741824
+  Iq: -1073741825
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge351
+entry: arm_inv_park_q31
+params:
+  Id: -1073741824
+  Iq: -1073741826
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge352
+entry: arm_inv_park_q31
+params:
+  Id: -1073741824
+  Iq: 1073741825
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge353
+entry: arm_inv_park_q31
+params:
+  Id: -1073741824
+  Iq: 1073741826
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_edge354
+entry: arm_inv_park_q31
+params:
+  Id: -1073741824
+  Iq: 1073741827
+  sinVal: 2147483647
+  cosVal: 2147483647
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_full0
+entry: arm_inv_park_q31
+params:
+  values: full
+  draw: 0
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_full1
+entry: arm_inv_park_q31
+params:
+  values: full
+  draw: 1
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_full2
+entry: arm_inv_park_q31
+params:
+  values: full
+  draw: 2
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_full3
+entry: arm_inv_park_q31
+params:
+  values: full
+  draw: 3
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_full4
+entry: arm_inv_park_q31
+params:
+  values: full
+  draw: 4
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_full5
+entry: arm_inv_park_q31
+params:
+  values: full
+  draw: 5
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_full6
+entry: arm_inv_park_q31
+params:
+  values: full
+  draw: 6
+---
+schema: hct/descriptor/1
+name: controller_inv_park_q31_full7
+entry: arm_inv_park_q31
+params:
+  values: full
+  draw: 7

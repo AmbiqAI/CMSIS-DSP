@@ -85,6 +85,7 @@ project:
         - file: ../Source/Tests/SparseFIR.cpp
         - file: ../Source/Tests/FilterExactQ31.cpp
         - file: ../Source/Tests/FilterExactQ15.cpp
+        - file: ../Source/Tests/FilterFastOpt.cpp
         - file: ../Source/Tests/FirExactQ15.cpp
         - file: ../Source/Tests/FirExactQ7.cpp
         - file: ../Source/Tests/InterpolationTestsF16.cpp
