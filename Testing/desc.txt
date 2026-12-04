@@ -4757,6 +4757,9 @@ group Root {
               Pattern REF_RADIX4_Q31_ID : RefRadix4_q31.txt
               Pattern EXPECTED_RADIX2_Q15_FLAG0_ID : ExpectedRadix2Flag0_q15.txt
               Pattern EXPECTED_RADIX2_Q31_FLAG0_ID : ExpectedRadix2Flag0_q31.txt
+              Pattern REF_RADIX2_Q15_DSP_ID : RefRadix2Dsp_q15.txt
+              Pattern REF_RADIX4_Q15_DSP_ID : RefRadix4Dsp_q15.txt
+              Pattern EXPECTED_RADIX2_Q15_FLAG0_DSP_ID : ExpectedRadix2Flag0Dsp_q15.txt
               Output OUT_F32_ID : Output
               Output OUT_Q15_ID : Output
               Output OUT_Q31_ID : Output

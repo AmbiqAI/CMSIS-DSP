@@ -1,5 +1,12 @@
 #include "LegacyCFFT.h"
 
+// The q15 kernels round differently with ARM_MATH_DSP and in plain C; #169 tracks which rounding stays.
+#if defined(ARM_MATH_DSP)
+#define Q15_REF_ID(ID) ID##_DSP_ID
+#else
+#define Q15_REF_ID(ID) ID##_ID
+#endif
+
 namespace
 {
 
@@ -174,13 +181,13 @@ void LegacyCFFT::setUp(Testing::testID_t id, std::vector<Testing::param_t>& para
     case LegacyCFFT::TEST_RADIX2_Q15_3:
         inputQ15.reload(INPUT_Q15_ID, mgr);
         sizesRadix2.reload(SIZES_RADIX2_U32_ID, mgr);
-        refRadix2Q15.reload(REF_RADIX2_Q15_ID, mgr);
+        refRadix2Q15.reload(Q15_REF_ID(REF_RADIX2_Q15), mgr);
         outputQ15.create(refRadix2Q15.nbSamples(), OUT_Q15_ID, mgr);
         break;
     case LegacyCFFT::TEST_RADIX4_Q15_4:
         inputQ15.reload(INPUT_Q15_ID, mgr);
         sizesRadix4.reload(SIZES_RADIX4_U32_ID, mgr);
-        refRadix4Q15.reload(REF_RADIX4_Q15_ID, mgr);
+        refRadix4Q15.reload(Q15_REF_ID(REF_RADIX4_Q15), mgr);
         outputQ15.create(refRadix4Q15.nbSamples(), OUT_Q15_ID, mgr);
         break;
     case LegacyCFFT::TEST_RADIX2_Q31_5:
@@ -198,8 +205,8 @@ void LegacyCFFT::setUp(Testing::testID_t id, std::vector<Testing::param_t>& para
     case LegacyCFFT::TEST_ARM_CFFT_RADIX2_Q15_DEFECT_1_7:
         inputQ15.reload(INPUT_Q15_ID, mgr);
         sizesRadix2.reload(SIZES_RADIX2_U32_ID, mgr);
-        refRadix2Q15.reload(REF_RADIX2_Q15_ID, mgr);
-        expectedRadix2Q15Flag0.reload(EXPECTED_RADIX2_Q15_FLAG0_ID, mgr);
+        refRadix2Q15.reload(Q15_REF_ID(REF_RADIX2_Q15), mgr);
+        expectedRadix2Q15Flag0.reload(Q15_REF_ID(EXPECTED_RADIX2_Q15_FLAG0), mgr);
         outputQ15.create(32, OUT_Q15_ID, mgr);
         break;
     case LegacyCFFT::TEST_ARM_CFFT_RADIX2_Q31_DEFECT_1_8:

@@ -3,11 +3,25 @@
 
 #include "Error.h"
 #include <algorithm>
+#include <cmath>
 #include <cstring>
 #include <vector>
 
 namespace LegacyCFFTTest
 {
+
+template<typename T>
+bool snrAtLeast(const T *ref, const T *val, unsigned long nb, float snr)
+{
+    double signal = 0.0, error = 0.0;
+    for (unsigned long i = 0; i < nb; ++i)
+    {
+        const double r = ref[i], e = r - static_cast<double>(val[i]);
+        signal += r * r;
+        error += e * e;
+    }
+    return signal > 0.0 && signal >= error * std::pow(10.0, snr / 10.0);
+}
 
 template<bool Floating, typename T, typename Instance, typename Init, typename Execute>
 void run(Client::Pattern<T> &input,
@@ -70,6 +84,17 @@ void run(Client::Pattern<T> &input,
     {
         ASSERT_CLOSE_ERROR(output, reference, absError, relError);
         ASSERT_SNR(output, reference, snr);
+        // Inverse outputs are scaled by 1/N: the checks above barely see them, so check each transform.
+        resultOffset = 0;
+        for (uint32_t pass = 0; pass < 4; pass++)
+        {
+            for (unsigned long row = 0; row < count; row += 2)
+            {
+                const unsigned long nb = 2 * config[row];
+                ASSERT_TRUE(snrAtLeast(expected + resultOffset, results + resultOffset, nb, snr));
+                resultOffset += nb;
+            }
+        }
     }
     else
     {
