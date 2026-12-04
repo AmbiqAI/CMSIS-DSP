@@ -7,6 +7,14 @@
 #define GUARD 4U
 #define CANARY 1234567.0f
 
+// ASSERT_CLOSE_ERROR accepts a NaN; -ffast-math folds isfinite away, so test the exponent bits.
+static bool isFinite(float32_t value)
+{
+    uint32_t bits;
+    memcpy(&bits, &value, sizeof(bits));
+    return (bits & 0x7f800000U) != 0x7f800000U;
+}
+
 void TrackGSupportBayesF32::test_support_remainders_f32()
 {
     const float32_t *x = inputs.ptr();
@@ -68,6 +76,7 @@ void TrackGSupportBayesF32::test_support_remainders_f32()
             // Numerator and denominator accumulation errors are bounded by a=gamma_2n*A and b=gamma_n.
             // Including the rounded division, |d(N/W)| <= (a+|N|*b+u*(|N|+a))/(W*(1-b)).
             // This is at most 9.288e-7 over the fixed inputs (n=17); use its rounded-up bound on every variant.
+            ASSERT_TRUE(isFinite(average));
             ASSERT_CLOSE_ERROR(expected, actual, 9.3e-7, 0.0);
             averageResult[averagePos++] = average;
         }
@@ -127,6 +136,7 @@ void TrackGSupportBayesF32::test_gaussian_naive_bayes_remainders_f32()
         ASSERT_TRUE(predictions[row] == predictExpected[row]);
         for (uint32_t c = 0; c < 3U; c++)
         {
+            ASSERT_TRUE(isFinite(output[row * 3U + c]));
             double actual = output[row * 3U + c];
             double reference = expected[refPos++];
             // The repository gives no max-error guarantee for vlogq_f32 or vrecip_medprec_f32. On the fixed
@@ -185,6 +195,7 @@ void TrackGSupportBayesF32::test_arm_gaussian_naive_bayes_predict_f32_remainder_
     ASSERT_TRUE(prediction[0] == predictRef.ptr()[CASES - 1U]);
     for (uint32_t c = 0; c < 3U; c++)
     {
+        ASSERT_TRUE(isFinite(output[c]));
         double actual = output[c];
         double reference = expected[c];
         ASSERT_CLOSE_ERROR(reference, actual, 3.6e-5, 0.0);
