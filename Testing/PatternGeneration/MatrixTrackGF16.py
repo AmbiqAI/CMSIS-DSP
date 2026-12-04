@@ -40,7 +40,7 @@ def cases():
         bb.extend(b)
         refs.extend(x + 0.0 for x in ref)  # The sign of a zero depends on the LAPACK build.
 
-    def qr(a, no_q):
+    def qr(a, no_q=False):
         m, n = a.shape
         q, _ = np.linalg.qr(a, mode="complete")
         h, tau = np.linalg.qr(a, mode="raw")  # R with the reflectors below its diagonal, transposed.
@@ -61,6 +61,12 @@ def cases():
         add(4, m, n, 0, flatten(c), [], ct)
         p, q = random_matrix(m, k), random_matrix(k, n)
         add(5, m, n, k, flatten(p), flatten(q), flatten(np.matmul(p, q)))
+
+    # Every row and column count from 1 to 9 and 15 to 17.
+    sizes = [*range(1, 10), 15, 16, 17]
+    for m, n in [*zip(sizes, sizes), *zip(sizes, reversed(sizes))]:
+        a, x = random_matrix(m, n), random_matrix(n, 1)
+        add(12, m, n, 0, flatten(a), flatten(x), flatten(np.matmul(a, x)))
 
     # L is bidiagonal in blocks of four, diag 2 and subdiagonal +/- 1/2. Its
     # infinity-norm condition number is < (2.5)(2/3) < 2; L L^T has condition < 4.
@@ -89,13 +95,14 @@ def cases():
             _, tail, tau = dlarfg(n, x[0], np.asarray(x[1:], dtype=np.float64))
             v = ([1.0] + tail.tolist()) if tau else [0.0] * n
             add(10, n, 1, 0, x, [], v + [tau])
-            qr(np.asarray(x, dtype=np.float64).reshape(n, 1), n > 1)
+            qr(np.asarray(x, dtype=np.float64).reshape(n, 1))
 
     for m, n in ((2, 2), (4, 4), (8, 8), (4, 2), (9, 4), (9, 8)):
         a = np.zeros((m, n), dtype=np.float64)
         for i in range(0, n, 2):
             a[i:i+2, i:i+2] = [[3, 4], [4, -3]]
-        qr(a.astype(np.float16).astype(np.float64), m != n)
+        qr(a)
+    qr(a, no_q=True)
 
     return configs, aa, bb, refs
 

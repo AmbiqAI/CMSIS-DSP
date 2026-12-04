@@ -4,7 +4,7 @@
 #include <cstring>
 
 namespace {
-constexpr unsigned CAP = 256, PAD = 16;
+constexpr unsigned CAP = 320, PAD = 16;
 constexpr uint16_t CANARY = 0x5a5a;
 float16_t a[CAP + PAD], b[CAP + PAD], out[CAP + PAD], q[CAP + PAD];
 float16_t tau[CAP + PAD], tmpa[CAP + PAD], tmpb[CAP + PAD];
@@ -52,16 +52,21 @@ void MatrixTrackGF16::test_matrix_f16()
                             op == 6 || op == 7 ? m*m :
                             op == 8 || op == 9 ? m*m :
                             op == 10 ? m : m*n;
-        const unsigned nb = op <= 1 ? m*n : op == 5 ? k*n : op == 8 || op == 9 ? m*n : 0;
+        const unsigned nb = op <= 1 ? m*n : op == 5 ? k*n : op == 8 || op == 9 ? m*n :
+                            op == 12 ? n : 0;
         const unsigned nr = op == 4 ? 2*m*n : op == 6 || op == 7 ? m*m :
-                            op == 10 ? m+1 : op == 11 ? m*n+(k ? 0 : m*m)+n : m*n;
-        ASSERT_TRUE(op <= 11 && m >= 1 && m <= 9 && n >= 1 && n <= 9 && k <= 9);
+                            op == 10 ? m+1 : op == 11 ? m*n+(k ? 0 : m*m)+n :
+                            op == 12 ? m : m*n;
+        const unsigned maxDim = op == 12 ? 17 : 9;
+        ASSERT_TRUE(op <= 12 && m >= 1 && m <= maxDim && n >= 1 && n <= maxDim && k <= 9);
         ASSERT_TRUE(na <= CAP && nb <= CAP && nr <= CAP);
         ASSERT_TRUE(cfg[4] <= inputsA.nbSamples() && na <= inputsA.nbSamples() - cfg[4]);
         ASSERT_TRUE(cfg[5] <= inputsB.nbSamples() && nb <= inputsB.nbSamples() - cfg[5]);
         ASSERT_TRUE(cfg[6] <= refs.nbSamples() && nr <= refs.nbSamples() - cfg[6]);
         memcpy(a, inputsA.ptr() + cfg[4], na*sizeof(float16_t));
         if (nb) memcpy(b, inputsB.ptr() + cfg[5], nb*sizeof(float16_t));
+        guard(a, na);
+        guard(b, nb);
         memset(out, 0, CAP*sizeof(float16_t));
         memset(q, 0, CAP*sizeof(float16_t));
         memset(tau, 0, CAP*sizeof(float16_t));
@@ -102,17 +107,20 @@ void MatrixTrackGF16::test_matrix_f16()
         {
             arm_matrix_instance_f16 mq = {(uint16_t)m, (uint16_t)m, q};
             guard(q, m*m);
+            // With m > n, Q must not depend on the words after R and tau.
             guard(tau, n);
             guard(tmpa, m);
             guard(tmpb, m);
             status = arm_mat_qr_f16(&ma, (float16_t)0, &md, k ? nullptr : &mq, tau, tmpa, tmpb);
             break;
         }
+        case 12: arm_mat_vec_mult_f16(&ma, b, out); break;
         }
         ASSERT_TRUE(status == ARM_MATH_SUCCESS);
         // Add/subtract and scale use quarters and sixteenths of magnitude
-        // at most 4. Transposes only copy. Multiplication accumulates at most
-        // nine sixteenths with magnitude at most 36; all are exact in binary16.
+        // at most 4. Transposes only copy. The products accumulate at most 17
+        // terms of at most 4, in sixteenths: sums up to 68 = 1088/16 are exact
+        // in binary16.
         // Inverse and triangular solves use a bidiagonal matrix with diagonal
         // 2, off-diagonal +/-1/2 and blocks of at most four rows; their dyadic
         // intermediates are exactly representable. Cholesky reconstructs that
@@ -128,7 +136,7 @@ void MatrixTrackGF16::test_matrix_f16()
         // product is exact and the result below 1: 2u + u/2 < 3u. Separate
         // products and adds are included; a fused operation rounds once less.
         constexpr double u = 1.0 / 2048.0;
-        if (op < 10) check(out, ref, nr, 0.0);
+        if (op < 10 || op == 12) check(out, ref, nr, 0.0);
         else if (op == 10)
         {
             check(out, ref, m, 0.0);
@@ -144,6 +152,8 @@ void MatrixTrackGF16::test_matrix_f16()
             check_guard(tmpa, m);
             check_guard(tmpb, m);
         }
+        check_guard(a, na);
+        check_guard(b, nb);
         check_guard(out, op == 4 ? 2*m*n : op == 10 ? m : op == 11 ? m*n : nr);
         const unsigned nout = op == 4 ? 2*m*n : op == 10 ? m : op == 11 ? m*n : nr;
         ASSERT_TRUE(outputPos <= output.nbSamples() && nout <= output.nbSamples() - outputPos);
@@ -182,20 +192,6 @@ void MatrixTrackGF16::test_matrix_errors_f16()
     ASSERT_TRUE(arm_mat_solve_lower_triangular_f16(&ma, &mb, &md) == ARM_MATH_SIZE_MISMATCH);
     ASSERT_TRUE(arm_mat_solve_upper_triangular_f16(&ma, &mb, &md) == ARM_MATH_SIZE_MISMATCH);
 #endif
-}
-
-// Q is m x m and tau has n elements (arm_mat_qr_f16's documentation), so Q must not depend on tau[n] when m > n.
-void MatrixTrackGF16::test_arm_mat_qr_f16_defect_1()
-{
-    const float64_t expected[] = {-0.6, -0.8, -0.8, 0.6};
-    memset(out, 0, sizeof(out));
-    memset(q, 0, sizeof(q));
-    memset(tau, 0, sizeof(tau));
-    a[0] = 3; a[1] = 4;
-    tau[1] = 1; // Sentinel beyond the documented one-element tau.
-    arm_matrix_instance_f16 ma = {2, 1, a}, mr = {2, 1, out}, mq = {2, 2, q};
-    ASSERT_TRUE(arm_mat_qr_f16(&ma, 0, &mr, &mq, tau, tmpa, tmpb) == ARM_MATH_SUCCESS);
-    check(q, expected, 4, 3.0 / 2048.0); // The bound of Q in test_matrix_f16.
 }
 
 void MatrixTrackGF16::setUp(Testing::testID_t id, std::vector<Testing::param_t>&, Client::PatternMgr *mgr)

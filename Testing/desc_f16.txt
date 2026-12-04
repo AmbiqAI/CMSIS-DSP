@@ -1048,8 +1048,8 @@ group Root {
                  matrix upper solve:test_matrix_f16
                  householder:test_matrix_f16
                  matrix QR:test_matrix_f16
+                 matrix vector multiply:test_matrix_f16
                  matrix error returns:test_matrix_errors_f16
-                 matrix QR rectangular Q:test_arm_mat_qr_f16_defect_1
               }
            }
 

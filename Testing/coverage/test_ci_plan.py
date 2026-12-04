@@ -198,11 +198,10 @@ FLOAT16 = {
                                               "euclidean_distance jensenshannon_distance minkowski_distance"},
     "FastMathFunctions": {"FastMathF16": "atan2 vexp vinverse vlog"},
     "InterpolationFunctions": {"InterpolationTestsF16": "bilinear_interp linear_interp"},
-    "MatrixFunctions": {"BinaryTestsF16": "mat_cmplx_mult",
-                        "UnaryTestsF16": "mat_vec_mult",
+    "MatrixFunctions": {"BinaryExactF16": "mat_cmplx_mult",
                         "MatrixTrackGF16": "householder mat_add mat_cholesky mat_cmplx_trans mat_inverse mat_mult "
                                            "mat_qr mat_scale mat_solve_lower_triangular mat_solve_upper_triangular "
-                                           "mat_sub mat_trans"},
+                                           "mat_sub mat_trans mat_vec_mult"},
     "SVMFunctions": {"SVMF16": "svm_linear_init svm_linear_predict svm_polynomial_init svm_polynomial_predict "
                                "svm_rbf_init svm_rbf_predict svm_sigmoid_init svm_sigmoid_predict"},
     "StatisticsFunctions": {"StatsTestsF16": "absmax absmax_no_idx absmin absmin_no_idx accumulate entropy "
@@ -229,7 +228,7 @@ FLOAT16_UNREACHED = (
 )
 E02 = ("BasicTestsF16", "StatsTestsF16", "SupportTestsF16", "SupportBarTestsF16", "InterpolationTestsF16", "SVMF16",
        "BayesF16", "DistanceTestsF16", "TransformCF16", "TransformRF16")
-# UnaryTestsF16 and BinaryTestsF16 fail on F and H at -O0, so the kernels only they reach run no suite yet.
+# UnaryTestsF16 and BinaryTestsF16 fail on F and H at -O0; other suites test their kernels.
 FLOAT16_SUITES_LEFT_OUT = ("BinaryTestsF16", "UnaryTestsF16")
 
 
@@ -347,11 +346,7 @@ class Shipped(unittest.TestCase):
         for path, suite in kernels.items():
             with self.subTest(kernel=path):
                 targets, _ = ci_plan.plan(self.inventory, self.enabled, [path])
-                if suite in FLOAT16_SUITES_LEFT_OUT:
-                    self.assertIn(suite, self.inventory.suites_for(path)[0])
-                    self.assertNotIn(suite, targets)
-                else:
-                    self.assertIn(suite, targets)
+                self.assertIn(suite, targets)
                 self.assertEqual([name for name in targets if not name.endswith("F16")], [])
 
     def test_float16_kernel_no_test_reaches_runs_no_suite(self):
