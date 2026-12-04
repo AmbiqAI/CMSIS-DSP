@@ -105,6 +105,37 @@ A fourth DSP image, `dsp_be_packing`, defines `ARM_MATH_BIG_ENDIAN` with
 packed-state branch against gains packed the big-endian way. It checks that
 branch's arithmetic only; no image runs on a big-endian target.
 
+## IIR lattice state copy regression
+
+`iir_lattice_state_copy.c` checks `arm_iir_lattice_q15` and
+`arm_iir_lattice_q31` against the plain C arithmetic in
+`run_iir_lattice_state_copy.py`. Each case initializes one instance, sets a
+specified state and makes three consecutive calls; after each call it checks
+every output and the whole state buffer (`numStages + blockSize` entries)
+exactly, with guard words after the output and the state. There are 126 cases
+per type: numStages 1, 2, 3, 4, 5, 8 and 9 by blockSize 1, 2, 3, 4, 5 and 7,
+each with seeded full-range, endpoint (including -32768 and INT32_MIN) and
+scaled data. The q31 ladder coefficients stay within 2^27 so the 64-bit
+accumulator cannot wrap.
+
+The runner builds three Cortex-M55 images with the same dependency options as
+above: DSP with loop unrolling (`dsp_unroll`, `+nomve` with
+`-DARM_MATH_LOOPUNROLL`), DSP without it (`dsp`, `+nomve`) and plain C
+(`plain_c`, `+nomve+nodsp`). Each image stops at compile time if
+`ARM_MATH_DSP` or `ARM_MATH_LOOPUNROLL` is not what its name says.
+
+```sh
+python3 Testing/Regression/run_iir_lattice_state_copy.py <dependency options> --build-dir /path/to/build
+```
+
+For the negative control pass `--source /path/to/upstream/arm_iir_lattice_q15.c`
+and/or `--source /path/to/upstream/arm_iir_lattice_q31.c`. The upstream DSP
+path without loop unrolling moves back `numStages - 1` state entries, so the
+`dsp` image must print exactly the FAIL lines the model of that copy gives
+(starting `FAIL: q15 case=0 stages=1 block=1 call=0 state=0`, 252 cases with
+both files), and `dsp_unroll` and `plain_c` must pass; the runner returns
+success only then.
+
 ## Fixed-point companion
 
 `mve_matvec_tail_fixed.c` applies the same MPU-guarded check to the Q7, Q15,
