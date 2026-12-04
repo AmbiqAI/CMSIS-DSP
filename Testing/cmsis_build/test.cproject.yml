@@ -47,6 +47,13 @@ project:
         - file: ../Source/Tests/ComplexTestsF64.cpp
         - file: ../Source/Tests/ComplexTestsQ15.cpp
         - file: ../Source/Tests/ComplexTestsQ31.cpp
+        - file: ../Source/Tests/ControllerSinCosF32.cpp
+        - file: ../Source/Tests/ControllerSinCosQ31.cpp
+        - file: ../Source/Tests/ControllerPIDF32.cpp
+        - file: ../Source/Tests/ControllerPIDQ15.cpp
+        - file: ../Source/Tests/ControllerPIDQ31.cpp
+        - file: ../Source/Tests/ControllerClarkeParkF32.cpp
+        - file: ../Source/Tests/ControllerClarkeParkQ31.cpp
         - file: ../Source/Tests/DECIMF64.cpp
         - file: ../Source/Tests/DECIMF32.cpp
         - file: ../Source/Tests/DECIMQ15.cpp
@@ -73,8 +80,13 @@ project:
         - file: ../Source/Tests/FIRQ7.cpp
         - file: ../Source/Tests/FIRQ15.cpp
         - file: ../Source/Tests/FIRQ31.cpp
+        - file: ../Source/Tests/SparseFIR.cpp
         - file: ../Source/Tests/FilterExactQ31.cpp
         - file: ../Source/Tests/FilterExactQ15.cpp
+        - file: ../Source/Tests/FilterFastOpt.cpp
+        - file: ../Source/Tests/LMSF32.cpp
+        - file: ../Source/Tests/LMSQ15.cpp
+        - file: ../Source/Tests/LMSQ31.cpp
         - file: ../Source/Tests/FirExactQ15.cpp
         - file: ../Source/Tests/FirExactQ7.cpp
         - file: ../Source/Tests/InterpolationTestsF16.cpp
@@ -112,6 +124,7 @@ project:
         - file: ../Source/Tests/SupportExactF16.cpp
         - file: ../Source/Tests/SupportBarTestsF32.cpp
         - file: ../Source/Tests/SupportExactF32.cpp
+        - file: ../Source/Tests/TrackGSupportBayesF32.cpp
         - file: ../Source/Tests/SupportTestsF16.cpp
         - file: ../Source/Tests/SupportTestsF32.cpp
         - file: ../Source/Tests/SupportTestsF64.cpp
@@ -132,6 +145,8 @@ project:
         - file: ../Source/Tests/TransformRF64.cpp
         - file: ../Source/Tests/TransformRQ15.cpp
         - file: ../Source/Tests/TransformRQ31.cpp
+        - file: ../Source/Tests/TransformRFFTFixedQ15.cpp
+        - file: ../Source/Tests/TransformRFFTFixedQ31.cpp
         - file: ../Source/Tests/TransformBufferSizes.cpp
         - file: ../Source/Tests/TransformBufferSizesF16.cpp
         - file: ../Source/Tests/UnaryTestsF16.cpp
@@ -354,3 +369,4 @@ project:
     - regions: linker_scripts/ARMCM0P/region_defs.h
       for-context:
         - +VHT_M0P
+
