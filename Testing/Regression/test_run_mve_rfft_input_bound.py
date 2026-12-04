@@ -20,6 +20,8 @@ TABLES = {kind: bound.master_tables(kind) for kind in bound.TYPES}
 # cases that touch two elements past pSrc, of the function's cases in the Helium image.
 UPSTREAM = {'arm_rfft_q31': (18, 36), 'arm_rfft_q15': (18, 36), 'arm_split_rfft_q31': (18, 18),
             'arm_split_rifft_q31': (0, 18), 'arm_split_rfft_q15': (18, 18), 'arm_split_rifft_q15': (0, 18)}
+# Inverse split-stage cases in which the upstream kernels negate a saturated -1: every length from 128 on.
+UPSTREAM_WRONG = 14
 
 
 def upstream_log(replaced=bound.TYPES):
@@ -30,6 +32,10 @@ def upstream_log(replaced=bound.TYPES):
             lines.append(f'FAIL: {name} fftLen=32 forward sized: touches 2 elements past pSrc (0 written), address '
                          '0x700380fc, pc 0x10000b66')
             lines.append(f'FAIL: {name} {past} of {total} cases touch up to 2 elements past pSrc (0 written)')
+        if name.startswith('arm_split_rifft') and name[-3:] in replaced:
+            lines.append(f'FAIL: {name} fftLen=128 inverse sized: pDst is wrong (element 51 is 0xc001, expected '
+                         '0x4001)')
+            lines.append(f'FAIL: {name} {UPSTREAM_WRONG} of {total} cases give a wrong output')
     return '\n'.join(lines) + '\n'
 
 
@@ -40,7 +46,8 @@ class Generator(unittest.TestCase):
         self.assertEqual(bound.inputs(1, 32, 1)[:3], [-3432, -7129, 24865])
         for text in ('*state ^= *state << 13;', '*state ^= *state >> 17;', '*state ^= *state << 5;',
                      '0x9E3779B9U ^ ((uint32_t)c->function << 24 | (uint32_t)c->inverse << 20 | c->n)',
-                     '(q31_t)(word >> 1) - 0x40000000', '(q15_t)((int32_t)(word >> 16) - 0x8000)',
+                     'c->inverse ? (q31_t)(word ^ 0x80000000U) : (q31_t)(word >> 1) - 0x40000000',
+                     '(q15_t)((int32_t)(word >> 16) - 0x8000)',
                      'enum { F_RFFT_Q31, F_RFFT_Q15, F_SPLIT_RFFT_Q31, F_SPLIT_RIFFT_Q31, F_SPLIT_RFFT_Q15, '
                      'F_SPLIT_RIFFT_Q15, FUNCTIONS };',
                      'uint8_t function, inverse, generic;\n    uint16_t n; '):
@@ -50,9 +57,13 @@ class Generator(unittest.TestCase):
 
     def test_element_ranges(self):
         words = (0, 1, 0x7FFFFFFF, 0x80000000, 0xFFFFFFFF, 0x12345678)
-        self.assertEqual([bound.element('q31', w) for w in words],
+        self.assertEqual([bound.element('q31', w, 0) for w in words],
                          [-2**30, -2**30, -1, 0, 2**30 - 1, (0x12345678 >> 1) - 2**30])
-        self.assertEqual([bound.element('q15', w) for w in words], [-32768, -32768, -1, 0, 32767, 0x1234 - 32768])
+        self.assertEqual([bound.element('q31', w, 1) for w in words],
+                         [-2**31, 1 - 2**31, -1, 0, 2**31 - 1, 0x12345678 - 2**31])
+        for inverse in (0, 1):
+            self.assertEqual([bound.element('q15', w, inverse) for w in words],
+                             [-32768, -32768, -1, 0, 32767, 0x1234 - 32768])
 
     def test_inputs_have_the_documented_lengths(self):
         for f, n, inverse, generic in bound.plan():
@@ -145,6 +156,20 @@ class Model(unittest.TestCase):
         self.assertNotEqual(bound.split_inverse(changed, a, b, 16)[:2], out[:2])
         self.assertEqual(bound.split_inverse(changed, a, b, 16)[2:], out[2:])
 
+    def test_inverse_stage_subtracts_a_saturated_minus_one(self):
+        # Bin 8 of 32: the second product's imaginary part is below -1, which its negation must turn into +1.
+        for kind, low in (('q31', -2**31), ('q15', -2**15)):
+            bits = bound.BITS[kind]
+            x = [0] * 66
+            x[48], x[49] = low, low
+            a, b = TABLES[kind]
+            self.assertEqual(bound.split_inverse(x, a, b, bits)[17], -low >> 1)
+            self.assertEqual(bound.split_inverse(x, a, b, bits, upstream=True)[17], low >> 1)
+        for f in (3, 5):
+            self.assertEqual([n for n in bound.LENGTHS if bound.upstream_wraps(f, n, TABLES)],
+                             [n for n in bound.LENGTHS if n >= 128])
+        self.assertEqual(2 * 7, UPSTREAM_WRONG)
+
     def test_expected_words(self):
         for f in bound.SPLIT:
             name, kind, direction = bound.FUNCTIONS[f]
@@ -154,7 +179,7 @@ class Model(unittest.TestCase):
                 self.assertEqual(len(words), bound.output_length(n, inverse, 'helium'))
                 self.assertTrue(all(0 <= w < 2**bound.BITS[kind] for w in words))
         self.assertEqual(bound.expected(2, 32, 0, TABLES)[:4], [4255367232, 0, 29708450, 197662637])
-        self.assertEqual(bound.expected(3, 32, 1, TABLES)[:3], [4011909899, 4129570990, 4036148045])
+        self.assertEqual(bound.expected(3, 32, 1, TABLES)[:3], [3728852503, 3964174684, 3777328794])
 
 
 class Plan(unittest.TestCase):
@@ -218,9 +243,9 @@ class Verdicts(unittest.TestCase):
 
     def test_control_accepts_the_upstream_defect(self):
         cases = bound.plan()
-        self.assertIsNone(bound.control_verdict(upstream_log(), cases, bound.TYPES))
-        self.assertIsNone(bound.control_verdict(upstream_log(('q15',)), cases, ('q15',)))
-        self.assertIsNone(bound.control_verdict(upstream_log(('q31',)), cases, ('q31',)))
+        self.assertIsNone(bound.control_verdict(upstream_log(), cases, bound.TYPES, TABLES))
+        self.assertIsNone(bound.control_verdict(upstream_log(('q15',)), cases, ('q15',), TABLES))
+        self.assertIsNone(bound.control_verdict(upstream_log(('q31',)), cases, ('q31',), TABLES))
         for text in ('FAIL: %s %u of %u cases touch up to %u elements past pSrc (%u written)\\n',
                      'FAIL: %s %u of %u cases give a wrong output\\n',
                      'FAIL: %s %u of %u cases fault elsewhere than past pSrc, or beyond the room\\n',
@@ -232,21 +257,23 @@ class Verdicts(unittest.TestCase):
         cases = bound.plan()
         log = upstream_log()
         self.assertIn('reported PASS', bound.control_verdict(
-            log + 'PASS: 144 fixed-point RFFT input-bound cases (helium)\n', cases, bound.TYPES))
-        self.assertIn('FAIL summaries', bound.control_verdict(log.replace('18 of 36', '17 of 36'), cases, bound.TYPES))
-        self.assertIn('FAIL summaries', bound.control_verdict(log.replace('up to 2', 'up to 3'), cases, bound.TYPES))
+            log + 'PASS: 144 fixed-point RFFT input-bound cases (helium)\n', cases, bound.TYPES, TABLES))
+        self.assertIn('FAIL summaries', bound.control_verdict(log.replace('18 of 36', '17 of 36'), cases,
+                                                              bound.TYPES, TABLES))
+        self.assertIn('FAIL summaries', bound.control_verdict(log.replace('up to 2', 'up to 3'), cases,
+                                                              bound.TYPES, TABLES))
         self.assertIn('FAIL summaries', bound.control_verdict(log.replace('(0 written)\n', '(1 written)\n'), cases,
-                                                              bound.TYPES))
-        self.assertIn('FAIL summaries', bound.control_verdict(upstream_log(('q31',)), cases, bound.TYPES))
-        self.assertIn('FAIL summaries', bound.control_verdict(log, cases, ('q15',)))
-        self.assertIn('FAIL summaries', bound.control_verdict('', cases, bound.TYPES))
+                                                              bound.TYPES, TABLES))
+        self.assertIn('FAIL summaries', bound.control_verdict(upstream_log(('q31',)), cases, bound.TYPES, TABLES))
+        self.assertIn('FAIL summaries', bound.control_verdict(log, cases, ('q15',), TABLES))
+        self.assertIn('FAIL summaries', bound.control_verdict('', cases, bound.TYPES, TABLES))
         wrong = log + 'FAIL: arm_rfft_q31 3 of 36 cases give a wrong output\n'
-        self.assertIn('FAIL summaries', bound.control_verdict(wrong, cases, bound.TYPES))
+        self.assertIn('FAIL summaries', bound.control_verdict(wrong, cases, bound.TYPES, TABLES))
         extra = log + 'FAIL: arm_rfft_q15 1 of 36 cases fault elsewhere than past pSrc, or beyond the room\n'
-        self.assertIn('FAIL summaries', bound.control_verdict(extra, cases, bound.TYPES))
+        self.assertIn('FAIL summaries', bound.control_verdict(extra, cases, bound.TYPES, TABLES))
         unguarded = log + 'FAIL: a read of guard 1 at 0x70038100 is not reported as its fault\n'
-        self.assertIn('FAIL summaries', bound.control_verdict(unguarded, cases, bound.TYPES))
-        self.assertIn('none of the replaced', bound.control_verdict('', cases, ()))
+        self.assertIn('FAIL summaries', bound.control_verdict(unguarded, cases, bound.TYPES, TABLES))
+        self.assertIn('none of the replaced', bound.control_verdict('', cases, (), TABLES))
 
 
 if __name__ == '__main__':
