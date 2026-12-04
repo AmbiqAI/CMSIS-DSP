@@ -80,8 +80,13 @@ project:
         - file: ../Source/Tests/FIRQ7.cpp
         - file: ../Source/Tests/FIRQ15.cpp
         - file: ../Source/Tests/FIRQ31.cpp
+        - file: ../Source/Tests/SparseFIR.cpp
         - file: ../Source/Tests/FilterExactQ31.cpp
         - file: ../Source/Tests/FilterExactQ15.cpp
+        - file: ../Source/Tests/FilterFastOpt.cpp
+        - file: ../Source/Tests/LMSF32.cpp
+        - file: ../Source/Tests/LMSQ15.cpp
+        - file: ../Source/Tests/LMSQ31.cpp
         - file: ../Source/Tests/FirExactQ15.cpp
         - file: ../Source/Tests/FirExactQ7.cpp
         - file: ../Source/Tests/InterpolationTestsF16.cpp
@@ -117,6 +122,7 @@ project:
         - file: ../Source/Tests/SupportExactF16.cpp
         - file: ../Source/Tests/SupportBarTestsF32.cpp
         - file: ../Source/Tests/SupportExactF32.cpp
+        - file: ../Source/Tests/TrackGSupportBayesF32.cpp
         - file: ../Source/Tests/SupportTestsF16.cpp
         - file: ../Source/Tests/SupportTestsF32.cpp
         - file: ../Source/Tests/SupportTestsF64.cpp

@@ -991,6 +991,39 @@ group Root {
 
            }
 
+           suite Track G Support Bayes F32 {
+              class = TrackGSupportBayesF32
+              folder = TrackGSupportBayesF32
+
+              Pattern INPUTS_F32_ID : Inputs1_f32.txt
+              Pattern WEIGHTS_F32_ID : Weights1_f32.txt
+              Pattern SIZES_S16_ID : Sizes1_s16.txt
+              Pattern COPY_REF_F32_ID : CopyRef1_f32.txt
+              Pattern FILL_REF_F32_ID : FillRef1_f32.txt
+              Pattern CONVERT_REF_F64_ID : ConvertRef1_f64.txt
+              Pattern AVERAGE_REF_F64_ID : AverageRef1_f64.txt
+              Pattern BAYES_PARAMS_F32_ID : BayesParams1_f32.txt
+              Pattern BAYES_REF_F64_ID : BayesRef1_f64.txt
+              Pattern PREDICT_REF_S16_ID : PredictRef1_s16.txt
+
+              Output COPY_OUTPUT_ID : CopyOutput
+              Output FILL_OUTPUT_ID : FillOutput
+              Output CONVERT_OUTPUT_ID : ConvertOutput
+              Output AVERAGE_OUTPUT_ID : AverageOutput
+              Output BAYES_OUTPUT_ID : BayesOutput
+              Output BAYES_TEMP_ID : BayesTemp
+              Output PREDICT_OUTPUT_ID : PredictOutput
+
+              Functions {
+                arm_copy_f32:test_support_remainders_f32
+                arm_fill_f32:test_support_remainders_f32
+                arm_float_to_f64:test_support_remainders_f32
+                arm_weighted_average_f32:test_support_remainders_f32
+                arm_gaussian_naive_bayes_predict_f32:test_gaussian_naive_bayes_remainders_f32
+                arm_gaussian_naive_bayes_predict_f32:test_arm_gaussian_naive_bayes_predict_f32_remainder_17_output_only
+              }
+           }
+
            suite Support Tests Q31 {
               class = SupportTestsQ31
               folder = SupportQ31
@@ -3592,6 +3625,38 @@ group Root {
              }
            }
 
+           suite Sparse FIR {
+              class = SparseFIR
+              folder = SparseFIR
+
+              Pattern CONFIGS_U32_ID : Configs1_u32.txt
+              Pattern TAPDELAYS_S32_ID : TapDelays1_s32.txt
+              Pattern INPUTS_F32_ID : Inputs1_f32.txt
+              Pattern COEFS_F32_ID : Coefs1_f32.txt
+              Pattern REFS_F32_ID : Refs1_f32.txt
+              Pattern INPUTS_Q31_ID : Inputs1_q31.txt
+              Pattern COEFS_Q31_ID : Coefs1_q31.txt
+              Pattern REFS_Q31_ID : Refs1_q31.txt
+              Pattern INPUTS_Q15_ID : Inputs1_q15.txt
+              Pattern COEFS_Q15_ID : Coefs1_q15.txt
+              Pattern REFS_Q15_ID : Refs1_q15.txt
+              Pattern INPUTS_Q7_ID : Inputs1_q7.txt
+              Pattern COEFS_Q7_ID : Coefs1_q7.txt
+              Pattern REFS_Q7_ID : Refs1_q7.txt
+
+              Output OUT_F32_ID : Output
+              Output OUT_Q31_ID : Output
+              Output OUT_Q15_ID : Output
+              Output OUT_Q7_ID : Output
+
+              Functions {
+                Test sparse_f32:test_sparse_f32
+                Test sparse_q31:test_sparse_q31
+                Test sparse_q15:test_sparse_q15
+                Test sparse_q7:test_sparse_q7
+              }
+           }
+
            group BIQUAD {
              class = BIQUAD 
              folder = BIQUAD
@@ -3688,6 +3753,57 @@ group Root {
              class = EXACT
              folder = EXACT
 
+             suite LMS F32 {
+                class = LMSF32
+                folder = LMSF32
+                Pattern INPUTS_ID : Inputs1_f32.txt
+                Pattern DESIRED_ID : Desired1_f32.txt
+                Pattern COEFS_ID : Coefs1_f32.txt
+                Pattern CONFIGS_ID : Configs1_u32.txt
+                Pattern REFS_ID : Refs1_f32.txt
+                Pattern NORMREFS_ID : NormRefs1_f32.txt
+                Pattern ZERO_ID : Zero1_f32.txt
+                Output OUT_ID : Output
+                Functions {
+                  arm_lms_f32:test_lms_f32
+                  arm_lms_norm_f32:test_lms_norm_f32
+                }
+             }
+
+             suite LMS Q15 {
+                class = LMSQ15
+                folder = LMSQ15
+                Pattern INPUTS_ID : Inputs1_q15.txt
+                Pattern DESIRED_ID : Desired1_q15.txt
+                Pattern COEFS_ID : Coefs1_q15.txt
+                Pattern CONFIGS_ID : Configs1_u32.txt
+                Pattern REFS_ID : Refs1_q15.txt
+                Pattern NORMREFS_ID : NormRefs1_q15.txt
+                Pattern ZERO_ID : Zero1_q15.txt
+                Output OUT_ID : Output
+                Functions {
+                  arm_lms_q15:test_lms_q15
+                  arm_lms_norm_q15:test_lms_norm_q15
+                }
+             }
+
+             suite LMS Q31 {
+                class = LMSQ31
+                folder = LMSQ31
+                Pattern INPUTS_ID : Inputs1_q31.txt
+                Pattern DESIRED_ID : Desired1_q31.txt
+                Pattern COEFS_ID : Coefs1_q31.txt
+                Pattern CONFIGS_ID : Configs1_u32.txt
+                Pattern REFS_ID : Refs1_q31.txt
+                Pattern NORMREFS_ID : NormRefs1_q31.txt
+                Pattern ZERO_ID : Zero1_q31.txt
+                Output OUT_ID : Output
+                Functions {
+                  arm_lms_q31:test_lms_q31
+                  arm_lms_norm_q31:test_lms_norm_q31
+                }
+             }
+
              suite Filter exact Q31 {
                 class = FilterExactQ31
                 folder = FilterExactQ31
@@ -3758,6 +3874,61 @@ group Root {
 
                 Functions {
                   arm_fir_q7:test_fir_q7
+                }
+             }
+
+             // Fast and opt fixed-point filters against integer models, with scratch and state checks.
+             suite Filter Fast Opt {
+                class = FilterFastOpt
+                folder = FilterFastOpt
+
+                Pattern INPUTS_Q15_ID : InputsQ15.txt
+                Pattern INPUTS_Q31_ID : InputsQ31.txt
+                Pattern INPUTS_Q7_ID : InputsQ7.txt
+                Pattern COEFS_Q15_ID : CoefsQ15.txt
+                Pattern COEFS_Q31_ID : CoefsQ31.txt
+                Pattern BIQUADCOEFS_Q15_ID : BiquadCoefsQ15.txt
+                Pattern BIQUADCOEFS_Q31_ID : BiquadCoefsQ31.txt
+                Pattern PAIRS_U32_ID : Pairs_u32.txt
+
+                Pattern CONVFASTQ15REFS_Q15_ID : ConvFastQ15Refs_q15.txt
+                Pattern CONVFASTOPTQ15REFS_Q15_ID : ConvFastOptQ15Refs_q15.txt
+                Pattern CONVOPTQ15REFS_Q15_ID : ConvOptQ15Refs_q15.txt
+                Pattern CONVFASTQ31REFS_Q31_ID : ConvFastQ31Refs_q31.txt
+                Pattern CONVOPTQ7REFS_Q7_ID : ConvOptQ7Refs_q7.txt
+                Pattern CORRELATEFASTQ15REFS_Q15_ID : CorrelateFastQ15Refs_q15.txt
+                Pattern CORRELATEFASTOPTQ15REFS_Q15_ID : CorrelateFastOptQ15Refs_q15.txt
+                Pattern CORRELATEOPTQ15REFS_Q15_ID : CorrelateOptQ15Refs_q15.txt
+                Pattern CORRELATEFASTQ31REFS_Q31_ID : CorrelateFastQ31Refs_q31.txt
+                Pattern CORRELATEOPTQ7REFS_Q7_ID : CorrelateOptQ7Refs_q7.txt
+                Pattern FIRFASTQ15REFS_Q15_ID : FirFastQ15Refs_q15.txt
+                Pattern FIRFASTQ31REFS_Q31_ID : FirFastQ31Refs_q31.txt
+                Pattern DECIMATEFASTQ15REFS_Q15_ID : DecimateFastQ15Refs_q15.txt
+                Pattern DECIMATEFASTQ31REFS_Q31_ID : DecimateFastQ31Refs_q31.txt
+                Pattern BIQUADFASTQ15REFS_Q15_ID : BiquadFastQ15Refs_q15.txt
+                Pattern BIQUADFASTQ31REFS_Q31_ID : BiquadFastQ31Refs_q31.txt
+
+                Output OUT_Q15_ID : OutputQ15
+                Output OUT_Q31_ID : OutputQ31
+                Output OUT_Q7_ID : OutputQ7
+
+                Functions {
+                  arm_conv_fast_q15:test_arm_conv_fast_q15
+                  arm_conv_fast_opt_q15:test_arm_conv_fast_opt_q15
+                  arm_conv_opt_q15:test_arm_conv_opt_q15
+                  arm_conv_fast_q31:test_arm_conv_fast_q31
+                  arm_conv_opt_q7:test_arm_conv_opt_q7
+                  arm_correlate_fast_q15:test_arm_correlate_fast_q15
+                  arm_correlate_fast_opt_q15:test_arm_correlate_fast_opt_q15
+                  arm_correlate_opt_q15:test_arm_correlate_opt_q15
+                  arm_correlate_fast_q31:test_arm_correlate_fast_q31
+                  arm_correlate_opt_q7:test_arm_correlate_opt_q7
+                  arm_fir_fast_q15:test_arm_fir_fast_q15
+                  arm_fir_fast_q31:test_arm_fir_fast_q31
+                  arm_fir_decimate_fast_q15:test_arm_fir_decimate_fast_q15
+                  arm_fir_decimate_fast_q31:test_arm_fir_decimate_fast_q31
+                  arm_biquad_cascade_df1_fast_q15:test_arm_biquad_cascade_df1_fast_q15
+                  arm_biquad_cascade_df1_fast_q31:test_arm_biquad_cascade_df1_fast_q31
                 }
              }
            }

@@ -251,6 +251,14 @@ class Shipped(unittest.TestCase):
     def test_suites_file_names_suites(self):
         self.assertTrue(self.enabled)
 
+    def test_lms_kernels_run_their_suite(self):
+        for kind in ("f32", "q15", "q31"):
+            suite = "LMS" + kind.upper()
+            for name in ("lms", "lms_init", "lms_norm", "lms_norm_init"):
+                path = f"Source/FilteringFunctions/arm_{name}_{kind}.c"
+                with self.subTest(path=path):
+                    self.assertIn(suite, ci_plan.plan(self.inventory, self.enabled, [path])[0])
+
     def test_float16_filtering_kernels_run_their_suites(self):
         folder = "Source/FilteringFunctions"
         kernels = sorted(name for name in os.listdir(os.path.join(self.root, folder)) if name.endswith("_f16.c"))
@@ -388,6 +396,19 @@ class Shipped(unittest.TestCase):
             targets, _ = ci_plan.plan(inventory, enabled, [f"Source/SupportFunctions/arm_float_to_{kernel}.c"])
             self.assertEqual(targets, ["SupportExactF32"])
 
+    def test_track_g_support_bayes_kernels_run_remainder_suite(self):
+        root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        inventory = ci_plan.Inventory(root)
+        enabled = ci_plan.read_suites(os.path.join(root, "Testing", "cmake", "ci_suites.txt"), inventory)
+        for path in ("Source/SupportFunctions/arm_copy_f32.c",
+                     "Source/SupportFunctions/arm_fill_f32.c",
+                     "Source/SupportFunctions/arm_float_to_f64.c",
+                     "Source/SupportFunctions/arm_weighted_average_f32.c",
+                     "Source/BayesFunctions/arm_gaussian_naive_bayes_predict_f32.c"):
+            with self.subTest(path=path):
+                targets, _ = ci_plan.plan(inventory, enabled, [path])
+                self.assertIn("TrackGSupportBayesF32", targets)
+
     def test_sort_and_spline_kernels_run_a_ci_suite(self):
         root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         inventory = ci_plan.Inventory(root)
@@ -400,6 +421,30 @@ class Shipped(unittest.TestCase):
                               ("InterpolationFunctions/arm_spline_interp_f32.c", "InterpolationTestsF32")):
             targets, _ = ci_plan.plan(inventory, enabled, ["Source/" + kernel])
             self.assertEqual(targets, [suite], kernel)
+
+    def test_fast_and_opt_filter_kernels_run_their_suite(self):
+        kernels = (
+            "arm_biquad_cascade_df1_fast_q15.c", "arm_biquad_cascade_df1_fast_q31.c",
+            "arm_conv_fast_q15.c", "arm_conv_fast_q31.c", "arm_conv_fast_opt_q15.c",
+            "arm_conv_opt_q15.c", "arm_conv_opt_q7.c", "arm_correlate_fast_q15.c",
+            "arm_correlate_fast_q31.c", "arm_correlate_fast_opt_q15.c", "arm_correlate_opt_q15.c",
+            "arm_correlate_opt_q7.c", "arm_fir_fast_q15.c", "arm_fir_fast_q31.c",
+            "arm_fir_decimate_fast_q15.c", "arm_fir_decimate_fast_q31.c",
+        )
+        for kernel in kernels:
+            path = "Source/FilteringFunctions/" + kernel
+            with self.subTest(kernel=kernel):
+                targets, _ = ci_plan.plan(self.inventory, self.enabled, [path])
+                self.assertEqual(targets, ["FilterFastOpt"])
+        for path in ("Testing/Source/Tests/FilterFastOpt.cpp", "Testing/Include/Tests/FilterFastOpt.h"):
+            self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], ["FilterFastOpt"])
+
+    def test_sparse_fir_kernels_run_the_sparse_suite(self):
+        for kind in ("f32", "q31", "q15", "q7"):
+            for name in (f"arm_fir_sparse_{kind}.c", f"arm_fir_sparse_init_{kind}.c"):
+                path = f"Source/FilteringFunctions/{name}"
+                with self.subTest(path=path):
+                    self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], ["SparseFIR"])
 
     def test_complex_matrix_products_run_a_ci_suite(self):
         # BinaryTestsF16 is not enabled, so the float16 kernel runs the exact suite alone.

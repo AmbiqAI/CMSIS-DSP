@@ -91,8 +91,13 @@ add_executable(test main.cpp
     Source/Tests/FIRQ7.cpp
     Source/Tests/FIRQ15.cpp
     Source/Tests/FIRQ31.cpp
+    Source/Tests/SparseFIR.cpp
     Source/Tests/FilterExactQ31.cpp
     Source/Tests/FilterExactQ15.cpp
+    Source/Tests/FilterFastOpt.cpp
+    Source/Tests/LMSF32.cpp
+    Source/Tests/LMSQ15.cpp
+    Source/Tests/LMSQ31.cpp
     Source/Tests/FirExactQ15.cpp
     Source/Tests/FirExactQ7.cpp
     Source/Tests/InterpolationTestsF32.cpp
@@ -119,6 +124,7 @@ add_executable(test main.cpp
     Source/Tests/StatsTestsQ31.cpp
     Source/Tests/SupportBarTestsF32.cpp
     Source/Tests/SupportExactF32.cpp
+    Source/Tests/TrackGSupportBayesF32.cpp
     Source/Tests/SupportTestsF32.cpp
     Source/Tests/SupportTestsF64.cpp
     Source/Tests/SupportTestsQ7.cpp
