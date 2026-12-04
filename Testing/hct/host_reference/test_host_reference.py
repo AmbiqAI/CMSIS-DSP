@@ -35,7 +35,9 @@ OFF_OPTIONS = ["HELIUM", "HELIUMEXPERIMENTAL", "MVEF", "MVEI", "MVEFLOAT16", "NE
 F16_OPTION = "-fexcess-precision=standard"
 F16_PRODUCT_SUM = {"__fp16": 2050, "_Float16": 2048}
 # The kernels whose Helium paths the helium-order build stands for (HOST_REFERENCE_HELIUM_ORDER_KERNELS).
-HELIUM_ORDER_KERNELS = ["arm_cmplx_mult_cmplx_f32", "arm_mat_cmplx_mult_f32", "arm_mat_vec_mult_f32"]
+FIXED_FFT_KERNELS = ["arm_cfft_q15", "arm_cfft_q31", "arm_rfft_q15", "arm_rfft_q31"]
+HELIUM_ORDER_KERNELS = ["arm_cmplx_mult_cmplx_f32", "arm_mat_cmplx_mult_f32", "arm_mat_vec_mult_f32",
+                        *FIXED_FFT_KERNELS]
 PATH_MACROS = ["ARM_MATH_DSP", "ARM_MATH_MVEI", "ARM_MATH_MVEF", "ARM_MATH_HELIUM", "ARM_MATH_MVE_FLOAT16",
                "ARM_MATH_AUTOVECTORIZE", "ARM_MATH_NEON", "ARM_MATH_NEON_EXPERIMENTAL", "ARM_MATH_NEON_FLOAT16",
                "ARM_MATH_LOOPUNROLL", "ARM_MATH_ROUNDING", "ARM_MATH_MATRIX_CHECK", "__ARM_FEATURE_DSP",
@@ -162,11 +164,12 @@ class HostReferenceBuildTest(unittest.TestCase):
         result = smoke(self.manifest, self.build_dir / "smoke-helium", "-DHOST_REFERENCE_ORDER_HELIUM")
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
         failed = {line for line in result.stdout.splitlines() if line.startswith("FAIL: arm_")}
-        matrix = {"FAIL: arm_mat_cmplx_mult_f32 sums in helium order", "FAIL: arm_mat_vec_mult_f32 sums in helium order"}
+        exact = {"FAIL: arm_mat_cmplx_mult_f32 sums in helium order", "FAIL: arm_mat_vec_mult_f32 sums in helium order",
+                 *(f"FAIL: {kernel} halves as Helium does" for kernel in FIXED_FFT_KERNELS)}
         # The plain C complex multiply leaves the fused product to the compiler: GCC fuses the one Helium
         # rounds, Clang the one Helium fuses, so its check fails with GCC only.
-        self.assertLessEqual(matrix, failed)
-        self.assertLessEqual(failed, matrix | {"FAIL: arm_cmplx_mult_cmplx_f32 rounds as Helium does"})
+        self.assertLessEqual(exact, failed)
+        self.assertLessEqual(failed, exact | {"FAIL: arm_cmplx_mult_cmplx_f32 rounds as Helium does"})
 
     def test_hct_reads_the_manifest(self):
         hct = os.environ.get("HCT_ROOT")
@@ -222,7 +225,7 @@ class HeliumOrderBuildTest(unittest.TestCase):
         self.assertEqual(sorted(s for s in defined if s.endswith("_source_order")),
                          sorted(k + "_source_order" for k in HELIUM_ORDER_KERNELS))
 
-    def test_only_the_three_kernels_are_built_otherwise(self):
+    def test_only_the_replaced_kernels_are_built_otherwise(self):
         commands = json.loads((self.build_dir / "compile_commands.json").read_text())
         renamed, helium = {}, {}
         for command in commands:
@@ -258,8 +261,9 @@ class HeliumOrderBuildTest(unittest.TestCase):
         result = smoke(self.manifest, self.build_dir / "smoke-source")
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
         self.assertEqual(sorted(line for line in result.stdout.splitlines() if line.startswith("FAIL: arm_")),
-                         ["FAIL: arm_mat_cmplx_mult_f32 fuses each product in source order",
-                          "FAIL: arm_mat_vec_mult_f32 sums in source order"])
+                         sorted([*(f"FAIL: {kernel} halves as plain C does" for kernel in FIXED_FFT_KERNELS),
+                                 "FAIL: arm_mat_cmplx_mult_f32 fuses each product in source order",
+                                 "FAIL: arm_mat_vec_mult_f32 sums in source order"]))
 
 
 class HostReferenceRefusalTest(unittest.TestCase):

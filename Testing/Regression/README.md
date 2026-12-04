@@ -1259,6 +1259,21 @@ its unused lanes zeroed, so one partial sum takes +0 * +0; the source models tha
 it. (Before the tail loads were predicated, the kernel loaded a whole vector of A there and the sign of such a
 zero depended on what followed the row.)
 
+## Fixed-point FFT host reference regression
+
+`mve_fixed_fft_reference.c` does the same for the fixed-point FFTs: `arm_cfft_q15`, `arm_cfft_q31`, `arm_rfft_q15`
+and `arm_rfft_q31`. The DSP and plain C paths of these kernels agree bit for bit. The Helium paths round at other
+places (they halve at every addition, saturate each doubled complex product and use twiddles rounded to nearest) and
+differ from them by a few LSB, so helia-core-tester records the cortex-m55 goldens from plain C sources that round
+as Helium does.
+
+The image runs each source next to its kernel at every length (complex 16 to 4096, real 32 to 8192), forward and
+inverse, with and without bit reversal, on full-range, near-zero and extreme inputs, and compares every element of
+the output and input buffers, two past their end included. It must report
+`PASS: 432 fixed-point FFT cases, 784896 elements`. `run_mve_fixed_fft_reference.py` takes `--compiler`, `--linker`
+and `--opt` like the runner above. Its negative control (`--control planted`) changes one element of every output of
+the sources; every case of every kernel must then fail.
+
 ## Complex matrix-product tail regression
 
 `mve_mat_cmplx_mult_tail.c` runs `arm_mat_cmplx_mult_f32`, `arm_mat_cmplx_mult_f16`, `arm_mat_cmplx_mult_q31` and
