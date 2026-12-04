@@ -3592,6 +3592,38 @@ group Root {
              }
            }
 
+           suite Sparse FIR {
+              class = SparseFIR
+              folder = SparseFIR
+
+              Pattern CONFIGS_U32_ID : Configs1_u32.txt
+              Pattern TAPDELAYS_S32_ID : TapDelays1_s32.txt
+              Pattern INPUTS_F32_ID : Inputs1_f32.txt
+              Pattern COEFS_F32_ID : Coefs1_f32.txt
+              Pattern REFS_F32_ID : Refs1_f32.txt
+              Pattern INPUTS_Q31_ID : Inputs1_q31.txt
+              Pattern COEFS_Q31_ID : Coefs1_q31.txt
+              Pattern REFS_Q31_ID : Refs1_q31.txt
+              Pattern INPUTS_Q15_ID : Inputs1_q15.txt
+              Pattern COEFS_Q15_ID : Coefs1_q15.txt
+              Pattern REFS_Q15_ID : Refs1_q15.txt
+              Pattern INPUTS_Q7_ID : Inputs1_q7.txt
+              Pattern COEFS_Q7_ID : Coefs1_q7.txt
+              Pattern REFS_Q7_ID : Refs1_q7.txt
+
+              Output OUT_F32_ID : Output
+              Output OUT_Q31_ID : Output
+              Output OUT_Q15_ID : Output
+              Output OUT_Q7_ID : Output
+
+              Functions {
+                Test sparse_f32:test_sparse_f32
+                Test sparse_q31:test_sparse_q31
+                Test sparse_q15:test_sparse_q15
+                Test sparse_q7:test_sparse_q7
+              }
+           }
+
            group BIQUAD {
              class = BIQUAD 
              folder = BIQUAD
@@ -3809,6 +3841,61 @@ group Root {
 
                 Functions {
                   arm_fir_q7:test_fir_q7
+                }
+             }
+
+             // Fast and opt fixed-point filters against integer models, with scratch and state checks.
+             suite Filter Fast Opt {
+                class = FilterFastOpt
+                folder = FilterFastOpt
+
+                Pattern INPUTS_Q15_ID : InputsQ15.txt
+                Pattern INPUTS_Q31_ID : InputsQ31.txt
+                Pattern INPUTS_Q7_ID : InputsQ7.txt
+                Pattern COEFS_Q15_ID : CoefsQ15.txt
+                Pattern COEFS_Q31_ID : CoefsQ31.txt
+                Pattern BIQUADCOEFS_Q15_ID : BiquadCoefsQ15.txt
+                Pattern BIQUADCOEFS_Q31_ID : BiquadCoefsQ31.txt
+                Pattern PAIRS_U32_ID : Pairs_u32.txt
+
+                Pattern CONVFASTQ15REFS_Q15_ID : ConvFastQ15Refs_q15.txt
+                Pattern CONVFASTOPTQ15REFS_Q15_ID : ConvFastOptQ15Refs_q15.txt
+                Pattern CONVOPTQ15REFS_Q15_ID : ConvOptQ15Refs_q15.txt
+                Pattern CONVFASTQ31REFS_Q31_ID : ConvFastQ31Refs_q31.txt
+                Pattern CONVOPTQ7REFS_Q7_ID : ConvOptQ7Refs_q7.txt
+                Pattern CORRELATEFASTQ15REFS_Q15_ID : CorrelateFastQ15Refs_q15.txt
+                Pattern CORRELATEFASTOPTQ15REFS_Q15_ID : CorrelateFastOptQ15Refs_q15.txt
+                Pattern CORRELATEOPTQ15REFS_Q15_ID : CorrelateOptQ15Refs_q15.txt
+                Pattern CORRELATEFASTQ31REFS_Q31_ID : CorrelateFastQ31Refs_q31.txt
+                Pattern CORRELATEOPTQ7REFS_Q7_ID : CorrelateOptQ7Refs_q7.txt
+                Pattern FIRFASTQ15REFS_Q15_ID : FirFastQ15Refs_q15.txt
+                Pattern FIRFASTQ31REFS_Q31_ID : FirFastQ31Refs_q31.txt
+                Pattern DECIMATEFASTQ15REFS_Q15_ID : DecimateFastQ15Refs_q15.txt
+                Pattern DECIMATEFASTQ31REFS_Q31_ID : DecimateFastQ31Refs_q31.txt
+                Pattern BIQUADFASTQ15REFS_Q15_ID : BiquadFastQ15Refs_q15.txt
+                Pattern BIQUADFASTQ31REFS_Q31_ID : BiquadFastQ31Refs_q31.txt
+
+                Output OUT_Q15_ID : OutputQ15
+                Output OUT_Q31_ID : OutputQ31
+                Output OUT_Q7_ID : OutputQ7
+
+                Functions {
+                  arm_conv_fast_q15:test_arm_conv_fast_q15
+                  arm_conv_fast_opt_q15:test_arm_conv_fast_opt_q15
+                  arm_conv_opt_q15:test_arm_conv_opt_q15
+                  arm_conv_fast_q31:test_arm_conv_fast_q31
+                  arm_conv_opt_q7:test_arm_conv_opt_q7
+                  arm_correlate_fast_q15:test_arm_correlate_fast_q15
+                  arm_correlate_fast_opt_q15:test_arm_correlate_fast_opt_q15
+                  arm_correlate_opt_q15:test_arm_correlate_opt_q15
+                  arm_correlate_fast_q31:test_arm_correlate_fast_q31
+                  arm_correlate_opt_q7:test_arm_correlate_opt_q7
+                  arm_fir_fast_q15:test_arm_fir_fast_q15
+                  arm_fir_fast_q31:test_arm_fir_fast_q31
+                  arm_fir_decimate_fast_q15:test_arm_fir_decimate_fast_q15
+                  arm_fir_decimate_fast_q31:test_arm_fir_decimate_fast_q31
+                  arm_biquad_cascade_df1_fast_q15:test_arm_biquad_cascade_df1_fast_q15
+                  arm_biquad_cascade_df1_fast_q31:test_arm_biquad_cascade_df1_fast_q31
                 }
              }
            }

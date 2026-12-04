@@ -86,6 +86,8 @@ FIRF32
 FIRQ31
 FIRQ15
 FIRQ7
+# Sparse FIR f32, q31, q15 and q7 with varied tap delays and state carry
+SparseFIR
 # LMS and normalized LMS outputs, errors and coefficients across calls
 LMSF32
 LMSQ15
@@ -107,6 +109,8 @@ FilterExactQ15
 # The Helium Q15 and Q7 FIR against their plain C paths, bit for bit: over 32 and 64 taps too
 FirExactQ15
 FirExactQ7
+# Reduced-precision fast paths and scratch-buffer variants, compared with seeded integer models.
+FilterFastOpt
 # E14: Filtering misc (conv, correlate, levinson and others)
 MISCF64
 MISCF32
