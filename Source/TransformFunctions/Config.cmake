@@ -121,23 +121,15 @@ target_sources(CMSISDSP PRIVATE TransformFunctions/arm_cfft_q31.c)
 target_sources(CMSISDSP PRIVATE TransformFunctions/arm_cfft_init_q31.c)
 target_sources(CMSISDSP PRIVATE TransformFunctions/arm_cfft_radix4_q31.c)
 
-if (WRAPPER)
 target_sources(CMSISDSP PRIVATE TransformFunctions/arm_cfft_radix2_init_q15.c)
 target_sources(CMSISDSP PRIVATE TransformFunctions/arm_cfft_radix2_init_q31.c)
-endif()
 
 target_sources(CMSISDSP PRIVATE TransformFunctions/arm_cfft_radix4_init_q15.c)
 target_sources(CMSISDSP PRIVATE TransformFunctions/arm_cfft_radix4_init_q31.c)
 
-
-# For scipy or wrappers or benchmarks
-if (WRAPPER)
 target_sources(CMSISDSP PRIVATE TransformFunctions/arm_cfft_radix2_init_f32.c)
 if ((NOT ARMAC5) AND (NOT DISABLEFLOAT16))
 target_sources(CMSISDSP PRIVATE TransformFunctions/arm_cfft_radix2_init_f16.c)
-endif()
-
-    
 endif()
 
 target_sources(CMSISDSP PRIVATE TransformFunctions/arm_mfcc_init_f32.c)

@@ -124,6 +124,9 @@ MISCQ31
 MISCQ15
 MISCQ7
 # E21: Transform complex
+# Legacy CFFT API coverage, including initialization, bit reversal and butterfly paths
+LegacyCFFT
+LegacyCFFTF16
 TransformCF64
 TransformCF32
 TransformCQ31

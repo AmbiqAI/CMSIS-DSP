@@ -105,6 +105,7 @@ add_executable(test main.cpp
     Source/Tests/InterpolationTestsQ7.cpp
     Source/Tests/InterpolationTestsQ15.cpp
     Source/Tests/InterpolationTestsQ31.cpp
+    Source/Tests/LegacyCFFT.cpp
     Source/Tests/MatInit.cpp
     Source/Tests/mfccdata.c
     Source/Tests/MFCCF32.cpp
@@ -200,6 +201,7 @@ if (NOT DISABLEFLOAT16)
            Source/Tests/SVMExactF16.cpp
            Source/Tests/SVMF16.cpp
            Source/Tests/TransformCF16.cpp
+           Source/Tests/LegacyCFFTF16.cpp
            Source/Tests/TransformRF16.cpp
            Source/Tests/UnaryTestsF16.cpp
                 )

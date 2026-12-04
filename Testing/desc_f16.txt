@@ -1108,6 +1108,35 @@ group Root {
               }
             }
             
+           suite Legacy Complex FFT F16 {
+              class = LegacyCFFTF16
+              folder = LegacyCFFT
+
+              Pattern INPUT_F16_ID : Inputs1_f16.txt
+              Pattern SIZES_RADIX2_U32_ID : SizesRadix2_u32.txt
+              Pattern SIZES_RADIX4_U32_ID : SizesRadix4_u32.txt
+              Pattern REF_RADIX2_F16_FWD_NOREV_ID : RefRadix2FwdNoRev_f16.txt
+              Pattern REF_RADIX2_F16_FWD_REV_ID : RefRadix2FwdRev_f16.txt
+              Pattern REF_RADIX2_F16_INV_NOREV_ID : RefRadix2InvNoRev_f16.txt
+              Pattern REF_RADIX2_F16_INV_REV_ID : RefRadix2InvRev_f16.txt
+              Pattern REF_RADIX4_F16_FWD_NOREV_ID : RefRadix4FwdNoRev_f16.txt
+              Pattern REF_RADIX4_F16_FWD_REV_ID : RefRadix4FwdRev_f16.txt
+              Pattern REF_RADIX4_F16_INV_NOREV_ID : RefRadix4InvNoRev_f16.txt
+              Pattern REF_RADIX4_F16_INV_REV_ID : RefRadix4InvRev_f16.txt
+              Output OUT_F16_ID : Output
+
+              Functions {
+                 Legacy radix2 F16 forward no bit reversal:test_radix2_f16
+                 Legacy radix2 F16 forward:test_radix2_f16
+                 Legacy radix2 F16 inverse no bit reversal:test_radix2_f16
+                 Legacy radix2 F16 inverse:test_radix2_f16
+                 Legacy radix4 F16 forward no bit reversal:test_radix4_f16
+                 Legacy radix4 F16 forward:test_radix4_f16
+                 Legacy radix4 F16 inverse no bit reversal:test_radix4_f16
+                 Legacy radix4 F16 inverse:test_radix4_f16
+              }
+           }
+
            suite Transform Complex F16 {
               class = TransformCF16
               folder = TransformF16

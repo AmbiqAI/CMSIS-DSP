@@ -18,6 +18,18 @@
 #define FIR_FLOAT_REL_ERROR (7.4e-7)
 #define IIR_FLOAT_REL_ERROR (1.9e-5)
 
+/* ASSERT_REL_ERROR accepts a NaN; -ffast-math folds isfinite away, so test the exponent bits. */
+static void checkFinite(Client::LocalPattern<float32_t>& output)
+{
+    const float32_t *values = output.ptr();
+    for (unsigned long i = 0; i < output.nbSamples(); ++i)
+    {
+        uint32_t bits;
+        memcpy(&bits, &values[i], sizeof(bits));
+        ASSERT_TRUE((bits & 0x7f800000U) != 0x7f800000U);
+    }
+}
+
 template <typename T>
 static void fillBuffer(T *buffer, uint32_t count, T value)
 {
@@ -191,6 +203,7 @@ static void runIirCases(Client::Pattern<uint32_t>& configs,
             { arm_fir_lattice_init_f32(s, n, c, state); },
             [](const arm_fir_lattice_instance_f32 *s, const float32_t *src, float32_t *dst, uint32_t n)
             { arm_fir_lattice_f32(s, src, dst, n); });
+        checkFinite(outputF32);
         ASSERT_REL_ERROR(outputF32, refsFirF32, FIR_FLOAT_REL_ERROR);
     }
 
@@ -226,6 +239,7 @@ static void runIirCases(Client::Pattern<uint32_t>& configs,
             { arm_iir_lattice_init_f32(s, n, k, v, state, block); },
             [](const arm_iir_lattice_instance_f32 *s, const float32_t *src, float32_t *dst, uint32_t n)
             { arm_iir_lattice_f32(s, src, dst, n); });
+        checkFinite(outputF32);
         ASSERT_REL_ERROR(outputF32, refsIirF32, IIR_FLOAT_REL_ERROR);
     }
 

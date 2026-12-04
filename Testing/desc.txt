@@ -4814,6 +4814,84 @@ group Root {
             }
            
 
+           suite Legacy Complex FFT {
+              class = LegacyCFFT
+              folder = LegacyCFFT
+
+              Pattern INPUT_F32_ID : Inputs1_f32.txt
+              Pattern INPUT_Q15_ID : Inputs1_q15.txt
+              Pattern INPUT_Q31_ID : Inputs1_q31.txt
+              Pattern SIZES_RADIX2_U32_ID : SizesRadix2_u32.txt
+              Pattern SIZES_RADIX4_U32_ID : SizesRadix4_u32.txt
+              Pattern REF_RADIX2_F32_FWD_NOREV_ID : RefRadix2FwdNoRev_f32.txt
+              Pattern REF_RADIX2_F32_FWD_REV_ID : RefRadix2FwdRev_f32.txt
+              Pattern REF_RADIX2_F32_INV_NOREV_ID : RefRadix2InvNoRev_f32.txt
+              Pattern REF_RADIX2_F32_INV_REV_ID : RefRadix2InvRev_f32.txt
+              Pattern REF_RADIX4_F32_FWD_NOREV_ID : RefRadix4FwdNoRev_f32.txt
+              Pattern REF_RADIX4_F32_FWD_REV_ID : RefRadix4FwdRev_f32.txt
+              Pattern REF_RADIX4_F32_INV_NOREV_ID : RefRadix4InvNoRev_f32.txt
+              Pattern REF_RADIX4_F32_INV_REV_ID : RefRadix4InvRev_f32.txt
+              Pattern REF_RADIX2_Q15_FWD_NOREV_ID : RefRadix2FwdNoRev_q15.txt
+              Pattern REF_RADIX2_Q15_FWD_REV_ID : RefRadix2FwdRev_q15.txt
+              Pattern REF_RADIX2_Q15_INV_NOREV_ID : RefRadix2InvNoRev_q15.txt
+              Pattern REF_RADIX2_Q15_INV_REV_ID : RefRadix2InvRev_q15.txt
+              Pattern REF_RADIX4_Q15_FWD_NOREV_ID : RefRadix4FwdNoRev_q15.txt
+              Pattern REF_RADIX4_Q15_FWD_REV_ID : RefRadix4FwdRev_q15.txt
+              Pattern REF_RADIX4_Q15_INV_NOREV_ID : RefRadix4InvNoRev_q15.txt
+              Pattern REF_RADIX4_Q15_INV_REV_ID : RefRadix4InvRev_q15.txt
+              Pattern REF_RADIX2_Q31_FWD_NOREV_ID : RefRadix2FwdNoRev_q31.txt
+              Pattern REF_RADIX2_Q31_FWD_REV_ID : RefRadix2FwdRev_q31.txt
+              Pattern REF_RADIX2_Q31_INV_NOREV_ID : RefRadix2InvNoRev_q31.txt
+              Pattern REF_RADIX2_Q31_INV_REV_ID : RefRadix2InvRev_q31.txt
+              Pattern REF_RADIX4_Q31_FWD_NOREV_ID : RefRadix4FwdNoRev_q31.txt
+              Pattern REF_RADIX4_Q31_FWD_REV_ID : RefRadix4FwdRev_q31.txt
+              Pattern REF_RADIX4_Q31_INV_NOREV_ID : RefRadix4InvNoRev_q31.txt
+              Pattern REF_RADIX4_Q31_INV_REV_ID : RefRadix4InvRev_q31.txt
+              Pattern EXPECTED_RADIX2_Q15_FLAG0_ID : ExpectedRadix2Flag0_q15.txt
+              Pattern EXPECTED_RADIX2_Q31_FLAG0_ID : ExpectedRadix2Flag0_q31.txt
+              Pattern REF_RADIX2_Q15_DSP_FWD_NOREV_ID : RefRadix2DspFwdNoRev_q15.txt
+              Pattern REF_RADIX2_Q15_DSP_FWD_REV_ID : RefRadix2DspFwdRev_q15.txt
+              Pattern REF_RADIX2_Q15_DSP_INV_NOREV_ID : RefRadix2DspInvNoRev_q15.txt
+              Pattern REF_RADIX2_Q15_DSP_INV_REV_ID : RefRadix2DspInvRev_q15.txt
+              Pattern REF_RADIX4_Q15_DSP_FWD_NOREV_ID : RefRadix4DspFwdNoRev_q15.txt
+              Pattern REF_RADIX4_Q15_DSP_FWD_REV_ID : RefRadix4DspFwdRev_q15.txt
+              Pattern REF_RADIX4_Q15_DSP_INV_NOREV_ID : RefRadix4DspInvNoRev_q15.txt
+              Pattern REF_RADIX4_Q15_DSP_INV_REV_ID : RefRadix4DspInvRev_q15.txt
+              Pattern EXPECTED_RADIX2_Q15_FLAG0_DSP_ID : ExpectedRadix2Flag0Dsp_q15.txt
+              Output OUT_F32_ID : Output
+              Output OUT_Q15_ID : Output
+              Output OUT_Q31_ID : Output
+
+              Functions {
+                 Legacy radix2 F32 forward no bit reversal:test_radix2_f32
+                 Legacy radix2 F32 forward:test_radix2_f32
+                 Legacy radix2 F32 inverse no bit reversal:test_radix2_f32
+                 Legacy radix2 F32 inverse:test_radix2_f32
+                 Legacy radix4 F32 forward no bit reversal:test_radix4_f32
+                 Legacy radix4 F32 forward:test_radix4_f32
+                 Legacy radix4 F32 inverse no bit reversal:test_radix4_f32
+                 Legacy radix4 F32 inverse:test_radix4_f32
+                 Legacy radix2 Q15 forward no bit reversal:test_radix2_q15
+                 Legacy radix2 Q15 forward:test_radix2_q15
+                 Legacy radix2 Q15 inverse no bit reversal:test_radix2_q15
+                 Legacy radix2 Q15 inverse:test_radix2_q15
+                 Legacy radix4 Q15 forward no bit reversal:test_radix4_q15
+                 Legacy radix4 Q15 forward:test_radix4_q15
+                 Legacy radix4 Q15 inverse no bit reversal:test_radix4_q15
+                 Legacy radix4 Q15 inverse:test_radix4_q15
+                 Legacy radix2 Q31 forward no bit reversal:test_radix2_q31
+                 Legacy radix2 Q31 forward:test_radix2_q31
+                 Legacy radix2 Q31 inverse no bit reversal:test_radix2_q31
+                 Legacy radix2 Q31 inverse:test_radix2_q31
+                 Legacy radix4 Q31 forward no bit reversal:test_radix4_q31
+                 Legacy radix4 Q31 forward:test_radix4_q31
+                 Legacy radix4 Q31 inverse no bit reversal:test_radix4_q31
+                 Legacy radix4 Q31 inverse:test_radix4_q31
+                 test_arm_cfft_radix2_q15_defect_1:test_arm_cfft_radix2_q15_defect_1
+                 test_arm_cfft_radix2_q31_defect_1:test_arm_cfft_radix2_q31_defect_1
+              }
+           }
+
            suite Transform Complex F32 {
               class = TransformCF32
               folder = TransformF32
