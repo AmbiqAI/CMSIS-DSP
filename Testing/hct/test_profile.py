@@ -225,13 +225,14 @@ class ProfileTest(unittest.TestCase):
         for module in pack["modules"]:
             self.assertTrue(os.path.isfile(os.path.join(root, f"{module}.py")), module)
 
-    def test_fixed_rfft_inverse_descriptor_coverage(self):
+    def test_fixed_rfft_descriptor_coverage(self):
         path = os.path.join(HERE, "descriptors", "TransformFunctions", "rfft_fixed.yaml")
         with open(path, encoding="utf-8") as handle:
             docs = list(yaml.load_all(handle, Loader=_UniqueLoader))
         sizes = (32, 64, 128, 256, 512, 1024, 2048, 4096, 8192)
-        expected = set(product(("q15", "q31"), sizes, (0, 1), ("full", "near_zero", "edges")))
-        actual = {(doc["entry"].removeprefix("arm_rfft_"), doc["params"]["n"],
+        expected = set(product(("q15", "q31"), sizes, (0, 1), (0, 1), ("full", "near_zero", "edges")))
+        expected |= {(suffix, 100, 0, 1, "full") for suffix in ("q15", "q31")}
+        actual = {(doc["entry"].removeprefix("arm_rfft_"), doc["params"]["n"], doc["params"]["ifft"],
                    doc["params"]["bitrev"], doc["params"]["values"]) for doc in docs}
         self.assertEqual(len(docs), len(expected))
         self.assertEqual(actual, expected)

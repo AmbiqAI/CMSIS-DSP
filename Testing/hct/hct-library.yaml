@@ -35,7 +35,7 @@ host_reference:
       definitions: {CMSISDSP_HOST_REFERENCE_ORDER: helium}
       cpus: [cortex-m55]
 pack:
-  api: "1.4"
+  api: "1.5"
   descriptors: descriptors
   modules: [basic_math, statistics, matrix, complex_math, fast_math, support, interpolation, controller_sin_cos,
             controller_clarke_park, transform_rfft_fixed]
