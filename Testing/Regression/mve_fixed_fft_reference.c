@@ -24,7 +24,7 @@ extern void regression_console_init(void);
 #define MAX_REAL 8192U
 #define SLACK 2U
 #define CANARY 0x5A
-#define KINDS 3U
+#define KINDS 5U
 #define SHOWN 4U
 
 static uint32_t rng_state = 0x1234ABCDU;
@@ -46,12 +46,17 @@ typedef struct
     unsigned failed_elements;
 } tally_t;
 
-/* Full range, values near zero, and the extremes: -1 times -1 saturates. */
-static int32_t next_value(unsigned kind, int32_t lowest, int32_t highest, unsigned bits)
+/* Full range, values near zero, the extremes (-1 times -1 saturates), and full-scale DC and Nyquist, whose real
+ * transforms put two full-scale values in the sum or difference of bin 0. */
+static int32_t next_value(unsigned kind, unsigned i, int32_t lowest, int32_t highest, unsigned bits)
 {
     const int32_t edges[5] = {lowest, highest, 0, -1, 1};
     const uint32_t r = next_u32();
 
+    if (kind >= 3U)
+    {
+        return (kind == 4U && (i & 1U) != 0U) ? lowest : highest;
+    }
     if (kind == 0U)
     {
         return (int32_t)r >> (32U - bits);
@@ -75,7 +80,7 @@ static int32_t next_value(unsigned kind, int32_t lowest, int32_t highest, unsign
         memset(out_model_##T, CANARY, sizeof out_model_##T);                                                      \
         for (i = 0U; i < count; i++)                                                                              \
         {                                                                                                         \
-            in_kernel_##T[i] = (T##_t)next_value(kind, LOWEST, HIGHEST, BITS);                                    \
+            in_kernel_##T[i] = (T##_t)next_value(kind, i, LOWEST, HIGHEST, BITS);                                 \
         }                                                                                                         \
         memcpy(in_model_##T, in_kernel_##T, sizeof in_model_##T);                                                 \
     }                                                                                                             \

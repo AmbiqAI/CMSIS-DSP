@@ -5657,6 +5657,7 @@ group Root {
               Functions {
                 arm_rfft_init_N_q31 against arm_rfft_init_q31:test_rfft_fixed_init_q31
                 arm_rfft_q31 with per size and generic instances:test_rfft_fixed_q31
+                arm_rfft_q31 full scale DC and Nyquist:test_rfft_full_scale_q31
               }
             }
         }
