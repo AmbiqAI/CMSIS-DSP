@@ -5,6 +5,7 @@
 #include <vector>
 #include "Error.h"
 #include "dsp/transform_functions.h"
+#include "dsp/transform_functions_f16.h"
 
 template <typename T>
 struct MFCCInitTables
@@ -52,102 +53,173 @@ static MFCCInitTables<T> makeMfccInitTables(uint32_t fftLen, const MFCCInitTable
     return {20, 13, set.dctCoefs, set.filterPos[0], set.filterLengths[0], set.filterCoefs[0], largeWindow};
 }
 
-static bool sameCfftInstance(const arm_cfft_instance_q15 &a, const arm_cfft_instance_q15 &b)
+template <typename Cfft>
+static bool sameNeonCfft(const Cfft &a, const Cfft &b)
 {
-#if defined(ARM_MATH_NEON)
     return a.fftLen == b.fftLen && a.pTwiddle == b.pTwiddle &&
            a.last_twiddles == b.last_twiddles && a.factors == b.factors &&
            a.algorithm_flag == b.algorithm_flag;
-#else
-    bool same = a.fftLen == b.fftLen && a.pTwiddle == b.pTwiddle &&
-                a.pBitRevTable == b.pBitRevTable && a.bitRevLength == b.bitRevLength;
-#if defined(ARM_MATH_MVEI) && !defined(ARM_MATH_AUTOVECTORIZE)
-    same = same && a.rearranged_twiddle_tab_stride1_arr == b.rearranged_twiddle_tab_stride1_arr &&
+}
+
+template <typename Cfft>
+static bool sameScalarCfft(const Cfft &a, const Cfft &b)
+{
+    return a.fftLen == b.fftLen && a.pTwiddle == b.pTwiddle &&
+           a.pBitRevTable == b.pBitRevTable && a.bitRevLength == b.bitRevLength;
+}
+
+template <typename Cfft>
+static bool sameHeliumCfft(const Cfft &a, const Cfft &b)
+{
+    return sameScalarCfft(a, b) &&
+           a.rearranged_twiddle_tab_stride1_arr == b.rearranged_twiddle_tab_stride1_arr &&
            a.rearranged_twiddle_tab_stride2_arr == b.rearranged_twiddle_tab_stride2_arr &&
            a.rearranged_twiddle_tab_stride3_arr == b.rearranged_twiddle_tab_stride3_arr &&
            a.rearranged_twiddle_stride1 == b.rearranged_twiddle_stride1 &&
            a.rearranged_twiddle_stride2 == b.rearranged_twiddle_stride2 &&
            a.rearranged_twiddle_stride3 == b.rearranged_twiddle_stride3;
-#endif
-    return same;
-#endif
 }
 
-static bool sameCfftInstance(const arm_cfft_instance_q31 &a, const arm_cfft_instance_q31 &b)
+/* The fields of the FFT instances follow the same conditions as their definitions in dsp/transform_functions*.h. */
+template <typename Cfft>
+static bool sameFixedCfft(const Cfft &a, const Cfft &b)
 {
 #if defined(ARM_MATH_NEON)
-    return a.fftLen == b.fftLen && a.pTwiddle == b.pTwiddle &&
-           a.last_twiddles == b.last_twiddles && a.factors == b.factors &&
-           a.algorithm_flag == b.algorithm_flag;
+    return sameNeonCfft(a, b);
+#elif defined(ARM_MATH_MVEI) && !defined(ARM_MATH_AUTOVECTORIZE)
+    return sameHeliumCfft(a, b);
 #else
-    bool same = a.fftLen == b.fftLen && a.pTwiddle == b.pTwiddle &&
-                a.pBitRevTable == b.pBitRevTable && a.bitRevLength == b.bitRevLength;
-#if defined(ARM_MATH_MVEI) && !defined(ARM_MATH_AUTOVECTORIZE)
-    same = same && a.rearranged_twiddle_tab_stride1_arr == b.rearranged_twiddle_tab_stride1_arr &&
-           a.rearranged_twiddle_tab_stride2_arr == b.rearranged_twiddle_tab_stride2_arr &&
-           a.rearranged_twiddle_tab_stride3_arr == b.rearranged_twiddle_tab_stride3_arr &&
-           a.rearranged_twiddle_stride1 == b.rearranged_twiddle_stride1 &&
-           a.rearranged_twiddle_stride2 == b.rearranged_twiddle_stride2 &&
-           a.rearranged_twiddle_stride3 == b.rearranged_twiddle_stride3;
-#endif
-    return same;
+    return sameScalarCfft(a, b);
 #endif
 }
 
-static bool sameMfccInstance(const arm_mfcc_instance_q15 &a, const arm_mfcc_instance_q15 &b)
+static inline bool sameFft(const arm_cfft_instance_q15 &a, const arm_cfft_instance_q15 &b)
 {
-    bool same = a.dctCoefs == b.dctCoefs && a.filterCoefs == b.filterCoefs &&
-                a.windowCoefs == b.windowCoefs && a.filterPos == b.filterPos &&
-                a.filterLengths == b.filterLengths && a.fftLen == b.fftLen &&
-                a.nbMelFilters == b.nbMelFilters && a.nbDctOutputs == b.nbDctOutputs;
-#if defined(ARM_MFCC_USE_CFFT)
-    return same && sameCfftInstance(a.cfft, b.cfft);
-#elif defined(ARM_MATH_NEON)
-    return same && a.rfft.nfft == b.rfft.nfft && a.rfft.ncfft == b.rfft.ncfft &&
-           a.rfft.factors == b.rfft.factors && a.rfft.twiddles == b.rfft.twiddles &&
-           a.rfft.super_twiddles == b.rfft.super_twiddles;
+    return sameFixedCfft(a, b);
+}
+
+static inline bool sameFft(const arm_cfft_instance_q31 &a, const arm_cfft_instance_q31 &b)
+{
+    return sameFixedCfft(a, b);
+}
+
+static inline bool sameFft(const arm_cfft_instance_f32 &a, const arm_cfft_instance_f32 &b)
+{
+#if defined(ARM_MATH_NEON)
+    return sameNeonCfft(a, b);
+#elif defined(ARM_MATH_MVEF) && !defined(ARM_MATH_AUTOVECTORIZE)
+    return sameHeliumCfft(a, b);
 #else
-    /* Fixed-size initializers use compact RFFT tables and a different stride. */
-    same = same && a.rfft.fftLenReal == b.rfft.fftLenReal &&
-           a.rfft.ifftFlagR == b.rfft.ifftFlagR &&
-           a.rfft.bitReverseFlagR == b.rfft.bitReverseFlagR;
-#if defined(ARM_MATH_MVEI) && !defined(ARM_MATH_AUTOVECTORIZE)
-    return same && sameCfftInstance(a.rfft.cfftInst, b.rfft.cfftInst);
-#else
-    return same && a.rfft.pCfft == b.rfft.pCfft;
-#endif
+    return sameScalarCfft(a, b);
 #endif
 }
 
-static bool sameMfccInstance(const arm_mfcc_instance_q31 &a, const arm_mfcc_instance_q31 &b)
+#if !defined(ARM_MATH_NEON)
+/* The per-size initializers use compact twiddle tables with their own stride, so the coefficients are compared. */
+template <typename T>
+static bool sameTwiddles(const T *a, uint32_t strideA, const T *b, uint32_t strideB, uint32_t fftLen)
 {
-    bool same = a.dctCoefs == b.dctCoefs && a.filterCoefs == b.filterCoefs &&
-                a.windowCoefs == b.windowCoefs && a.filterPos == b.filterPos &&
-                a.filterLengths == b.filterLengths && a.fftLen == b.fftLen &&
-                a.nbMelFilters == b.nbMelFilters && a.nbDctOutputs == b.nbDctOutputs;
-#if defined(ARM_MFCC_USE_CFFT)
-    return same && sameCfftInstance(a.cfft, b.cfft);
-#elif defined(ARM_MATH_NEON)
-    return same && a.rfft.nfft == b.rfft.nfft && a.rfft.ncfft == b.rfft.ncfft &&
-           a.rfft.factors == b.rfft.factors && a.rfft.twiddles == b.rfft.twiddles &&
-           a.rfft.super_twiddles == b.rfft.super_twiddles;
-#else
-    /* Fixed-size initializers use compact RFFT tables and a different stride. */
-    same = same && a.rfft.fftLenReal == b.rfft.fftLenReal &&
-           a.rfft.ifftFlagR == b.rfft.ifftFlagR &&
-           a.rfft.bitReverseFlagR == b.rfft.bitReverseFlagR;
-#if defined(ARM_MATH_MVEI) && !defined(ARM_MATH_AUTOVECTORIZE)
-    return same && sameCfftInstance(a.rfft.cfftInst, b.rfft.cfftInst);
-#else
-    return same && a.rfft.pCfft == b.rfft.pCfft;
+    for (uint32_t k = 0; k <= fftLen / 2U; k++)
+    {
+        if (a[2U * k * strideA] != b[2U * k * strideB] || a[2U * k * strideA + 1U] != b[2U * k * strideB + 1U])
+        {
+            return false;
+        }
+    }
+    return true;
+}
 #endif
+
+template <typename Rfft>
+static bool sameFixedRfft(const Rfft &a, const Rfft &b)
+{
+#if defined(ARM_MATH_NEON)
+    return a.nfft == b.nfft && a.ncfft == b.ncfft && a.factors == b.factors &&
+           a.twiddles == b.twiddles && a.super_twiddles == b.super_twiddles;
+#else
+    if (a.fftLenReal != b.fftLenReal || a.ifftFlagR != b.ifftFlagR || a.bitReverseFlagR != b.bitReverseFlagR)
+    {
+        return false;
+    }
+#if defined(ARM_MATH_MVEI) && !defined(ARM_MATH_AUTOVECTORIZE)
+    const bool sameCfft = sameFft(a.cfftInst, b.cfftInst);
+#else
+    const bool sameCfft = a.pCfft == b.pCfft;
+#endif
+    return sameCfft &&
+           sameTwiddles(a.pTwiddleAReal, a.twidCoefRModifier, b.pTwiddleAReal, b.twidCoefRModifier, a.fftLenReal) &&
+           sameTwiddles(a.pTwiddleBReal, a.twidCoefRModifier, b.pTwiddleBReal, b.twidCoefRModifier, a.fftLenReal);
 #endif
 }
+
+static inline bool sameFft(const arm_rfft_instance_q15 &a, const arm_rfft_instance_q15 &b)
+{
+    return sameFixedRfft(a, b);
+}
+
+static inline bool sameFft(const arm_rfft_instance_q31 &a, const arm_rfft_instance_q31 &b)
+{
+    return sameFixedRfft(a, b);
+}
+
+template <typename Rfft>
+static bool sameNeonFastRfft(const Rfft &a, const Rfft &b)
+{
+    return a.nfft == b.nfft && a.r_twiddles == b.r_twiddles && a.r_factors == b.r_factors &&
+           a.r_twiddles_backward == b.r_twiddles_backward && a.r_twiddles_neon == b.r_twiddles_neon &&
+           a.r_twiddles_neon_backward == b.r_twiddles_neon_backward &&
+           a.r_factors_neon == b.r_factors_neon && a.r_super_twiddles_neon == b.r_super_twiddles_neon;
+}
+
+template <typename Rfft>
+static bool sameFastRfft(const Rfft &a, const Rfft &b)
+{
+    return sameFft(a.Sint, b.Sint) && a.fftLenRFFT == b.fftLenRFFT && a.pTwiddleRFFT == b.pTwiddleRFFT;
+}
+
+static inline bool sameFft(const arm_rfft_fast_instance_f32 &a, const arm_rfft_fast_instance_f32 &b)
+{
+#if defined(ARM_MATH_NEON)
+    return sameNeonFastRfft(a, b);
+#else
+    return sameFastRfft(a, b);
+#endif
+}
+
+#if defined(ARM_FLOAT16_SUPPORTED)
+static inline bool sameFft(const arm_cfft_instance_f16 &a, const arm_cfft_instance_f16 &b)
+{
+#if defined(ARM_MATH_NEON_FLOAT16)
+    return sameNeonCfft(a, b);
+#elif defined(ARM_MATH_MVEF) && !defined(ARM_MATH_AUTOVECTORIZE)
+    return sameHeliumCfft(a, b);
+#else
+    return sameScalarCfft(a, b);
+#endif
+}
+
+static inline bool sameFft(const arm_rfft_fast_instance_f16 &a, const arm_rfft_fast_instance_f16 &b)
+{
+#if defined(ARM_MATH_NEON_FLOAT16)
+    return sameNeonFastRfft(a, b);
+#else
+    return sameFastRfft(a, b);
+#endif
+}
+#endif
 
 template <typename Instance>
 static bool sameMfccInstance(const Instance &a, const Instance &b)
 {
-    return memcmp(&a, &b, sizeof(a)) == 0;
+    return a.dctCoefs == b.dctCoefs && a.filterCoefs == b.filterCoefs &&
+           a.windowCoefs == b.windowCoefs && a.filterPos == b.filterPos &&
+           a.filterLengths == b.filterLengths && a.fftLen == b.fftLen &&
+           a.nbMelFilters == b.nbMelFilters && a.nbDctOutputs == b.nbDctOutputs &&
+#if defined(ARM_MFCC_USE_CFFT)
+           sameFft(a.cfft, b.cfft);
+#else
+           sameFft(a.rfft, b.rfft);
+#endif
 }
 
 template <typename Instance, typename T, typename Init, typename InitGeneric, typename Process>
