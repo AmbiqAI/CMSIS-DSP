@@ -1,0 +1,1961 @@
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n32_forward_b0_full
+entry: arm_rfft_q15
+params:
+  n: 32
+  ifft: 0
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n32_forward_b0_near_zero
+entry: arm_rfft_q15
+params:
+  n: 32
+  ifft: 0
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n32_forward_b0_edges
+entry: arm_rfft_q15
+params:
+  n: 32
+  ifft: 0
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n32_forward_b1_full
+entry: arm_rfft_q15
+params:
+  n: 32
+  ifft: 0
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n32_forward_b1_near_zero
+entry: arm_rfft_q15
+params:
+  n: 32
+  ifft: 0
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n32_forward_b1_edges
+entry: arm_rfft_q15
+params:
+  n: 32
+  ifft: 0
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n32_inverse_b0_full
+entry: arm_rfft_q15
+params:
+  n: 32
+  ifft: 1
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n32_inverse_b0_near_zero
+entry: arm_rfft_q15
+params:
+  n: 32
+  ifft: 1
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n32_inverse_b0_edges
+entry: arm_rfft_q15
+params:
+  n: 32
+  ifft: 1
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n32_inverse_b1_full
+entry: arm_rfft_q15
+params:
+  n: 32
+  ifft: 1
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n32_inverse_b1_near_zero
+entry: arm_rfft_q15
+params:
+  n: 32
+  ifft: 1
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n32_inverse_b1_edges
+entry: arm_rfft_q15
+params:
+  n: 32
+  ifft: 1
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n64_forward_b0_full
+entry: arm_rfft_q15
+params:
+  n: 64
+  ifft: 0
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n64_forward_b0_near_zero
+entry: arm_rfft_q15
+params:
+  n: 64
+  ifft: 0
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n64_forward_b0_edges
+entry: arm_rfft_q15
+params:
+  n: 64
+  ifft: 0
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n64_forward_b1_full
+entry: arm_rfft_q15
+params:
+  n: 64
+  ifft: 0
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n64_forward_b1_near_zero
+entry: arm_rfft_q15
+params:
+  n: 64
+  ifft: 0
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n64_forward_b1_edges
+entry: arm_rfft_q15
+params:
+  n: 64
+  ifft: 0
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n64_inverse_b0_full
+entry: arm_rfft_q15
+params:
+  n: 64
+  ifft: 1
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n64_inverse_b0_near_zero
+entry: arm_rfft_q15
+params:
+  n: 64
+  ifft: 1
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n64_inverse_b0_edges
+entry: arm_rfft_q15
+params:
+  n: 64
+  ifft: 1
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n64_inverse_b1_full
+entry: arm_rfft_q15
+params:
+  n: 64
+  ifft: 1
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n64_inverse_b1_near_zero
+entry: arm_rfft_q15
+params:
+  n: 64
+  ifft: 1
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n64_inverse_b1_edges
+entry: arm_rfft_q15
+params:
+  n: 64
+  ifft: 1
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n128_forward_b0_full
+entry: arm_rfft_q15
+params:
+  n: 128
+  ifft: 0
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n128_forward_b0_near_zero
+entry: arm_rfft_q15
+params:
+  n: 128
+  ifft: 0
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n128_forward_b0_edges
+entry: arm_rfft_q15
+params:
+  n: 128
+  ifft: 0
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n128_forward_b1_full
+entry: arm_rfft_q15
+params:
+  n: 128
+  ifft: 0
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n128_forward_b1_near_zero
+entry: arm_rfft_q15
+params:
+  n: 128
+  ifft: 0
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n128_forward_b1_edges
+entry: arm_rfft_q15
+params:
+  n: 128
+  ifft: 0
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n128_inverse_b0_full
+entry: arm_rfft_q15
+params:
+  n: 128
+  ifft: 1
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n128_inverse_b0_near_zero
+entry: arm_rfft_q15
+params:
+  n: 128
+  ifft: 1
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n128_inverse_b0_edges
+entry: arm_rfft_q15
+params:
+  n: 128
+  ifft: 1
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n128_inverse_b1_full
+entry: arm_rfft_q15
+params:
+  n: 128
+  ifft: 1
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n128_inverse_b1_near_zero
+entry: arm_rfft_q15
+params:
+  n: 128
+  ifft: 1
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n128_inverse_b1_edges
+entry: arm_rfft_q15
+params:
+  n: 128
+  ifft: 1
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n256_forward_b0_full
+entry: arm_rfft_q15
+params:
+  n: 256
+  ifft: 0
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n256_forward_b0_near_zero
+entry: arm_rfft_q15
+params:
+  n: 256
+  ifft: 0
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n256_forward_b0_edges
+entry: arm_rfft_q15
+params:
+  n: 256
+  ifft: 0
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n256_forward_b1_full
+entry: arm_rfft_q15
+params:
+  n: 256
+  ifft: 0
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n256_forward_b1_near_zero
+entry: arm_rfft_q15
+params:
+  n: 256
+  ifft: 0
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n256_forward_b1_edges
+entry: arm_rfft_q15
+params:
+  n: 256
+  ifft: 0
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n256_inverse_b0_full
+entry: arm_rfft_q15
+params:
+  n: 256
+  ifft: 1
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n256_inverse_b0_near_zero
+entry: arm_rfft_q15
+params:
+  n: 256
+  ifft: 1
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n256_inverse_b0_edges
+entry: arm_rfft_q15
+params:
+  n: 256
+  ifft: 1
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n256_inverse_b1_full
+entry: arm_rfft_q15
+params:
+  n: 256
+  ifft: 1
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n256_inverse_b1_near_zero
+entry: arm_rfft_q15
+params:
+  n: 256
+  ifft: 1
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n256_inverse_b1_edges
+entry: arm_rfft_q15
+params:
+  n: 256
+  ifft: 1
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n512_forward_b0_full
+entry: arm_rfft_q15
+params:
+  n: 512
+  ifft: 0
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n512_forward_b0_near_zero
+entry: arm_rfft_q15
+params:
+  n: 512
+  ifft: 0
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n512_forward_b0_edges
+entry: arm_rfft_q15
+params:
+  n: 512
+  ifft: 0
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n512_forward_b1_full
+entry: arm_rfft_q15
+params:
+  n: 512
+  ifft: 0
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n512_forward_b1_near_zero
+entry: arm_rfft_q15
+params:
+  n: 512
+  ifft: 0
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n512_forward_b1_edges
+entry: arm_rfft_q15
+params:
+  n: 512
+  ifft: 0
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n512_inverse_b0_full
+entry: arm_rfft_q15
+params:
+  n: 512
+  ifft: 1
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n512_inverse_b0_near_zero
+entry: arm_rfft_q15
+params:
+  n: 512
+  ifft: 1
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n512_inverse_b0_edges
+entry: arm_rfft_q15
+params:
+  n: 512
+  ifft: 1
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n512_inverse_b1_full
+entry: arm_rfft_q15
+params:
+  n: 512
+  ifft: 1
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n512_inverse_b1_near_zero
+entry: arm_rfft_q15
+params:
+  n: 512
+  ifft: 1
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n512_inverse_b1_edges
+entry: arm_rfft_q15
+params:
+  n: 512
+  ifft: 1
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n1024_forward_b0_full
+entry: arm_rfft_q15
+params:
+  n: 1024
+  ifft: 0
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n1024_forward_b0_near_zero
+entry: arm_rfft_q15
+params:
+  n: 1024
+  ifft: 0
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n1024_forward_b0_edges
+entry: arm_rfft_q15
+params:
+  n: 1024
+  ifft: 0
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n1024_forward_b1_full
+entry: arm_rfft_q15
+params:
+  n: 1024
+  ifft: 0
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n1024_forward_b1_near_zero
+entry: arm_rfft_q15
+params:
+  n: 1024
+  ifft: 0
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n1024_forward_b1_edges
+entry: arm_rfft_q15
+params:
+  n: 1024
+  ifft: 0
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n1024_inverse_b0_full
+entry: arm_rfft_q15
+params:
+  n: 1024
+  ifft: 1
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n1024_inverse_b0_near_zero
+entry: arm_rfft_q15
+params:
+  n: 1024
+  ifft: 1
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n1024_inverse_b0_edges
+entry: arm_rfft_q15
+params:
+  n: 1024
+  ifft: 1
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n1024_inverse_b1_full
+entry: arm_rfft_q15
+params:
+  n: 1024
+  ifft: 1
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n1024_inverse_b1_near_zero
+entry: arm_rfft_q15
+params:
+  n: 1024
+  ifft: 1
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n1024_inverse_b1_edges
+entry: arm_rfft_q15
+params:
+  n: 1024
+  ifft: 1
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n2048_forward_b0_full
+entry: arm_rfft_q15
+params:
+  n: 2048
+  ifft: 0
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n2048_forward_b0_near_zero
+entry: arm_rfft_q15
+params:
+  n: 2048
+  ifft: 0
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n2048_forward_b0_edges
+entry: arm_rfft_q15
+params:
+  n: 2048
+  ifft: 0
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n2048_forward_b1_full
+entry: arm_rfft_q15
+params:
+  n: 2048
+  ifft: 0
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n2048_forward_b1_near_zero
+entry: arm_rfft_q15
+params:
+  n: 2048
+  ifft: 0
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n2048_forward_b1_edges
+entry: arm_rfft_q15
+params:
+  n: 2048
+  ifft: 0
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n2048_inverse_b0_full
+entry: arm_rfft_q15
+params:
+  n: 2048
+  ifft: 1
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n2048_inverse_b0_near_zero
+entry: arm_rfft_q15
+params:
+  n: 2048
+  ifft: 1
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n2048_inverse_b0_edges
+entry: arm_rfft_q15
+params:
+  n: 2048
+  ifft: 1
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n2048_inverse_b1_full
+entry: arm_rfft_q15
+params:
+  n: 2048
+  ifft: 1
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n2048_inverse_b1_near_zero
+entry: arm_rfft_q15
+params:
+  n: 2048
+  ifft: 1
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n2048_inverse_b1_edges
+entry: arm_rfft_q15
+params:
+  n: 2048
+  ifft: 1
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n4096_forward_b0_full
+entry: arm_rfft_q15
+params:
+  n: 4096
+  ifft: 0
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n4096_forward_b0_near_zero
+entry: arm_rfft_q15
+params:
+  n: 4096
+  ifft: 0
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n4096_forward_b0_edges
+entry: arm_rfft_q15
+params:
+  n: 4096
+  ifft: 0
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n4096_forward_b1_full
+entry: arm_rfft_q15
+params:
+  n: 4096
+  ifft: 0
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n4096_forward_b1_near_zero
+entry: arm_rfft_q15
+params:
+  n: 4096
+  ifft: 0
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n4096_forward_b1_edges
+entry: arm_rfft_q15
+params:
+  n: 4096
+  ifft: 0
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n4096_inverse_b0_full
+entry: arm_rfft_q15
+params:
+  n: 4096
+  ifft: 1
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n4096_inverse_b0_near_zero
+entry: arm_rfft_q15
+params:
+  n: 4096
+  ifft: 1
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n4096_inverse_b0_edges
+entry: arm_rfft_q15
+params:
+  n: 4096
+  ifft: 1
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n4096_inverse_b1_full
+entry: arm_rfft_q15
+params:
+  n: 4096
+  ifft: 1
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n4096_inverse_b1_near_zero
+entry: arm_rfft_q15
+params:
+  n: 4096
+  ifft: 1
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n4096_inverse_b1_edges
+entry: arm_rfft_q15
+params:
+  n: 4096
+  ifft: 1
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n8192_forward_b0_full
+entry: arm_rfft_q15
+params:
+  n: 8192
+  ifft: 0
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n8192_forward_b0_near_zero
+entry: arm_rfft_q15
+params:
+  n: 8192
+  ifft: 0
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n8192_forward_b0_edges
+entry: arm_rfft_q15
+params:
+  n: 8192
+  ifft: 0
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n8192_forward_b1_full
+entry: arm_rfft_q15
+params:
+  n: 8192
+  ifft: 0
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n8192_forward_b1_near_zero
+entry: arm_rfft_q15
+params:
+  n: 8192
+  ifft: 0
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n8192_forward_b1_edges
+entry: arm_rfft_q15
+params:
+  n: 8192
+  ifft: 0
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n8192_inverse_b0_full
+entry: arm_rfft_q15
+params:
+  n: 8192
+  ifft: 1
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n8192_inverse_b0_near_zero
+entry: arm_rfft_q15
+params:
+  n: 8192
+  ifft: 1
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n8192_inverse_b0_edges
+entry: arm_rfft_q15
+params:
+  n: 8192
+  ifft: 1
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n8192_inverse_b1_full
+entry: arm_rfft_q15
+params:
+  n: 8192
+  ifft: 1
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n8192_inverse_b1_near_zero
+entry: arm_rfft_q15
+params:
+  n: 8192
+  ifft: 1
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_n8192_inverse_b1_edges
+entry: arm_rfft_q15
+params:
+  n: 8192
+  ifft: 1
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q15_unsupported_length
+entry: arm_rfft_q15
+params:
+  n: 100
+  ifft: 0
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n32_forward_b0_full
+entry: arm_rfft_q31
+params:
+  n: 32
+  ifft: 0
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n32_forward_b0_near_zero
+entry: arm_rfft_q31
+params:
+  n: 32
+  ifft: 0
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n32_forward_b0_edges
+entry: arm_rfft_q31
+params:
+  n: 32
+  ifft: 0
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n32_forward_b1_full
+entry: arm_rfft_q31
+params:
+  n: 32
+  ifft: 0
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n32_forward_b1_near_zero
+entry: arm_rfft_q31
+params:
+  n: 32
+  ifft: 0
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n32_forward_b1_edges
+entry: arm_rfft_q31
+params:
+  n: 32
+  ifft: 0
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n32_inverse_b0_full
+entry: arm_rfft_q31
+params:
+  n: 32
+  ifft: 1
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n32_inverse_b0_near_zero
+entry: arm_rfft_q31
+params:
+  n: 32
+  ifft: 1
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n32_inverse_b0_edges
+entry: arm_rfft_q31
+params:
+  n: 32
+  ifft: 1
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n32_inverse_b1_full
+entry: arm_rfft_q31
+params:
+  n: 32
+  ifft: 1
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n32_inverse_b1_near_zero
+entry: arm_rfft_q31
+params:
+  n: 32
+  ifft: 1
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n32_inverse_b1_edges
+entry: arm_rfft_q31
+params:
+  n: 32
+  ifft: 1
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n64_forward_b0_full
+entry: arm_rfft_q31
+params:
+  n: 64
+  ifft: 0
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n64_forward_b0_near_zero
+entry: arm_rfft_q31
+params:
+  n: 64
+  ifft: 0
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n64_forward_b0_edges
+entry: arm_rfft_q31
+params:
+  n: 64
+  ifft: 0
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n64_forward_b1_full
+entry: arm_rfft_q31
+params:
+  n: 64
+  ifft: 0
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n64_forward_b1_near_zero
+entry: arm_rfft_q31
+params:
+  n: 64
+  ifft: 0
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n64_forward_b1_edges
+entry: arm_rfft_q31
+params:
+  n: 64
+  ifft: 0
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n64_inverse_b0_full
+entry: arm_rfft_q31
+params:
+  n: 64
+  ifft: 1
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n64_inverse_b0_near_zero
+entry: arm_rfft_q31
+params:
+  n: 64
+  ifft: 1
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n64_inverse_b0_edges
+entry: arm_rfft_q31
+params:
+  n: 64
+  ifft: 1
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n64_inverse_b1_full
+entry: arm_rfft_q31
+params:
+  n: 64
+  ifft: 1
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n64_inverse_b1_near_zero
+entry: arm_rfft_q31
+params:
+  n: 64
+  ifft: 1
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n64_inverse_b1_edges
+entry: arm_rfft_q31
+params:
+  n: 64
+  ifft: 1
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n128_forward_b0_full
+entry: arm_rfft_q31
+params:
+  n: 128
+  ifft: 0
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n128_forward_b0_near_zero
+entry: arm_rfft_q31
+params:
+  n: 128
+  ifft: 0
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n128_forward_b0_edges
+entry: arm_rfft_q31
+params:
+  n: 128
+  ifft: 0
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n128_forward_b1_full
+entry: arm_rfft_q31
+params:
+  n: 128
+  ifft: 0
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n128_forward_b1_near_zero
+entry: arm_rfft_q31
+params:
+  n: 128
+  ifft: 0
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n128_forward_b1_edges
+entry: arm_rfft_q31
+params:
+  n: 128
+  ifft: 0
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n128_inverse_b0_full
+entry: arm_rfft_q31
+params:
+  n: 128
+  ifft: 1
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n128_inverse_b0_near_zero
+entry: arm_rfft_q31
+params:
+  n: 128
+  ifft: 1
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n128_inverse_b0_edges
+entry: arm_rfft_q31
+params:
+  n: 128
+  ifft: 1
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n128_inverse_b1_full
+entry: arm_rfft_q31
+params:
+  n: 128
+  ifft: 1
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n128_inverse_b1_near_zero
+entry: arm_rfft_q31
+params:
+  n: 128
+  ifft: 1
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n128_inverse_b1_edges
+entry: arm_rfft_q31
+params:
+  n: 128
+  ifft: 1
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n256_forward_b0_full
+entry: arm_rfft_q31
+params:
+  n: 256
+  ifft: 0
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n256_forward_b0_near_zero
+entry: arm_rfft_q31
+params:
+  n: 256
+  ifft: 0
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n256_forward_b0_edges
+entry: arm_rfft_q31
+params:
+  n: 256
+  ifft: 0
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n256_forward_b1_full
+entry: arm_rfft_q31
+params:
+  n: 256
+  ifft: 0
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n256_forward_b1_near_zero
+entry: arm_rfft_q31
+params:
+  n: 256
+  ifft: 0
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n256_forward_b1_edges
+entry: arm_rfft_q31
+params:
+  n: 256
+  ifft: 0
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n256_inverse_b0_full
+entry: arm_rfft_q31
+params:
+  n: 256
+  ifft: 1
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n256_inverse_b0_near_zero
+entry: arm_rfft_q31
+params:
+  n: 256
+  ifft: 1
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n256_inverse_b0_edges
+entry: arm_rfft_q31
+params:
+  n: 256
+  ifft: 1
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n256_inverse_b1_full
+entry: arm_rfft_q31
+params:
+  n: 256
+  ifft: 1
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n256_inverse_b1_near_zero
+entry: arm_rfft_q31
+params:
+  n: 256
+  ifft: 1
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n256_inverse_b1_edges
+entry: arm_rfft_q31
+params:
+  n: 256
+  ifft: 1
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n512_forward_b0_full
+entry: arm_rfft_q31
+params:
+  n: 512
+  ifft: 0
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n512_forward_b0_near_zero
+entry: arm_rfft_q31
+params:
+  n: 512
+  ifft: 0
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n512_forward_b0_edges
+entry: arm_rfft_q31
+params:
+  n: 512
+  ifft: 0
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n512_forward_b1_full
+entry: arm_rfft_q31
+params:
+  n: 512
+  ifft: 0
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n512_forward_b1_near_zero
+entry: arm_rfft_q31
+params:
+  n: 512
+  ifft: 0
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n512_forward_b1_edges
+entry: arm_rfft_q31
+params:
+  n: 512
+  ifft: 0
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n512_inverse_b0_full
+entry: arm_rfft_q31
+params:
+  n: 512
+  ifft: 1
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n512_inverse_b0_near_zero
+entry: arm_rfft_q31
+params:
+  n: 512
+  ifft: 1
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n512_inverse_b0_edges
+entry: arm_rfft_q31
+params:
+  n: 512
+  ifft: 1
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n512_inverse_b1_full
+entry: arm_rfft_q31
+params:
+  n: 512
+  ifft: 1
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n512_inverse_b1_near_zero
+entry: arm_rfft_q31
+params:
+  n: 512
+  ifft: 1
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n512_inverse_b1_edges
+entry: arm_rfft_q31
+params:
+  n: 512
+  ifft: 1
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n1024_forward_b0_full
+entry: arm_rfft_q31
+params:
+  n: 1024
+  ifft: 0
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n1024_forward_b0_near_zero
+entry: arm_rfft_q31
+params:
+  n: 1024
+  ifft: 0
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n1024_forward_b0_edges
+entry: arm_rfft_q31
+params:
+  n: 1024
+  ifft: 0
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n1024_forward_b1_full
+entry: arm_rfft_q31
+params:
+  n: 1024
+  ifft: 0
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n1024_forward_b1_near_zero
+entry: arm_rfft_q31
+params:
+  n: 1024
+  ifft: 0
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n1024_forward_b1_edges
+entry: arm_rfft_q31
+params:
+  n: 1024
+  ifft: 0
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n1024_inverse_b0_full
+entry: arm_rfft_q31
+params:
+  n: 1024
+  ifft: 1
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n1024_inverse_b0_near_zero
+entry: arm_rfft_q31
+params:
+  n: 1024
+  ifft: 1
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n1024_inverse_b0_edges
+entry: arm_rfft_q31
+params:
+  n: 1024
+  ifft: 1
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n1024_inverse_b1_full
+entry: arm_rfft_q31
+params:
+  n: 1024
+  ifft: 1
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n1024_inverse_b1_near_zero
+entry: arm_rfft_q31
+params:
+  n: 1024
+  ifft: 1
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n1024_inverse_b1_edges
+entry: arm_rfft_q31
+params:
+  n: 1024
+  ifft: 1
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n2048_forward_b0_full
+entry: arm_rfft_q31
+params:
+  n: 2048
+  ifft: 0
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n2048_forward_b0_near_zero
+entry: arm_rfft_q31
+params:
+  n: 2048
+  ifft: 0
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n2048_forward_b0_edges
+entry: arm_rfft_q31
+params:
+  n: 2048
+  ifft: 0
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n2048_forward_b1_full
+entry: arm_rfft_q31
+params:
+  n: 2048
+  ifft: 0
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n2048_forward_b1_near_zero
+entry: arm_rfft_q31
+params:
+  n: 2048
+  ifft: 0
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n2048_forward_b1_edges
+entry: arm_rfft_q31
+params:
+  n: 2048
+  ifft: 0
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n2048_inverse_b0_full
+entry: arm_rfft_q31
+params:
+  n: 2048
+  ifft: 1
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n2048_inverse_b0_near_zero
+entry: arm_rfft_q31
+params:
+  n: 2048
+  ifft: 1
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n2048_inverse_b0_edges
+entry: arm_rfft_q31
+params:
+  n: 2048
+  ifft: 1
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n2048_inverse_b1_full
+entry: arm_rfft_q31
+params:
+  n: 2048
+  ifft: 1
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n2048_inverse_b1_near_zero
+entry: arm_rfft_q31
+params:
+  n: 2048
+  ifft: 1
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n2048_inverse_b1_edges
+entry: arm_rfft_q31
+params:
+  n: 2048
+  ifft: 1
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n4096_forward_b0_full
+entry: arm_rfft_q31
+params:
+  n: 4096
+  ifft: 0
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n4096_forward_b0_near_zero
+entry: arm_rfft_q31
+params:
+  n: 4096
+  ifft: 0
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n4096_forward_b0_edges
+entry: arm_rfft_q31
+params:
+  n: 4096
+  ifft: 0
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n4096_forward_b1_full
+entry: arm_rfft_q31
+params:
+  n: 4096
+  ifft: 0
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n4096_forward_b1_near_zero
+entry: arm_rfft_q31
+params:
+  n: 4096
+  ifft: 0
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n4096_forward_b1_edges
+entry: arm_rfft_q31
+params:
+  n: 4096
+  ifft: 0
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n4096_inverse_b0_full
+entry: arm_rfft_q31
+params:
+  n: 4096
+  ifft: 1
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n4096_inverse_b0_near_zero
+entry: arm_rfft_q31
+params:
+  n: 4096
+  ifft: 1
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n4096_inverse_b0_edges
+entry: arm_rfft_q31
+params:
+  n: 4096
+  ifft: 1
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n4096_inverse_b1_full
+entry: arm_rfft_q31
+params:
+  n: 4096
+  ifft: 1
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n4096_inverse_b1_near_zero
+entry: arm_rfft_q31
+params:
+  n: 4096
+  ifft: 1
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n4096_inverse_b1_edges
+entry: arm_rfft_q31
+params:
+  n: 4096
+  ifft: 1
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n8192_forward_b0_full
+entry: arm_rfft_q31
+params:
+  n: 8192
+  ifft: 0
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n8192_forward_b0_near_zero
+entry: arm_rfft_q31
+params:
+  n: 8192
+  ifft: 0
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n8192_forward_b0_edges
+entry: arm_rfft_q31
+params:
+  n: 8192
+  ifft: 0
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n8192_forward_b1_full
+entry: arm_rfft_q31
+params:
+  n: 8192
+  ifft: 0
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n8192_forward_b1_near_zero
+entry: arm_rfft_q31
+params:
+  n: 8192
+  ifft: 0
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n8192_forward_b1_edges
+entry: arm_rfft_q31
+params:
+  n: 8192
+  ifft: 0
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n8192_inverse_b0_full
+entry: arm_rfft_q31
+params:
+  n: 8192
+  ifft: 1
+  bitrev: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n8192_inverse_b0_near_zero
+entry: arm_rfft_q31
+params:
+  n: 8192
+  ifft: 1
+  bitrev: 0
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n8192_inverse_b0_edges
+entry: arm_rfft_q31
+params:
+  n: 8192
+  ifft: 1
+  bitrev: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n8192_inverse_b1_full
+entry: arm_rfft_q31
+params:
+  n: 8192
+  ifft: 1
+  bitrev: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n8192_inverse_b1_near_zero
+entry: arm_rfft_q31
+params:
+  n: 8192
+  ifft: 1
+  bitrev: 1
+  values: near_zero
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_n8192_inverse_b1_edges
+entry: arm_rfft_q31
+params:
+  n: 8192
+  ifft: 1
+  bitrev: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: rfft_fixed_q31_unsupported_length
+entry: arm_rfft_q31
+params:
+  n: 100
+  ifft: 0
+  bitrev: 1
+  values: full
