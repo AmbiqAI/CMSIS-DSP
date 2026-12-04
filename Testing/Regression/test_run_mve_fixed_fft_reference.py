@@ -16,8 +16,8 @@ import run_mve_fixed_fft_reference as fft  # noqa: E402
 
 TEST_C = (HERE / 'mve_fixed_fft_reference.c').read_text()
 MODELS = REPO / 'Testing/hct/host_reference/helium_order'
-PASS = 'PASS: 432 fixed-point FFT cases, 784896 elements'
-SUMMARIES = [f'FAIL: {kernel} 108 of 108 cases (108 of 196224 elements)' for _, kernel in fft.KERNELS]
+PASS = 'PASS: 720 fixed-point FFT cases, 1308160 elements'
+SUMMARIES = [f'FAIL: {kernel} 180 of 180 cases (180 of 327040 elements)' for _, kernel in fft.KERNELS]
 
 
 def log(*lines):
@@ -33,7 +33,7 @@ class Plan(unittest.TestCase):
         kinds = int(re.search(r'#define KINDS (\d+)U', TEST_C).group(1))
         lengths = [1 << k for k in range(4, 14) if 1 << k <= longest]
         self.assertEqual(fft.CASES_PER_KERNEL, len(lengths) * 4 * kinds)
-        self.assertEqual(fft.CASES_PER_KERNEL * len(fft.KERNELS), 432)
+        self.assertEqual(fft.CASES_PER_KERNEL * len(fft.KERNELS), 720)
 
     def test_every_kernel_has_a_model_and_is_planned(self):
         self.assertEqual(sorted(plan.HELIUM_FFT), sorted(f'{kernel}.c' for _, kernel in fft.KERNELS))
@@ -58,8 +58,8 @@ class Verdict(unittest.TestCase):
                             ((PASS, SUMMARIES[1]), 'reported FAIL: arm_rfft_q15'),
                             (('FAIL: 3 initializations refused',), 'reported FAIL: 3'),
                             ((PASS, PASS), 'no PASS line'),
-                            (('PASS: 431 fixed-point FFT cases, 784896 elements',), 'ran 431 cases'),
-                            (('PASS: 432 fixed-point FFT cases, 0 elements',), 'compared no element')):
+                            (('PASS: 719 fixed-point FFT cases, 1308160 elements',), 'ran 719 cases'),
+                            (('PASS: 720 fixed-point FFT cases, 0 elements',), 'compared no element')):
             with self.subTest(lines=lines):
                 self.assertIn(said, fft.verdict(log(*lines)) or '')
 
@@ -70,7 +70,7 @@ class Verdict(unittest.TestCase):
                             (SUMMARIES[:3], 'failing kernels'),
                             ((*SUMMARIES, SUMMARIES[0]), 'failing kernels'),
                             ((*SUMMARIES, 'FAIL: 3 initializations refused'), 'unexpected FAIL'),
-                            ((*SUMMARIES[:3], SUMMARIES[3].replace('108 of 108', '107 of 108')),
+                            ((*SUMMARIES[:3], SUMMARIES[3].replace('180 of 180', '179 of 180')),
                              'did not fail every case')):
             with self.subTest(lines=lines):
                 self.assertIn(said, fft.control_verdict(log(*lines)) or '')

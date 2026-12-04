@@ -27,8 +27,8 @@ LIBRARY = tuple(f'TransformFunctions/arm_{kind}_init_{t}.c' for t in ('q15', 'q3
     'BasicMathFunctions/arm_shift_q15.c', 'BasicMathFunctions/arm_shift_q31.c',
     'CommonTables/arm_common_tables.c', 'CommonTables/arm_const_structs.c', 'CommonTables/arm_mve_tables.c')
 CONTROLS = ('planted',)
-# 9 lengths, 2 directions with and without bit reversal, 3 kinds of input.
-CASES_PER_KERNEL = 9 * 4 * 3
+# 9 lengths, 2 directions with and without bit reversal, 5 kinds of input.
+CASES_PER_KERNEL = 9 * 4 * 5
 FAIL_SUMMARY = re.compile(r'FAIL: (\S+) (\d+) of (\d+) cases \((\d+) of (\d+) elements\)')
 PASS_LINE = re.compile(r'PASS: (\d+) fixed-point FFT cases, (\d+) elements')
 
@@ -101,9 +101,11 @@ def main():
     units = [(repo / 'Source' / family / f'{kernel}.c', build / f'{kernel}.o', kernel_flags)
              for family, kernel in KERNELS]
     units += [(repo / 'Source' / name, build / f'{Path(name).stem}.o', kernel_flags) for name in LIBRARY]
+    # Every kernel name, so that the real models call the complex models.
+    renamed = [f'-D{kernel}=helium_order_{kernel}' for _, kernel in KERNELS]
     units += [(models / f'{kernel}.c', build / f'helium_order_{kernel}.o',
                common + model_flags(is_clang)
-               + [f'-D{kernel}=helium_order_{kernel}', '-DCMSISDSP_HOST_REFERENCE_ORDER_HELIUM'])
+               + renamed + ['-DCMSISDSP_HOST_REFERENCE_ORDER_HELIUM'])
               for _, kernel in KERNELS]
     units += [(here / 'mve_fixed_fft_reference.c', build / 'mve_fixed_fft_reference.o', common + ['-O2'] + planted),
               (here / 'corstone300_console.c', build / 'corstone300_console.o', common + ['-O2'])]

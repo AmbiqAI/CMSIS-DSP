@@ -1268,9 +1268,9 @@ differ from them by a few LSB, so helia-core-tester records the cortex-m55 golde
 as Helium does.
 
 The image runs each source next to its kernel at every length (complex 16 to 4096, real 32 to 8192), forward and
-inverse, with and without bit reversal, on full-range, near-zero and extreme inputs, and compares every element of
+inverse, with and without bit reversal, on full-range, near-zero, extreme and full-scale DC and Nyquist inputs, and compares every element of
 the output and input buffers, two past their end included. It must report
-`PASS: 432 fixed-point FFT cases, 784896 elements`. `run_mve_fixed_fft_reference.py` takes `--compiler`, `--linker`
+`PASS: 720 fixed-point FFT cases, 1308160 elements`. `run_mve_fixed_fft_reference.py` takes `--compiler`, `--linker`
 and `--opt` like the runner above. Its negative control (`--control planted`) changes one element of every output of
 the sources; every case of every kernel must then fail.
 
