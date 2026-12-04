@@ -96,6 +96,8 @@ BIQUADF32
 BIQUADF64
 BIQUADQ31
 BIQUADQ15
+# #171: the FIR and IIR lattice filters f32, q15 and q31, with the state carried across calls
+LatticeFilters
 # #109: the Helium q31 FIR, interpolator and biquad against their scalar paths, bit for bit
 FilterExactQ31
 # #130: arm_biquad_cascade_df1_q15 against its plain C path, bit for bit, at every blockSize

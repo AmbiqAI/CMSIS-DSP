@@ -78,6 +78,7 @@ project:
         - file: ../Source/Tests/FastMathQ63.cpp
         - file: ../Source/Tests/FIRF16.cpp
         - file: ../Source/Tests/FIRF32.cpp
+        - file: ../Source/Tests/LatticeFilters.cpp
         - file: ../Source/Tests/FIRF64.cpp
         - file: ../Source/Tests/FIRQ7.cpp
         - file: ../Source/Tests/FIRQ15.cpp

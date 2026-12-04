@@ -87,6 +87,7 @@ add_executable(test main.cpp
     Source/Tests/FastMathQ31.cpp
     Source/Tests/FastMathQ63.cpp
     Source/Tests/FIRF32.cpp
+    Source/Tests/LatticeFilters.cpp
     Source/Tests/FIRF64.cpp
     Source/Tests/FIRQ7.cpp
     Source/Tests/FIRQ15.cpp
