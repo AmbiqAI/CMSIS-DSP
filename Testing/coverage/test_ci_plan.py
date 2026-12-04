@@ -288,7 +288,7 @@ class Shipped(unittest.TestCase):
     def test_legacy_cfft_patterns_map_to_their_suites(self):
         for path, suites in (
                 ("Testing/Patterns/DSP/Transform/LegacyCFFT/Inputs1_f32.txt", ["LegacyCFFT", "LegacyCFFTF16"]),
-                ("Testing/Patterns/DSP/Transform/LegacyCFFT/RefRadix4_q31.txt", ["LegacyCFFT", "LegacyCFFTF16"]),
+                ("Testing/Patterns/DSP/Transform/LegacyCFFT/RefRadix4FwdRev_q31.txt", ["LegacyCFFT", "LegacyCFFTF16"]),
                 ("Testing/Patterns/DSP/Transform/LegacyCFFT/Inputs1_f16.txt", ["LegacyCFFT", "LegacyCFFTF16"]),
                 ("Testing/Patterns/DSP/Transform/LegacyCFFT/ExpectedRadix2Flag0_q15.txt", ["LegacyCFFT", "LegacyCFFTF16"]),
                 ("Testing/Patterns/DSP/Transform/LegacyCFFT/ExpectedRadix2Flag0_q31.txt", ["LegacyCFFT", "LegacyCFFTF16"])):

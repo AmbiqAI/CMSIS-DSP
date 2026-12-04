@@ -16,11 +16,11 @@ public:
 private:
     #include "LegacyCFFTF16_decl.h"
     Client::Pattern<float16_t> inputF16;
-    Client::Pattern<uint32_t> sizesRadix2;
-    Client::Pattern<uint32_t> sizesRadix4;
-    Client::Pattern<float16_t> refRadix2F16;
-    Client::Pattern<float16_t> refRadix4F16;
+    Client::Pattern<uint32_t> sizes;
+    Client::Pattern<float16_t> refF16;
     Client::LocalPattern<float16_t> outputF16;
+    uint8_t inverse;
+    uint8_t bitReverse;
 };
 
 #endif

@@ -393,20 +393,20 @@ def patterns():
     for kind, dsp in (("f32",False),("f16",False),("q15",False),("q15",True),("q31",False)):
         raw = inputs[kind]
         decoded = decode_inputs(raw, kind)
-        refs = {2: [], 4: []}
         for radix,lengths in ((2,RADIX2),(4,RADIX4)):
             for inverse in (False,True):
                 for bitreverse in (False,True):
+                    encoded = []
                     for n in lengths:
                         offset=offsets[n]
                         source=decoded[offset:offset+2*n]
-                        refs[radix].extend(reference(source,kind,radix,n,inverse,bitreverse,dsp))
-            encoded = refs[radix]
-            if kind == "f32":
-                encoded = [f32_bits(value) for value in encoded]
-            elif kind == "f16":
-                encoded = [f16_bits(value) for value in encoded]
-            files[f"RefRadix{radix}{'Dsp' if dsp else ''}_{kind}.txt"] = render(kind, encoded)
+                        encoded.extend(reference(source,kind,radix,n,inverse,bitreverse,dsp))
+                    if kind == "f32":
+                        encoded = [f32_bits(value) for value in encoded]
+                    elif kind == "f16":
+                        encoded = [f16_bits(value) for value in encoded]
+                    quarter = ("Inv" if inverse else "Fwd") + ("Rev" if bitreverse else "NoRev")
+                    files[f"RefRadix{radix}{'Dsp' if dsp else ''}{quarter}_{kind}.txt"] = render(kind, encoded)
     for kind, bits, dsp in (("q15", 15, False), ("q15", 15, True), ("q31", 31, False)):
         offset = offsets[16]
         source = inputs[kind][offset:offset+32]

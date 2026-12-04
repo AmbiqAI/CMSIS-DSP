@@ -18,19 +18,17 @@ private:
     Client::Pattern<float32_t> inputF32;
     Client::Pattern<q15_t> inputQ15;
     Client::Pattern<q31_t> inputQ31;
-    Client::Pattern<uint32_t> sizesRadix2;
-    Client::Pattern<uint32_t> sizesRadix4;
-    Client::Pattern<float32_t> refRadix2F32;
-    Client::Pattern<float32_t> refRadix4F32;
-    Client::Pattern<q15_t> refRadix2Q15;
-    Client::Pattern<q15_t> refRadix4Q15;
-    Client::Pattern<q31_t> refRadix2Q31;
-    Client::Pattern<q31_t> refRadix4Q31;
+    Client::Pattern<uint32_t> sizes;
+    Client::Pattern<float32_t> refF32;
+    Client::Pattern<q15_t> refQ15;
+    Client::Pattern<q31_t> refQ31;
     Client::Pattern<q15_t> expectedRadix2Q15Flag0;
     Client::Pattern<q31_t> expectedRadix2Q31Flag0;
     Client::LocalPattern<float32_t> outputF32;
     Client::LocalPattern<q15_t> outputQ15;
     Client::LocalPattern<q31_t> outputQ31;
+    uint8_t inverse;
+    uint8_t bitReverse;
 };
 
 #endif

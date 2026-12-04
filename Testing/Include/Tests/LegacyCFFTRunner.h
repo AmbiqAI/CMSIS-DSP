@@ -28,6 +28,8 @@ void run(Client::Pattern<T> &input,
          Client::Pattern<uint32_t> &sizes,
          Client::Pattern<T> &reference,
          Client::LocalPattern<T> &output,
+         uint8_t inverse,
+         uint8_t bitReverse,
          Init init,
          Execute execute,
          uint32_t invalidLength,
@@ -47,35 +49,27 @@ void run(Client::Pattern<T> &input,
     ASSERT_TRUE(count > 0 && (count % 2) == 0);
     ASSERT_TRUE(source != NULL && expected != NULL && results != NULL && config != NULL);
 
-    for (uint32_t inverse = 0; inverse < 2; inverse++)
+    for (unsigned long row = 0; row < count; row += 2)
     {
-        for (uint32_t bitReverse = 0; bitReverse < 2; bitReverse++)
+        const uint32_t length = config[row];
+        const uint32_t offset = config[row + 1];
+        std::vector<T> buffer(2 * length + guardCount, guard);
+        Instance instance;
+
+        ASSERT_TRUE(length >= 16 && length <= 4096);
+        ASSERT_TRUE(offset <= input.nbSamples() && 2 * length <= input.nbSamples() - offset);
+        ASSERT_TRUE(resultOffset <= reference.nbSamples());
+        ASSERT_TRUE(2 * length <= reference.nbSamples() - resultOffset);
+        ASSERT_TRUE(init(&instance, static_cast<uint16_t>(length), inverse, bitReverse) == ARM_MATH_SUCCESS);
+
+        std::memcpy(buffer.data(), source + offset, 2 * length * sizeof(T));
+        execute(&instance, buffer.data());
+        for (unsigned long i = 2 * length; i < buffer.size(); ++i)
         {
-            for (unsigned long row = 0; row < count; row += 2)
-            {
-                const uint32_t length = config[row];
-                const uint32_t offset = config[row + 1];
-                std::vector<T> buffer(2 * length + guardCount, guard);
-                Instance instance;
-
-                ASSERT_TRUE(length >= 16 && length <= 4096);
-                ASSERT_TRUE(offset <= input.nbSamples() && 2 * length <= input.nbSamples() - offset);
-                ASSERT_TRUE(resultOffset <= reference.nbSamples());
-                ASSERT_TRUE(2 * length <= reference.nbSamples() - resultOffset);
-                ASSERT_TRUE(init(&instance, static_cast<uint16_t>(length),
-                                 static_cast<uint8_t>(inverse), static_cast<uint8_t>(bitReverse))
-                            == ARM_MATH_SUCCESS);
-
-                std::memcpy(buffer.data(), source + offset, 2 * length * sizeof(T));
-                execute(&instance, buffer.data());
-                for (unsigned long i = 2 * length; i < buffer.size(); ++i)
-                {
-                    ASSERT_TRUE(buffer[i] == guard);
-                }
-                std::copy_n(buffer.data(), 2 * length, results + resultOffset);
-                resultOffset += 2 * length;
-            }
+            ASSERT_TRUE(buffer[i] == guard);
         }
+        std::copy_n(buffer.data(), 2 * length, results + resultOffset);
+        resultOffset += 2 * length;
     }
 
     ASSERT_TRUE(resultOffset == reference.nbSamples());
@@ -84,16 +78,13 @@ void run(Client::Pattern<T> &input,
     {
         ASSERT_CLOSE_ERROR(output, reference, absError, relError);
         ASSERT_SNR(output, reference, snr);
-        // Inverse outputs are scaled by 1/N: the checks above barely see them, so check each transform.
+        // The checks above barely see the transforms with small outputs, so check each one.
         resultOffset = 0;
-        for (uint32_t pass = 0; pass < 4; pass++)
+        for (unsigned long row = 0; row < count; row += 2)
         {
-            for (unsigned long row = 0; row < count; row += 2)
-            {
-                const unsigned long nb = 2 * config[row];
-                ASSERT_TRUE(snrAtLeast(expected + resultOffset, results + resultOffset, nb, snr));
-                resultOffset += nb;
-            }
+            const unsigned long nb = 2 * config[row];
+            ASSERT_TRUE(snrAtLeast(expected + resultOffset, results + resultOffset, nb, snr));
+            resultOffset += nb;
         }
     }
     else
