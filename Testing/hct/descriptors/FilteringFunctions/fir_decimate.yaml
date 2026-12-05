@@ -1,0 +1,1967 @@
+schema: hct/descriptor/1
+name: fir_decimate_f64_t1_m1_b4_unit
+entry: arm_fir_decimate_f64
+params:
+  taps: 1
+  M: 1
+  n: 4
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f64_t2_m2_b2_unit
+entry: arm_fir_decimate_f64
+params:
+  taps: 2
+  M: 2
+  n: 2
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f64_t3_m2_b8_unit
+entry: arm_fir_decimate_f64
+params:
+  taps: 3
+  M: 2
+  n: 8
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f64_t4_m4_b16_unit
+entry: arm_fir_decimate_f64
+params:
+  taps: 4
+  M: 4
+  n: 16
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f64_t5_m3_b9_unit
+entry: arm_fir_decimate_f64
+params:
+  taps: 5
+  M: 3
+  n: 9
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f64_t8_m2_b16_unit
+entry: arm_fir_decimate_f64
+params:
+  taps: 8
+  M: 2
+  n: 16
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f64_t9_m4_b32_unit
+entry: arm_fir_decimate_f64
+params:
+  taps: 9
+  M: 4
+  n: 32
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f64_t16_m8_b64_unit
+entry: arm_fir_decimate_f64
+params:
+  taps: 16
+  M: 8
+  n: 64
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f64_t17_m3_b33_unit
+entry: arm_fir_decimate_f64
+params:
+  taps: 17
+  M: 3
+  n: 33
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f64_t29_m5_b40_unit
+entry: arm_fir_decimate_f64
+params:
+  taps: 29
+  M: 5
+  n: 40
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f64_t32_m2_b64_unit
+entry: arm_fir_decimate_f64
+params:
+  taps: 32
+  M: 2
+  n: 64
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f64_t4_m2_b0_unit
+entry: arm_fir_decimate_f64
+params:
+  taps: 4
+  M: 2
+  n: 0
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f64_t1_m1_b4_wide
+entry: arm_fir_decimate_f64
+params:
+  taps: 1
+  M: 1
+  n: 4
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f64_t2_m2_b2_wide
+entry: arm_fir_decimate_f64
+params:
+  taps: 2
+  M: 2
+  n: 2
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f64_t3_m2_b8_wide
+entry: arm_fir_decimate_f64
+params:
+  taps: 3
+  M: 2
+  n: 8
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f64_t4_m4_b16_wide
+entry: arm_fir_decimate_f64
+params:
+  taps: 4
+  M: 4
+  n: 16
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f64_t5_m3_b9_wide
+entry: arm_fir_decimate_f64
+params:
+  taps: 5
+  M: 3
+  n: 9
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f64_t8_m2_b16_wide
+entry: arm_fir_decimate_f64
+params:
+  taps: 8
+  M: 2
+  n: 16
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f64_t9_m4_b32_wide
+entry: arm_fir_decimate_f64
+params:
+  taps: 9
+  M: 4
+  n: 32
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f64_t16_m8_b64_wide
+entry: arm_fir_decimate_f64
+params:
+  taps: 16
+  M: 8
+  n: 64
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f64_t17_m3_b33_wide
+entry: arm_fir_decimate_f64
+params:
+  taps: 17
+  M: 3
+  n: 33
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f64_t29_m5_b40_wide
+entry: arm_fir_decimate_f64
+params:
+  taps: 29
+  M: 5
+  n: 40
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f64_t32_m2_b64_wide
+entry: arm_fir_decimate_f64
+params:
+  taps: 32
+  M: 2
+  n: 64
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f64_t4_m2_b0_wide
+entry: arm_fir_decimate_f64
+params:
+  taps: 4
+  M: 2
+  n: 0
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f64_t5_m2_b8_unit_stream
+entry: arm_fir_decimate_f64
+params:
+  taps: 5
+  M: 2
+  n: 8
+  values: unit
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_f64_t16_m4_b32_unit_stream
+entry: arm_fir_decimate_f64
+params:
+  taps: 16
+  M: 4
+  n: 32
+  values: unit
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_f64_t9_m3_b33_unit_stream
+entry: arm_fir_decimate_f64
+params:
+  taps: 9
+  M: 3
+  n: 33
+  values: unit
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_f64_t5_m2_b8_wide_stream
+entry: arm_fir_decimate_f64
+params:
+  taps: 5
+  M: 2
+  n: 8
+  values: wide
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_f64_t16_m4_b32_wide_stream
+entry: arm_fir_decimate_f64
+params:
+  taps: 16
+  M: 4
+  n: 32
+  values: wide
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_f64_t9_m3_b33_wide_stream
+entry: arm_fir_decimate_f64
+params:
+  taps: 9
+  M: 3
+  n: 33
+  values: wide
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_f64_t8_m3_b16_length_error
+entry: arm_fir_decimate_f64
+params:
+  taps: 8
+  M: 3
+  n: 16
+  values: unit
+  bad: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_f32_t1_m1_b4_unit
+entry: arm_fir_decimate_f32
+params:
+  taps: 1
+  M: 1
+  n: 4
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f32_t2_m2_b2_unit
+entry: arm_fir_decimate_f32
+params:
+  taps: 2
+  M: 2
+  n: 2
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f32_t3_m2_b8_unit
+entry: arm_fir_decimate_f32
+params:
+  taps: 3
+  M: 2
+  n: 8
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f32_t4_m4_b16_unit
+entry: arm_fir_decimate_f32
+params:
+  taps: 4
+  M: 4
+  n: 16
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f32_t5_m3_b9_unit
+entry: arm_fir_decimate_f32
+params:
+  taps: 5
+  M: 3
+  n: 9
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f32_t8_m2_b16_unit
+entry: arm_fir_decimate_f32
+params:
+  taps: 8
+  M: 2
+  n: 16
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f32_t9_m4_b32_unit
+entry: arm_fir_decimate_f32
+params:
+  taps: 9
+  M: 4
+  n: 32
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f32_t16_m8_b64_unit
+entry: arm_fir_decimate_f32
+params:
+  taps: 16
+  M: 8
+  n: 64
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f32_t17_m3_b33_unit
+entry: arm_fir_decimate_f32
+params:
+  taps: 17
+  M: 3
+  n: 33
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f32_t29_m5_b40_unit
+entry: arm_fir_decimate_f32
+params:
+  taps: 29
+  M: 5
+  n: 40
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f32_t32_m2_b64_unit
+entry: arm_fir_decimate_f32
+params:
+  taps: 32
+  M: 2
+  n: 64
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f32_t4_m2_b0_unit
+entry: arm_fir_decimate_f32
+params:
+  taps: 4
+  M: 2
+  n: 0
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f32_t1_m1_b4_wide
+entry: arm_fir_decimate_f32
+params:
+  taps: 1
+  M: 1
+  n: 4
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f32_t2_m2_b2_wide
+entry: arm_fir_decimate_f32
+params:
+  taps: 2
+  M: 2
+  n: 2
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f32_t3_m2_b8_wide
+entry: arm_fir_decimate_f32
+params:
+  taps: 3
+  M: 2
+  n: 8
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f32_t4_m4_b16_wide
+entry: arm_fir_decimate_f32
+params:
+  taps: 4
+  M: 4
+  n: 16
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f32_t5_m3_b9_wide
+entry: arm_fir_decimate_f32
+params:
+  taps: 5
+  M: 3
+  n: 9
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f32_t8_m2_b16_wide
+entry: arm_fir_decimate_f32
+params:
+  taps: 8
+  M: 2
+  n: 16
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f32_t9_m4_b32_wide
+entry: arm_fir_decimate_f32
+params:
+  taps: 9
+  M: 4
+  n: 32
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f32_t16_m8_b64_wide
+entry: arm_fir_decimate_f32
+params:
+  taps: 16
+  M: 8
+  n: 64
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f32_t17_m3_b33_wide
+entry: arm_fir_decimate_f32
+params:
+  taps: 17
+  M: 3
+  n: 33
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f32_t29_m5_b40_wide
+entry: arm_fir_decimate_f32
+params:
+  taps: 29
+  M: 5
+  n: 40
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f32_t32_m2_b64_wide
+entry: arm_fir_decimate_f32
+params:
+  taps: 32
+  M: 2
+  n: 64
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f32_t4_m2_b0_wide
+entry: arm_fir_decimate_f32
+params:
+  taps: 4
+  M: 2
+  n: 0
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_f32_t5_m2_b8_unit_stream
+entry: arm_fir_decimate_f32
+params:
+  taps: 5
+  M: 2
+  n: 8
+  values: unit
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_f32_t16_m4_b32_unit_stream
+entry: arm_fir_decimate_f32
+params:
+  taps: 16
+  M: 4
+  n: 32
+  values: unit
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_f32_t9_m3_b33_unit_stream
+entry: arm_fir_decimate_f32
+params:
+  taps: 9
+  M: 3
+  n: 33
+  values: unit
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_f32_t5_m2_b8_wide_stream
+entry: arm_fir_decimate_f32
+params:
+  taps: 5
+  M: 2
+  n: 8
+  values: wide
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_f32_t16_m4_b32_wide_stream
+entry: arm_fir_decimate_f32
+params:
+  taps: 16
+  M: 4
+  n: 32
+  values: wide
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_f32_t9_m3_b33_wide_stream
+entry: arm_fir_decimate_f32
+params:
+  taps: 9
+  M: 3
+  n: 33
+  values: wide
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_f32_t8_m3_b16_length_error
+entry: arm_fir_decimate_f32
+params:
+  taps: 8
+  M: 3
+  n: 16
+  values: unit
+  bad: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_q31_t1_m1_b4_full
+entry: arm_fir_decimate_q31
+params:
+  taps: 1
+  M: 1
+  n: 4
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q31_t2_m2_b2_full
+entry: arm_fir_decimate_q31
+params:
+  taps: 2
+  M: 2
+  n: 2
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q31_t3_m2_b8_full
+entry: arm_fir_decimate_q31
+params:
+  taps: 3
+  M: 2
+  n: 8
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q31_t4_m4_b16_full
+entry: arm_fir_decimate_q31
+params:
+  taps: 4
+  M: 4
+  n: 16
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q31_t5_m3_b9_full
+entry: arm_fir_decimate_q31
+params:
+  taps: 5
+  M: 3
+  n: 9
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q31_t8_m2_b16_full
+entry: arm_fir_decimate_q31
+params:
+  taps: 8
+  M: 2
+  n: 16
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q31_t9_m4_b32_full
+entry: arm_fir_decimate_q31
+params:
+  taps: 9
+  M: 4
+  n: 32
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q31_t16_m8_b64_full
+entry: arm_fir_decimate_q31
+params:
+  taps: 16
+  M: 8
+  n: 64
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q31_t17_m3_b33_full
+entry: arm_fir_decimate_q31
+params:
+  taps: 17
+  M: 3
+  n: 33
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q31_t29_m5_b40_full
+entry: arm_fir_decimate_q31
+params:
+  taps: 29
+  M: 5
+  n: 40
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q31_t32_m2_b64_full
+entry: arm_fir_decimate_q31
+params:
+  taps: 32
+  M: 2
+  n: 64
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q31_t4_m2_b0_full
+entry: arm_fir_decimate_q31
+params:
+  taps: 4
+  M: 2
+  n: 0
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q31_t1_m1_b4_edges
+entry: arm_fir_decimate_q31
+params:
+  taps: 1
+  M: 1
+  n: 4
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q31_t2_m2_b2_edges
+entry: arm_fir_decimate_q31
+params:
+  taps: 2
+  M: 2
+  n: 2
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q31_t3_m2_b8_edges
+entry: arm_fir_decimate_q31
+params:
+  taps: 3
+  M: 2
+  n: 8
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q31_t4_m4_b16_edges
+entry: arm_fir_decimate_q31
+params:
+  taps: 4
+  M: 4
+  n: 16
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q31_t5_m3_b9_edges
+entry: arm_fir_decimate_q31
+params:
+  taps: 5
+  M: 3
+  n: 9
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q31_t8_m2_b16_edges
+entry: arm_fir_decimate_q31
+params:
+  taps: 8
+  M: 2
+  n: 16
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q31_t9_m4_b32_edges
+entry: arm_fir_decimate_q31
+params:
+  taps: 9
+  M: 4
+  n: 32
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q31_t16_m8_b64_edges
+entry: arm_fir_decimate_q31
+params:
+  taps: 16
+  M: 8
+  n: 64
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q31_t17_m3_b33_edges
+entry: arm_fir_decimate_q31
+params:
+  taps: 17
+  M: 3
+  n: 33
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q31_t29_m5_b40_edges
+entry: arm_fir_decimate_q31
+params:
+  taps: 29
+  M: 5
+  n: 40
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q31_t32_m2_b64_edges
+entry: arm_fir_decimate_q31
+params:
+  taps: 32
+  M: 2
+  n: 64
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q31_t4_m2_b0_edges
+entry: arm_fir_decimate_q31
+params:
+  taps: 4
+  M: 2
+  n: 0
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q31_t5_m2_b8_full_stream
+entry: arm_fir_decimate_q31
+params:
+  taps: 5
+  M: 2
+  n: 8
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_q31_t16_m4_b32_full_stream
+entry: arm_fir_decimate_q31
+params:
+  taps: 16
+  M: 4
+  n: 32
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_q31_t9_m3_b33_full_stream
+entry: arm_fir_decimate_q31
+params:
+  taps: 9
+  M: 3
+  n: 33
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_q31_t5_m2_b8_edges_stream
+entry: arm_fir_decimate_q31
+params:
+  taps: 5
+  M: 2
+  n: 8
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_q31_t16_m4_b32_edges_stream
+entry: arm_fir_decimate_q31
+params:
+  taps: 16
+  M: 4
+  n: 32
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_q31_t9_m3_b33_edges_stream
+entry: arm_fir_decimate_q31
+params:
+  taps: 9
+  M: 3
+  n: 33
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_q31_t8_m3_b16_length_error
+entry: arm_fir_decimate_q31
+params:
+  taps: 8
+  M: 3
+  n: 16
+  values: full
+  bad: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_q15_t1_m1_b4_full
+entry: arm_fir_decimate_q15
+params:
+  taps: 1
+  M: 1
+  n: 4
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q15_t2_m2_b2_full
+entry: arm_fir_decimate_q15
+params:
+  taps: 2
+  M: 2
+  n: 2
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q15_t3_m2_b8_full
+entry: arm_fir_decimate_q15
+params:
+  taps: 3
+  M: 2
+  n: 8
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q15_t4_m4_b16_full
+entry: arm_fir_decimate_q15
+params:
+  taps: 4
+  M: 4
+  n: 16
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q15_t5_m3_b9_full
+entry: arm_fir_decimate_q15
+params:
+  taps: 5
+  M: 3
+  n: 9
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q15_t8_m2_b16_full
+entry: arm_fir_decimate_q15
+params:
+  taps: 8
+  M: 2
+  n: 16
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q15_t9_m4_b32_full
+entry: arm_fir_decimate_q15
+params:
+  taps: 9
+  M: 4
+  n: 32
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q15_t16_m8_b64_full
+entry: arm_fir_decimate_q15
+params:
+  taps: 16
+  M: 8
+  n: 64
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q15_t17_m3_b33_full
+entry: arm_fir_decimate_q15
+params:
+  taps: 17
+  M: 3
+  n: 33
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q15_t29_m5_b40_full
+entry: arm_fir_decimate_q15
+params:
+  taps: 29
+  M: 5
+  n: 40
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q15_t32_m2_b64_full
+entry: arm_fir_decimate_q15
+params:
+  taps: 32
+  M: 2
+  n: 64
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q15_t4_m2_b0_full
+entry: arm_fir_decimate_q15
+params:
+  taps: 4
+  M: 2
+  n: 0
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q15_t1_m1_b4_edges
+entry: arm_fir_decimate_q15
+params:
+  taps: 1
+  M: 1
+  n: 4
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q15_t2_m2_b2_edges
+entry: arm_fir_decimate_q15
+params:
+  taps: 2
+  M: 2
+  n: 2
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q15_t3_m2_b8_edges
+entry: arm_fir_decimate_q15
+params:
+  taps: 3
+  M: 2
+  n: 8
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q15_t4_m4_b16_edges
+entry: arm_fir_decimate_q15
+params:
+  taps: 4
+  M: 4
+  n: 16
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q15_t5_m3_b9_edges
+entry: arm_fir_decimate_q15
+params:
+  taps: 5
+  M: 3
+  n: 9
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q15_t8_m2_b16_edges
+entry: arm_fir_decimate_q15
+params:
+  taps: 8
+  M: 2
+  n: 16
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q15_t9_m4_b32_edges
+entry: arm_fir_decimate_q15
+params:
+  taps: 9
+  M: 4
+  n: 32
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q15_t16_m8_b64_edges
+entry: arm_fir_decimate_q15
+params:
+  taps: 16
+  M: 8
+  n: 64
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q15_t17_m3_b33_edges
+entry: arm_fir_decimate_q15
+params:
+  taps: 17
+  M: 3
+  n: 33
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q15_t29_m5_b40_edges
+entry: arm_fir_decimate_q15
+params:
+  taps: 29
+  M: 5
+  n: 40
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q15_t32_m2_b64_edges
+entry: arm_fir_decimate_q15
+params:
+  taps: 32
+  M: 2
+  n: 64
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q15_t4_m2_b0_edges
+entry: arm_fir_decimate_q15
+params:
+  taps: 4
+  M: 2
+  n: 0
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_q15_t5_m2_b8_full_stream
+entry: arm_fir_decimate_q15
+params:
+  taps: 5
+  M: 2
+  n: 8
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_q15_t16_m4_b32_full_stream
+entry: arm_fir_decimate_q15
+params:
+  taps: 16
+  M: 4
+  n: 32
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_q15_t9_m3_b33_full_stream
+entry: arm_fir_decimate_q15
+params:
+  taps: 9
+  M: 3
+  n: 33
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_q15_t5_m2_b8_edges_stream
+entry: arm_fir_decimate_q15
+params:
+  taps: 5
+  M: 2
+  n: 8
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_q15_t16_m4_b32_edges_stream
+entry: arm_fir_decimate_q15
+params:
+  taps: 16
+  M: 4
+  n: 32
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_q15_t9_m3_b33_edges_stream
+entry: arm_fir_decimate_q15
+params:
+  taps: 9
+  M: 3
+  n: 33
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_q15_t8_m3_b16_length_error
+entry: arm_fir_decimate_q15
+params:
+  taps: 8
+  M: 3
+  n: 16
+  values: full
+  bad: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q31_t1_m1_b4_full
+entry: arm_fir_decimate_fast_q31
+params:
+  taps: 1
+  M: 1
+  n: 4
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q31_t2_m2_b2_full
+entry: arm_fir_decimate_fast_q31
+params:
+  taps: 2
+  M: 2
+  n: 2
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q31_t3_m2_b8_full
+entry: arm_fir_decimate_fast_q31
+params:
+  taps: 3
+  M: 2
+  n: 8
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q31_t4_m4_b16_full
+entry: arm_fir_decimate_fast_q31
+params:
+  taps: 4
+  M: 4
+  n: 16
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q31_t5_m3_b9_full
+entry: arm_fir_decimate_fast_q31
+params:
+  taps: 5
+  M: 3
+  n: 9
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q31_t8_m2_b16_full
+entry: arm_fir_decimate_fast_q31
+params:
+  taps: 8
+  M: 2
+  n: 16
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q31_t9_m4_b32_full
+entry: arm_fir_decimate_fast_q31
+params:
+  taps: 9
+  M: 4
+  n: 32
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q31_t16_m8_b64_full
+entry: arm_fir_decimate_fast_q31
+params:
+  taps: 16
+  M: 8
+  n: 64
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q31_t17_m3_b33_full
+entry: arm_fir_decimate_fast_q31
+params:
+  taps: 17
+  M: 3
+  n: 33
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q31_t29_m5_b40_full
+entry: arm_fir_decimate_fast_q31
+params:
+  taps: 29
+  M: 5
+  n: 40
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q31_t32_m2_b64_full
+entry: arm_fir_decimate_fast_q31
+params:
+  taps: 32
+  M: 2
+  n: 64
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q31_t4_m2_b0_full
+entry: arm_fir_decimate_fast_q31
+params:
+  taps: 4
+  M: 2
+  n: 0
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q31_t1_m1_b4_edges
+entry: arm_fir_decimate_fast_q31
+params:
+  taps: 1
+  M: 1
+  n: 4
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q31_t2_m2_b2_edges
+entry: arm_fir_decimate_fast_q31
+params:
+  taps: 2
+  M: 2
+  n: 2
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q31_t3_m2_b8_edges
+entry: arm_fir_decimate_fast_q31
+params:
+  taps: 3
+  M: 2
+  n: 8
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q31_t4_m4_b16_edges
+entry: arm_fir_decimate_fast_q31
+params:
+  taps: 4
+  M: 4
+  n: 16
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q31_t5_m3_b9_edges
+entry: arm_fir_decimate_fast_q31
+params:
+  taps: 5
+  M: 3
+  n: 9
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q31_t8_m2_b16_edges
+entry: arm_fir_decimate_fast_q31
+params:
+  taps: 8
+  M: 2
+  n: 16
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q31_t9_m4_b32_edges
+entry: arm_fir_decimate_fast_q31
+params:
+  taps: 9
+  M: 4
+  n: 32
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q31_t16_m8_b64_edges
+entry: arm_fir_decimate_fast_q31
+params:
+  taps: 16
+  M: 8
+  n: 64
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q31_t17_m3_b33_edges
+entry: arm_fir_decimate_fast_q31
+params:
+  taps: 17
+  M: 3
+  n: 33
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q31_t29_m5_b40_edges
+entry: arm_fir_decimate_fast_q31
+params:
+  taps: 29
+  M: 5
+  n: 40
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q31_t32_m2_b64_edges
+entry: arm_fir_decimate_fast_q31
+params:
+  taps: 32
+  M: 2
+  n: 64
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q31_t4_m2_b0_edges
+entry: arm_fir_decimate_fast_q31
+params:
+  taps: 4
+  M: 2
+  n: 0
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q31_t5_m2_b8_full_stream
+entry: arm_fir_decimate_fast_q31
+params:
+  taps: 5
+  M: 2
+  n: 8
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q31_t16_m4_b32_full_stream
+entry: arm_fir_decimate_fast_q31
+params:
+  taps: 16
+  M: 4
+  n: 32
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q31_t9_m3_b33_full_stream
+entry: arm_fir_decimate_fast_q31
+params:
+  taps: 9
+  M: 3
+  n: 33
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q31_t5_m2_b8_edges_stream
+entry: arm_fir_decimate_fast_q31
+params:
+  taps: 5
+  M: 2
+  n: 8
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q31_t16_m4_b32_edges_stream
+entry: arm_fir_decimate_fast_q31
+params:
+  taps: 16
+  M: 4
+  n: 32
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q31_t9_m3_b33_edges_stream
+entry: arm_fir_decimate_fast_q31
+params:
+  taps: 9
+  M: 3
+  n: 33
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q31_t8_m3_b16_length_error
+entry: arm_fir_decimate_fast_q31
+params:
+  taps: 8
+  M: 3
+  n: 16
+  values: full
+  bad: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q15_t1_m1_b4_full
+entry: arm_fir_decimate_fast_q15
+params:
+  taps: 1
+  M: 1
+  n: 4
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q15_t2_m2_b2_full
+entry: arm_fir_decimate_fast_q15
+params:
+  taps: 2
+  M: 2
+  n: 2
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q15_t3_m2_b8_full
+entry: arm_fir_decimate_fast_q15
+params:
+  taps: 3
+  M: 2
+  n: 8
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q15_t4_m4_b16_full
+entry: arm_fir_decimate_fast_q15
+params:
+  taps: 4
+  M: 4
+  n: 16
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q15_t5_m3_b9_full
+entry: arm_fir_decimate_fast_q15
+params:
+  taps: 5
+  M: 3
+  n: 9
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q15_t8_m2_b16_full
+entry: arm_fir_decimate_fast_q15
+params:
+  taps: 8
+  M: 2
+  n: 16
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q15_t9_m4_b32_full
+entry: arm_fir_decimate_fast_q15
+params:
+  taps: 9
+  M: 4
+  n: 32
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q15_t16_m8_b64_full
+entry: arm_fir_decimate_fast_q15
+params:
+  taps: 16
+  M: 8
+  n: 64
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q15_t17_m3_b33_full
+entry: arm_fir_decimate_fast_q15
+params:
+  taps: 17
+  M: 3
+  n: 33
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q15_t29_m5_b40_full
+entry: arm_fir_decimate_fast_q15
+params:
+  taps: 29
+  M: 5
+  n: 40
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q15_t32_m2_b64_full
+entry: arm_fir_decimate_fast_q15
+params:
+  taps: 32
+  M: 2
+  n: 64
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q15_t4_m2_b0_full
+entry: arm_fir_decimate_fast_q15
+params:
+  taps: 4
+  M: 2
+  n: 0
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q15_t1_m1_b4_edges
+entry: arm_fir_decimate_fast_q15
+params:
+  taps: 1
+  M: 1
+  n: 4
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q15_t2_m2_b2_edges
+entry: arm_fir_decimate_fast_q15
+params:
+  taps: 2
+  M: 2
+  n: 2
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q15_t3_m2_b8_edges
+entry: arm_fir_decimate_fast_q15
+params:
+  taps: 3
+  M: 2
+  n: 8
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q15_t4_m4_b16_edges
+entry: arm_fir_decimate_fast_q15
+params:
+  taps: 4
+  M: 4
+  n: 16
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q15_t5_m3_b9_edges
+entry: arm_fir_decimate_fast_q15
+params:
+  taps: 5
+  M: 3
+  n: 9
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q15_t8_m2_b16_edges
+entry: arm_fir_decimate_fast_q15
+params:
+  taps: 8
+  M: 2
+  n: 16
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q15_t9_m4_b32_edges
+entry: arm_fir_decimate_fast_q15
+params:
+  taps: 9
+  M: 4
+  n: 32
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q15_t16_m8_b64_edges
+entry: arm_fir_decimate_fast_q15
+params:
+  taps: 16
+  M: 8
+  n: 64
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q15_t17_m3_b33_edges
+entry: arm_fir_decimate_fast_q15
+params:
+  taps: 17
+  M: 3
+  n: 33
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q15_t29_m5_b40_edges
+entry: arm_fir_decimate_fast_q15
+params:
+  taps: 29
+  M: 5
+  n: 40
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q15_t32_m2_b64_edges
+entry: arm_fir_decimate_fast_q15
+params:
+  taps: 32
+  M: 2
+  n: 64
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q15_t4_m2_b0_edges
+entry: arm_fir_decimate_fast_q15
+params:
+  taps: 4
+  M: 2
+  n: 0
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q15_t5_m2_b8_full_stream
+entry: arm_fir_decimate_fast_q15
+params:
+  taps: 5
+  M: 2
+  n: 8
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q15_t16_m4_b32_full_stream
+entry: arm_fir_decimate_fast_q15
+params:
+  taps: 16
+  M: 4
+  n: 32
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q15_t9_m3_b33_full_stream
+entry: arm_fir_decimate_fast_q15
+params:
+  taps: 9
+  M: 3
+  n: 33
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q15_t5_m2_b8_edges_stream
+entry: arm_fir_decimate_fast_q15
+params:
+  taps: 5
+  M: 2
+  n: 8
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q15_t16_m4_b32_edges_stream
+entry: arm_fir_decimate_fast_q15
+params:
+  taps: 16
+  M: 4
+  n: 32
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q15_t9_m3_b33_edges_stream
+entry: arm_fir_decimate_fast_q15
+params:
+  taps: 9
+  M: 3
+  n: 33
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_fast_q15_t8_m3_b16_length_error
+entry: arm_fir_decimate_fast_q15
+params:
+  taps: 8
+  M: 3
+  n: 16
+  values: full
+  bad: 1
+---
+schema: hct/descriptor/1
+name: fir_decimate_init_f64_t1_m1_b1
+entry: arm_fir_decimate_init_f64
+params:
+  taps: 1
+  M: 1
+  n: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: fir_decimate_init_f64_t5_m3_b9
+entry: arm_fir_decimate_init_f64
+params:
+  taps: 5
+  M: 3
+  n: 9
+  values: unit
+---
+schema: hct/descriptor/1
+name: fir_decimate_init_f64_t32_m2_b64
+entry: arm_fir_decimate_init_f64
+params:
+  taps: 32
+  M: 2
+  n: 64
+  values: unit
+---
+schema: hct/descriptor/1
+name: fir_decimate_init_f32_t1_m1_b1
+entry: arm_fir_decimate_init_f32
+params:
+  taps: 1
+  M: 1
+  n: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: fir_decimate_init_f32_t5_m3_b9
+entry: arm_fir_decimate_init_f32
+params:
+  taps: 5
+  M: 3
+  n: 9
+  values: unit
+---
+schema: hct/descriptor/1
+name: fir_decimate_init_f32_t32_m2_b64
+entry: arm_fir_decimate_init_f32
+params:
+  taps: 32
+  M: 2
+  n: 64
+  values: unit
+---
+schema: hct/descriptor/1
+name: fir_decimate_init_q31_t1_m1_b1
+entry: arm_fir_decimate_init_q31
+params:
+  taps: 1
+  M: 1
+  n: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: fir_decimate_init_q31_t5_m3_b9
+entry: arm_fir_decimate_init_q31
+params:
+  taps: 5
+  M: 3
+  n: 9
+  values: full
+---
+schema: hct/descriptor/1
+name: fir_decimate_init_q31_t32_m2_b64
+entry: arm_fir_decimate_init_q31
+params:
+  taps: 32
+  M: 2
+  n: 64
+  values: full
+---
+schema: hct/descriptor/1
+name: fir_decimate_init_q15_t1_m1_b1
+entry: arm_fir_decimate_init_q15
+params:
+  taps: 1
+  M: 1
+  n: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: fir_decimate_init_q15_t5_m3_b9
+entry: arm_fir_decimate_init_q15
+params:
+  taps: 5
+  M: 3
+  n: 9
+  values: full
+---
+schema: hct/descriptor/1
+name: fir_decimate_init_q15_t32_m2_b64
+entry: arm_fir_decimate_init_q15
+params:
+  taps: 32
+  M: 2
+  n: 64
+  values: full
