@@ -1,0 +1,1651 @@
+schema: hct/descriptor/1
+name: quaternion_norm_f32_n0_unit
+entry: arm_quaternion_norm_f32
+params:
+  n: 0
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_norm_f32_n1_unit
+entry: arm_quaternion_norm_f32
+params:
+  n: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_norm_f32_n2_unit
+entry: arm_quaternion_norm_f32
+params:
+  n: 2
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_norm_f32_n3_unit
+entry: arm_quaternion_norm_f32
+params:
+  n: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_norm_f32_n4_unit
+entry: arm_quaternion_norm_f32
+params:
+  n: 4
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_norm_f32_n5_unit
+entry: arm_quaternion_norm_f32
+params:
+  n: 5
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_norm_f32_n8_unit
+entry: arm_quaternion_norm_f32
+params:
+  n: 8
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_norm_f32_n17_unit
+entry: arm_quaternion_norm_f32
+params:
+  n: 17
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_norm_f32_n0_wide
+entry: arm_quaternion_norm_f32
+params:
+  n: 0
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_norm_f32_n1_wide
+entry: arm_quaternion_norm_f32
+params:
+  n: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_norm_f32_n2_wide
+entry: arm_quaternion_norm_f32
+params:
+  n: 2
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_norm_f32_n3_wide
+entry: arm_quaternion_norm_f32
+params:
+  n: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_norm_f32_n4_wide
+entry: arm_quaternion_norm_f32
+params:
+  n: 4
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_norm_f32_n5_wide
+entry: arm_quaternion_norm_f32
+params:
+  n: 5
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_norm_f32_n8_wide
+entry: arm_quaternion_norm_f32
+params:
+  n: 8
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_norm_f32_n17_wide
+entry: arm_quaternion_norm_f32
+params:
+  n: 17
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_norm_f32_n0_normalized
+entry: arm_quaternion_norm_f32
+params:
+  n: 0
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_norm_f32_n1_normalized
+entry: arm_quaternion_norm_f32
+params:
+  n: 1
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_norm_f32_n2_normalized
+entry: arm_quaternion_norm_f32
+params:
+  n: 2
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_norm_f32_n3_normalized
+entry: arm_quaternion_norm_f32
+params:
+  n: 3
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_norm_f32_n4_normalized
+entry: arm_quaternion_norm_f32
+params:
+  n: 4
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_norm_f32_n5_normalized
+entry: arm_quaternion_norm_f32
+params:
+  n: 5
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_norm_f32_n8_normalized
+entry: arm_quaternion_norm_f32
+params:
+  n: 8
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_norm_f32_n17_normalized
+entry: arm_quaternion_norm_f32
+params:
+  n: 17
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_norm_f32_n0_edges
+entry: arm_quaternion_norm_f32
+params:
+  n: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_norm_f32_n1_edges
+entry: arm_quaternion_norm_f32
+params:
+  n: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_norm_f32_n2_edges
+entry: arm_quaternion_norm_f32
+params:
+  n: 2
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_norm_f32_n3_edges
+entry: arm_quaternion_norm_f32
+params:
+  n: 3
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_norm_f32_n4_edges
+entry: arm_quaternion_norm_f32
+params:
+  n: 4
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_norm_f32_n5_edges
+entry: arm_quaternion_norm_f32
+params:
+  n: 5
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_norm_f32_n8_edges
+entry: arm_quaternion_norm_f32
+params:
+  n: 8
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_norm_f32_n17_edges
+entry: arm_quaternion_norm_f32
+params:
+  n: 17
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_inverse_f32_n0_unit
+entry: arm_quaternion_inverse_f32
+params:
+  n: 0
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_inverse_f32_n1_unit
+entry: arm_quaternion_inverse_f32
+params:
+  n: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_inverse_f32_n2_unit
+entry: arm_quaternion_inverse_f32
+params:
+  n: 2
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_inverse_f32_n3_unit
+entry: arm_quaternion_inverse_f32
+params:
+  n: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_inverse_f32_n4_unit
+entry: arm_quaternion_inverse_f32
+params:
+  n: 4
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_inverse_f32_n5_unit
+entry: arm_quaternion_inverse_f32
+params:
+  n: 5
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_inverse_f32_n8_unit
+entry: arm_quaternion_inverse_f32
+params:
+  n: 8
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_inverse_f32_n17_unit
+entry: arm_quaternion_inverse_f32
+params:
+  n: 17
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_inverse_f32_n0_wide
+entry: arm_quaternion_inverse_f32
+params:
+  n: 0
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_inverse_f32_n1_wide
+entry: arm_quaternion_inverse_f32
+params:
+  n: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_inverse_f32_n2_wide
+entry: arm_quaternion_inverse_f32
+params:
+  n: 2
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_inverse_f32_n3_wide
+entry: arm_quaternion_inverse_f32
+params:
+  n: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_inverse_f32_n4_wide
+entry: arm_quaternion_inverse_f32
+params:
+  n: 4
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_inverse_f32_n5_wide
+entry: arm_quaternion_inverse_f32
+params:
+  n: 5
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_inverse_f32_n8_wide
+entry: arm_quaternion_inverse_f32
+params:
+  n: 8
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_inverse_f32_n17_wide
+entry: arm_quaternion_inverse_f32
+params:
+  n: 17
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_inverse_f32_n0_normalized
+entry: arm_quaternion_inverse_f32
+params:
+  n: 0
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_inverse_f32_n1_normalized
+entry: arm_quaternion_inverse_f32
+params:
+  n: 1
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_inverse_f32_n2_normalized
+entry: arm_quaternion_inverse_f32
+params:
+  n: 2
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_inverse_f32_n3_normalized
+entry: arm_quaternion_inverse_f32
+params:
+  n: 3
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_inverse_f32_n4_normalized
+entry: arm_quaternion_inverse_f32
+params:
+  n: 4
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_inverse_f32_n5_normalized
+entry: arm_quaternion_inverse_f32
+params:
+  n: 5
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_inverse_f32_n8_normalized
+entry: arm_quaternion_inverse_f32
+params:
+  n: 8
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_inverse_f32_n17_normalized
+entry: arm_quaternion_inverse_f32
+params:
+  n: 17
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_inverse_f32_n0_edges
+entry: arm_quaternion_inverse_f32
+params:
+  n: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_inverse_f32_n1_edges
+entry: arm_quaternion_inverse_f32
+params:
+  n: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_inverse_f32_n2_edges
+entry: arm_quaternion_inverse_f32
+params:
+  n: 2
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_inverse_f32_n3_edges
+entry: arm_quaternion_inverse_f32
+params:
+  n: 3
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_inverse_f32_n4_edges
+entry: arm_quaternion_inverse_f32
+params:
+  n: 4
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_inverse_f32_n5_edges
+entry: arm_quaternion_inverse_f32
+params:
+  n: 5
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_inverse_f32_n8_edges
+entry: arm_quaternion_inverse_f32
+params:
+  n: 8
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_inverse_f32_n17_edges
+entry: arm_quaternion_inverse_f32
+params:
+  n: 17
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_conjugate_f32_n0_unit
+entry: arm_quaternion_conjugate_f32
+params:
+  n: 0
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_conjugate_f32_n1_unit
+entry: arm_quaternion_conjugate_f32
+params:
+  n: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_conjugate_f32_n2_unit
+entry: arm_quaternion_conjugate_f32
+params:
+  n: 2
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_conjugate_f32_n3_unit
+entry: arm_quaternion_conjugate_f32
+params:
+  n: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_conjugate_f32_n4_unit
+entry: arm_quaternion_conjugate_f32
+params:
+  n: 4
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_conjugate_f32_n5_unit
+entry: arm_quaternion_conjugate_f32
+params:
+  n: 5
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_conjugate_f32_n8_unit
+entry: arm_quaternion_conjugate_f32
+params:
+  n: 8
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_conjugate_f32_n17_unit
+entry: arm_quaternion_conjugate_f32
+params:
+  n: 17
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_conjugate_f32_n0_wide
+entry: arm_quaternion_conjugate_f32
+params:
+  n: 0
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_conjugate_f32_n1_wide
+entry: arm_quaternion_conjugate_f32
+params:
+  n: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_conjugate_f32_n2_wide
+entry: arm_quaternion_conjugate_f32
+params:
+  n: 2
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_conjugate_f32_n3_wide
+entry: arm_quaternion_conjugate_f32
+params:
+  n: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_conjugate_f32_n4_wide
+entry: arm_quaternion_conjugate_f32
+params:
+  n: 4
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_conjugate_f32_n5_wide
+entry: arm_quaternion_conjugate_f32
+params:
+  n: 5
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_conjugate_f32_n8_wide
+entry: arm_quaternion_conjugate_f32
+params:
+  n: 8
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_conjugate_f32_n17_wide
+entry: arm_quaternion_conjugate_f32
+params:
+  n: 17
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_conjugate_f32_n0_normalized
+entry: arm_quaternion_conjugate_f32
+params:
+  n: 0
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_conjugate_f32_n1_normalized
+entry: arm_quaternion_conjugate_f32
+params:
+  n: 1
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_conjugate_f32_n2_normalized
+entry: arm_quaternion_conjugate_f32
+params:
+  n: 2
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_conjugate_f32_n3_normalized
+entry: arm_quaternion_conjugate_f32
+params:
+  n: 3
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_conjugate_f32_n4_normalized
+entry: arm_quaternion_conjugate_f32
+params:
+  n: 4
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_conjugate_f32_n5_normalized
+entry: arm_quaternion_conjugate_f32
+params:
+  n: 5
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_conjugate_f32_n8_normalized
+entry: arm_quaternion_conjugate_f32
+params:
+  n: 8
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_conjugate_f32_n17_normalized
+entry: arm_quaternion_conjugate_f32
+params:
+  n: 17
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_conjugate_f32_n0_edges
+entry: arm_quaternion_conjugate_f32
+params:
+  n: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_conjugate_f32_n1_edges
+entry: arm_quaternion_conjugate_f32
+params:
+  n: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_conjugate_f32_n2_edges
+entry: arm_quaternion_conjugate_f32
+params:
+  n: 2
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_conjugate_f32_n3_edges
+entry: arm_quaternion_conjugate_f32
+params:
+  n: 3
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_conjugate_f32_n4_edges
+entry: arm_quaternion_conjugate_f32
+params:
+  n: 4
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_conjugate_f32_n5_edges
+entry: arm_quaternion_conjugate_f32
+params:
+  n: 5
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_conjugate_f32_n8_edges
+entry: arm_quaternion_conjugate_f32
+params:
+  n: 8
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_conjugate_f32_n17_edges
+entry: arm_quaternion_conjugate_f32
+params:
+  n: 17
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_normalize_f32_n0_unit
+entry: arm_quaternion_normalize_f32
+params:
+  n: 0
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_normalize_f32_n1_unit
+entry: arm_quaternion_normalize_f32
+params:
+  n: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_normalize_f32_n2_unit
+entry: arm_quaternion_normalize_f32
+params:
+  n: 2
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_normalize_f32_n3_unit
+entry: arm_quaternion_normalize_f32
+params:
+  n: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_normalize_f32_n4_unit
+entry: arm_quaternion_normalize_f32
+params:
+  n: 4
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_normalize_f32_n5_unit
+entry: arm_quaternion_normalize_f32
+params:
+  n: 5
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_normalize_f32_n8_unit
+entry: arm_quaternion_normalize_f32
+params:
+  n: 8
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_normalize_f32_n17_unit
+entry: arm_quaternion_normalize_f32
+params:
+  n: 17
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_normalize_f32_n0_wide
+entry: arm_quaternion_normalize_f32
+params:
+  n: 0
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_normalize_f32_n1_wide
+entry: arm_quaternion_normalize_f32
+params:
+  n: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_normalize_f32_n2_wide
+entry: arm_quaternion_normalize_f32
+params:
+  n: 2
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_normalize_f32_n3_wide
+entry: arm_quaternion_normalize_f32
+params:
+  n: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_normalize_f32_n4_wide
+entry: arm_quaternion_normalize_f32
+params:
+  n: 4
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_normalize_f32_n5_wide
+entry: arm_quaternion_normalize_f32
+params:
+  n: 5
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_normalize_f32_n8_wide
+entry: arm_quaternion_normalize_f32
+params:
+  n: 8
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_normalize_f32_n17_wide
+entry: arm_quaternion_normalize_f32
+params:
+  n: 17
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_normalize_f32_n0_normalized
+entry: arm_quaternion_normalize_f32
+params:
+  n: 0
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_normalize_f32_n1_normalized
+entry: arm_quaternion_normalize_f32
+params:
+  n: 1
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_normalize_f32_n2_normalized
+entry: arm_quaternion_normalize_f32
+params:
+  n: 2
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_normalize_f32_n3_normalized
+entry: arm_quaternion_normalize_f32
+params:
+  n: 3
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_normalize_f32_n4_normalized
+entry: arm_quaternion_normalize_f32
+params:
+  n: 4
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_normalize_f32_n5_normalized
+entry: arm_quaternion_normalize_f32
+params:
+  n: 5
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_normalize_f32_n8_normalized
+entry: arm_quaternion_normalize_f32
+params:
+  n: 8
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_normalize_f32_n17_normalized
+entry: arm_quaternion_normalize_f32
+params:
+  n: 17
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_normalize_f32_n0_edges
+entry: arm_quaternion_normalize_f32
+params:
+  n: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_normalize_f32_n1_edges
+entry: arm_quaternion_normalize_f32
+params:
+  n: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_normalize_f32_n2_edges
+entry: arm_quaternion_normalize_f32
+params:
+  n: 2
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_normalize_f32_n3_edges
+entry: arm_quaternion_normalize_f32
+params:
+  n: 3
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_normalize_f32_n4_edges
+entry: arm_quaternion_normalize_f32
+params:
+  n: 4
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_normalize_f32_n5_edges
+entry: arm_quaternion_normalize_f32
+params:
+  n: 5
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_normalize_f32_n8_edges
+entry: arm_quaternion_normalize_f32
+params:
+  n: 8
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_normalize_f32_n17_edges
+entry: arm_quaternion_normalize_f32
+params:
+  n: 17
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_product_f32_n0_unit
+entry: arm_quaternion_product_f32
+params:
+  n: 0
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_product_f32_n1_unit
+entry: arm_quaternion_product_f32
+params:
+  n: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_product_f32_n2_unit
+entry: arm_quaternion_product_f32
+params:
+  n: 2
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_product_f32_n3_unit
+entry: arm_quaternion_product_f32
+params:
+  n: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_product_f32_n4_unit
+entry: arm_quaternion_product_f32
+params:
+  n: 4
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_product_f32_n5_unit
+entry: arm_quaternion_product_f32
+params:
+  n: 5
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_product_f32_n8_unit
+entry: arm_quaternion_product_f32
+params:
+  n: 8
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_product_f32_n17_unit
+entry: arm_quaternion_product_f32
+params:
+  n: 17
+  values: unit
+---
+schema: hct/descriptor/1
+name: quaternion_product_f32_n0_wide
+entry: arm_quaternion_product_f32
+params:
+  n: 0
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_product_f32_n1_wide
+entry: arm_quaternion_product_f32
+params:
+  n: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_product_f32_n2_wide
+entry: arm_quaternion_product_f32
+params:
+  n: 2
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_product_f32_n3_wide
+entry: arm_quaternion_product_f32
+params:
+  n: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_product_f32_n4_wide
+entry: arm_quaternion_product_f32
+params:
+  n: 4
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_product_f32_n5_wide
+entry: arm_quaternion_product_f32
+params:
+  n: 5
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_product_f32_n17_wide
+entry: arm_quaternion_product_f32
+params:
+  n: 17
+  values: wide
+---
+schema: hct/descriptor/1
+name: quaternion_product_f32_n0_normalized
+entry: arm_quaternion_product_f32
+params:
+  n: 0
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_product_f32_n1_normalized
+entry: arm_quaternion_product_f32
+params:
+  n: 1
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_product_f32_n2_normalized
+entry: arm_quaternion_product_f32
+params:
+  n: 2
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_product_f32_n3_normalized
+entry: arm_quaternion_product_f32
+params:
+  n: 3
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_product_f32_n4_normalized
+entry: arm_quaternion_product_f32
+params:
+  n: 4
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_product_f32_n5_normalized
+entry: arm_quaternion_product_f32
+params:
+  n: 5
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_product_f32_n8_normalized
+entry: arm_quaternion_product_f32
+params:
+  n: 8
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_product_f32_n17_normalized
+entry: arm_quaternion_product_f32
+params:
+  n: 17
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion_product_f32_n0_edges
+entry: arm_quaternion_product_f32
+params:
+  n: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_product_f32_n1_edges
+entry: arm_quaternion_product_f32
+params:
+  n: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_product_f32_n2_edges
+entry: arm_quaternion_product_f32
+params:
+  n: 2
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_product_f32_n3_edges
+entry: arm_quaternion_product_f32
+params:
+  n: 3
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_product_f32_n5_edges
+entry: arm_quaternion_product_f32
+params:
+  n: 5
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_product_f32_n17_edges
+entry: arm_quaternion_product_f32
+params:
+  n: 17
+  values: edges
+---
+schema: hct/descriptor/1
+name: quaternion_product_single_f32_unit_0
+entry: arm_quaternion_product_single_f32
+params:
+  values: unit
+  draw: 0
+---
+schema: hct/descriptor/1
+name: quaternion_product_single_f32_unit_1
+entry: arm_quaternion_product_single_f32
+params:
+  values: unit
+  draw: 1
+---
+schema: hct/descriptor/1
+name: quaternion_product_single_f32_unit_2
+entry: arm_quaternion_product_single_f32
+params:
+  values: unit
+  draw: 2
+---
+schema: hct/descriptor/1
+name: quaternion_product_single_f32_unit_3
+entry: arm_quaternion_product_single_f32
+params:
+  values: unit
+  draw: 3
+---
+schema: hct/descriptor/1
+name: quaternion_product_single_f32_wide_0
+entry: arm_quaternion_product_single_f32
+params:
+  values: wide
+  draw: 0
+---
+schema: hct/descriptor/1
+name: quaternion_product_single_f32_wide_1
+entry: arm_quaternion_product_single_f32
+params:
+  values: wide
+  draw: 1
+---
+schema: hct/descriptor/1
+name: quaternion_product_single_f32_wide_3
+entry: arm_quaternion_product_single_f32
+params:
+  values: wide
+  draw: 3
+---
+schema: hct/descriptor/1
+name: quaternion_product_single_f32_normalized_0
+entry: arm_quaternion_product_single_f32
+params:
+  values: normalized
+  draw: 0
+---
+schema: hct/descriptor/1
+name: quaternion_product_single_f32_normalized_1
+entry: arm_quaternion_product_single_f32
+params:
+  values: normalized
+  draw: 1
+---
+schema: hct/descriptor/1
+name: quaternion_product_single_f32_normalized_2
+entry: arm_quaternion_product_single_f32
+params:
+  values: normalized
+  draw: 2
+---
+schema: hct/descriptor/1
+name: quaternion_product_single_f32_normalized_3
+entry: arm_quaternion_product_single_f32
+params:
+  values: normalized
+  draw: 3
+---
+schema: hct/descriptor/1
+name: quaternion_product_single_f32_edges_0
+entry: arm_quaternion_product_single_f32
+params:
+  values: edges
+  draw: 0
+---
+schema: hct/descriptor/1
+name: quaternion_product_single_f32_edges_1
+entry: arm_quaternion_product_single_f32
+params:
+  values: edges
+  draw: 1
+---
+schema: hct/descriptor/1
+name: quaternion_product_single_f32_edges_2
+entry: arm_quaternion_product_single_f32
+params:
+  values: edges
+  draw: 2
+---
+schema: hct/descriptor/1
+name: quaternion_product_single_f32_edges_3
+entry: arm_quaternion_product_single_f32
+params:
+  values: edges
+  draw: 3
+---
+schema: hct/descriptor/1
+name: quaternion2rotation_f32_n0_normalized
+entry: arm_quaternion2rotation_f32
+params:
+  n: 0
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion2rotation_f32_n1_normalized
+entry: arm_quaternion2rotation_f32
+params:
+  n: 1
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion2rotation_f32_n2_normalized
+entry: arm_quaternion2rotation_f32
+params:
+  n: 2
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion2rotation_f32_n3_normalized
+entry: arm_quaternion2rotation_f32
+params:
+  n: 3
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion2rotation_f32_n4_normalized
+entry: arm_quaternion2rotation_f32
+params:
+  n: 4
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion2rotation_f32_n5_normalized
+entry: arm_quaternion2rotation_f32
+params:
+  n: 5
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion2rotation_f32_n8_normalized
+entry: arm_quaternion2rotation_f32
+params:
+  n: 8
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion2rotation_f32_n17_normalized
+entry: arm_quaternion2rotation_f32
+params:
+  n: 17
+  values: normalized
+---
+schema: hct/descriptor/1
+name: quaternion2rotation_f32_n0_axes
+entry: arm_quaternion2rotation_f32
+params:
+  n: 0
+  values: axes
+---
+schema: hct/descriptor/1
+name: quaternion2rotation_f32_n1_axes
+entry: arm_quaternion2rotation_f32
+params:
+  n: 1
+  values: axes
+---
+schema: hct/descriptor/1
+name: quaternion2rotation_f32_n2_axes
+entry: arm_quaternion2rotation_f32
+params:
+  n: 2
+  values: axes
+---
+schema: hct/descriptor/1
+name: quaternion2rotation_f32_n3_axes
+entry: arm_quaternion2rotation_f32
+params:
+  n: 3
+  values: axes
+---
+schema: hct/descriptor/1
+name: quaternion2rotation_f32_n4_axes
+entry: arm_quaternion2rotation_f32
+params:
+  n: 4
+  values: axes
+---
+schema: hct/descriptor/1
+name: quaternion2rotation_f32_n5_axes
+entry: arm_quaternion2rotation_f32
+params:
+  n: 5
+  values: axes
+---
+schema: hct/descriptor/1
+name: quaternion2rotation_f32_n8_axes
+entry: arm_quaternion2rotation_f32
+params:
+  n: 8
+  values: axes
+---
+schema: hct/descriptor/1
+name: quaternion2rotation_f32_n17_axes
+entry: arm_quaternion2rotation_f32
+params:
+  n: 17
+  values: axes
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n0_w
+entry: arm_rotation2quaternion_f32
+params:
+  n: 0
+  values: w
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n1_w
+entry: arm_rotation2quaternion_f32
+params:
+  n: 1
+  values: w
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n2_w
+entry: arm_rotation2quaternion_f32
+params:
+  n: 2
+  values: w
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n3_w
+entry: arm_rotation2quaternion_f32
+params:
+  n: 3
+  values: w
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n4_w
+entry: arm_rotation2quaternion_f32
+params:
+  n: 4
+  values: w
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n5_w
+entry: arm_rotation2quaternion_f32
+params:
+  n: 5
+  values: w
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n8_w
+entry: arm_rotation2quaternion_f32
+params:
+  n: 8
+  values: w
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n17_w
+entry: arm_rotation2quaternion_f32
+params:
+  n: 17
+  values: w
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n0_x
+entry: arm_rotation2quaternion_f32
+params:
+  n: 0
+  values: x
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n1_x
+entry: arm_rotation2quaternion_f32
+params:
+  n: 1
+  values: x
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n2_x
+entry: arm_rotation2quaternion_f32
+params:
+  n: 2
+  values: x
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n3_x
+entry: arm_rotation2quaternion_f32
+params:
+  n: 3
+  values: x
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n4_x
+entry: arm_rotation2quaternion_f32
+params:
+  n: 4
+  values: x
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n5_x
+entry: arm_rotation2quaternion_f32
+params:
+  n: 5
+  values: x
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n8_x
+entry: arm_rotation2quaternion_f32
+params:
+  n: 8
+  values: x
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n17_x
+entry: arm_rotation2quaternion_f32
+params:
+  n: 17
+  values: x
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n0_y
+entry: arm_rotation2quaternion_f32
+params:
+  n: 0
+  values: y
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n1_y
+entry: arm_rotation2quaternion_f32
+params:
+  n: 1
+  values: y
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n2_y
+entry: arm_rotation2quaternion_f32
+params:
+  n: 2
+  values: y
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n3_y
+entry: arm_rotation2quaternion_f32
+params:
+  n: 3
+  values: y
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n4_y
+entry: arm_rotation2quaternion_f32
+params:
+  n: 4
+  values: y
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n5_y
+entry: arm_rotation2quaternion_f32
+params:
+  n: 5
+  values: y
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n8_y
+entry: arm_rotation2quaternion_f32
+params:
+  n: 8
+  values: y
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n17_y
+entry: arm_rotation2quaternion_f32
+params:
+  n: 17
+  values: y
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n0_z
+entry: arm_rotation2quaternion_f32
+params:
+  n: 0
+  values: z
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n1_z
+entry: arm_rotation2quaternion_f32
+params:
+  n: 1
+  values: z
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n2_z
+entry: arm_rotation2quaternion_f32
+params:
+  n: 2
+  values: z
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n3_z
+entry: arm_rotation2quaternion_f32
+params:
+  n: 3
+  values: z
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n4_z
+entry: arm_rotation2quaternion_f32
+params:
+  n: 4
+  values: z
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n5_z
+entry: arm_rotation2quaternion_f32
+params:
+  n: 5
+  values: z
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n8_z
+entry: arm_rotation2quaternion_f32
+params:
+  n: 8
+  values: z
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n17_z
+entry: arm_rotation2quaternion_f32
+params:
+  n: 17
+  values: z
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n0_normalized
+entry: arm_rotation2quaternion_f32
+params:
+  n: 0
+  values: normalized
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n1_normalized
+entry: arm_rotation2quaternion_f32
+params:
+  n: 1
+  values: normalized
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n2_normalized
+entry: arm_rotation2quaternion_f32
+params:
+  n: 2
+  values: normalized
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n3_normalized
+entry: arm_rotation2quaternion_f32
+params:
+  n: 3
+  values: normalized
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n4_normalized
+entry: arm_rotation2quaternion_f32
+params:
+  n: 4
+  values: normalized
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n5_normalized
+entry: arm_rotation2quaternion_f32
+params:
+  n: 5
+  values: normalized
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n8_normalized
+entry: arm_rotation2quaternion_f32
+params:
+  n: 8
+  values: normalized
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n17_normalized
+entry: arm_rotation2quaternion_f32
+params:
+  n: 17
+  values: normalized
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n0_ties
+entry: arm_rotation2quaternion_f32
+params:
+  n: 0
+  values: ties
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n1_ties
+entry: arm_rotation2quaternion_f32
+params:
+  n: 1
+  values: ties
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n2_ties
+entry: arm_rotation2quaternion_f32
+params:
+  n: 2
+  values: ties
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n3_ties
+entry: arm_rotation2quaternion_f32
+params:
+  n: 3
+  values: ties
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n4_ties
+entry: arm_rotation2quaternion_f32
+params:
+  n: 4
+  values: ties
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n5_ties
+entry: arm_rotation2quaternion_f32
+params:
+  n: 5
+  values: ties
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n8_ties
+entry: arm_rotation2quaternion_f32
+params:
+  n: 8
+  values: ties
+---
+schema: hct/descriptor/1
+name: rotation2quaternion_f32_n17_ties
+entry: arm_rotation2quaternion_f32
+params:
+  n: 17
+  values: ties
