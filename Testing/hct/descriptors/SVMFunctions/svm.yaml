@@ -1,0 +1,1447 @@
+schema: hct/descriptor/1
+name: svm_linear_init_f32_random_0
+entry: arm_svm_linear_init_f32
+params:
+  values: random
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_linear_init_f32_random_1
+entry: arm_svm_linear_init_f32
+params:
+  values: random
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_linear_init_f32_edges_0
+entry: arm_svm_linear_init_f32
+params:
+  values: edges
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_linear_init_f32_edges_1
+entry: arm_svm_linear_init_f32
+params:
+  values: edges
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_linear_predict_f32_sv1_d1_positive
+entry: arm_svm_linear_predict_f32
+params:
+  nsv: 1
+  dim: 1
+  values: positive
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_linear_predict_f32_sv1_d1_negative
+entry: arm_svm_linear_predict_f32
+params:
+  nsv: 1
+  dim: 1
+  values: negative
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_linear_predict_f32_sv1_d4_positive
+entry: arm_svm_linear_predict_f32
+params:
+  nsv: 1
+  dim: 4
+  values: positive
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_linear_predict_f32_sv1_d4_negative
+entry: arm_svm_linear_predict_f32
+params:
+  nsv: 1
+  dim: 4
+  values: negative
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_linear_predict_f32_sv2_d3_positive
+entry: arm_svm_linear_predict_f32
+params:
+  nsv: 2
+  dim: 3
+  values: positive
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_linear_predict_f32_sv2_d3_negative
+entry: arm_svm_linear_predict_f32
+params:
+  nsv: 2
+  dim: 3
+  values: negative
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_linear_predict_f32_sv3_d2_positive
+entry: arm_svm_linear_predict_f32
+params:
+  nsv: 3
+  dim: 2
+  values: positive
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_linear_predict_f32_sv3_d2_negative
+entry: arm_svm_linear_predict_f32
+params:
+  nsv: 3
+  dim: 2
+  values: negative
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_linear_predict_f32_sv3_d5_positive
+entry: arm_svm_linear_predict_f32
+params:
+  nsv: 3
+  dim: 5
+  values: positive
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_linear_predict_f32_sv3_d5_negative
+entry: arm_svm_linear_predict_f32
+params:
+  nsv: 3
+  dim: 5
+  values: negative
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_linear_predict_f32_sv4_d4_positive
+entry: arm_svm_linear_predict_f32
+params:
+  nsv: 4
+  dim: 4
+  values: positive
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_linear_predict_f32_sv4_d4_negative
+entry: arm_svm_linear_predict_f32
+params:
+  nsv: 4
+  dim: 4
+  values: negative
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_linear_predict_f32_sv4_d8_positive
+entry: arm_svm_linear_predict_f32
+params:
+  nsv: 4
+  dim: 8
+  values: positive
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_linear_predict_f32_sv4_d8_negative
+entry: arm_svm_linear_predict_f32
+params:
+  nsv: 4
+  dim: 8
+  values: negative
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_linear_predict_f32_sv5_d7_positive
+entry: arm_svm_linear_predict_f32
+params:
+  nsv: 5
+  dim: 7
+  values: positive
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_linear_predict_f32_sv5_d7_negative
+entry: arm_svm_linear_predict_f32
+params:
+  nsv: 5
+  dim: 7
+  values: negative
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_linear_predict_f32_sv6_d9_positive
+entry: arm_svm_linear_predict_f32
+params:
+  nsv: 6
+  dim: 9
+  values: positive
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_linear_predict_f32_sv6_d9_negative
+entry: arm_svm_linear_predict_f32
+params:
+  nsv: 6
+  dim: 9
+  values: negative
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_linear_predict_f32_sv7_d16_positive
+entry: arm_svm_linear_predict_f32
+params:
+  nsv: 7
+  dim: 16
+  values: positive
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_linear_predict_f32_sv7_d16_negative
+entry: arm_svm_linear_predict_f32
+params:
+  nsv: 7
+  dim: 16
+  values: negative
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_linear_predict_f32_sv8_d15_positive
+entry: arm_svm_linear_predict_f32
+params:
+  nsv: 8
+  dim: 15
+  values: positive
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_linear_predict_f32_sv8_d15_negative
+entry: arm_svm_linear_predict_f32
+params:
+  nsv: 8
+  dim: 15
+  values: negative
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_linear_predict_f32_sv9_d17_positive
+entry: arm_svm_linear_predict_f32
+params:
+  nsv: 9
+  dim: 17
+  values: positive
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_linear_predict_f32_sv9_d17_negative
+entry: arm_svm_linear_predict_f32
+params:
+  nsv: 9
+  dim: 17
+  values: negative
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_linear_predict_f32_sv11_d33_positive
+entry: arm_svm_linear_predict_f32
+params:
+  nsv: 11
+  dim: 33
+  values: positive
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_linear_predict_f32_sv11_d33_negative
+entry: arm_svm_linear_predict_f32
+params:
+  nsv: 11
+  dim: 33
+  values: negative
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_linear_predict_f32_sv13_d24_positive
+entry: arm_svm_linear_predict_f32
+params:
+  nsv: 13
+  dim: 24
+  values: positive
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_linear_predict_f32_sv13_d24_negative
+entry: arm_svm_linear_predict_f32
+params:
+  nsv: 13
+  dim: 24
+  values: negative
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_linear_predict_f32_sv5_d7_zero_sum
+entry: arm_svm_linear_predict_f32
+params:
+  nsv: 5
+  dim: 7
+  values: zero_sum
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_linear_predict_f32_sv5_d7_intercept_pos
+entry: arm_svm_linear_predict_f32
+params:
+  nsv: 5
+  dim: 7
+  values: intercept_pos
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_linear_predict_f32_sv5_d7_intercept_neg
+entry: arm_svm_linear_predict_f32
+params:
+  nsv: 5
+  dim: 7
+  values: intercept_neg
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_linear_predict_f32_sv9_d17_zero_sum
+entry: arm_svm_linear_predict_f32
+params:
+  nsv: 9
+  dim: 17
+  values: zero_sum
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_linear_predict_f32_sv9_d17_intercept_pos
+entry: arm_svm_linear_predict_f32
+params:
+  nsv: 9
+  dim: 17
+  values: intercept_pos
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_linear_predict_f32_sv9_d17_intercept_neg
+entry: arm_svm_linear_predict_f32
+params:
+  nsv: 9
+  dim: 17
+  values: intercept_neg
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_polynomial_init_f32_random_0
+entry: arm_svm_polynomial_init_f32
+params:
+  values: random
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_polynomial_init_f32_random_1
+entry: arm_svm_polynomial_init_f32
+params:
+  values: random
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_polynomial_init_f32_edges_0
+entry: arm_svm_polynomial_init_f32
+params:
+  values: edges
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_polynomial_init_f32_edges_1
+entry: arm_svm_polynomial_init_f32
+params:
+  values: edges
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_polynomial_predict_f32_sv1_d1_positive
+entry: arm_svm_polynomial_predict_f32
+params:
+  nsv: 1
+  dim: 1
+  values: positive
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_polynomial_predict_f32_sv1_d1_negative
+entry: arm_svm_polynomial_predict_f32
+params:
+  nsv: 1
+  dim: 1
+  values: negative
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_polynomial_predict_f32_sv1_d4_positive
+entry: arm_svm_polynomial_predict_f32
+params:
+  nsv: 1
+  dim: 4
+  values: positive
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_polynomial_predict_f32_sv1_d4_negative
+entry: arm_svm_polynomial_predict_f32
+params:
+  nsv: 1
+  dim: 4
+  values: negative
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_polynomial_predict_f32_sv2_d3_positive
+entry: arm_svm_polynomial_predict_f32
+params:
+  nsv: 2
+  dim: 3
+  values: positive
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_polynomial_predict_f32_sv2_d3_negative
+entry: arm_svm_polynomial_predict_f32
+params:
+  nsv: 2
+  dim: 3
+  values: negative
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_polynomial_predict_f32_sv3_d2_positive
+entry: arm_svm_polynomial_predict_f32
+params:
+  nsv: 3
+  dim: 2
+  values: positive
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_polynomial_predict_f32_sv3_d2_negative
+entry: arm_svm_polynomial_predict_f32
+params:
+  nsv: 3
+  dim: 2
+  values: negative
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_polynomial_predict_f32_sv3_d5_positive
+entry: arm_svm_polynomial_predict_f32
+params:
+  nsv: 3
+  dim: 5
+  values: positive
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_polynomial_predict_f32_sv3_d5_negative
+entry: arm_svm_polynomial_predict_f32
+params:
+  nsv: 3
+  dim: 5
+  values: negative
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_polynomial_predict_f32_sv4_d4_positive
+entry: arm_svm_polynomial_predict_f32
+params:
+  nsv: 4
+  dim: 4
+  values: positive
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_polynomial_predict_f32_sv4_d4_negative
+entry: arm_svm_polynomial_predict_f32
+params:
+  nsv: 4
+  dim: 4
+  values: negative
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_polynomial_predict_f32_sv4_d8_positive
+entry: arm_svm_polynomial_predict_f32
+params:
+  nsv: 4
+  dim: 8
+  values: positive
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_polynomial_predict_f32_sv4_d8_negative
+entry: arm_svm_polynomial_predict_f32
+params:
+  nsv: 4
+  dim: 8
+  values: negative
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_polynomial_predict_f32_sv5_d7_positive
+entry: arm_svm_polynomial_predict_f32
+params:
+  nsv: 5
+  dim: 7
+  values: positive
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_polynomial_predict_f32_sv5_d7_negative
+entry: arm_svm_polynomial_predict_f32
+params:
+  nsv: 5
+  dim: 7
+  values: negative
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_polynomial_predict_f32_sv6_d9_positive
+entry: arm_svm_polynomial_predict_f32
+params:
+  nsv: 6
+  dim: 9
+  values: positive
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_polynomial_predict_f32_sv6_d9_negative
+entry: arm_svm_polynomial_predict_f32
+params:
+  nsv: 6
+  dim: 9
+  values: negative
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_polynomial_predict_f32_sv7_d16_positive
+entry: arm_svm_polynomial_predict_f32
+params:
+  nsv: 7
+  dim: 16
+  values: positive
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_polynomial_predict_f32_sv7_d16_negative
+entry: arm_svm_polynomial_predict_f32
+params:
+  nsv: 7
+  dim: 16
+  values: negative
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_polynomial_predict_f32_sv8_d15_positive
+entry: arm_svm_polynomial_predict_f32
+params:
+  nsv: 8
+  dim: 15
+  values: positive
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_polynomial_predict_f32_sv8_d15_negative
+entry: arm_svm_polynomial_predict_f32
+params:
+  nsv: 8
+  dim: 15
+  values: negative
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_polynomial_predict_f32_sv9_d17_positive
+entry: arm_svm_polynomial_predict_f32
+params:
+  nsv: 9
+  dim: 17
+  values: positive
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_polynomial_predict_f32_sv9_d17_negative
+entry: arm_svm_polynomial_predict_f32
+params:
+  nsv: 9
+  dim: 17
+  values: negative
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_polynomial_predict_f32_sv11_d33_positive
+entry: arm_svm_polynomial_predict_f32
+params:
+  nsv: 11
+  dim: 33
+  values: positive
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_polynomial_predict_f32_sv11_d33_negative
+entry: arm_svm_polynomial_predict_f32
+params:
+  nsv: 11
+  dim: 33
+  values: negative
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_polynomial_predict_f32_sv13_d24_positive
+entry: arm_svm_polynomial_predict_f32
+params:
+  nsv: 13
+  dim: 24
+  values: positive
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_polynomial_predict_f32_sv13_d24_negative
+entry: arm_svm_polynomial_predict_f32
+params:
+  nsv: 13
+  dim: 24
+  values: negative
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_polynomial_predict_f32_sv5_d7_zero_sum
+entry: arm_svm_polynomial_predict_f32
+params:
+  nsv: 5
+  dim: 7
+  values: zero_sum
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_polynomial_predict_f32_sv5_d7_intercept_pos
+entry: arm_svm_polynomial_predict_f32
+params:
+  nsv: 5
+  dim: 7
+  values: intercept_pos
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_polynomial_predict_f32_sv5_d7_intercept_neg
+entry: arm_svm_polynomial_predict_f32
+params:
+  nsv: 5
+  dim: 7
+  values: intercept_neg
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_polynomial_predict_f32_sv9_d17_zero_sum
+entry: arm_svm_polynomial_predict_f32
+params:
+  nsv: 9
+  dim: 17
+  values: zero_sum
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_polynomial_predict_f32_sv9_d17_intercept_pos
+entry: arm_svm_polynomial_predict_f32
+params:
+  nsv: 9
+  dim: 17
+  values: intercept_pos
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_polynomial_predict_f32_sv9_d17_intercept_neg
+entry: arm_svm_polynomial_predict_f32
+params:
+  nsv: 9
+  dim: 17
+  values: intercept_neg
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_rbf_init_f32_random_0
+entry: arm_svm_rbf_init_f32
+params:
+  values: random
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_rbf_init_f32_random_1
+entry: arm_svm_rbf_init_f32
+params:
+  values: random
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_rbf_init_f32_edges_0
+entry: arm_svm_rbf_init_f32
+params:
+  values: edges
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_rbf_init_f32_edges_1
+entry: arm_svm_rbf_init_f32
+params:
+  values: edges
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_rbf_predict_f32_sv1_d1_positive
+entry: arm_svm_rbf_predict_f32
+params:
+  nsv: 1
+  dim: 1
+  values: positive
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_rbf_predict_f32_sv1_d1_negative
+entry: arm_svm_rbf_predict_f32
+params:
+  nsv: 1
+  dim: 1
+  values: negative
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_rbf_predict_f32_sv1_d4_positive
+entry: arm_svm_rbf_predict_f32
+params:
+  nsv: 1
+  dim: 4
+  values: positive
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_rbf_predict_f32_sv1_d4_negative
+entry: arm_svm_rbf_predict_f32
+params:
+  nsv: 1
+  dim: 4
+  values: negative
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_rbf_predict_f32_sv2_d3_positive
+entry: arm_svm_rbf_predict_f32
+params:
+  nsv: 2
+  dim: 3
+  values: positive
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_rbf_predict_f32_sv2_d3_negative
+entry: arm_svm_rbf_predict_f32
+params:
+  nsv: 2
+  dim: 3
+  values: negative
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_rbf_predict_f32_sv3_d2_positive
+entry: arm_svm_rbf_predict_f32
+params:
+  nsv: 3
+  dim: 2
+  values: positive
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_rbf_predict_f32_sv3_d2_negative
+entry: arm_svm_rbf_predict_f32
+params:
+  nsv: 3
+  dim: 2
+  values: negative
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_rbf_predict_f32_sv3_d5_positive
+entry: arm_svm_rbf_predict_f32
+params:
+  nsv: 3
+  dim: 5
+  values: positive
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_rbf_predict_f32_sv3_d5_negative
+entry: arm_svm_rbf_predict_f32
+params:
+  nsv: 3
+  dim: 5
+  values: negative
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_rbf_predict_f32_sv4_d4_positive
+entry: arm_svm_rbf_predict_f32
+params:
+  nsv: 4
+  dim: 4
+  values: positive
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_rbf_predict_f32_sv4_d4_negative
+entry: arm_svm_rbf_predict_f32
+params:
+  nsv: 4
+  dim: 4
+  values: negative
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_rbf_predict_f32_sv4_d8_positive
+entry: arm_svm_rbf_predict_f32
+params:
+  nsv: 4
+  dim: 8
+  values: positive
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_rbf_predict_f32_sv4_d8_negative
+entry: arm_svm_rbf_predict_f32
+params:
+  nsv: 4
+  dim: 8
+  values: negative
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_rbf_predict_f32_sv5_d7_positive
+entry: arm_svm_rbf_predict_f32
+params:
+  nsv: 5
+  dim: 7
+  values: positive
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_rbf_predict_f32_sv5_d7_negative
+entry: arm_svm_rbf_predict_f32
+params:
+  nsv: 5
+  dim: 7
+  values: negative
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_rbf_predict_f32_sv6_d9_positive
+entry: arm_svm_rbf_predict_f32
+params:
+  nsv: 6
+  dim: 9
+  values: positive
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_rbf_predict_f32_sv6_d9_negative
+entry: arm_svm_rbf_predict_f32
+params:
+  nsv: 6
+  dim: 9
+  values: negative
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_rbf_predict_f32_sv7_d16_positive
+entry: arm_svm_rbf_predict_f32
+params:
+  nsv: 7
+  dim: 16
+  values: positive
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_rbf_predict_f32_sv7_d16_negative
+entry: arm_svm_rbf_predict_f32
+params:
+  nsv: 7
+  dim: 16
+  values: negative
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_rbf_predict_f32_sv8_d15_positive
+entry: arm_svm_rbf_predict_f32
+params:
+  nsv: 8
+  dim: 15
+  values: positive
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_rbf_predict_f32_sv8_d15_negative
+entry: arm_svm_rbf_predict_f32
+params:
+  nsv: 8
+  dim: 15
+  values: negative
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_rbf_predict_f32_sv9_d17_positive
+entry: arm_svm_rbf_predict_f32
+params:
+  nsv: 9
+  dim: 17
+  values: positive
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_rbf_predict_f32_sv9_d17_negative
+entry: arm_svm_rbf_predict_f32
+params:
+  nsv: 9
+  dim: 17
+  values: negative
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_rbf_predict_f32_sv11_d33_positive
+entry: arm_svm_rbf_predict_f32
+params:
+  nsv: 11
+  dim: 33
+  values: positive
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_rbf_predict_f32_sv11_d33_negative
+entry: arm_svm_rbf_predict_f32
+params:
+  nsv: 11
+  dim: 33
+  values: negative
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_rbf_predict_f32_sv13_d24_positive
+entry: arm_svm_rbf_predict_f32
+params:
+  nsv: 13
+  dim: 24
+  values: positive
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_rbf_predict_f32_sv13_d24_negative
+entry: arm_svm_rbf_predict_f32
+params:
+  nsv: 13
+  dim: 24
+  values: negative
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_rbf_predict_f32_sv5_d7_zero_sum
+entry: arm_svm_rbf_predict_f32
+params:
+  nsv: 5
+  dim: 7
+  values: zero_sum
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_rbf_predict_f32_sv5_d7_intercept_pos
+entry: arm_svm_rbf_predict_f32
+params:
+  nsv: 5
+  dim: 7
+  values: intercept_pos
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_rbf_predict_f32_sv5_d7_intercept_neg
+entry: arm_svm_rbf_predict_f32
+params:
+  nsv: 5
+  dim: 7
+  values: intercept_neg
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_rbf_predict_f32_sv9_d17_zero_sum
+entry: arm_svm_rbf_predict_f32
+params:
+  nsv: 9
+  dim: 17
+  values: zero_sum
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_rbf_predict_f32_sv9_d17_intercept_pos
+entry: arm_svm_rbf_predict_f32
+params:
+  nsv: 9
+  dim: 17
+  values: intercept_pos
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_rbf_predict_f32_sv9_d17_intercept_neg
+entry: arm_svm_rbf_predict_f32
+params:
+  nsv: 9
+  dim: 17
+  values: intercept_neg
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_init_f32_random_0
+entry: arm_svm_sigmoid_init_f32
+params:
+  values: random
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_init_f32_random_1
+entry: arm_svm_sigmoid_init_f32
+params:
+  values: random
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_init_f32_edges_0
+entry: arm_svm_sigmoid_init_f32
+params:
+  values: edges
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_init_f32_edges_1
+entry: arm_svm_sigmoid_init_f32
+params:
+  values: edges
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_predict_f32_sv1_d1_positive
+entry: arm_svm_sigmoid_predict_f32
+params:
+  nsv: 1
+  dim: 1
+  values: positive
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_predict_f32_sv1_d1_negative
+entry: arm_svm_sigmoid_predict_f32
+params:
+  nsv: 1
+  dim: 1
+  values: negative
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_predict_f32_sv1_d4_positive
+entry: arm_svm_sigmoid_predict_f32
+params:
+  nsv: 1
+  dim: 4
+  values: positive
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_predict_f32_sv1_d4_negative
+entry: arm_svm_sigmoid_predict_f32
+params:
+  nsv: 1
+  dim: 4
+  values: negative
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_predict_f32_sv2_d3_positive
+entry: arm_svm_sigmoid_predict_f32
+params:
+  nsv: 2
+  dim: 3
+  values: positive
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_predict_f32_sv2_d3_negative
+entry: arm_svm_sigmoid_predict_f32
+params:
+  nsv: 2
+  dim: 3
+  values: negative
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_predict_f32_sv3_d2_positive
+entry: arm_svm_sigmoid_predict_f32
+params:
+  nsv: 3
+  dim: 2
+  values: positive
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_predict_f32_sv3_d2_negative
+entry: arm_svm_sigmoid_predict_f32
+params:
+  nsv: 3
+  dim: 2
+  values: negative
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_predict_f32_sv3_d5_positive
+entry: arm_svm_sigmoid_predict_f32
+params:
+  nsv: 3
+  dim: 5
+  values: positive
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_predict_f32_sv3_d5_negative
+entry: arm_svm_sigmoid_predict_f32
+params:
+  nsv: 3
+  dim: 5
+  values: negative
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_predict_f32_sv4_d4_positive
+entry: arm_svm_sigmoid_predict_f32
+params:
+  nsv: 4
+  dim: 4
+  values: positive
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_predict_f32_sv4_d4_negative
+entry: arm_svm_sigmoid_predict_f32
+params:
+  nsv: 4
+  dim: 4
+  values: negative
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_predict_f32_sv4_d8_positive
+entry: arm_svm_sigmoid_predict_f32
+params:
+  nsv: 4
+  dim: 8
+  values: positive
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_predict_f32_sv4_d8_negative
+entry: arm_svm_sigmoid_predict_f32
+params:
+  nsv: 4
+  dim: 8
+  values: negative
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_predict_f32_sv5_d7_positive
+entry: arm_svm_sigmoid_predict_f32
+params:
+  nsv: 5
+  dim: 7
+  values: positive
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_predict_f32_sv5_d7_negative
+entry: arm_svm_sigmoid_predict_f32
+params:
+  nsv: 5
+  dim: 7
+  values: negative
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_predict_f32_sv6_d9_positive
+entry: arm_svm_sigmoid_predict_f32
+params:
+  nsv: 6
+  dim: 9
+  values: positive
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_predict_f32_sv6_d9_negative
+entry: arm_svm_sigmoid_predict_f32
+params:
+  nsv: 6
+  dim: 9
+  values: negative
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_predict_f32_sv7_d16_positive
+entry: arm_svm_sigmoid_predict_f32
+params:
+  nsv: 7
+  dim: 16
+  values: positive
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_predict_f32_sv7_d16_negative
+entry: arm_svm_sigmoid_predict_f32
+params:
+  nsv: 7
+  dim: 16
+  values: negative
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_predict_f32_sv8_d15_positive
+entry: arm_svm_sigmoid_predict_f32
+params:
+  nsv: 8
+  dim: 15
+  values: positive
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_predict_f32_sv8_d15_negative
+entry: arm_svm_sigmoid_predict_f32
+params:
+  nsv: 8
+  dim: 15
+  values: negative
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_predict_f32_sv9_d17_positive
+entry: arm_svm_sigmoid_predict_f32
+params:
+  nsv: 9
+  dim: 17
+  values: positive
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_predict_f32_sv9_d17_negative
+entry: arm_svm_sigmoid_predict_f32
+params:
+  nsv: 9
+  dim: 17
+  values: negative
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_predict_f32_sv11_d33_positive
+entry: arm_svm_sigmoid_predict_f32
+params:
+  nsv: 11
+  dim: 33
+  values: positive
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_predict_f32_sv11_d33_negative
+entry: arm_svm_sigmoid_predict_f32
+params:
+  nsv: 11
+  dim: 33
+  values: negative
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_predict_f32_sv13_d24_positive
+entry: arm_svm_sigmoid_predict_f32
+params:
+  nsv: 13
+  dim: 24
+  values: positive
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_predict_f32_sv13_d24_negative
+entry: arm_svm_sigmoid_predict_f32
+params:
+  nsv: 13
+  dim: 24
+  values: negative
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_predict_f32_sv5_d7_zero_sum
+entry: arm_svm_sigmoid_predict_f32
+params:
+  nsv: 5
+  dim: 7
+  values: zero_sum
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_predict_f32_sv5_d7_intercept_pos
+entry: arm_svm_sigmoid_predict_f32
+params:
+  nsv: 5
+  dim: 7
+  values: intercept_pos
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_predict_f32_sv5_d7_intercept_neg
+entry: arm_svm_sigmoid_predict_f32
+params:
+  nsv: 5
+  dim: 7
+  values: intercept_neg
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_predict_f32_sv9_d17_zero_sum
+entry: arm_svm_sigmoid_predict_f32
+params:
+  nsv: 9
+  dim: 17
+  values: zero_sum
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_predict_f32_sv9_d17_intercept_pos
+entry: arm_svm_sigmoid_predict_f32
+params:
+  nsv: 9
+  dim: 17
+  values: intercept_pos
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_predict_f32_sv9_d17_intercept_neg
+entry: arm_svm_sigmoid_predict_f32
+params:
+  nsv: 9
+  dim: 17
+  values: intercept_neg
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_linear_init_f16_random_0
+entry: arm_svm_linear_init_f16
+params:
+  values: random
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_linear_init_f16_random_1
+entry: arm_svm_linear_init_f16
+params:
+  values: random
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_linear_init_f16_edges_0
+entry: arm_svm_linear_init_f16
+params:
+  values: edges
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_linear_init_f16_edges_1
+entry: arm_svm_linear_init_f16
+params:
+  values: edges
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_polynomial_init_f16_random_0
+entry: arm_svm_polynomial_init_f16
+params:
+  values: random
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_polynomial_init_f16_random_1
+entry: arm_svm_polynomial_init_f16
+params:
+  values: random
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_polynomial_init_f16_edges_0
+entry: arm_svm_polynomial_init_f16
+params:
+  values: edges
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_polynomial_init_f16_edges_1
+entry: arm_svm_polynomial_init_f16
+params:
+  values: edges
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_rbf_init_f16_random_0
+entry: arm_svm_rbf_init_f16
+params:
+  values: random
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_rbf_init_f16_random_1
+entry: arm_svm_rbf_init_f16
+params:
+  values: random
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_rbf_init_f16_edges_0
+entry: arm_svm_rbf_init_f16
+params:
+  values: edges
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_rbf_init_f16_edges_1
+entry: arm_svm_rbf_init_f16
+params:
+  values: edges
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_init_f16_random_0
+entry: arm_svm_sigmoid_init_f16
+params:
+  values: random
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_init_f16_random_1
+entry: arm_svm_sigmoid_init_f16
+params:
+  values: random
+  draw: 1
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_init_f16_edges_0
+entry: arm_svm_sigmoid_init_f16
+params:
+  values: edges
+  draw: 0
+---
+schema: hct/descriptor/1
+name: svm_sigmoid_init_f16_edges_1
+entry: arm_svm_sigmoid_init_f16
+params:
+  values: edges
+  draw: 1
