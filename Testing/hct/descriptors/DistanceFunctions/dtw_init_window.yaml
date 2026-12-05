@@ -1,0 +1,539 @@
+schema: hct/descriptor/1
+name: dist_dtw_init_window_sakoe_1x1_wm1
+entry: arm_dtw_init_window_q7
+params:
+  rows: 1
+  cols: 1
+  window: sakoe
+  size: -1
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_sakoe_1x1_w0
+entry: arm_dtw_init_window_q7
+params:
+  rows: 1
+  cols: 1
+  window: sakoe
+  size: 0
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_sakoe_1x1_w1
+entry: arm_dtw_init_window_q7
+params:
+  rows: 1
+  cols: 1
+  window: sakoe
+  size: 1
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_sakoe_1x1_w3
+entry: arm_dtw_init_window_q7
+params:
+  rows: 1
+  cols: 1
+  window: sakoe
+  size: 3
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_sakoe_1x1_w100
+entry: arm_dtw_init_window_q7
+params:
+  rows: 1
+  cols: 1
+  window: sakoe
+  size: 100
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_slanted_1x1_wm1
+entry: arm_dtw_init_window_q7
+params:
+  rows: 1
+  cols: 1
+  window: slanted
+  size: -1
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_slanted_1x1_w0
+entry: arm_dtw_init_window_q7
+params:
+  rows: 1
+  cols: 1
+  window: slanted
+  size: 0
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_slanted_1x1_w1
+entry: arm_dtw_init_window_q7
+params:
+  rows: 1
+  cols: 1
+  window: slanted
+  size: 1
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_slanted_1x1_w3
+entry: arm_dtw_init_window_q7
+params:
+  rows: 1
+  cols: 1
+  window: slanted
+  size: 3
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_slanted_1x1_w100
+entry: arm_dtw_init_window_q7
+params:
+  rows: 1
+  cols: 1
+  window: slanted
+  size: 100
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_sakoe_3x3_wm1
+entry: arm_dtw_init_window_q7
+params:
+  rows: 3
+  cols: 3
+  window: sakoe
+  size: -1
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_sakoe_3x3_w0
+entry: arm_dtw_init_window_q7
+params:
+  rows: 3
+  cols: 3
+  window: sakoe
+  size: 0
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_sakoe_3x3_w1
+entry: arm_dtw_init_window_q7
+params:
+  rows: 3
+  cols: 3
+  window: sakoe
+  size: 1
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_sakoe_3x3_w3
+entry: arm_dtw_init_window_q7
+params:
+  rows: 3
+  cols: 3
+  window: sakoe
+  size: 3
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_sakoe_3x3_w100
+entry: arm_dtw_init_window_q7
+params:
+  rows: 3
+  cols: 3
+  window: sakoe
+  size: 100
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_slanted_3x3_wm1
+entry: arm_dtw_init_window_q7
+params:
+  rows: 3
+  cols: 3
+  window: slanted
+  size: -1
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_slanted_3x3_w0
+entry: arm_dtw_init_window_q7
+params:
+  rows: 3
+  cols: 3
+  window: slanted
+  size: 0
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_slanted_3x3_w1
+entry: arm_dtw_init_window_q7
+params:
+  rows: 3
+  cols: 3
+  window: slanted
+  size: 1
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_slanted_3x3_w3
+entry: arm_dtw_init_window_q7
+params:
+  rows: 3
+  cols: 3
+  window: slanted
+  size: 3
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_slanted_3x3_w100
+entry: arm_dtw_init_window_q7
+params:
+  rows: 3
+  cols: 3
+  window: slanted
+  size: 100
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_sakoe_4x7_wm1
+entry: arm_dtw_init_window_q7
+params:
+  rows: 4
+  cols: 7
+  window: sakoe
+  size: -1
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_sakoe_4x7_w0
+entry: arm_dtw_init_window_q7
+params:
+  rows: 4
+  cols: 7
+  window: sakoe
+  size: 0
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_sakoe_4x7_w1
+entry: arm_dtw_init_window_q7
+params:
+  rows: 4
+  cols: 7
+  window: sakoe
+  size: 1
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_sakoe_4x7_w3
+entry: arm_dtw_init_window_q7
+params:
+  rows: 4
+  cols: 7
+  window: sakoe
+  size: 3
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_sakoe_4x7_w100
+entry: arm_dtw_init_window_q7
+params:
+  rows: 4
+  cols: 7
+  window: sakoe
+  size: 100
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_slanted_4x7_wm1
+entry: arm_dtw_init_window_q7
+params:
+  rows: 4
+  cols: 7
+  window: slanted
+  size: -1
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_slanted_4x7_w0
+entry: arm_dtw_init_window_q7
+params:
+  rows: 4
+  cols: 7
+  window: slanted
+  size: 0
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_slanted_4x7_w1
+entry: arm_dtw_init_window_q7
+params:
+  rows: 4
+  cols: 7
+  window: slanted
+  size: 1
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_slanted_4x7_w3
+entry: arm_dtw_init_window_q7
+params:
+  rows: 4
+  cols: 7
+  window: slanted
+  size: 3
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_slanted_4x7_w100
+entry: arm_dtw_init_window_q7
+params:
+  rows: 4
+  cols: 7
+  window: slanted
+  size: 100
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_sakoe_7x4_wm1
+entry: arm_dtw_init_window_q7
+params:
+  rows: 7
+  cols: 4
+  window: sakoe
+  size: -1
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_sakoe_7x4_w0
+entry: arm_dtw_init_window_q7
+params:
+  rows: 7
+  cols: 4
+  window: sakoe
+  size: 0
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_sakoe_7x4_w1
+entry: arm_dtw_init_window_q7
+params:
+  rows: 7
+  cols: 4
+  window: sakoe
+  size: 1
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_sakoe_7x4_w3
+entry: arm_dtw_init_window_q7
+params:
+  rows: 7
+  cols: 4
+  window: sakoe
+  size: 3
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_sakoe_7x4_w100
+entry: arm_dtw_init_window_q7
+params:
+  rows: 7
+  cols: 4
+  window: sakoe
+  size: 100
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_slanted_7x4_wm1
+entry: arm_dtw_init_window_q7
+params:
+  rows: 7
+  cols: 4
+  window: slanted
+  size: -1
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_slanted_7x4_w0
+entry: arm_dtw_init_window_q7
+params:
+  rows: 7
+  cols: 4
+  window: slanted
+  size: 0
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_slanted_7x4_w1
+entry: arm_dtw_init_window_q7
+params:
+  rows: 7
+  cols: 4
+  window: slanted
+  size: 1
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_slanted_7x4_w3
+entry: arm_dtw_init_window_q7
+params:
+  rows: 7
+  cols: 4
+  window: slanted
+  size: 3
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_slanted_7x4_w100
+entry: arm_dtw_init_window_q7
+params:
+  rows: 7
+  cols: 4
+  window: slanted
+  size: 100
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_sakoe_5x16_wm1
+entry: arm_dtw_init_window_q7
+params:
+  rows: 5
+  cols: 16
+  window: sakoe
+  size: -1
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_sakoe_5x16_w0
+entry: arm_dtw_init_window_q7
+params:
+  rows: 5
+  cols: 16
+  window: sakoe
+  size: 0
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_sakoe_5x16_w1
+entry: arm_dtw_init_window_q7
+params:
+  rows: 5
+  cols: 16
+  window: sakoe
+  size: 1
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_sakoe_5x16_w3
+entry: arm_dtw_init_window_q7
+params:
+  rows: 5
+  cols: 16
+  window: sakoe
+  size: 3
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_sakoe_5x16_w100
+entry: arm_dtw_init_window_q7
+params:
+  rows: 5
+  cols: 16
+  window: sakoe
+  size: 100
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_slanted_5x16_wm1
+entry: arm_dtw_init_window_q7
+params:
+  rows: 5
+  cols: 16
+  window: slanted
+  size: -1
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_slanted_5x16_w0
+entry: arm_dtw_init_window_q7
+params:
+  rows: 5
+  cols: 16
+  window: slanted
+  size: 0
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_slanted_5x16_w1
+entry: arm_dtw_init_window_q7
+params:
+  rows: 5
+  cols: 16
+  window: slanted
+  size: 1
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_slanted_5x16_w3
+entry: arm_dtw_init_window_q7
+params:
+  rows: 5
+  cols: 16
+  window: slanted
+  size: 3
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_slanted_5x16_w100
+entry: arm_dtw_init_window_q7
+params:
+  rows: 5
+  cols: 16
+  window: slanted
+  size: 100
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_sakoe_16x17_wm1
+entry: arm_dtw_init_window_q7
+params:
+  rows: 16
+  cols: 17
+  window: sakoe
+  size: -1
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_sakoe_16x17_w0
+entry: arm_dtw_init_window_q7
+params:
+  rows: 16
+  cols: 17
+  window: sakoe
+  size: 0
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_sakoe_16x17_w1
+entry: arm_dtw_init_window_q7
+params:
+  rows: 16
+  cols: 17
+  window: sakoe
+  size: 1
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_sakoe_16x17_w3
+entry: arm_dtw_init_window_q7
+params:
+  rows: 16
+  cols: 17
+  window: sakoe
+  size: 3
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_sakoe_16x17_w100
+entry: arm_dtw_init_window_q7
+params:
+  rows: 16
+  cols: 17
+  window: sakoe
+  size: 100
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_slanted_16x17_wm1
+entry: arm_dtw_init_window_q7
+params:
+  rows: 16
+  cols: 17
+  window: slanted
+  size: -1
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_slanted_16x17_w0
+entry: arm_dtw_init_window_q7
+params:
+  rows: 16
+  cols: 17
+  window: slanted
+  size: 0
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_slanted_16x17_w1
+entry: arm_dtw_init_window_q7
+params:
+  rows: 16
+  cols: 17
+  window: slanted
+  size: 1
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_slanted_16x17_w3
+entry: arm_dtw_init_window_q7
+params:
+  rows: 16
+  cols: 17
+  window: slanted
+  size: 3
+---
+schema: hct/descriptor/1
+name: dist_dtw_init_window_slanted_16x17_w100
+entry: arm_dtw_init_window_q7
+params:
+  rows: 16
+  cols: 17
+  window: slanted
+  size: 100
