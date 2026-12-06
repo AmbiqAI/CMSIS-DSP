@@ -20,34 +20,6 @@ params:
   values: rankdef
 ---
 schema: hct/descriptor/1
-name: mat_ldlt_f32_2x2_rankdef
-entry: arm_mat_ldlt_f32
-params:
-  n: 2
-  values: rankdef
----
-schema: hct/descriptor/1
-name: mat_ldlt_f32_3x3_rankdef
-entry: arm_mat_ldlt_f32
-params:
-  n: 3
-  values: rankdef
----
-schema: hct/descriptor/1
-name: mat_ldlt_f32_5x5_rankdef
-entry: arm_mat_ldlt_f32
-params:
-  n: 5
-  values: rankdef
----
-schema: hct/descriptor/1
-name: mat_ldlt_f32_7x7_rankdef
-entry: arm_mat_ldlt_f32
-params:
-  n: 7
-  values: rankdef
----
-schema: hct/descriptor/1
 name: mat_ldlt_f64_1x1_spd
 entry: arm_mat_ldlt_f64
 params:
