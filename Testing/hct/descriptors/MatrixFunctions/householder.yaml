@@ -1,0 +1,1077 @@
+schema: hct/descriptor/1
+name: householder_f32_n1_pos
+entry: arm_householder_f32
+params:
+  n: 1
+  values: pos
+---
+schema: hct/descriptor/1
+name: householder_f32_n2_pos
+entry: arm_householder_f32
+params:
+  n: 2
+  values: pos
+---
+schema: hct/descriptor/1
+name: householder_f32_n3_pos
+entry: arm_householder_f32
+params:
+  n: 3
+  values: pos
+---
+schema: hct/descriptor/1
+name: householder_f32_n4_pos
+entry: arm_householder_f32
+params:
+  n: 4
+  values: pos
+---
+schema: hct/descriptor/1
+name: householder_f32_n5_pos
+entry: arm_householder_f32
+params:
+  n: 5
+  values: pos
+---
+schema: hct/descriptor/1
+name: householder_f32_n7_pos
+entry: arm_householder_f32
+params:
+  n: 7
+  values: pos
+---
+schema: hct/descriptor/1
+name: householder_f32_n8_pos
+entry: arm_householder_f32
+params:
+  n: 8
+  values: pos
+---
+schema: hct/descriptor/1
+name: householder_f32_n9_pos
+entry: arm_householder_f32
+params:
+  n: 9
+  values: pos
+---
+schema: hct/descriptor/1
+name: householder_f32_n12_pos
+entry: arm_householder_f32
+params:
+  n: 12
+  values: pos
+---
+schema: hct/descriptor/1
+name: householder_f32_n16_pos
+entry: arm_householder_f32
+params:
+  n: 16
+  values: pos
+---
+schema: hct/descriptor/1
+name: householder_f32_n17_pos
+entry: arm_householder_f32
+params:
+  n: 17
+  values: pos
+---
+schema: hct/descriptor/1
+name: householder_f32_n1_neg
+entry: arm_householder_f32
+params:
+  n: 1
+  values: neg
+---
+schema: hct/descriptor/1
+name: householder_f32_n2_neg
+entry: arm_householder_f32
+params:
+  n: 2
+  values: neg
+---
+schema: hct/descriptor/1
+name: householder_f32_n3_neg
+entry: arm_householder_f32
+params:
+  n: 3
+  values: neg
+---
+schema: hct/descriptor/1
+name: householder_f32_n4_neg
+entry: arm_householder_f32
+params:
+  n: 4
+  values: neg
+---
+schema: hct/descriptor/1
+name: householder_f32_n5_neg
+entry: arm_householder_f32
+params:
+  n: 5
+  values: neg
+---
+schema: hct/descriptor/1
+name: householder_f32_n7_neg
+entry: arm_householder_f32
+params:
+  n: 7
+  values: neg
+---
+schema: hct/descriptor/1
+name: householder_f32_n8_neg
+entry: arm_householder_f32
+params:
+  n: 8
+  values: neg
+---
+schema: hct/descriptor/1
+name: householder_f32_n9_neg
+entry: arm_householder_f32
+params:
+  n: 9
+  values: neg
+---
+schema: hct/descriptor/1
+name: householder_f32_n12_neg
+entry: arm_householder_f32
+params:
+  n: 12
+  values: neg
+---
+schema: hct/descriptor/1
+name: householder_f32_n16_neg
+entry: arm_householder_f32
+params:
+  n: 16
+  values: neg
+---
+schema: hct/descriptor/1
+name: householder_f32_n17_neg
+entry: arm_householder_f32
+params:
+  n: 17
+  values: neg
+---
+schema: hct/descriptor/1
+name: householder_f32_n1_wide
+entry: arm_householder_f32
+params:
+  n: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: householder_f32_n2_wide
+entry: arm_householder_f32
+params:
+  n: 2
+  values: wide
+---
+schema: hct/descriptor/1
+name: householder_f32_n3_wide
+entry: arm_householder_f32
+params:
+  n: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: householder_f32_n4_wide
+entry: arm_householder_f32
+params:
+  n: 4
+  values: wide
+---
+schema: hct/descriptor/1
+name: householder_f32_n5_wide
+entry: arm_householder_f32
+params:
+  n: 5
+  values: wide
+---
+schema: hct/descriptor/1
+name: householder_f32_n7_wide
+entry: arm_householder_f32
+params:
+  n: 7
+  values: wide
+---
+schema: hct/descriptor/1
+name: householder_f32_n8_wide
+entry: arm_householder_f32
+params:
+  n: 8
+  values: wide
+---
+schema: hct/descriptor/1
+name: householder_f32_n9_wide
+entry: arm_householder_f32
+params:
+  n: 9
+  values: wide
+---
+schema: hct/descriptor/1
+name: householder_f32_n12_wide
+entry: arm_householder_f32
+params:
+  n: 12
+  values: wide
+---
+schema: hct/descriptor/1
+name: householder_f32_n16_wide
+entry: arm_householder_f32
+params:
+  n: 16
+  values: wide
+---
+schema: hct/descriptor/1
+name: householder_f32_n17_wide
+entry: arm_householder_f32
+params:
+  n: 17
+  values: wide
+---
+schema: hct/descriptor/1
+name: householder_f32_n1_e1
+entry: arm_householder_f32
+params:
+  n: 1
+  values: e1
+---
+schema: hct/descriptor/1
+name: householder_f32_n2_e1
+entry: arm_householder_f32
+params:
+  n: 2
+  values: e1
+---
+schema: hct/descriptor/1
+name: householder_f32_n3_e1
+entry: arm_householder_f32
+params:
+  n: 3
+  values: e1
+---
+schema: hct/descriptor/1
+name: householder_f32_n4_e1
+entry: arm_householder_f32
+params:
+  n: 4
+  values: e1
+---
+schema: hct/descriptor/1
+name: householder_f32_n5_e1
+entry: arm_householder_f32
+params:
+  n: 5
+  values: e1
+---
+schema: hct/descriptor/1
+name: householder_f32_n7_e1
+entry: arm_householder_f32
+params:
+  n: 7
+  values: e1
+---
+schema: hct/descriptor/1
+name: householder_f32_n8_e1
+entry: arm_householder_f32
+params:
+  n: 8
+  values: e1
+---
+schema: hct/descriptor/1
+name: householder_f32_n9_e1
+entry: arm_householder_f32
+params:
+  n: 9
+  values: e1
+---
+schema: hct/descriptor/1
+name: householder_f32_n12_e1
+entry: arm_householder_f32
+params:
+  n: 12
+  values: e1
+---
+schema: hct/descriptor/1
+name: householder_f32_n16_e1
+entry: arm_householder_f32
+params:
+  n: 16
+  values: e1
+---
+schema: hct/descriptor/1
+name: householder_f32_n17_e1
+entry: arm_householder_f32
+params:
+  n: 17
+  values: e1
+---
+schema: hct/descriptor/1
+name: householder_f32_n1_small
+entry: arm_householder_f32
+params:
+  n: 1
+  values: small
+---
+schema: hct/descriptor/1
+name: householder_f32_n2_small
+entry: arm_householder_f32
+params:
+  n: 2
+  values: small
+---
+schema: hct/descriptor/1
+name: householder_f32_n3_small
+entry: arm_householder_f32
+params:
+  n: 3
+  values: small
+---
+schema: hct/descriptor/1
+name: householder_f32_n4_small
+entry: arm_householder_f32
+params:
+  n: 4
+  values: small
+---
+schema: hct/descriptor/1
+name: householder_f32_n5_small
+entry: arm_householder_f32
+params:
+  n: 5
+  values: small
+---
+schema: hct/descriptor/1
+name: householder_f32_n7_small
+entry: arm_householder_f32
+params:
+  n: 7
+  values: small
+---
+schema: hct/descriptor/1
+name: householder_f32_n8_small
+entry: arm_householder_f32
+params:
+  n: 8
+  values: small
+---
+schema: hct/descriptor/1
+name: householder_f32_n9_small
+entry: arm_householder_f32
+params:
+  n: 9
+  values: small
+---
+schema: hct/descriptor/1
+name: householder_f32_n12_small
+entry: arm_householder_f32
+params:
+  n: 12
+  values: small
+---
+schema: hct/descriptor/1
+name: householder_f32_n16_small
+entry: arm_householder_f32
+params:
+  n: 16
+  values: small
+---
+schema: hct/descriptor/1
+name: householder_f32_n17_small
+entry: arm_householder_f32
+params:
+  n: 17
+  values: small
+---
+schema: hct/descriptor/1
+name: householder_f32_n1_thr_below
+entry: arm_householder_f32
+params:
+  n: 1
+  values: thr_below
+---
+schema: hct/descriptor/1
+name: householder_f32_n2_thr_below
+entry: arm_householder_f32
+params:
+  n: 2
+  values: thr_below
+---
+schema: hct/descriptor/1
+name: householder_f32_n3_thr_below
+entry: arm_householder_f32
+params:
+  n: 3
+  values: thr_below
+---
+schema: hct/descriptor/1
+name: householder_f32_n4_thr_below
+entry: arm_householder_f32
+params:
+  n: 4
+  values: thr_below
+---
+schema: hct/descriptor/1
+name: householder_f32_n5_thr_below
+entry: arm_householder_f32
+params:
+  n: 5
+  values: thr_below
+---
+schema: hct/descriptor/1
+name: householder_f32_n7_thr_below
+entry: arm_householder_f32
+params:
+  n: 7
+  values: thr_below
+---
+schema: hct/descriptor/1
+name: householder_f32_n8_thr_below
+entry: arm_householder_f32
+params:
+  n: 8
+  values: thr_below
+---
+schema: hct/descriptor/1
+name: householder_f32_n9_thr_below
+entry: arm_householder_f32
+params:
+  n: 9
+  values: thr_below
+---
+schema: hct/descriptor/1
+name: householder_f32_n12_thr_below
+entry: arm_householder_f32
+params:
+  n: 12
+  values: thr_below
+---
+schema: hct/descriptor/1
+name: householder_f32_n16_thr_below
+entry: arm_householder_f32
+params:
+  n: 16
+  values: thr_below
+---
+schema: hct/descriptor/1
+name: householder_f32_n17_thr_below
+entry: arm_householder_f32
+params:
+  n: 17
+  values: thr_below
+---
+schema: hct/descriptor/1
+name: householder_f32_n1_thr_above
+entry: arm_householder_f32
+params:
+  n: 1
+  values: thr_above
+---
+schema: hct/descriptor/1
+name: householder_f32_n2_thr_above
+entry: arm_householder_f32
+params:
+  n: 2
+  values: thr_above
+---
+schema: hct/descriptor/1
+name: householder_f32_n3_thr_above
+entry: arm_householder_f32
+params:
+  n: 3
+  values: thr_above
+---
+schema: hct/descriptor/1
+name: householder_f32_n4_thr_above
+entry: arm_householder_f32
+params:
+  n: 4
+  values: thr_above
+---
+schema: hct/descriptor/1
+name: householder_f32_n5_thr_above
+entry: arm_householder_f32
+params:
+  n: 5
+  values: thr_above
+---
+schema: hct/descriptor/1
+name: householder_f32_n7_thr_above
+entry: arm_householder_f32
+params:
+  n: 7
+  values: thr_above
+---
+schema: hct/descriptor/1
+name: householder_f32_n8_thr_above
+entry: arm_householder_f32
+params:
+  n: 8
+  values: thr_above
+---
+schema: hct/descriptor/1
+name: householder_f32_n9_thr_above
+entry: arm_householder_f32
+params:
+  n: 9
+  values: thr_above
+---
+schema: hct/descriptor/1
+name: householder_f32_n12_thr_above
+entry: arm_householder_f32
+params:
+  n: 12
+  values: thr_above
+---
+schema: hct/descriptor/1
+name: householder_f32_n16_thr_above
+entry: arm_householder_f32
+params:
+  n: 16
+  values: thr_above
+---
+schema: hct/descriptor/1
+name: householder_f32_n17_thr_above
+entry: arm_householder_f32
+params:
+  n: 17
+  values: thr_above
+---
+schema: hct/descriptor/1
+name: householder_f64_n1_pos
+entry: arm_householder_f64
+params:
+  n: 1
+  values: pos
+---
+schema: hct/descriptor/1
+name: householder_f64_n2_pos
+entry: arm_householder_f64
+params:
+  n: 2
+  values: pos
+---
+schema: hct/descriptor/1
+name: householder_f64_n3_pos
+entry: arm_householder_f64
+params:
+  n: 3
+  values: pos
+---
+schema: hct/descriptor/1
+name: householder_f64_n4_pos
+entry: arm_householder_f64
+params:
+  n: 4
+  values: pos
+---
+schema: hct/descriptor/1
+name: householder_f64_n5_pos
+entry: arm_householder_f64
+params:
+  n: 5
+  values: pos
+---
+schema: hct/descriptor/1
+name: householder_f64_n7_pos
+entry: arm_householder_f64
+params:
+  n: 7
+  values: pos
+---
+schema: hct/descriptor/1
+name: householder_f64_n8_pos
+entry: arm_householder_f64
+params:
+  n: 8
+  values: pos
+---
+schema: hct/descriptor/1
+name: householder_f64_n9_pos
+entry: arm_householder_f64
+params:
+  n: 9
+  values: pos
+---
+schema: hct/descriptor/1
+name: householder_f64_n12_pos
+entry: arm_householder_f64
+params:
+  n: 12
+  values: pos
+---
+schema: hct/descriptor/1
+name: householder_f64_n16_pos
+entry: arm_householder_f64
+params:
+  n: 16
+  values: pos
+---
+schema: hct/descriptor/1
+name: householder_f64_n17_pos
+entry: arm_householder_f64
+params:
+  n: 17
+  values: pos
+---
+schema: hct/descriptor/1
+name: householder_f64_n1_neg
+entry: arm_householder_f64
+params:
+  n: 1
+  values: neg
+---
+schema: hct/descriptor/1
+name: householder_f64_n2_neg
+entry: arm_householder_f64
+params:
+  n: 2
+  values: neg
+---
+schema: hct/descriptor/1
+name: householder_f64_n3_neg
+entry: arm_householder_f64
+params:
+  n: 3
+  values: neg
+---
+schema: hct/descriptor/1
+name: householder_f64_n4_neg
+entry: arm_householder_f64
+params:
+  n: 4
+  values: neg
+---
+schema: hct/descriptor/1
+name: householder_f64_n5_neg
+entry: arm_householder_f64
+params:
+  n: 5
+  values: neg
+---
+schema: hct/descriptor/1
+name: householder_f64_n7_neg
+entry: arm_householder_f64
+params:
+  n: 7
+  values: neg
+---
+schema: hct/descriptor/1
+name: householder_f64_n8_neg
+entry: arm_householder_f64
+params:
+  n: 8
+  values: neg
+---
+schema: hct/descriptor/1
+name: householder_f64_n9_neg
+entry: arm_householder_f64
+params:
+  n: 9
+  values: neg
+---
+schema: hct/descriptor/1
+name: householder_f64_n12_neg
+entry: arm_householder_f64
+params:
+  n: 12
+  values: neg
+---
+schema: hct/descriptor/1
+name: householder_f64_n16_neg
+entry: arm_householder_f64
+params:
+  n: 16
+  values: neg
+---
+schema: hct/descriptor/1
+name: householder_f64_n17_neg
+entry: arm_householder_f64
+params:
+  n: 17
+  values: neg
+---
+schema: hct/descriptor/1
+name: householder_f64_n1_wide
+entry: arm_householder_f64
+params:
+  n: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: householder_f64_n2_wide
+entry: arm_householder_f64
+params:
+  n: 2
+  values: wide
+---
+schema: hct/descriptor/1
+name: householder_f64_n3_wide
+entry: arm_householder_f64
+params:
+  n: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: householder_f64_n4_wide
+entry: arm_householder_f64
+params:
+  n: 4
+  values: wide
+---
+schema: hct/descriptor/1
+name: householder_f64_n5_wide
+entry: arm_householder_f64
+params:
+  n: 5
+  values: wide
+---
+schema: hct/descriptor/1
+name: householder_f64_n7_wide
+entry: arm_householder_f64
+params:
+  n: 7
+  values: wide
+---
+schema: hct/descriptor/1
+name: householder_f64_n8_wide
+entry: arm_householder_f64
+params:
+  n: 8
+  values: wide
+---
+schema: hct/descriptor/1
+name: householder_f64_n9_wide
+entry: arm_householder_f64
+params:
+  n: 9
+  values: wide
+---
+schema: hct/descriptor/1
+name: householder_f64_n12_wide
+entry: arm_householder_f64
+params:
+  n: 12
+  values: wide
+---
+schema: hct/descriptor/1
+name: householder_f64_n16_wide
+entry: arm_householder_f64
+params:
+  n: 16
+  values: wide
+---
+schema: hct/descriptor/1
+name: householder_f64_n17_wide
+entry: arm_householder_f64
+params:
+  n: 17
+  values: wide
+---
+schema: hct/descriptor/1
+name: householder_f64_n1_e1
+entry: arm_householder_f64
+params:
+  n: 1
+  values: e1
+---
+schema: hct/descriptor/1
+name: householder_f64_n2_e1
+entry: arm_householder_f64
+params:
+  n: 2
+  values: e1
+---
+schema: hct/descriptor/1
+name: householder_f64_n3_e1
+entry: arm_householder_f64
+params:
+  n: 3
+  values: e1
+---
+schema: hct/descriptor/1
+name: householder_f64_n4_e1
+entry: arm_householder_f64
+params:
+  n: 4
+  values: e1
+---
+schema: hct/descriptor/1
+name: householder_f64_n5_e1
+entry: arm_householder_f64
+params:
+  n: 5
+  values: e1
+---
+schema: hct/descriptor/1
+name: householder_f64_n7_e1
+entry: arm_householder_f64
+params:
+  n: 7
+  values: e1
+---
+schema: hct/descriptor/1
+name: householder_f64_n8_e1
+entry: arm_householder_f64
+params:
+  n: 8
+  values: e1
+---
+schema: hct/descriptor/1
+name: householder_f64_n9_e1
+entry: arm_householder_f64
+params:
+  n: 9
+  values: e1
+---
+schema: hct/descriptor/1
+name: householder_f64_n12_e1
+entry: arm_householder_f64
+params:
+  n: 12
+  values: e1
+---
+schema: hct/descriptor/1
+name: householder_f64_n16_e1
+entry: arm_householder_f64
+params:
+  n: 16
+  values: e1
+---
+schema: hct/descriptor/1
+name: householder_f64_n17_e1
+entry: arm_householder_f64
+params:
+  n: 17
+  values: e1
+---
+schema: hct/descriptor/1
+name: householder_f64_n1_small
+entry: arm_householder_f64
+params:
+  n: 1
+  values: small
+---
+schema: hct/descriptor/1
+name: householder_f64_n2_small
+entry: arm_householder_f64
+params:
+  n: 2
+  values: small
+---
+schema: hct/descriptor/1
+name: householder_f64_n3_small
+entry: arm_householder_f64
+params:
+  n: 3
+  values: small
+---
+schema: hct/descriptor/1
+name: householder_f64_n4_small
+entry: arm_householder_f64
+params:
+  n: 4
+  values: small
+---
+schema: hct/descriptor/1
+name: householder_f64_n5_small
+entry: arm_householder_f64
+params:
+  n: 5
+  values: small
+---
+schema: hct/descriptor/1
+name: householder_f64_n7_small
+entry: arm_householder_f64
+params:
+  n: 7
+  values: small
+---
+schema: hct/descriptor/1
+name: householder_f64_n8_small
+entry: arm_householder_f64
+params:
+  n: 8
+  values: small
+---
+schema: hct/descriptor/1
+name: householder_f64_n9_small
+entry: arm_householder_f64
+params:
+  n: 9
+  values: small
+---
+schema: hct/descriptor/1
+name: householder_f64_n12_small
+entry: arm_householder_f64
+params:
+  n: 12
+  values: small
+---
+schema: hct/descriptor/1
+name: householder_f64_n16_small
+entry: arm_householder_f64
+params:
+  n: 16
+  values: small
+---
+schema: hct/descriptor/1
+name: householder_f64_n17_small
+entry: arm_householder_f64
+params:
+  n: 17
+  values: small
+---
+schema: hct/descriptor/1
+name: householder_f64_n1_thr_below
+entry: arm_householder_f64
+params:
+  n: 1
+  values: thr_below
+---
+schema: hct/descriptor/1
+name: householder_f64_n2_thr_below
+entry: arm_householder_f64
+params:
+  n: 2
+  values: thr_below
+---
+schema: hct/descriptor/1
+name: householder_f64_n3_thr_below
+entry: arm_householder_f64
+params:
+  n: 3
+  values: thr_below
+---
+schema: hct/descriptor/1
+name: householder_f64_n4_thr_below
+entry: arm_householder_f64
+params:
+  n: 4
+  values: thr_below
+---
+schema: hct/descriptor/1
+name: householder_f64_n5_thr_below
+entry: arm_householder_f64
+params:
+  n: 5
+  values: thr_below
+---
+schema: hct/descriptor/1
+name: householder_f64_n7_thr_below
+entry: arm_householder_f64
+params:
+  n: 7
+  values: thr_below
+---
+schema: hct/descriptor/1
+name: householder_f64_n8_thr_below
+entry: arm_householder_f64
+params:
+  n: 8
+  values: thr_below
+---
+schema: hct/descriptor/1
+name: householder_f64_n9_thr_below
+entry: arm_householder_f64
+params:
+  n: 9
+  values: thr_below
+---
+schema: hct/descriptor/1
+name: householder_f64_n12_thr_below
+entry: arm_householder_f64
+params:
+  n: 12
+  values: thr_below
+---
+schema: hct/descriptor/1
+name: householder_f64_n16_thr_below
+entry: arm_householder_f64
+params:
+  n: 16
+  values: thr_below
+---
+schema: hct/descriptor/1
+name: householder_f64_n17_thr_below
+entry: arm_householder_f64
+params:
+  n: 17
+  values: thr_below
+---
+schema: hct/descriptor/1
+name: householder_f64_n1_thr_above
+entry: arm_householder_f64
+params:
+  n: 1
+  values: thr_above
+---
+schema: hct/descriptor/1
+name: householder_f64_n2_thr_above
+entry: arm_householder_f64
+params:
+  n: 2
+  values: thr_above
+---
+schema: hct/descriptor/1
+name: householder_f64_n3_thr_above
+entry: arm_householder_f64
+params:
+  n: 3
+  values: thr_above
+---
+schema: hct/descriptor/1
+name: householder_f64_n4_thr_above
+entry: arm_householder_f64
+params:
+  n: 4
+  values: thr_above
+---
+schema: hct/descriptor/1
+name: householder_f64_n5_thr_above
+entry: arm_householder_f64
+params:
+  n: 5
+  values: thr_above
+---
+schema: hct/descriptor/1
+name: householder_f64_n7_thr_above
+entry: arm_householder_f64
+params:
+  n: 7
+  values: thr_above
+---
+schema: hct/descriptor/1
+name: householder_f64_n8_thr_above
+entry: arm_householder_f64
+params:
+  n: 8
+  values: thr_above
+---
+schema: hct/descriptor/1
+name: householder_f64_n9_thr_above
+entry: arm_householder_f64
+params:
+  n: 9
+  values: thr_above
+---
+schema: hct/descriptor/1
+name: householder_f64_n12_thr_above
+entry: arm_householder_f64
+params:
+  n: 12
+  values: thr_above
+---
+schema: hct/descriptor/1
+name: householder_f64_n16_thr_above
+entry: arm_householder_f64
+params:
+  n: 16
+  values: thr_above
+---
+schema: hct/descriptor/1
+name: householder_f64_n17_thr_above
+entry: arm_householder_f64
+params:
+  n: 17
+  values: thr_above

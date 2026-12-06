@@ -1,0 +1,479 @@
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f32_1x1_unit
+entry: arm_mat_solve_upper_triangular_f32
+params:
+  n: 1
+  cols: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f32_2x3_unit
+entry: arm_mat_solve_upper_triangular_f32
+params:
+  n: 2
+  cols: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f32_3x4_unit
+entry: arm_mat_solve_upper_triangular_f32
+params:
+  n: 3
+  cols: 4
+  values: unit
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f32_4x1_unit
+entry: arm_mat_solve_upper_triangular_f32
+params:
+  n: 4
+  cols: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f32_4x5_unit
+entry: arm_mat_solve_upper_triangular_f32
+params:
+  n: 4
+  cols: 5
+  values: unit
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f32_5x8_unit
+entry: arm_mat_solve_upper_triangular_f32
+params:
+  n: 5
+  cols: 8
+  values: unit
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f32_7x2_unit
+entry: arm_mat_solve_upper_triangular_f32
+params:
+  n: 7
+  cols: 2
+  values: unit
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f32_8x9_unit
+entry: arm_mat_solve_upper_triangular_f32
+params:
+  n: 8
+  cols: 9
+  values: unit
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f32_9x4_unit
+entry: arm_mat_solve_upper_triangular_f32
+params:
+  n: 9
+  cols: 4
+  values: unit
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f32_12x12_unit
+entry: arm_mat_solve_upper_triangular_f32
+params:
+  n: 12
+  cols: 12
+  values: unit
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f32_1x1_junk
+entry: arm_mat_solve_upper_triangular_f32
+params:
+  n: 1
+  cols: 1
+  values: junk
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f32_2x3_junk
+entry: arm_mat_solve_upper_triangular_f32
+params:
+  n: 2
+  cols: 3
+  values: junk
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f32_3x4_junk
+entry: arm_mat_solve_upper_triangular_f32
+params:
+  n: 3
+  cols: 4
+  values: junk
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f32_4x1_junk
+entry: arm_mat_solve_upper_triangular_f32
+params:
+  n: 4
+  cols: 1
+  values: junk
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f32_4x5_junk
+entry: arm_mat_solve_upper_triangular_f32
+params:
+  n: 4
+  cols: 5
+  values: junk
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f32_5x8_junk
+entry: arm_mat_solve_upper_triangular_f32
+params:
+  n: 5
+  cols: 8
+  values: junk
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f32_7x2_junk
+entry: arm_mat_solve_upper_triangular_f32
+params:
+  n: 7
+  cols: 2
+  values: junk
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f32_8x9_junk
+entry: arm_mat_solve_upper_triangular_f32
+params:
+  n: 8
+  cols: 9
+  values: junk
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f32_9x4_junk
+entry: arm_mat_solve_upper_triangular_f32
+params:
+  n: 9
+  cols: 4
+  values: junk
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f32_12x12_junk
+entry: arm_mat_solve_upper_triangular_f32
+params:
+  n: 12
+  cols: 12
+  values: junk
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f32_1x1_wide
+entry: arm_mat_solve_upper_triangular_f32
+params:
+  n: 1
+  cols: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f32_2x3_wide
+entry: arm_mat_solve_upper_triangular_f32
+params:
+  n: 2
+  cols: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f32_3x4_wide
+entry: arm_mat_solve_upper_triangular_f32
+params:
+  n: 3
+  cols: 4
+  values: wide
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f32_4x1_wide
+entry: arm_mat_solve_upper_triangular_f32
+params:
+  n: 4
+  cols: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f32_4x5_wide
+entry: arm_mat_solve_upper_triangular_f32
+params:
+  n: 4
+  cols: 5
+  values: wide
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f32_5x8_wide
+entry: arm_mat_solve_upper_triangular_f32
+params:
+  n: 5
+  cols: 8
+  values: wide
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f32_7x2_wide
+entry: arm_mat_solve_upper_triangular_f32
+params:
+  n: 7
+  cols: 2
+  values: wide
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f32_8x9_wide
+entry: arm_mat_solve_upper_triangular_f32
+params:
+  n: 8
+  cols: 9
+  values: wide
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f32_9x4_wide
+entry: arm_mat_solve_upper_triangular_f32
+params:
+  n: 9
+  cols: 4
+  values: wide
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f32_12x12_wide
+entry: arm_mat_solve_upper_triangular_f32
+params:
+  n: 12
+  cols: 12
+  values: wide
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f64_1x1_unit
+entry: arm_mat_solve_upper_triangular_f64
+params:
+  n: 1
+  cols: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f64_2x3_unit
+entry: arm_mat_solve_upper_triangular_f64
+params:
+  n: 2
+  cols: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f64_3x4_unit
+entry: arm_mat_solve_upper_triangular_f64
+params:
+  n: 3
+  cols: 4
+  values: unit
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f64_4x1_unit
+entry: arm_mat_solve_upper_triangular_f64
+params:
+  n: 4
+  cols: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f64_4x5_unit
+entry: arm_mat_solve_upper_triangular_f64
+params:
+  n: 4
+  cols: 5
+  values: unit
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f64_5x8_unit
+entry: arm_mat_solve_upper_triangular_f64
+params:
+  n: 5
+  cols: 8
+  values: unit
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f64_7x2_unit
+entry: arm_mat_solve_upper_triangular_f64
+params:
+  n: 7
+  cols: 2
+  values: unit
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f64_8x9_unit
+entry: arm_mat_solve_upper_triangular_f64
+params:
+  n: 8
+  cols: 9
+  values: unit
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f64_9x4_unit
+entry: arm_mat_solve_upper_triangular_f64
+params:
+  n: 9
+  cols: 4
+  values: unit
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f64_12x12_unit
+entry: arm_mat_solve_upper_triangular_f64
+params:
+  n: 12
+  cols: 12
+  values: unit
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f64_1x1_junk
+entry: arm_mat_solve_upper_triangular_f64
+params:
+  n: 1
+  cols: 1
+  values: junk
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f64_2x3_junk
+entry: arm_mat_solve_upper_triangular_f64
+params:
+  n: 2
+  cols: 3
+  values: junk
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f64_3x4_junk
+entry: arm_mat_solve_upper_triangular_f64
+params:
+  n: 3
+  cols: 4
+  values: junk
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f64_4x1_junk
+entry: arm_mat_solve_upper_triangular_f64
+params:
+  n: 4
+  cols: 1
+  values: junk
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f64_4x5_junk
+entry: arm_mat_solve_upper_triangular_f64
+params:
+  n: 4
+  cols: 5
+  values: junk
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f64_5x8_junk
+entry: arm_mat_solve_upper_triangular_f64
+params:
+  n: 5
+  cols: 8
+  values: junk
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f64_7x2_junk
+entry: arm_mat_solve_upper_triangular_f64
+params:
+  n: 7
+  cols: 2
+  values: junk
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f64_8x9_junk
+entry: arm_mat_solve_upper_triangular_f64
+params:
+  n: 8
+  cols: 9
+  values: junk
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f64_9x4_junk
+entry: arm_mat_solve_upper_triangular_f64
+params:
+  n: 9
+  cols: 4
+  values: junk
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f64_12x12_junk
+entry: arm_mat_solve_upper_triangular_f64
+params:
+  n: 12
+  cols: 12
+  values: junk
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f64_1x1_wide
+entry: arm_mat_solve_upper_triangular_f64
+params:
+  n: 1
+  cols: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f64_2x3_wide
+entry: arm_mat_solve_upper_triangular_f64
+params:
+  n: 2
+  cols: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f64_3x4_wide
+entry: arm_mat_solve_upper_triangular_f64
+params:
+  n: 3
+  cols: 4
+  values: wide
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f64_4x1_wide
+entry: arm_mat_solve_upper_triangular_f64
+params:
+  n: 4
+  cols: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f64_4x5_wide
+entry: arm_mat_solve_upper_triangular_f64
+params:
+  n: 4
+  cols: 5
+  values: wide
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f64_5x8_wide
+entry: arm_mat_solve_upper_triangular_f64
+params:
+  n: 5
+  cols: 8
+  values: wide
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f64_7x2_wide
+entry: arm_mat_solve_upper_triangular_f64
+params:
+  n: 7
+  cols: 2
+  values: wide
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f64_8x9_wide
+entry: arm_mat_solve_upper_triangular_f64
+params:
+  n: 8
+  cols: 9
+  values: wide
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f64_9x4_wide
+entry: arm_mat_solve_upper_triangular_f64
+params:
+  n: 9
+  cols: 4
+  values: wide
+---
+schema: hct/descriptor/1
+name: mat_solve_upper_triangular_f64_12x12_wide
+entry: arm_mat_solve_upper_triangular_f64
+params:
+  n: 12
+  cols: 12
+  values: wide
