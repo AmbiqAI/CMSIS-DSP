@@ -1250,6 +1250,24 @@ params:
   stream: 0
 ---
 schema: hct/descriptor/1
+name: fir_q31_t28_b32_full
+entry: arm_fir_q31
+params:
+  taps: 28
+  n: 32
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_q31_t30_b33_full
+entry: arm_fir_q31
+params:
+  taps: 30
+  n: 33
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
 name: fir_q31_t1_b1_edges
 entry: arm_fir_q31
 params:
@@ -1399,6 +1417,24 @@ entry: arm_fir_q31
 params:
   taps: 4
   n: 0
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_q31_t28_b32_edges
+entry: arm_fir_q31
+params:
+  taps: 28
+  n: 32
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_q31_t30_b33_edges
+entry: arm_fir_q31
+params:
+  taps: 30
+  n: 33
   values: edges
   stream: 0
 ---
@@ -2006,6 +2042,24 @@ params:
   stream: 0
 ---
 schema: hct/descriptor/1
+name: fir_q7_t56_b33_full
+entry: arm_fir_q7
+params:
+  taps: 56
+  n: 33
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_q7_t65_b17_full
+entry: arm_fir_q7
+params:
+  taps: 65
+  n: 17
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
 name: fir_q7_t1_b1_edges
 entry: arm_fir_q7
 params:
@@ -2155,6 +2209,24 @@ entry: arm_fir_q7
 params:
   taps: 4
   n: 0
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_q7_t56_b33_edges
+entry: arm_fir_q7
+params:
+  taps: 56
+  n: 33
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_q7_t65_b17_edges
+entry: arm_fir_q7
+params:
+  taps: 65
+  n: 17
   values: edges
   stream: 0
 ---

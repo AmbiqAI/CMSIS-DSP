@@ -121,6 +121,36 @@ class FilteringFirTest(unittest.TestCase):
         self.assertEqual(args["recipTable"][0], 0x7F03)
         self.assertTrue(-32768 <= args["energy"] <= 32767)
 
+    def test_every_helium_fir_dispatch_has_a_case(self):
+        """The tap-count (and for q31 29-32, blockSize) routes of the Helium arm_fir_* in Source/FilteringFunctions."""
+        q31_29_32 = lambda t, n: 29 <= t <= 32 and n >= 32 and n % 4 == 0
+        f_tail = lambda low, high: lambda t, n: t > 8 and low < (t - 8 - 1) % 8 + 1 <= high
+        routes = {
+            "arm_fir_q31": [lambda t, n, a=a: a <= t <= a + 3 for a in range(1, 29, 4)]
+            + [q31_29_32, lambda t, n: 29 <= t <= 32 and not q31_29_32(t, n), lambda t, n: t > 32],
+            "arm_fir_q15": [lambda t, n, a=a: a <= t <= a + 7 for a in (1, 9, 17, 25)] + [lambda t, n: t > 32],
+            "arm_fir_q7": [lambda t, n, a=a: a <= t <= a + 15 for a in (1, 17, 33, 49)] + [lambda t, n: t > 64],
+            "arm_fir_f32": [lambda t, n: t <= 4, lambda t, n: 5 <= t <= 8, f_tail(0, 4), f_tail(4, 8),
+                            lambda t, n: t > 16],
+        }
+        routes["arm_fir_f16"] = routes["arm_fir_f32"]
+        docs = [d for d in self.module.descriptors(types.SimpleNamespace(functions=self.functions))[
+            "FilteringFunctions/fir.yaml"] if d["params"]["n"] > 0]
+        for entry, tests in routes.items():
+            shapes = {(d["params"]["taps"], d["params"]["n"]) for d in docs if d["entry"] == entry}
+            for index, route in enumerate(tests):
+                self.assertTrue(any(route(t, n) for t, n in shapes), f"{entry} route {index}")
+
+    def test_lms_post_shift_bounds(self):
+        for op in ("lms", "lms_norm"):
+            for suffix, top in (("q15", 14), ("q31", 30)):
+                for entry, build in ((f"arm_{op}_{suffix}", self.generators[f"arm_{op}_{suffix}"]),
+                                     (f"arm_{op}_init_{suffix}", self.generators[f"arm_{op}_init_{suffix}"])):
+                    build(self.case(entry, taps=4, n=4, values="full", post_shift=top))
+                    for shift in (top + 1, top + 2, -1):
+                        with self.assertRaises(_Error, msg=f"{entry} {shift}"):
+                            build(self.case(entry, taps=4, n=4, values="full", post_shift=shift))
+
     def test_refusals(self):
         bad = (
             (self.module.fir, "arm_fir_q15", dict(taps=5, n=4, values="full")),

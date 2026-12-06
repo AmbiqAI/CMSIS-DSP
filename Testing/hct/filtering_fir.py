@@ -25,7 +25,8 @@ and GCC's vectorized arm_fir_sparse_f32, arm_lms_f32 and arm_lms_norm_f32 sum in
 arm_fir_interpolate_init_*'s error for a numTaps that is not a multiple of L, which is documented as
 ARM_MATH_ARGUMENT_ERROR but returned as ARM_MATH_LENGTH_ERROR on every path (EXCLUDED); arm_fir_init_q15's
 error for an odd or short numTaps, which only the ARM_MATH_LOOPUNROLL build returns; sparse filters with one tap
-(numTaps - 2 wraps and the tap loop runs away on every path).
+(numTaps - 2 wraps and the tap loop runs away on every path); LMS postShift 15 (q15) and 31 (q31), refused, where
+the kernels shift the 32-bit acc_h left by 32.
 """
 
 import math
@@ -59,6 +60,9 @@ LMS_NORM_MU = {"f32": 0.1, "q31": 0x10000000, "q15": 0x1000}
 
 FIR_SHAPES = ((1, 1), (1, 4), (2, 5), (3, 3), (4, 4), (5, 7), (7, 8), (8, 16), (9, 17), (15, 15), (16, 33),
               (17, 9), (24, 64), (29, 32), (32, 32), (33, 64), (4, 0))
+# Tap counts reaching the Helium arm_fir_q31 and _q7 dispatches FIR_SHAPES leaves out: q31's 25-28 taps and its
+# 29-32 taps with a blockSize the 29-32 routine does not take; q7's 49-64 taps and its generic path past 64.
+FIR_DISPATCH = {"q31": ((28, 32), (30, 33)), "q7": ((56, 33), (65, 17))}
 FIR_STREAM = ((1, 4), (3, 4), (5, 8), (8, 16), (9, 17), (16, 33), (32, 32))
 Q15_SHAPES = ((4, 1), (4, 4), (6, 5), (8, 8), (10, 7), (12, 16), (16, 16), (18, 17), (24, 33), (30, 32), (32, 32),
               (34, 64), (4, 0))
@@ -491,7 +495,8 @@ def _lms_shape(case, suffix, norm):
     n = _int(case, "n", 0, 1 << 16)
     shift = 0
     if suffix != "f32":
-        shift = _int(case, "post_shift", 0, 15 if suffix == "q15" else 31)
+        # 15 (q15) and 31 (q31) make the kernels shift a 32-bit acc_h left by 32, which C leaves undefined.
+        shift = _int(case, "post_shift", 0, 14 if suffix == "q15" else 30)
     return taps, n, shift
 
 
@@ -589,7 +594,8 @@ def _fir_docs():
         for suffix in FIR_FAST if fast else FIR:
             op = "fir_fast" if fast else "fir"
             q15 = suffix == "q15"
-            for stream, shapes in ((0, Q15_SHAPES if q15 else FIR_SHAPES), (1, Q15_STREAM if q15 else FIR_STREAM)):
+            plain = Q15_SHAPES if q15 else FIR_SHAPES + (() if fast else FIR_DISPATCH.get(suffix, ()))
+            for stream, shapes in ((0, plain), (1, Q15_STREAM if q15 else FIR_STREAM)):
                 for kind in _kinds(suffix):
                     for taps, n in shapes:
                         tag = "_stream" if stream else ""
