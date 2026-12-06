@@ -178,7 +178,8 @@ class Plan(unittest.TestCase):
             for i in ('', '_init'):
                 self.assertEqual(run_changed([f'Source/FilteringFunctions/arm_biquad_cascade_df1{i}_{t}.c']),
                                  ['mve_biquad_df1_float_state']
-                                 + (['mve_biquad_df1_f16_init_coeffs'] if (i, t) == ('_init', 'f16') else []))
+                                 + (['mve_biquad_df1_f16_init_coeffs'] if (i, t) == ('_init', 'f16') else [])
+                                 + (['mve_helium_order_reference'] if t == 'f32' else []))
         self.assertEqual(run_changed(['Testing/Regression/mve_biquad_df1_float_state.c']),
                          ['mve_biquad_df1_float_state'])
         for changed in ('Testing/Regression/mve_biquad_df1_f16_init_coeffs.c',
@@ -210,7 +211,8 @@ class Plan(unittest.TestCase):
                          ['mve_helium_order_reference', 'mve_mat_cmplx_mult_tail', 'mve_tail_loads_f32'])
         self.assertEqual(run_changed(['Source/MatrixFunctions/arm_mat_vec_mult_f32.c']),
                          ['mve_helium_order_reference', 'mve_matvec_tail', 'mve_tail_loads_f32'])
-        for kernel in ('arm_cmplx_mult_cmplx_f32.c', 'arm_mat_cmplx_mult_f32.c', 'arm_mat_vec_mult_f32.c'):
+        for kernel in ('arm_cmplx_mult_cmplx_f32.c', 'arm_mat_cmplx_mult_f32.c', 'arm_mat_vec_mult_f32.c',
+                       'arm_biquad_cascade_df1_f32.c'):
             self.assertEqual(run_changed(['Testing/hct/host_reference/helium_order/' + kernel]),
                              ['mve_helium_order_reference'])
         self.assertEqual(run_changed(['Testing/Regression/mve_helium_order_reference.c']),
