@@ -1,0 +1,499 @@
+schema: hct/descriptor/1
+name: mfcc_f32_n32_full
+entry: arm_mfcc_f32
+params:
+  n: 32
+  values: full
+---
+schema: hct/descriptor/1
+name: mfcc_f32_n32_small
+entry: arm_mfcc_f32
+params:
+  n: 32
+  values: small
+---
+schema: hct/descriptor/1
+name: mfcc_f32_n64_full
+entry: arm_mfcc_f32
+params:
+  n: 64
+  values: full
+---
+schema: hct/descriptor/1
+name: mfcc_f32_n64_small
+entry: arm_mfcc_f32
+params:
+  n: 64
+  values: small
+---
+schema: hct/descriptor/1
+name: mfcc_f32_n128_full
+entry: arm_mfcc_f32
+params:
+  n: 128
+  values: full
+---
+schema: hct/descriptor/1
+name: mfcc_f32_n128_small
+entry: arm_mfcc_f32
+params:
+  n: 128
+  values: small
+---
+schema: hct/descriptor/1
+name: mfcc_f32_n256_full
+entry: arm_mfcc_f32
+params:
+  n: 256
+  values: full
+---
+schema: hct/descriptor/1
+name: mfcc_f32_n256_small
+entry: arm_mfcc_f32
+params:
+  n: 256
+  values: small
+---
+schema: hct/descriptor/1
+name: mfcc_f32_n256_zero
+entry: arm_mfcc_f32
+params:
+  n: 256
+  values: zero
+degenerate_golden_reason: a zero frame gives the log of the offset in every mel band
+---
+schema: hct/descriptor/1
+name: mfcc_f32_n512_full
+entry: arm_mfcc_f32
+params:
+  n: 512
+  values: full
+---
+schema: hct/descriptor/1
+name: mfcc_f32_n512_small
+entry: arm_mfcc_f32
+params:
+  n: 512
+  values: small
+---
+schema: hct/descriptor/1
+name: mfcc_f32_n1024_full
+entry: arm_mfcc_f32
+params:
+  n: 1024
+  values: full
+---
+schema: hct/descriptor/1
+name: mfcc_f32_n1024_small
+entry: arm_mfcc_f32
+params:
+  n: 1024
+  values: small
+---
+schema: hct/descriptor/1
+name: mfcc_f32_n2048_full
+entry: arm_mfcc_f32
+params:
+  n: 2048
+  values: full
+---
+schema: hct/descriptor/1
+name: mfcc_f32_n2048_small
+entry: arm_mfcc_f32
+params:
+  n: 2048
+  values: small
+---
+schema: hct/descriptor/1
+name: mfcc_f32_n4096_full
+entry: arm_mfcc_f32
+params:
+  n: 4096
+  values: full
+---
+schema: hct/descriptor/1
+name: mfcc_f32_n4096_small
+entry: arm_mfcc_f32
+params:
+  n: 4096
+  values: small
+---
+schema: hct/descriptor/1
+name: mfcc_f32_unsupported_length
+entry: arm_mfcc_f32
+params:
+  n: 100
+  values: full
+---
+schema: hct/descriptor/1
+name: mfcc_f16_unsupported_length
+entry: arm_mfcc_f16
+params:
+  n: 100
+  values: full
+---
+schema: hct/descriptor/1
+name: mfcc_q31_n32_full
+entry: arm_mfcc_q31
+params:
+  n: 32
+  values: full
+---
+schema: hct/descriptor/1
+name: mfcc_q31_n32_small
+entry: arm_mfcc_q31
+params:
+  n: 32
+  values: small
+---
+schema: hct/descriptor/1
+name: mfcc_q31_n32_edges
+entry: arm_mfcc_q31
+params:
+  n: 32
+  values: edges
+---
+schema: hct/descriptor/1
+name: mfcc_q31_n64_full
+entry: arm_mfcc_q31
+params:
+  n: 64
+  values: full
+---
+schema: hct/descriptor/1
+name: mfcc_q31_n64_small
+entry: arm_mfcc_q31
+params:
+  n: 64
+  values: small
+---
+schema: hct/descriptor/1
+name: mfcc_q31_n64_edges
+entry: arm_mfcc_q31
+params:
+  n: 64
+  values: edges
+---
+schema: hct/descriptor/1
+name: mfcc_q31_n128_full
+entry: arm_mfcc_q31
+params:
+  n: 128
+  values: full
+---
+schema: hct/descriptor/1
+name: mfcc_q31_n128_small
+entry: arm_mfcc_q31
+params:
+  n: 128
+  values: small
+---
+schema: hct/descriptor/1
+name: mfcc_q31_n128_edges
+entry: arm_mfcc_q31
+params:
+  n: 128
+  values: edges
+---
+schema: hct/descriptor/1
+name: mfcc_q31_n256_full
+entry: arm_mfcc_q31
+params:
+  n: 256
+  values: full
+---
+schema: hct/descriptor/1
+name: mfcc_q31_n256_small
+entry: arm_mfcc_q31
+params:
+  n: 256
+  values: small
+---
+schema: hct/descriptor/1
+name: mfcc_q31_n256_edges
+entry: arm_mfcc_q31
+params:
+  n: 256
+  values: edges
+---
+schema: hct/descriptor/1
+name: mfcc_q31_n256_zero
+entry: arm_mfcc_q31
+params:
+  n: 256
+  values: zero
+degenerate_golden_reason: a zero frame gives the log of the offset in every mel band
+---
+schema: hct/descriptor/1
+name: mfcc_q31_n512_full
+entry: arm_mfcc_q31
+params:
+  n: 512
+  values: full
+---
+schema: hct/descriptor/1
+name: mfcc_q31_n512_small
+entry: arm_mfcc_q31
+params:
+  n: 512
+  values: small
+---
+schema: hct/descriptor/1
+name: mfcc_q31_n512_edges
+entry: arm_mfcc_q31
+params:
+  n: 512
+  values: edges
+---
+schema: hct/descriptor/1
+name: mfcc_q31_n1024_full
+entry: arm_mfcc_q31
+params:
+  n: 1024
+  values: full
+---
+schema: hct/descriptor/1
+name: mfcc_q31_n1024_small
+entry: arm_mfcc_q31
+params:
+  n: 1024
+  values: small
+---
+schema: hct/descriptor/1
+name: mfcc_q31_n1024_edges
+entry: arm_mfcc_q31
+params:
+  n: 1024
+  values: edges
+---
+schema: hct/descriptor/1
+name: mfcc_q31_n2048_full
+entry: arm_mfcc_q31
+params:
+  n: 2048
+  values: full
+---
+schema: hct/descriptor/1
+name: mfcc_q31_n2048_small
+entry: arm_mfcc_q31
+params:
+  n: 2048
+  values: small
+---
+schema: hct/descriptor/1
+name: mfcc_q31_n2048_edges
+entry: arm_mfcc_q31
+params:
+  n: 2048
+  values: edges
+---
+schema: hct/descriptor/1
+name: mfcc_q31_n4096_full
+entry: arm_mfcc_q31
+params:
+  n: 4096
+  values: full
+---
+schema: hct/descriptor/1
+name: mfcc_q31_n4096_small
+entry: arm_mfcc_q31
+params:
+  n: 4096
+  values: small
+---
+schema: hct/descriptor/1
+name: mfcc_q31_n4096_edges
+entry: arm_mfcc_q31
+params:
+  n: 4096
+  values: edges
+---
+schema: hct/descriptor/1
+name: mfcc_q31_unsupported_length
+entry: arm_mfcc_q31
+params:
+  n: 100
+  values: full
+---
+schema: hct/descriptor/1
+name: mfcc_q15_n32_full
+entry: arm_mfcc_q15
+params:
+  n: 32
+  values: full
+---
+schema: hct/descriptor/1
+name: mfcc_q15_n32_small
+entry: arm_mfcc_q15
+params:
+  n: 32
+  values: small
+---
+schema: hct/descriptor/1
+name: mfcc_q15_n32_edges
+entry: arm_mfcc_q15
+params:
+  n: 32
+  values: edges
+---
+schema: hct/descriptor/1
+name: mfcc_q15_n64_full
+entry: arm_mfcc_q15
+params:
+  n: 64
+  values: full
+---
+schema: hct/descriptor/1
+name: mfcc_q15_n64_small
+entry: arm_mfcc_q15
+params:
+  n: 64
+  values: small
+---
+schema: hct/descriptor/1
+name: mfcc_q15_n64_edges
+entry: arm_mfcc_q15
+params:
+  n: 64
+  values: edges
+---
+schema: hct/descriptor/1
+name: mfcc_q15_n128_full
+entry: arm_mfcc_q15
+params:
+  n: 128
+  values: full
+---
+schema: hct/descriptor/1
+name: mfcc_q15_n128_small
+entry: arm_mfcc_q15
+params:
+  n: 128
+  values: small
+---
+schema: hct/descriptor/1
+name: mfcc_q15_n128_edges
+entry: arm_mfcc_q15
+params:
+  n: 128
+  values: edges
+---
+schema: hct/descriptor/1
+name: mfcc_q15_n256_full
+entry: arm_mfcc_q15
+params:
+  n: 256
+  values: full
+---
+schema: hct/descriptor/1
+name: mfcc_q15_n256_small
+entry: arm_mfcc_q15
+params:
+  n: 256
+  values: small
+---
+schema: hct/descriptor/1
+name: mfcc_q15_n256_edges
+entry: arm_mfcc_q15
+params:
+  n: 256
+  values: edges
+---
+schema: hct/descriptor/1
+name: mfcc_q15_n256_zero
+entry: arm_mfcc_q15
+params:
+  n: 256
+  values: zero
+degenerate_golden_reason: a zero frame gives the log of the offset in every mel band
+---
+schema: hct/descriptor/1
+name: mfcc_q15_n512_full
+entry: arm_mfcc_q15
+params:
+  n: 512
+  values: full
+---
+schema: hct/descriptor/1
+name: mfcc_q15_n512_small
+entry: arm_mfcc_q15
+params:
+  n: 512
+  values: small
+---
+schema: hct/descriptor/1
+name: mfcc_q15_n512_edges
+entry: arm_mfcc_q15
+params:
+  n: 512
+  values: edges
+---
+schema: hct/descriptor/1
+name: mfcc_q15_n1024_full
+entry: arm_mfcc_q15
+params:
+  n: 1024
+  values: full
+---
+schema: hct/descriptor/1
+name: mfcc_q15_n1024_small
+entry: arm_mfcc_q15
+params:
+  n: 1024
+  values: small
+---
+schema: hct/descriptor/1
+name: mfcc_q15_n1024_edges
+entry: arm_mfcc_q15
+params:
+  n: 1024
+  values: edges
+---
+schema: hct/descriptor/1
+name: mfcc_q15_n2048_full
+entry: arm_mfcc_q15
+params:
+  n: 2048
+  values: full
+---
+schema: hct/descriptor/1
+name: mfcc_q15_n2048_small
+entry: arm_mfcc_q15
+params:
+  n: 2048
+  values: small
+---
+schema: hct/descriptor/1
+name: mfcc_q15_n2048_edges
+entry: arm_mfcc_q15
+params:
+  n: 2048
+  values: edges
+---
+schema: hct/descriptor/1
+name: mfcc_q15_n4096_full
+entry: arm_mfcc_q15
+params:
+  n: 4096
+  values: full
+---
+schema: hct/descriptor/1
+name: mfcc_q15_n4096_small
+entry: arm_mfcc_q15
+params:
+  n: 4096
+  values: small
+---
+schema: hct/descriptor/1
+name: mfcc_q15_n4096_edges
+entry: arm_mfcc_q15
+params:
+  n: 4096
+  values: edges
+---
+schema: hct/descriptor/1
+name: mfcc_q15_unsupported_length
+entry: arm_mfcc_q15
+params:
+  n: 100
+  values: full
