@@ -1,4 +1,225 @@
 schema: hct/descriptor/1
+name: fastmath_atan2_f16_y_m2p5_x_m2p5
+entry: arm_atan2_f16
+params:
+  y: -2.5
+  x: -2.5
+---
+schema: hct/descriptor/1
+name: fastmath_atan2_f16_y_m2p5_x_mzero
+entry: arm_atan2_f16
+params:
+  y: -2.5
+  x: -0.0
+---
+schema: hct/descriptor/1
+name: fastmath_atan2_f16_y_m2p5_x_zero
+entry: arm_atan2_f16
+params:
+  y: -2.5
+  x: 0.0
+---
+schema: hct/descriptor/1
+name: fastmath_atan2_f16_y_m2p5_x_p1p25
+entry: arm_atan2_f16
+params:
+  y: -2.5
+  x: 1.25
+---
+schema: hct/descriptor/1
+name: fastmath_atan2_f16_y_mzero_x_mzero
+entry: arm_atan2_f16
+params:
+  y: -0.0
+  x: -0.0
+expected_status: ARM_MATH_NANINF
+---
+schema: hct/descriptor/1
+name: fastmath_atan2_f16_y_mzero_x_zero
+entry: arm_atan2_f16
+params:
+  y: -0.0
+  x: 0.0
+expected_status: ARM_MATH_NANINF
+---
+schema: hct/descriptor/1
+name: fastmath_atan2_f16_y_mzero_x_p1p25
+entry: arm_atan2_f16
+params:
+  y: -0.0
+  x: 1.25
+---
+schema: hct/descriptor/1
+name: fastmath_atan2_f16_y_zero_x_m2p5
+entry: arm_atan2_f16
+params:
+  y: 0.0
+  x: -2.5
+---
+schema: hct/descriptor/1
+name: fastmath_atan2_f16_y_zero_x_mzero
+entry: arm_atan2_f16
+params:
+  y: 0.0
+  x: -0.0
+expected_status: ARM_MATH_NANINF
+---
+schema: hct/descriptor/1
+name: fastmath_atan2_f16_y_zero_x_zero
+entry: arm_atan2_f16
+params:
+  y: 0.0
+  x: 0.0
+expected_status: ARM_MATH_NANINF
+---
+schema: hct/descriptor/1
+name: fastmath_atan2_f16_y_zero_x_p1p25
+entry: arm_atan2_f16
+params:
+  y: 0.0
+  x: 1.25
+---
+schema: hct/descriptor/1
+name: fastmath_atan2_f16_y_p1p25_x_m2p5
+entry: arm_atan2_f16
+params:
+  y: 1.25
+  x: -2.5
+---
+schema: hct/descriptor/1
+name: fastmath_atan2_f16_y_p1p25_x_mzero
+entry: arm_atan2_f16
+params:
+  y: 1.25
+  x: -0.0
+---
+schema: hct/descriptor/1
+name: fastmath_atan2_f16_y_p1p25_x_zero
+entry: arm_atan2_f16
+params:
+  y: 1.25
+  x: 0.0
+---
+schema: hct/descriptor/1
+name: fastmath_atan2_f16_y_p1p25_x_p1p25
+entry: arm_atan2_f16
+params:
+  y: 1.25
+  x: 1.25
+---
+schema: hct/descriptor/1
+name: fastmath_atan2_f16_unit0
+entry: arm_atan2_f16
+params:
+  values: unit
+  draw: 0
+---
+schema: hct/descriptor/1
+name: fastmath_atan2_f16_unit1
+entry: arm_atan2_f16
+params:
+  values: unit
+  draw: 1
+---
+schema: hct/descriptor/1
+name: fastmath_atan2_f16_unit2
+entry: arm_atan2_f16
+params:
+  values: unit
+  draw: 2
+---
+schema: hct/descriptor/1
+name: fastmath_atan2_f16_unit3
+entry: arm_atan2_f16
+params:
+  values: unit
+  draw: 3
+---
+schema: hct/descriptor/1
+name: fastmath_atan2_f16_unit4
+entry: arm_atan2_f16
+params:
+  values: unit
+  draw: 4
+---
+schema: hct/descriptor/1
+name: fastmath_atan2_f16_unit5
+entry: arm_atan2_f16
+params:
+  values: unit
+  draw: 5
+---
+schema: hct/descriptor/1
+name: fastmath_atan2_f16_unit6
+entry: arm_atan2_f16
+params:
+  values: unit
+  draw: 6
+---
+schema: hct/descriptor/1
+name: fastmath_atan2_f16_unit7
+entry: arm_atan2_f16
+params:
+  values: unit
+  draw: 7
+---
+schema: hct/descriptor/1
+name: fastmath_atan2_f16_wide0
+entry: arm_atan2_f16
+params:
+  values: wide
+  draw: 0
+---
+schema: hct/descriptor/1
+name: fastmath_atan2_f16_wide1
+entry: arm_atan2_f16
+params:
+  values: wide
+  draw: 1
+---
+schema: hct/descriptor/1
+name: fastmath_atan2_f16_wide2
+entry: arm_atan2_f16
+params:
+  values: wide
+  draw: 2
+---
+schema: hct/descriptor/1
+name: fastmath_atan2_f16_wide3
+entry: arm_atan2_f16
+params:
+  values: wide
+  draw: 3
+---
+schema: hct/descriptor/1
+name: fastmath_atan2_f16_wide4
+entry: arm_atan2_f16
+params:
+  values: wide
+  draw: 4
+---
+schema: hct/descriptor/1
+name: fastmath_atan2_f16_wide5
+entry: arm_atan2_f16
+params:
+  values: wide
+  draw: 5
+---
+schema: hct/descriptor/1
+name: fastmath_atan2_f16_wide6
+entry: arm_atan2_f16
+params:
+  values: wide
+  draw: 6
+---
+schema: hct/descriptor/1
+name: fastmath_atan2_f16_wide7
+entry: arm_atan2_f16
+params:
+  values: wide
+  draw: 7
+---
+schema: hct/descriptor/1
 name: fastmath_atan2_f32_y_m2p5_x_m2p5
 entry: arm_atan2_f32
 params:

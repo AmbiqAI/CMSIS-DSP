@@ -1,4 +1,46 @@
 schema: hct/descriptor/1
+name: support_weighted_average_f16_n1_unit
+entry: arm_weighted_average_f16
+params:
+  n: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: support_weighted_average_f16_n7_unit
+entry: arm_weighted_average_f16
+params:
+  n: 7
+  values: unit
+---
+schema: hct/descriptor/1
+name: support_weighted_average_f16_n8_unit
+entry: arm_weighted_average_f16
+params:
+  n: 8
+  values: unit
+---
+schema: hct/descriptor/1
+name: support_weighted_average_f16_n1_wide
+entry: arm_weighted_average_f16
+params:
+  n: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: support_weighted_average_f16_n7_wide
+entry: arm_weighted_average_f16
+params:
+  n: 7
+  values: wide
+---
+schema: hct/descriptor/1
+name: support_weighted_average_f16_n8_wide
+entry: arm_weighted_average_f16
+params:
+  n: 8
+  values: wide
+---
+schema: hct/descriptor/1
 name: support_weighted_average_f32_n1_unit
 entry: arm_weighted_average_f32
 params:
