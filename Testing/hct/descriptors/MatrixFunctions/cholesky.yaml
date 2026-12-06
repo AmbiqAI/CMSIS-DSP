@@ -1,0 +1,419 @@
+schema: hct/descriptor/1
+name: mat_cholesky_f32_1x1_spd
+entry: arm_mat_cholesky_f32
+params:
+  n: 1
+  values: spd
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f32_2x2_spd
+entry: arm_mat_cholesky_f32
+params:
+  n: 2
+  values: spd
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f32_3x3_spd
+entry: arm_mat_cholesky_f32
+params:
+  n: 3
+  values: spd
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f32_4x4_spd
+entry: arm_mat_cholesky_f32
+params:
+  n: 4
+  values: spd
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f32_5x5_spd
+entry: arm_mat_cholesky_f32
+params:
+  n: 5
+  values: spd
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f32_6x6_spd
+entry: arm_mat_cholesky_f32
+params:
+  n: 6
+  values: spd
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f32_7x7_spd
+entry: arm_mat_cholesky_f32
+params:
+  n: 7
+  values: spd
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f32_8x8_spd
+entry: arm_mat_cholesky_f32
+params:
+  n: 8
+  values: spd
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f32_9x9_spd
+entry: arm_mat_cholesky_f32
+params:
+  n: 9
+  values: spd
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f32_12x12_spd
+entry: arm_mat_cholesky_f32
+params:
+  n: 12
+  values: spd
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f32_1x1_scaled
+entry: arm_mat_cholesky_f32
+params:
+  n: 1
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f32_2x2_scaled
+entry: arm_mat_cholesky_f32
+params:
+  n: 2
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f32_3x3_scaled
+entry: arm_mat_cholesky_f32
+params:
+  n: 3
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f32_4x4_scaled
+entry: arm_mat_cholesky_f32
+params:
+  n: 4
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f32_5x5_scaled
+entry: arm_mat_cholesky_f32
+params:
+  n: 5
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f32_6x6_scaled
+entry: arm_mat_cholesky_f32
+params:
+  n: 6
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f32_7x7_scaled
+entry: arm_mat_cholesky_f32
+params:
+  n: 7
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f32_8x8_scaled
+entry: arm_mat_cholesky_f32
+params:
+  n: 8
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f32_9x9_scaled
+entry: arm_mat_cholesky_f32
+params:
+  n: 9
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f32_12x12_scaled
+entry: arm_mat_cholesky_f32
+params:
+  n: 12
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f32_1x1_diag
+entry: arm_mat_cholesky_f32
+params:
+  n: 1
+  values: diag
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f32_2x2_diag
+entry: arm_mat_cholesky_f32
+params:
+  n: 2
+  values: diag
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f32_3x3_diag
+entry: arm_mat_cholesky_f32
+params:
+  n: 3
+  values: diag
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f32_4x4_diag
+entry: arm_mat_cholesky_f32
+params:
+  n: 4
+  values: diag
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f32_5x5_diag
+entry: arm_mat_cholesky_f32
+params:
+  n: 5
+  values: diag
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f32_6x6_diag
+entry: arm_mat_cholesky_f32
+params:
+  n: 6
+  values: diag
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f32_7x7_diag
+entry: arm_mat_cholesky_f32
+params:
+  n: 7
+  values: diag
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f32_8x8_diag
+entry: arm_mat_cholesky_f32
+params:
+  n: 8
+  values: diag
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f32_9x9_diag
+entry: arm_mat_cholesky_f32
+params:
+  n: 9
+  values: diag
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f32_12x12_diag
+entry: arm_mat_cholesky_f32
+params:
+  n: 12
+  values: diag
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f64_1x1_spd
+entry: arm_mat_cholesky_f64
+params:
+  n: 1
+  values: spd
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f64_2x2_spd
+entry: arm_mat_cholesky_f64
+params:
+  n: 2
+  values: spd
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f64_3x3_spd
+entry: arm_mat_cholesky_f64
+params:
+  n: 3
+  values: spd
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f64_4x4_spd
+entry: arm_mat_cholesky_f64
+params:
+  n: 4
+  values: spd
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f64_5x5_spd
+entry: arm_mat_cholesky_f64
+params:
+  n: 5
+  values: spd
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f64_6x6_spd
+entry: arm_mat_cholesky_f64
+params:
+  n: 6
+  values: spd
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f64_7x7_spd
+entry: arm_mat_cholesky_f64
+params:
+  n: 7
+  values: spd
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f64_8x8_spd
+entry: arm_mat_cholesky_f64
+params:
+  n: 8
+  values: spd
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f64_9x9_spd
+entry: arm_mat_cholesky_f64
+params:
+  n: 9
+  values: spd
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f64_12x12_spd
+entry: arm_mat_cholesky_f64
+params:
+  n: 12
+  values: spd
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f64_1x1_scaled
+entry: arm_mat_cholesky_f64
+params:
+  n: 1
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f64_2x2_scaled
+entry: arm_mat_cholesky_f64
+params:
+  n: 2
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f64_3x3_scaled
+entry: arm_mat_cholesky_f64
+params:
+  n: 3
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f64_4x4_scaled
+entry: arm_mat_cholesky_f64
+params:
+  n: 4
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f64_5x5_scaled
+entry: arm_mat_cholesky_f64
+params:
+  n: 5
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f64_6x6_scaled
+entry: arm_mat_cholesky_f64
+params:
+  n: 6
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f64_7x7_scaled
+entry: arm_mat_cholesky_f64
+params:
+  n: 7
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f64_8x8_scaled
+entry: arm_mat_cholesky_f64
+params:
+  n: 8
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f64_9x9_scaled
+entry: arm_mat_cholesky_f64
+params:
+  n: 9
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f64_12x12_scaled
+entry: arm_mat_cholesky_f64
+params:
+  n: 12
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f64_1x1_diag
+entry: arm_mat_cholesky_f64
+params:
+  n: 1
+  values: diag
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f64_2x2_diag
+entry: arm_mat_cholesky_f64
+params:
+  n: 2
+  values: diag
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f64_3x3_diag
+entry: arm_mat_cholesky_f64
+params:
+  n: 3
+  values: diag
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f64_4x4_diag
+entry: arm_mat_cholesky_f64
+params:
+  n: 4
+  values: diag
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f64_5x5_diag
+entry: arm_mat_cholesky_f64
+params:
+  n: 5
+  values: diag
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f64_6x6_diag
+entry: arm_mat_cholesky_f64
+params:
+  n: 6
+  values: diag
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f64_7x7_diag
+entry: arm_mat_cholesky_f64
+params:
+  n: 7
+  values: diag
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f64_8x8_diag
+entry: arm_mat_cholesky_f64
+params:
+  n: 8
+  values: diag
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f64_9x9_diag
+entry: arm_mat_cholesky_f64
+params:
+  n: 9
+  values: diag
+---
+schema: hct/descriptor/1
+name: mat_cholesky_f64_12x12_diag
+entry: arm_mat_cholesky_f64
+params:
+  n: 12
+  values: diag
