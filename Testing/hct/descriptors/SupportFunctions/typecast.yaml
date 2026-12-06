@@ -3,51 +3,78 @@ name: support_typecast_f16_s16_p0000
 entry: arm_typecast_f16_s16
 params:
   x: 0
+comparison:
+  atol: 0
+  rtol: 0
 ---
 schema: hct/descriptor/1
 name: support_typecast_f16_s16_m8000
 entry: arm_typecast_f16_s16
 params:
   x: -32768
+comparison:
+  atol: 0
+  rtol: 0
 ---
 schema: hct/descriptor/1
 name: support_typecast_f16_s16_p3c00
 entry: arm_typecast_f16_s16
 params:
   x: 15360
+comparison:
+  atol: 0
+  rtol: 0
 ---
 schema: hct/descriptor/1
 name: support_typecast_f16_s16_m4400
 entry: arm_typecast_f16_s16
 params:
   x: -17408
+comparison:
+  atol: 0
+  rtol: 0
 ---
 schema: hct/descriptor/1
 name: support_typecast_f16_s16_p0001
 entry: arm_typecast_f16_s16
 params:
   x: 1
+comparison:
+  atol: 0
+  rtol: 0
 ---
 schema: hct/descriptor/1
 name: support_typecast_f16_s16_p0400
 entry: arm_typecast_f16_s16
 params:
   x: 1024
+comparison:
+  atol: 0
+  rtol: 0
 ---
 schema: hct/descriptor/1
 name: support_typecast_f16_s16_p7bff
 entry: arm_typecast_f16_s16
 params:
   x: 31743
+comparison:
+  atol: 0
+  rtol: 0
 ---
 schema: hct/descriptor/1
 name: support_typecast_f16_s16_m0401
 entry: arm_typecast_f16_s16
 params:
   x: -1025
+comparison:
+  atol: 0
+  rtol: 0
 ---
 schema: hct/descriptor/1
 name: support_typecast_f16_s16_p3555
 entry: arm_typecast_f16_s16
 params:
   x: 13653
+comparison:
+  atol: 0
+  rtol: 0

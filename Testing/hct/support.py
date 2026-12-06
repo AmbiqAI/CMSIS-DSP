@@ -67,6 +67,9 @@ F16_DIVERGENT = {
 # Bit patterns of finite halves: zero, -0, one, -1, the smallest subnormal, the smallest normal, the largest,
 # its negative, and 1/3.
 TYPECAST_BITS = (0x0000, -0x8000, 0x3C00, -0x4400, 0x0001, 0x0400, 0x7BFF, -0x0401, 0x3555)
+# A conversion into or out of f16 and the f16 typecast are exact: the FP16 default tolerance would pass a
+# rounding tie rounded the wrong way or a subnormal flushed to zero.
+EXACT = {"atol": 0, "rtol": 0}
 SORT_ALGS = ("ARM_SORT_BITONIC", "ARM_SORT_BUBBLE", "ARM_SORT_HEAP", "ARM_SORT_INSERTION", "ARM_SORT_QUICK",
              "ARM_SORT_SELECTION")
 SORT_DIRS = ("ARM_SORT_ASCENDING", "ARM_SORT_DESCENDING")
@@ -323,7 +326,9 @@ def descriptors(contracts):
         entry = _conversion_entry(src, dst)
         # Both element types' lane counts, so the Helium loop over either width and its tail run.
         sizes = sorted(set(bm._sizes(bm.SUFFIXES[src])) | set(bm._sizes(bm.SUFFIXES[dst])))
-        add("convert", _sweep(f"{NAMES[src]}_to_{NAMES[dst]}", entry, None, _conversion_kinds(src, dst), sizes))
+        extra = {"comparison": dict(EXACT)} if "f16" in (src, dst) else {}
+        add("convert", [{**doc, **extra} for doc in _sweep(f"{NAMES[src]}_to_{NAMES[dst]}", entry, None,
+                                                            _conversion_kinds(src, dst), sizes)])
     for suffix in AVERAGE_FLOATS:
         sizes = [n for n in bm._sizes(bm.SUFFIXES[suffix]) if n > 0]
         add("weighted_average", _sweep(f"weighted_average_{suffix}", f"arm_weighted_average_{suffix}", None,
@@ -333,8 +338,8 @@ def descriptors(contracts):
         add("barycenter", [_doc(f"barycenter_{suffix}_v{v}_d{d}_{kind}", f"arm_barycenter_{suffix}", vectors=v, dim=d,
                                 values=kind)
                            for kind in ("unit", "wide") for v in (1, 3, 4, 5, 9) for d in dims])
-    add("typecast", [_doc(f"typecast_f16_s16_{'m' if b < 0 else 'p'}{abs(b):04x}", "arm_typecast_f16_s16", x=b)
-                     for b in TYPECAST_BITS])
+    add("typecast", [{**_doc(f"typecast_f16_s16_{'m' if b < 0 else 'p'}{abs(b):04x}", "arm_typecast_f16_s16", x=b),
+                      "comparison": dict(EXACT)} for b in TYPECAST_BITS])
     for alg in SORT_ALGS:
         for direction in SORT_DIRS:
             add("sort", [_doc(f"sort_f32_{_short(alg)}_{_short(direction)}_n{n}_{kind}", "arm_sort_f32",
