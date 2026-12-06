@@ -1,0 +1,174 @@
+schema: hct/descriptor/1
+name: mat_init_f32_0x0
+entry: arm_mat_init_f32
+params:
+  rows: 0
+  cols: 0
+---
+schema: hct/descriptor/1
+name: mat_init_f32_1x1
+entry: arm_mat_init_f32
+params:
+  rows: 1
+  cols: 1
+---
+schema: hct/descriptor/1
+name: mat_init_f32_3x5
+entry: arm_mat_init_f32
+params:
+  rows: 3
+  cols: 5
+---
+schema: hct/descriptor/1
+name: mat_init_f32_16x1
+entry: arm_mat_init_f32
+params:
+  rows: 16
+  cols: 1
+---
+schema: hct/descriptor/1
+name: mat_init_f32_65535x2
+entry: arm_mat_init_f32
+params:
+  rows: 65535
+  cols: 2
+---
+schema: hct/descriptor/1
+name: mat_init_f64_0x0
+entry: arm_mat_init_f64
+params:
+  rows: 0
+  cols: 0
+---
+schema: hct/descriptor/1
+name: mat_init_f64_1x1
+entry: arm_mat_init_f64
+params:
+  rows: 1
+  cols: 1
+---
+schema: hct/descriptor/1
+name: mat_init_f64_3x5
+entry: arm_mat_init_f64
+params:
+  rows: 3
+  cols: 5
+---
+schema: hct/descriptor/1
+name: mat_init_f64_16x1
+entry: arm_mat_init_f64
+params:
+  rows: 16
+  cols: 1
+---
+schema: hct/descriptor/1
+name: mat_init_f64_65535x2
+entry: arm_mat_init_f64
+params:
+  rows: 65535
+  cols: 2
+---
+schema: hct/descriptor/1
+name: mat_init_q31_0x0
+entry: arm_mat_init_q31
+params:
+  rows: 0
+  cols: 0
+---
+schema: hct/descriptor/1
+name: mat_init_q31_1x1
+entry: arm_mat_init_q31
+params:
+  rows: 1
+  cols: 1
+---
+schema: hct/descriptor/1
+name: mat_init_q31_3x5
+entry: arm_mat_init_q31
+params:
+  rows: 3
+  cols: 5
+---
+schema: hct/descriptor/1
+name: mat_init_q31_16x1
+entry: arm_mat_init_q31
+params:
+  rows: 16
+  cols: 1
+---
+schema: hct/descriptor/1
+name: mat_init_q31_65535x2
+entry: arm_mat_init_q31
+params:
+  rows: 65535
+  cols: 2
+---
+schema: hct/descriptor/1
+name: mat_init_q15_0x0
+entry: arm_mat_init_q15
+params:
+  rows: 0
+  cols: 0
+---
+schema: hct/descriptor/1
+name: mat_init_q15_1x1
+entry: arm_mat_init_q15
+params:
+  rows: 1
+  cols: 1
+---
+schema: hct/descriptor/1
+name: mat_init_q15_3x5
+entry: arm_mat_init_q15
+params:
+  rows: 3
+  cols: 5
+---
+schema: hct/descriptor/1
+name: mat_init_q15_16x1
+entry: arm_mat_init_q15
+params:
+  rows: 16
+  cols: 1
+---
+schema: hct/descriptor/1
+name: mat_init_q15_65535x2
+entry: arm_mat_init_q15
+params:
+  rows: 65535
+  cols: 2
+---
+schema: hct/descriptor/1
+name: mat_init_q7_0x0
+entry: arm_mat_init_q7
+params:
+  rows: 0
+  cols: 0
+---
+schema: hct/descriptor/1
+name: mat_init_q7_1x1
+entry: arm_mat_init_q7
+params:
+  rows: 1
+  cols: 1
+---
+schema: hct/descriptor/1
+name: mat_init_q7_3x5
+entry: arm_mat_init_q7
+params:
+  rows: 3
+  cols: 5
+---
+schema: hct/descriptor/1
+name: mat_init_q7_16x1
+entry: arm_mat_init_q7
+params:
+  rows: 16
+  cols: 1
+---
+schema: hct/descriptor/1
+name: mat_init_q7_65535x2
+entry: arm_mat_init_q7
+params:
+  rows: 65535
+  cols: 2

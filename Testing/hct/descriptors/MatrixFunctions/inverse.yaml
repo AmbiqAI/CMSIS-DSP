@@ -1,0 +1,419 @@
+schema: hct/descriptor/1
+name: mat_inverse_f32_1x1_general
+entry: arm_mat_inverse_f32
+params:
+  n: 1
+  values: general
+---
+schema: hct/descriptor/1
+name: mat_inverse_f32_2x2_general
+entry: arm_mat_inverse_f32
+params:
+  n: 2
+  values: general
+---
+schema: hct/descriptor/1
+name: mat_inverse_f32_3x3_general
+entry: arm_mat_inverse_f32
+params:
+  n: 3
+  values: general
+---
+schema: hct/descriptor/1
+name: mat_inverse_f32_4x4_general
+entry: arm_mat_inverse_f32
+params:
+  n: 4
+  values: general
+---
+schema: hct/descriptor/1
+name: mat_inverse_f32_5x5_general
+entry: arm_mat_inverse_f32
+params:
+  n: 5
+  values: general
+---
+schema: hct/descriptor/1
+name: mat_inverse_f32_6x6_general
+entry: arm_mat_inverse_f32
+params:
+  n: 6
+  values: general
+---
+schema: hct/descriptor/1
+name: mat_inverse_f32_7x7_general
+entry: arm_mat_inverse_f32
+params:
+  n: 7
+  values: general
+---
+schema: hct/descriptor/1
+name: mat_inverse_f32_8x8_general
+entry: arm_mat_inverse_f32
+params:
+  n: 8
+  values: general
+---
+schema: hct/descriptor/1
+name: mat_inverse_f32_9x9_general
+entry: arm_mat_inverse_f32
+params:
+  n: 9
+  values: general
+---
+schema: hct/descriptor/1
+name: mat_inverse_f32_12x12_general
+entry: arm_mat_inverse_f32
+params:
+  n: 12
+  values: general
+---
+schema: hct/descriptor/1
+name: mat_inverse_f32_1x1_scaled
+entry: arm_mat_inverse_f32
+params:
+  n: 1
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_inverse_f32_2x2_scaled
+entry: arm_mat_inverse_f32
+params:
+  n: 2
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_inverse_f32_3x3_scaled
+entry: arm_mat_inverse_f32
+params:
+  n: 3
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_inverse_f32_4x4_scaled
+entry: arm_mat_inverse_f32
+params:
+  n: 4
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_inverse_f32_5x5_scaled
+entry: arm_mat_inverse_f32
+params:
+  n: 5
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_inverse_f32_6x6_scaled
+entry: arm_mat_inverse_f32
+params:
+  n: 6
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_inverse_f32_7x7_scaled
+entry: arm_mat_inverse_f32
+params:
+  n: 7
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_inverse_f32_8x8_scaled
+entry: arm_mat_inverse_f32
+params:
+  n: 8
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_inverse_f32_9x9_scaled
+entry: arm_mat_inverse_f32
+params:
+  n: 9
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_inverse_f32_12x12_scaled
+entry: arm_mat_inverse_f32
+params:
+  n: 12
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_inverse_f32_1x1_perm
+entry: arm_mat_inverse_f32
+params:
+  n: 1
+  values: perm
+---
+schema: hct/descriptor/1
+name: mat_inverse_f32_2x2_perm
+entry: arm_mat_inverse_f32
+params:
+  n: 2
+  values: perm
+---
+schema: hct/descriptor/1
+name: mat_inverse_f32_3x3_perm
+entry: arm_mat_inverse_f32
+params:
+  n: 3
+  values: perm
+---
+schema: hct/descriptor/1
+name: mat_inverse_f32_4x4_perm
+entry: arm_mat_inverse_f32
+params:
+  n: 4
+  values: perm
+---
+schema: hct/descriptor/1
+name: mat_inverse_f32_5x5_perm
+entry: arm_mat_inverse_f32
+params:
+  n: 5
+  values: perm
+---
+schema: hct/descriptor/1
+name: mat_inverse_f32_6x6_perm
+entry: arm_mat_inverse_f32
+params:
+  n: 6
+  values: perm
+---
+schema: hct/descriptor/1
+name: mat_inverse_f32_7x7_perm
+entry: arm_mat_inverse_f32
+params:
+  n: 7
+  values: perm
+---
+schema: hct/descriptor/1
+name: mat_inverse_f32_8x8_perm
+entry: arm_mat_inverse_f32
+params:
+  n: 8
+  values: perm
+---
+schema: hct/descriptor/1
+name: mat_inverse_f32_9x9_perm
+entry: arm_mat_inverse_f32
+params:
+  n: 9
+  values: perm
+---
+schema: hct/descriptor/1
+name: mat_inverse_f32_12x12_perm
+entry: arm_mat_inverse_f32
+params:
+  n: 12
+  values: perm
+---
+schema: hct/descriptor/1
+name: mat_inverse_f64_1x1_general
+entry: arm_mat_inverse_f64
+params:
+  n: 1
+  values: general
+---
+schema: hct/descriptor/1
+name: mat_inverse_f64_2x2_general
+entry: arm_mat_inverse_f64
+params:
+  n: 2
+  values: general
+---
+schema: hct/descriptor/1
+name: mat_inverse_f64_3x3_general
+entry: arm_mat_inverse_f64
+params:
+  n: 3
+  values: general
+---
+schema: hct/descriptor/1
+name: mat_inverse_f64_4x4_general
+entry: arm_mat_inverse_f64
+params:
+  n: 4
+  values: general
+---
+schema: hct/descriptor/1
+name: mat_inverse_f64_5x5_general
+entry: arm_mat_inverse_f64
+params:
+  n: 5
+  values: general
+---
+schema: hct/descriptor/1
+name: mat_inverse_f64_6x6_general
+entry: arm_mat_inverse_f64
+params:
+  n: 6
+  values: general
+---
+schema: hct/descriptor/1
+name: mat_inverse_f64_7x7_general
+entry: arm_mat_inverse_f64
+params:
+  n: 7
+  values: general
+---
+schema: hct/descriptor/1
+name: mat_inverse_f64_8x8_general
+entry: arm_mat_inverse_f64
+params:
+  n: 8
+  values: general
+---
+schema: hct/descriptor/1
+name: mat_inverse_f64_9x9_general
+entry: arm_mat_inverse_f64
+params:
+  n: 9
+  values: general
+---
+schema: hct/descriptor/1
+name: mat_inverse_f64_12x12_general
+entry: arm_mat_inverse_f64
+params:
+  n: 12
+  values: general
+---
+schema: hct/descriptor/1
+name: mat_inverse_f64_1x1_scaled
+entry: arm_mat_inverse_f64
+params:
+  n: 1
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_inverse_f64_2x2_scaled
+entry: arm_mat_inverse_f64
+params:
+  n: 2
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_inverse_f64_3x3_scaled
+entry: arm_mat_inverse_f64
+params:
+  n: 3
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_inverse_f64_4x4_scaled
+entry: arm_mat_inverse_f64
+params:
+  n: 4
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_inverse_f64_5x5_scaled
+entry: arm_mat_inverse_f64
+params:
+  n: 5
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_inverse_f64_6x6_scaled
+entry: arm_mat_inverse_f64
+params:
+  n: 6
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_inverse_f64_7x7_scaled
+entry: arm_mat_inverse_f64
+params:
+  n: 7
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_inverse_f64_8x8_scaled
+entry: arm_mat_inverse_f64
+params:
+  n: 8
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_inverse_f64_9x9_scaled
+entry: arm_mat_inverse_f64
+params:
+  n: 9
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_inverse_f64_12x12_scaled
+entry: arm_mat_inverse_f64
+params:
+  n: 12
+  values: scaled
+---
+schema: hct/descriptor/1
+name: mat_inverse_f64_1x1_perm
+entry: arm_mat_inverse_f64
+params:
+  n: 1
+  values: perm
+---
+schema: hct/descriptor/1
+name: mat_inverse_f64_2x2_perm
+entry: arm_mat_inverse_f64
+params:
+  n: 2
+  values: perm
+---
+schema: hct/descriptor/1
+name: mat_inverse_f64_3x3_perm
+entry: arm_mat_inverse_f64
+params:
+  n: 3
+  values: perm
+---
+schema: hct/descriptor/1
+name: mat_inverse_f64_4x4_perm
+entry: arm_mat_inverse_f64
+params:
+  n: 4
+  values: perm
+---
+schema: hct/descriptor/1
+name: mat_inverse_f64_5x5_perm
+entry: arm_mat_inverse_f64
+params:
+  n: 5
+  values: perm
+---
+schema: hct/descriptor/1
+name: mat_inverse_f64_6x6_perm
+entry: arm_mat_inverse_f64
+params:
+  n: 6
+  values: perm
+---
+schema: hct/descriptor/1
+name: mat_inverse_f64_7x7_perm
+entry: arm_mat_inverse_f64
+params:
+  n: 7
+  values: perm
+---
+schema: hct/descriptor/1
+name: mat_inverse_f64_8x8_perm
+entry: arm_mat_inverse_f64
+params:
+  n: 8
+  values: perm
+---
+schema: hct/descriptor/1
+name: mat_inverse_f64_9x9_perm
+entry: arm_mat_inverse_f64
+params:
+  n: 9
+  values: perm
+---
+schema: hct/descriptor/1
+name: mat_inverse_f64_12x12_perm
+entry: arm_mat_inverse_f64
+params:
+  n: 12
+  values: perm
