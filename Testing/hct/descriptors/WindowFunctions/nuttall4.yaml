@@ -1,0 +1,179 @@
+schema: hct/descriptor/1
+name: window_nuttall4_f32_n0
+entry: arm_nuttall4_f32
+params:
+  n: 0
+---
+schema: hct/descriptor/1
+name: window_nuttall4_f32_n1
+entry: arm_nuttall4_f32
+params:
+  n: 1
+---
+schema: hct/descriptor/1
+name: window_nuttall4_f32_n2
+entry: arm_nuttall4_f32
+params:
+  n: 2
+---
+schema: hct/descriptor/1
+name: window_nuttall4_f32_n3
+entry: arm_nuttall4_f32
+params:
+  n: 3
+---
+schema: hct/descriptor/1
+name: window_nuttall4_f32_n4
+entry: arm_nuttall4_f32
+params:
+  n: 4
+---
+schema: hct/descriptor/1
+name: window_nuttall4_f32_n5
+entry: arm_nuttall4_f32
+params:
+  n: 5
+---
+schema: hct/descriptor/1
+name: window_nuttall4_f32_n7
+entry: arm_nuttall4_f32
+params:
+  n: 7
+---
+schema: hct/descriptor/1
+name: window_nuttall4_f32_n8
+entry: arm_nuttall4_f32
+params:
+  n: 8
+---
+schema: hct/descriptor/1
+name: window_nuttall4_f32_n9
+entry: arm_nuttall4_f32
+params:
+  n: 9
+---
+schema: hct/descriptor/1
+name: window_nuttall4_f32_n16
+entry: arm_nuttall4_f32
+params:
+  n: 16
+---
+schema: hct/descriptor/1
+name: window_nuttall4_f32_n17
+entry: arm_nuttall4_f32
+params:
+  n: 17
+---
+schema: hct/descriptor/1
+name: window_nuttall4_f32_n33
+entry: arm_nuttall4_f32
+params:
+  n: 33
+---
+schema: hct/descriptor/1
+name: window_nuttall4_f32_n64
+entry: arm_nuttall4_f32
+params:
+  n: 64
+---
+schema: hct/descriptor/1
+name: window_nuttall4_f32_n255
+entry: arm_nuttall4_f32
+params:
+  n: 255
+---
+schema: hct/descriptor/1
+name: window_nuttall4_f32_n256
+entry: arm_nuttall4_f32
+params:
+  n: 256
+---
+schema: hct/descriptor/1
+name: window_nuttall4_f64_n0
+entry: arm_nuttall4_f64
+params:
+  n: 0
+---
+schema: hct/descriptor/1
+name: window_nuttall4_f64_n1
+entry: arm_nuttall4_f64
+params:
+  n: 1
+---
+schema: hct/descriptor/1
+name: window_nuttall4_f64_n2
+entry: arm_nuttall4_f64
+params:
+  n: 2
+---
+schema: hct/descriptor/1
+name: window_nuttall4_f64_n3
+entry: arm_nuttall4_f64
+params:
+  n: 3
+---
+schema: hct/descriptor/1
+name: window_nuttall4_f64_n4
+entry: arm_nuttall4_f64
+params:
+  n: 4
+---
+schema: hct/descriptor/1
+name: window_nuttall4_f64_n5
+entry: arm_nuttall4_f64
+params:
+  n: 5
+---
+schema: hct/descriptor/1
+name: window_nuttall4_f64_n7
+entry: arm_nuttall4_f64
+params:
+  n: 7
+---
+schema: hct/descriptor/1
+name: window_nuttall4_f64_n8
+entry: arm_nuttall4_f64
+params:
+  n: 8
+---
+schema: hct/descriptor/1
+name: window_nuttall4_f64_n9
+entry: arm_nuttall4_f64
+params:
+  n: 9
+---
+schema: hct/descriptor/1
+name: window_nuttall4_f64_n16
+entry: arm_nuttall4_f64
+params:
+  n: 16
+---
+schema: hct/descriptor/1
+name: window_nuttall4_f64_n17
+entry: arm_nuttall4_f64
+params:
+  n: 17
+---
+schema: hct/descriptor/1
+name: window_nuttall4_f64_n33
+entry: arm_nuttall4_f64
+params:
+  n: 33
+---
+schema: hct/descriptor/1
+name: window_nuttall4_f64_n64
+entry: arm_nuttall4_f64
+params:
+  n: 64
+---
+schema: hct/descriptor/1
+name: window_nuttall4_f64_n255
+entry: arm_nuttall4_f64
+params:
+  n: 255
+---
+schema: hct/descriptor/1
+name: window_nuttall4_f64_n256
+entry: arm_nuttall4_f64
+params:
+  n: 256

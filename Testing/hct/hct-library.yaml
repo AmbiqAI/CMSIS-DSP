@@ -39,7 +39,7 @@ pack:
   descriptors: descriptors
   modules: [basic_math, statistics, matrix, complex_math, fast_math, support, interpolation, controller_sin_cos,
             controller_clarke_park, controller_pid, transform_rfft_fixed, quaternion, transform, transform_mfcc,
-            matrix_decomp]
+            window, matrix_decomp]
 # The FVP tests link CMSISDSP from Source/ through target/CMakeLists.txt, which keeps float sums in source
 # order (-fno-associative-math) under hct's -Ofast, as the recorded goldens sum. Helium on cortex-m55;
 # float16 is left out where GCC has no MVE to lower it with (cortex-m55-dsp is the M55 with MVE turned off).
