@@ -86,16 +86,32 @@ class BayesEpsilonTest(unittest.TestCase):
     def setUpClass(cls):
         cls.svm_bayes = _load()
 
-    def test_f32_epsilon_changes_every_variance(self):
-        docs = [d for d in _descriptors("BayesFunctions/gaussian_naive_bayes.yaml") if d["entry"].endswith("_f32")]
-        self.assertTrue(docs)
-        for doc in docs:
-            for seed in range(4):
-                with self.subTest(case=doc["name"], seed=seed):
-                    instance = self.svm_bayes.bayes(_case(doc, seed))["instances"]["S"]["args"]
-                    sigma = instance["sigma"].astype(np.float32)
-                    epsilon = np.float32(instance["epsilon"])
-                    self.assertTrue(np.all(sigma + epsilon != sigma))
+    def _docs(self, suffix):
+        sb = self.svm_bayes
+        entry = f"arm_gaussian_naive_bayes_predict_{suffix}"
+        docs = [{"name": f"{suffix}_c{c}_d{d}_{draw}", "entry": entry,
+                 "params": {"classes": c, "dim": d, "values": "clear", "draw": draw}}
+                for c, d in sb.BAYES_SHAPES for draw in range(sb.DRAWS)]
+        return docs + [{"name": f"{suffix}_c{c}_d{d}_tie", "entry": entry,
+                        "params": {"classes": c, "dim": d, "values": "tie", "draw": 0}}
+                       for c, d in sb.BAYES_TIE_SHAPES]
+
+    def test_epsilon_changes_every_generated_variance(self):
+        for suffix, dtype in self.svm_bayes.DTYPES.items():
+            for doc in self._docs(suffix):
+                for seed in range(4):
+                    with self.subTest(case=doc["name"], seed=seed):
+                        instance = self.svm_bayes.bayes(_case(doc, seed))["instances"]["S"]["args"]
+                        sigma = instance["sigma"].astype(dtype)
+                        self.assertTrue(np.all((sigma >= 0.25) & (sigma <= 2.0)))
+                        self.assertTrue(np.all(sigma + dtype(instance["epsilon"]) != sigma))
+
+    def test_f16_epsilon_changes_every_half_variance_in_range(self):
+        values = np.arange(0x7C00, dtype=np.uint16).view(np.float16)
+        sigma = values[(values >= 0.25) & (values <= 2.0)]
+        self.assertEqual(sigma[-1], np.float16(2.0))
+        epsilon = np.float16(self.svm_bayes.BAYES_EPSILON["f16"])
+        self.assertTrue(np.all(sigma + epsilon != sigma))
 
 
 if __name__ == "__main__":

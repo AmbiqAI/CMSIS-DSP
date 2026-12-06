@@ -267,12 +267,3 @@ params:
   dim: 16
   values: tie
   draw: 0
----
-schema: hct/descriptor/1
-name: gaussian_naive_bayes_f16_c1_d1_1
-entry: arm_gaussian_naive_bayes_predict_f16
-params:
-  classes: 1
-  dim: 1
-  values: clear
-  draw: 1

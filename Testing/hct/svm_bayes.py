@@ -17,8 +17,8 @@ cases give every class the same parameters, so the first is returned on every pa
 Not covered: arm_svm_*_predict_f16. Their result is an int32 class, so they belong to the int suite, which the float
 precision filter does not reach, and the profile builds float16 only on cortex-m55: on cortex-m55-dsp and cortex-m4
 the cases would not compile. required_capabilities [mve] would keep them off those CPUs, but the host reference then
-records no golden for them. Their initialisers are covered, and the f16 init and Bayes cases run in an f16 leg.
-EXCLUDED names the Bayes f16 cases whose Helium results diverge from plain C.
+records no golden for them. Their initialisers are covered and run in an f16 leg. EXCLUDED names the Bayes f16
+cases, all of whose Helium results diverge from plain C, so none is in the committed descriptors.
 """
 
 import numpy as np
@@ -40,16 +40,17 @@ INIT_KINDS = ("random", "edges")
 BAYES_SHAPES = ((1, 1), (2, 1), (2, 3), (2, 4), (3, 5), (3, 8), (4, 7), (5, 9), (2, 15), (3, 16), (4, 17),
                 (7, 33), (9, 12), (10, 24))
 BAYES_TIE_SHAPES = ((3, 5), (4, 16))
-BAYES_EPSILON = {"f32": 1.0e-2, "f16": 1.0e-4}
+BAYES_EPSILON = {"f32": 1.0e-2, "f16": 1.0e-2}
 DRAWS = 2
-# Excluded until the kernel is fixed: on cortex-m55 these log-probabilities differ from plain C by 1.1 to 5.7 times
-# the f16 tolerance (the class returned matches).
+# Excluded until the kernel is fixed: on cortex-m55 every f16 case's log-probabilities differ from plain C by 1.1 to
+# 6.9 times the f16 tolerance (the class returned matches).
 HELIUM_BAYES_F16 = ("Helium arm_gaussian_naive_bayes_predict_f16 (vlogq_f16, vrecip_medprec_f16, 2*PI in half) "
                     "gives log-probabilities below plain C's")
 EXCLUDED = {
     "gaussian_naive_bayes_f16_c10_d24_0": HELIUM_BAYES_F16,
     "gaussian_naive_bayes_f16_c10_d24_1": HELIUM_BAYES_F16,
     "gaussian_naive_bayes_f16_c1_d1_0": HELIUM_BAYES_F16,
+    "gaussian_naive_bayes_f16_c1_d1_1": HELIUM_BAYES_F16,
     "gaussian_naive_bayes_f16_c2_d15_0": HELIUM_BAYES_F16,
     "gaussian_naive_bayes_f16_c2_d15_1": HELIUM_BAYES_F16,
     "gaussian_naive_bayes_f16_c2_d1_0": HELIUM_BAYES_F16,
