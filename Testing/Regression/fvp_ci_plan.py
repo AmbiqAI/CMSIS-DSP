@@ -42,7 +42,8 @@ FAST_MATH_F16 = ['arm_vlog_f16.c', 'arm_vexp_f16.c']
 KULLBACK_LEIBLER_TYPES = ['f16', 'f32']
 # The kernels the helium-order host reference stands for (Testing/hct/host_reference/CMakeLists.txt): float, then
 # fixed-point FFTs.
-HELIUM_ORDER = [CM + 'arm_cmplx_mult_cmplx_f32.c', MA + 'arm_mat_cmplx_mult_f32.c', MA + 'arm_mat_vec_mult_f32.c']
+HELIUM_ORDER = [CM + 'arm_cmplx_mult_cmplx_f32.c', MA + 'arm_mat_cmplx_mult_f32.c', MA + 'arm_mat_vec_mult_f32.c',
+                FI + 'arm_biquad_cascade_df1_f32.c']
 HELIUM_FFT = [f'arm_{k}_{t}.c' for t in ('q15', 'q31') for k in ('cfft', 'rfft')]
 CMPLX_MULT_TYPES = ['f32', 'f16', 'q31', 'q15']
 MULT_TYPES = ['q31', 'opt_q31', 'q15', 'q7']
@@ -195,7 +196,9 @@ RUNNERS = [
      'control': [a for t in CFFT_TYPES for a in ('--source', '@' + TR + f'arm_cfft_{t}.c')]},
     # The plain C sources helia-core-tester records the cortex-m55 goldens from, against the Helium kernels.
     {'name': 'mve_helium_order_reference', 'script': 'run_mve_helium_order_reference.py', 'args': [],
-     'opts': O2_O3, 'compilers': BOTH, 'paths': HELIUM_ORDER + [HO + f.rsplit('/', 1)[1] for f in HELIUM_ORDER],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': HELIUM_ORDER + [HO + f.rsplit('/', 1)[1] for f in HELIUM_ORDER]
+     + [FI + 'arm_biquad_cascade_df1_init_f32.c'],
      'control': ['--control', 'source-order']},
     {'name': 'mve_fixed_fft_reference', 'script': 'run_mve_fixed_fft_reference.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH,
