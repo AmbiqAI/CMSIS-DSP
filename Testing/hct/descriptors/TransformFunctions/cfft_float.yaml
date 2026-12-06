@@ -1,0 +1,1189 @@
+schema: hct/descriptor/1
+name: cfft_f64_n16_forward_b0_unit
+entry: arm_cfft_f64
+params:
+  n: 16
+  ifft: 0
+  bitrev: 0
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n16_forward_b1_unit
+entry: arm_cfft_f64
+params:
+  n: 16
+  ifft: 0
+  bitrev: 1
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n16_forward_b1_wide
+entry: arm_cfft_f64
+params:
+  n: 16
+  ifft: 0
+  bitrev: 1
+  values: wide
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n16_forward_b1_impulses
+entry: arm_cfft_f64
+params:
+  n: 16
+  ifft: 0
+  bitrev: 1
+  values: impulses
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f64_n16_inverse_b0_unit
+entry: arm_cfft_f64
+params:
+  n: 16
+  ifft: 1
+  bitrev: 0
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n16_inverse_b1_unit
+entry: arm_cfft_f64
+params:
+  n: 16
+  ifft: 1
+  bitrev: 1
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n16_inverse_b1_wide
+entry: arm_cfft_f64
+params:
+  n: 16
+  ifft: 1
+  bitrev: 1
+  values: wide
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n16_inverse_b1_impulses
+entry: arm_cfft_f64
+params:
+  n: 16
+  ifft: 1
+  bitrev: 1
+  values: impulses
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f64_n32_forward_b0_unit
+entry: arm_cfft_f64
+params:
+  n: 32
+  ifft: 0
+  bitrev: 0
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n32_forward_b1_unit
+entry: arm_cfft_f64
+params:
+  n: 32
+  ifft: 0
+  bitrev: 1
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n32_forward_b1_wide
+entry: arm_cfft_f64
+params:
+  n: 32
+  ifft: 0
+  bitrev: 1
+  values: wide
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n32_forward_b1_impulses
+entry: arm_cfft_f64
+params:
+  n: 32
+  ifft: 0
+  bitrev: 1
+  values: impulses
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f64_n32_inverse_b0_unit
+entry: arm_cfft_f64
+params:
+  n: 32
+  ifft: 1
+  bitrev: 0
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n32_inverse_b1_unit
+entry: arm_cfft_f64
+params:
+  n: 32
+  ifft: 1
+  bitrev: 1
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n32_inverse_b1_wide
+entry: arm_cfft_f64
+params:
+  n: 32
+  ifft: 1
+  bitrev: 1
+  values: wide
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n32_inverse_b1_impulses
+entry: arm_cfft_f64
+params:
+  n: 32
+  ifft: 1
+  bitrev: 1
+  values: impulses
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f64_n64_forward_b0_unit
+entry: arm_cfft_f64
+params:
+  n: 64
+  ifft: 0
+  bitrev: 0
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n64_forward_b1_unit
+entry: arm_cfft_f64
+params:
+  n: 64
+  ifft: 0
+  bitrev: 1
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n64_forward_b1_wide
+entry: arm_cfft_f64
+params:
+  n: 64
+  ifft: 0
+  bitrev: 1
+  values: wide
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n64_forward_b1_impulses
+entry: arm_cfft_f64
+params:
+  n: 64
+  ifft: 0
+  bitrev: 1
+  values: impulses
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f64_n64_inverse_b0_unit
+entry: arm_cfft_f64
+params:
+  n: 64
+  ifft: 1
+  bitrev: 0
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n64_inverse_b1_unit
+entry: arm_cfft_f64
+params:
+  n: 64
+  ifft: 1
+  bitrev: 1
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n64_inverse_b1_wide
+entry: arm_cfft_f64
+params:
+  n: 64
+  ifft: 1
+  bitrev: 1
+  values: wide
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n64_inverse_b1_impulses
+entry: arm_cfft_f64
+params:
+  n: 64
+  ifft: 1
+  bitrev: 1
+  values: impulses
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f64_n128_forward_b0_unit
+entry: arm_cfft_f64
+params:
+  n: 128
+  ifft: 0
+  bitrev: 0
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n128_forward_b1_unit
+entry: arm_cfft_f64
+params:
+  n: 128
+  ifft: 0
+  bitrev: 1
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n128_forward_b1_wide
+entry: arm_cfft_f64
+params:
+  n: 128
+  ifft: 0
+  bitrev: 1
+  values: wide
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n128_forward_b1_impulses
+entry: arm_cfft_f64
+params:
+  n: 128
+  ifft: 0
+  bitrev: 1
+  values: impulses
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f64_n128_inverse_b0_unit
+entry: arm_cfft_f64
+params:
+  n: 128
+  ifft: 1
+  bitrev: 0
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n128_inverse_b1_unit
+entry: arm_cfft_f64
+params:
+  n: 128
+  ifft: 1
+  bitrev: 1
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n128_inverse_b1_wide
+entry: arm_cfft_f64
+params:
+  n: 128
+  ifft: 1
+  bitrev: 1
+  values: wide
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n128_inverse_b1_impulses
+entry: arm_cfft_f64
+params:
+  n: 128
+  ifft: 1
+  bitrev: 1
+  values: impulses
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f64_n256_forward_b0_unit
+entry: arm_cfft_f64
+params:
+  n: 256
+  ifft: 0
+  bitrev: 0
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n256_forward_b1_unit
+entry: arm_cfft_f64
+params:
+  n: 256
+  ifft: 0
+  bitrev: 1
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n256_forward_b1_wide
+entry: arm_cfft_f64
+params:
+  n: 256
+  ifft: 0
+  bitrev: 1
+  values: wide
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n256_forward_b1_impulses
+entry: arm_cfft_f64
+params:
+  n: 256
+  ifft: 0
+  bitrev: 1
+  values: impulses
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f64_n256_inverse_b0_unit
+entry: arm_cfft_f64
+params:
+  n: 256
+  ifft: 1
+  bitrev: 0
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n256_inverse_b1_unit
+entry: arm_cfft_f64
+params:
+  n: 256
+  ifft: 1
+  bitrev: 1
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n256_inverse_b1_wide
+entry: arm_cfft_f64
+params:
+  n: 256
+  ifft: 1
+  bitrev: 1
+  values: wide
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n256_inverse_b1_impulses
+entry: arm_cfft_f64
+params:
+  n: 256
+  ifft: 1
+  bitrev: 1
+  values: impulses
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f64_n512_forward_b0_unit
+entry: arm_cfft_f64
+params:
+  n: 512
+  ifft: 0
+  bitrev: 0
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n512_forward_b1_unit
+entry: arm_cfft_f64
+params:
+  n: 512
+  ifft: 0
+  bitrev: 1
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n512_forward_b1_wide
+entry: arm_cfft_f64
+params:
+  n: 512
+  ifft: 0
+  bitrev: 1
+  values: wide
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n512_forward_b1_impulses
+entry: arm_cfft_f64
+params:
+  n: 512
+  ifft: 0
+  bitrev: 1
+  values: impulses
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f64_n512_inverse_b0_unit
+entry: arm_cfft_f64
+params:
+  n: 512
+  ifft: 1
+  bitrev: 0
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n512_inverse_b1_unit
+entry: arm_cfft_f64
+params:
+  n: 512
+  ifft: 1
+  bitrev: 1
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n512_inverse_b1_wide
+entry: arm_cfft_f64
+params:
+  n: 512
+  ifft: 1
+  bitrev: 1
+  values: wide
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n512_inverse_b1_impulses
+entry: arm_cfft_f64
+params:
+  n: 512
+  ifft: 1
+  bitrev: 1
+  values: impulses
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f64_n1024_forward_b0_unit
+entry: arm_cfft_f64
+params:
+  n: 1024
+  ifft: 0
+  bitrev: 0
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n1024_forward_b1_unit
+entry: arm_cfft_f64
+params:
+  n: 1024
+  ifft: 0
+  bitrev: 1
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n1024_forward_b1_wide
+entry: arm_cfft_f64
+params:
+  n: 1024
+  ifft: 0
+  bitrev: 1
+  values: wide
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n1024_forward_b1_impulses
+entry: arm_cfft_f64
+params:
+  n: 1024
+  ifft: 0
+  bitrev: 1
+  values: impulses
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f64_n1024_inverse_b0_unit
+entry: arm_cfft_f64
+params:
+  n: 1024
+  ifft: 1
+  bitrev: 0
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n1024_inverse_b1_unit
+entry: arm_cfft_f64
+params:
+  n: 1024
+  ifft: 1
+  bitrev: 1
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n1024_inverse_b1_wide
+entry: arm_cfft_f64
+params:
+  n: 1024
+  ifft: 1
+  bitrev: 1
+  values: wide
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n1024_inverse_b1_impulses
+entry: arm_cfft_f64
+params:
+  n: 1024
+  ifft: 1
+  bitrev: 1
+  values: impulses
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f64_n2048_forward_b0_unit
+entry: arm_cfft_f64
+params:
+  n: 2048
+  ifft: 0
+  bitrev: 0
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n2048_forward_b1_unit
+entry: arm_cfft_f64
+params:
+  n: 2048
+  ifft: 0
+  bitrev: 1
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n2048_forward_b1_wide
+entry: arm_cfft_f64
+params:
+  n: 2048
+  ifft: 0
+  bitrev: 1
+  values: wide
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n2048_forward_b1_impulses
+entry: arm_cfft_f64
+params:
+  n: 2048
+  ifft: 0
+  bitrev: 1
+  values: impulses
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f64_n2048_inverse_b0_unit
+entry: arm_cfft_f64
+params:
+  n: 2048
+  ifft: 1
+  bitrev: 0
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n2048_inverse_b1_unit
+entry: arm_cfft_f64
+params:
+  n: 2048
+  ifft: 1
+  bitrev: 1
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n2048_inverse_b1_wide
+entry: arm_cfft_f64
+params:
+  n: 2048
+  ifft: 1
+  bitrev: 1
+  values: wide
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n2048_inverse_b1_impulses
+entry: arm_cfft_f64
+params:
+  n: 2048
+  ifft: 1
+  bitrev: 1
+  values: impulses
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f64_n4096_forward_b0_unit
+entry: arm_cfft_f64
+params:
+  n: 4096
+  ifft: 0
+  bitrev: 0
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n4096_forward_b1_unit
+entry: arm_cfft_f64
+params:
+  n: 4096
+  ifft: 0
+  bitrev: 1
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n4096_forward_b1_wide
+entry: arm_cfft_f64
+params:
+  n: 4096
+  ifft: 0
+  bitrev: 1
+  values: wide
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n4096_forward_b1_impulses
+entry: arm_cfft_f64
+params:
+  n: 4096
+  ifft: 0
+  bitrev: 1
+  values: impulses
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f64_n4096_inverse_b0_unit
+entry: arm_cfft_f64
+params:
+  n: 4096
+  ifft: 1
+  bitrev: 0
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n4096_inverse_b1_unit
+entry: arm_cfft_f64
+params:
+  n: 4096
+  ifft: 1
+  bitrev: 1
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n4096_inverse_b1_wide
+entry: arm_cfft_f64
+params:
+  n: 4096
+  ifft: 1
+  bitrev: 1
+  values: wide
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f64_n4096_inverse_b1_impulses
+entry: arm_cfft_f64
+params:
+  n: 4096
+  ifft: 1
+  bitrev: 1
+  values: impulses
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f64_n100_unsupported_length
+entry: arm_cfft_f64
+params:
+  n: 100
+  ifft: 0
+  bitrev: 1
+  values: unit
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f64_n8192_unsupported_length
+entry: arm_cfft_f64
+params:
+  n: 8192
+  ifft: 0
+  bitrev: 1
+  values: unit
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f32_n16_forward_b1_unit
+entry: arm_cfft_f32
+params:
+  n: 16
+  ifft: 0
+  bitrev: 1
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f32_n16_forward_b1_wide
+entry: arm_cfft_f32
+params:
+  n: 16
+  ifft: 0
+  bitrev: 1
+  values: wide
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f32_n16_forward_b1_impulses
+entry: arm_cfft_f32
+params:
+  n: 16
+  ifft: 0
+  bitrev: 1
+  values: impulses
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f32_n16_inverse_b1_unit
+entry: arm_cfft_f32
+params:
+  n: 16
+  ifft: 1
+  bitrev: 1
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f32_n16_inverse_b1_impulses
+entry: arm_cfft_f32
+params:
+  n: 16
+  ifft: 1
+  bitrev: 1
+  values: impulses
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f32_n32_forward_b1_unit
+entry: arm_cfft_f32
+params:
+  n: 32
+  ifft: 0
+  bitrev: 1
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f32_n32_forward_b1_impulses
+entry: arm_cfft_f32
+params:
+  n: 32
+  ifft: 0
+  bitrev: 1
+  values: impulses
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f32_n32_inverse_b1_unit
+entry: arm_cfft_f32
+params:
+  n: 32
+  ifft: 1
+  bitrev: 1
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f32_n32_inverse_b1_wide
+entry: arm_cfft_f32
+params:
+  n: 32
+  ifft: 1
+  bitrev: 1
+  values: wide
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f32_n32_inverse_b1_impulses
+entry: arm_cfft_f32
+params:
+  n: 32
+  ifft: 1
+  bitrev: 1
+  values: impulses
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f32_n64_forward_b1_unit
+entry: arm_cfft_f32
+params:
+  n: 64
+  ifft: 0
+  bitrev: 1
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f32_n64_forward_b1_impulses
+entry: arm_cfft_f32
+params:
+  n: 64
+  ifft: 0
+  bitrev: 1
+  values: impulses
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f32_n64_inverse_b1_unit
+entry: arm_cfft_f32
+params:
+  n: 64
+  ifft: 1
+  bitrev: 1
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f32_n64_inverse_b1_wide
+entry: arm_cfft_f32
+params:
+  n: 64
+  ifft: 1
+  bitrev: 1
+  values: wide
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f32_n64_inverse_b1_impulses
+entry: arm_cfft_f32
+params:
+  n: 64
+  ifft: 1
+  bitrev: 1
+  values: impulses
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f32_n128_forward_b1_unit
+entry: arm_cfft_f32
+params:
+  n: 128
+  ifft: 0
+  bitrev: 1
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f32_n128_forward_b1_impulses
+entry: arm_cfft_f32
+params:
+  n: 128
+  ifft: 0
+  bitrev: 1
+  values: impulses
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f32_n128_inverse_b1_unit
+entry: arm_cfft_f32
+params:
+  n: 128
+  ifft: 1
+  bitrev: 1
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f32_n128_inverse_b1_wide
+entry: arm_cfft_f32
+params:
+  n: 128
+  ifft: 1
+  bitrev: 1
+  values: wide
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f32_n128_inverse_b1_impulses
+entry: arm_cfft_f32
+params:
+  n: 128
+  ifft: 1
+  bitrev: 1
+  values: impulses
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f32_n256_forward_b1_unit
+entry: arm_cfft_f32
+params:
+  n: 256
+  ifft: 0
+  bitrev: 1
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f32_n256_forward_b1_impulses
+entry: arm_cfft_f32
+params:
+  n: 256
+  ifft: 0
+  bitrev: 1
+  values: impulses
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f32_n256_inverse_b1_unit
+entry: arm_cfft_f32
+params:
+  n: 256
+  ifft: 1
+  bitrev: 1
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f32_n256_inverse_b1_wide
+entry: arm_cfft_f32
+params:
+  n: 256
+  ifft: 1
+  bitrev: 1
+  values: wide
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f32_n256_inverse_b1_impulses
+entry: arm_cfft_f32
+params:
+  n: 256
+  ifft: 1
+  bitrev: 1
+  values: impulses
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f32_n512_forward_b1_unit
+entry: arm_cfft_f32
+params:
+  n: 512
+  ifft: 0
+  bitrev: 1
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f32_n512_forward_b1_impulses
+entry: arm_cfft_f32
+params:
+  n: 512
+  ifft: 0
+  bitrev: 1
+  values: impulses
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f32_n512_inverse_b1_unit
+entry: arm_cfft_f32
+params:
+  n: 512
+  ifft: 1
+  bitrev: 1
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f32_n512_inverse_b1_wide
+entry: arm_cfft_f32
+params:
+  n: 512
+  ifft: 1
+  bitrev: 1
+  values: wide
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f32_n512_inverse_b1_impulses
+entry: arm_cfft_f32
+params:
+  n: 512
+  ifft: 1
+  bitrev: 1
+  values: impulses
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f32_n1024_forward_b1_unit
+entry: arm_cfft_f32
+params:
+  n: 1024
+  ifft: 0
+  bitrev: 1
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f32_n1024_inverse_b1_unit
+entry: arm_cfft_f32
+params:
+  n: 1024
+  ifft: 1
+  bitrev: 1
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f32_n1024_inverse_b1_wide
+entry: arm_cfft_f32
+params:
+  n: 1024
+  ifft: 1
+  bitrev: 1
+  values: wide
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f32_n1024_inverse_b1_impulses
+entry: arm_cfft_f32
+params:
+  n: 1024
+  ifft: 1
+  bitrev: 1
+  values: impulses
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f32_n2048_forward_b1_unit
+entry: arm_cfft_f32
+params:
+  n: 2048
+  ifft: 0
+  bitrev: 1
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f32_n2048_inverse_b1_unit
+entry: arm_cfft_f32
+params:
+  n: 2048
+  ifft: 1
+  bitrev: 1
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f32_n2048_inverse_b1_wide
+entry: arm_cfft_f32
+params:
+  n: 2048
+  ifft: 1
+  bitrev: 1
+  values: wide
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f32_n2048_inverse_b1_impulses
+entry: arm_cfft_f32
+params:
+  n: 2048
+  ifft: 1
+  bitrev: 1
+  values: impulses
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f32_n4096_inverse_b1_unit
+entry: arm_cfft_f32
+params:
+  n: 4096
+  ifft: 1
+  bitrev: 1
+  values: unit
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f32_n4096_inverse_b1_wide
+entry: arm_cfft_f32
+params:
+  n: 4096
+  ifft: 1
+  bitrev: 1
+  values: wide
+  generic: 0
+---
+schema: hct/descriptor/1
+name: cfft_f32_n4096_inverse_b1_impulses
+entry: arm_cfft_f32
+params:
+  n: 4096
+  ifft: 1
+  bitrev: 1
+  values: impulses
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f32_n100_unsupported_length
+entry: arm_cfft_f32
+params:
+  n: 100
+  ifft: 0
+  bitrev: 1
+  values: unit
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f32_n8192_unsupported_length
+entry: arm_cfft_f32
+params:
+  n: 8192
+  ifft: 0
+  bitrev: 1
+  values: unit
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f16_n100_unsupported_length
+entry: arm_cfft_f16
+params:
+  n: 100
+  ifft: 0
+  bitrev: 1
+  values: unit
+  generic: 1
+---
+schema: hct/descriptor/1
+name: cfft_f16_n8192_unsupported_length
+entry: arm_cfft_f16
+params:
+  n: 8192
+  ifft: 0
+  bitrev: 1
+  values: unit
+  generic: 1
