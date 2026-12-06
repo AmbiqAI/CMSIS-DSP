@@ -1,4 +1,198 @@
 schema: hct/descriptor/1
+name: fastmath_sqrt_f16_edge_zero
+entry: arm_sqrt_f16
+params:
+  in: 0.0
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_f16_edge_mzero
+entry: arm_sqrt_f16
+params:
+  in: -0.0
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_f16_edge_p1
+entry: arm_sqrt_f16
+params:
+  in: 1.0
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_f16_edge_p0p25
+entry: arm_sqrt_f16
+params:
+  in: 0.25
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_f16_edge_p6p10352em05
+entry: arm_sqrt_f16
+params:
+  in: 6.103515625e-05
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_f16_edge_p1p52588em05
+entry: arm_sqrt_f16
+params:
+  in: 1.52587890625e-05
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_f16_edge_p65504
+entry: arm_sqrt_f16
+params:
+  in: 65504.0
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_f16_edge_m1
+entry: arm_sqrt_f16
+params:
+  in: -1.0
+expected_status: ARM_MATH_ARGUMENT_ERROR
+status_outputs: compared
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_f16_edge_m0p25
+entry: arm_sqrt_f16
+params:
+  in: -0.25
+expected_status: ARM_MATH_ARGUMENT_ERROR
+status_outputs: compared
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_f16_edge_m6p10352em05
+entry: arm_sqrt_f16
+params:
+  in: -6.103515625e-05
+expected_status: ARM_MATH_ARGUMENT_ERROR
+status_outputs: compared
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_f16_edge_m1p52588em05
+entry: arm_sqrt_f16
+params:
+  in: -1.52587890625e-05
+expected_status: ARM_MATH_ARGUMENT_ERROR
+status_outputs: compared
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_f16_edge_m65504
+entry: arm_sqrt_f16
+params:
+  in: -65504.0
+expected_status: ARM_MATH_ARGUMENT_ERROR
+status_outputs: compared
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_f16_unit0
+entry: arm_sqrt_f16
+params:
+  values: unit
+  draw: 0
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_f16_unit1
+entry: arm_sqrt_f16
+params:
+  values: unit
+  draw: 1
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_f16_unit2
+entry: arm_sqrt_f16
+params:
+  values: unit
+  draw: 2
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_f16_unit3
+entry: arm_sqrt_f16
+params:
+  values: unit
+  draw: 3
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_f16_unit4
+entry: arm_sqrt_f16
+params:
+  values: unit
+  draw: 4
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_f16_unit5
+entry: arm_sqrt_f16
+params:
+  values: unit
+  draw: 5
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_f16_unit6
+entry: arm_sqrt_f16
+params:
+  values: unit
+  draw: 6
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_f16_unit7
+entry: arm_sqrt_f16
+params:
+  values: unit
+  draw: 7
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_f16_wide0
+entry: arm_sqrt_f16
+params:
+  values: wide
+  draw: 0
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_f16_wide1
+entry: arm_sqrt_f16
+params:
+  values: wide
+  draw: 1
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_f16_wide2
+entry: arm_sqrt_f16
+params:
+  values: wide
+  draw: 2
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_f16_wide3
+entry: arm_sqrt_f16
+params:
+  values: wide
+  draw: 3
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_f16_wide4
+entry: arm_sqrt_f16
+params:
+  values: wide
+  draw: 4
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_f16_wide5
+entry: arm_sqrt_f16
+params:
+  values: wide
+  draw: 5
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_f16_wide6
+entry: arm_sqrt_f16
+params:
+  values: wide
+  draw: 6
+---
+schema: hct/descriptor/1
+name: fastmath_sqrt_f16_wide7
+entry: arm_sqrt_f16
+params:
+  values: wide
+  draw: 7
+---
+schema: hct/descriptor/1
 name: fastmath_sqrt_f32_edge_zero
 entry: arm_sqrt_f32
 params:

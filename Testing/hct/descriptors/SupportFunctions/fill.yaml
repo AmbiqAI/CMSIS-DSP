@@ -1,4 +1,200 @@
 schema: hct/descriptor/1
+name: support_fill_f16_n0_zero
+entry: arm_fill_f16
+params:
+  n: 0
+  value: 0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f16_n1_zero
+entry: arm_fill_f16
+params:
+  n: 1
+  value: 0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f16_n7_zero
+entry: arm_fill_f16
+params:
+  n: 7
+  value: 0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f16_n8_zero
+entry: arm_fill_f16
+params:
+  n: 8
+  value: 0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f16_n9_zero
+entry: arm_fill_f16
+params:
+  n: 9
+  value: 0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f16_n35_zero
+entry: arm_fill_f16
+params:
+  n: 35
+  value: 0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f16_n255_zero
+entry: arm_fill_f16
+params:
+  n: 255
+  value: 0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f16_n0_mzero
+entry: arm_fill_f16
+params:
+  n: 0
+  value: -0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f16_n1_mzero
+entry: arm_fill_f16
+params:
+  n: 1
+  value: -0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f16_n7_mzero
+entry: arm_fill_f16
+params:
+  n: 7
+  value: -0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f16_n8_mzero
+entry: arm_fill_f16
+params:
+  n: 8
+  value: -0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f16_n9_mzero
+entry: arm_fill_f16
+params:
+  n: 9
+  value: -0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f16_n35_mzero
+entry: arm_fill_f16
+params:
+  n: 35
+  value: -0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f16_n255_mzero
+entry: arm_fill_f16
+params:
+  n: 255
+  value: -0.0
+---
+schema: hct/descriptor/1
+name: support_fill_f16_n0_p1p5
+entry: arm_fill_f16
+params:
+  n: 0
+  value: 1.5
+---
+schema: hct/descriptor/1
+name: support_fill_f16_n1_p1p5
+entry: arm_fill_f16
+params:
+  n: 1
+  value: 1.5
+---
+schema: hct/descriptor/1
+name: support_fill_f16_n7_p1p5
+entry: arm_fill_f16
+params:
+  n: 7
+  value: 1.5
+---
+schema: hct/descriptor/1
+name: support_fill_f16_n8_p1p5
+entry: arm_fill_f16
+params:
+  n: 8
+  value: 1.5
+---
+schema: hct/descriptor/1
+name: support_fill_f16_n9_p1p5
+entry: arm_fill_f16
+params:
+  n: 9
+  value: 1.5
+---
+schema: hct/descriptor/1
+name: support_fill_f16_n35_p1p5
+entry: arm_fill_f16
+params:
+  n: 35
+  value: 1.5
+---
+schema: hct/descriptor/1
+name: support_fill_f16_n255_p1p5
+entry: arm_fill_f16
+params:
+  n: 255
+  value: 1.5
+---
+schema: hct/descriptor/1
+name: support_fill_f16_n0_mmax
+entry: arm_fill_f16
+params:
+  n: 0
+  value: -65504.0
+---
+schema: hct/descriptor/1
+name: support_fill_f16_n1_mmax
+entry: arm_fill_f16
+params:
+  n: 1
+  value: -65504.0
+---
+schema: hct/descriptor/1
+name: support_fill_f16_n7_mmax
+entry: arm_fill_f16
+params:
+  n: 7
+  value: -65504.0
+---
+schema: hct/descriptor/1
+name: support_fill_f16_n8_mmax
+entry: arm_fill_f16
+params:
+  n: 8
+  value: -65504.0
+---
+schema: hct/descriptor/1
+name: support_fill_f16_n9_mmax
+entry: arm_fill_f16
+params:
+  n: 9
+  value: -65504.0
+---
+schema: hct/descriptor/1
+name: support_fill_f16_n35_mmax
+entry: arm_fill_f16
+params:
+  n: 35
+  value: -65504.0
+---
+schema: hct/descriptor/1
+name: support_fill_f16_n255_mmax
+entry: arm_fill_f16
+params:
+  n: 255
+  value: -65504.0
+---
+schema: hct/descriptor/1
 name: support_fill_f32_n0_zero
 entry: arm_fill_f32
 params:

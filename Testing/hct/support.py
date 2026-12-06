@@ -20,7 +20,14 @@ lane count of the element type as basic_math does.
 - merge_sort: both directions on the same inputs; its work buffer holds blockSize values, and pSrc, which
   the contract marks in,out, is compared too.
 
-Not covered yet: float16, as its goldens are recorded on x86-64 only.
+- float16: copy, fill, weighted_average and barycenter as for float32; conversions between f16 and f32, f64
+  and from q15, whose edges into f16 hold rounding ties, the largest half, overflows to infinity, the smallest
+  normal and subnormal halves and a subnormal tie; and arm_typecast_f16_s16, one call per value, on bit
+  patterns of finite halves. The cases are in the float suite's f16 leg; their goldens are recorded on x86-64
+  only. arm_f16_to_q15 and arm_typecast_s16_f16 are not covered: their output is integer, so their cases
+  are in the int suite, which hct does not filter by float precision, and cortex-m55-dsp (fp16_execution in
+  hct, DISABLEFLOAT16 in this build) would build them; the only capability that excludes it, mve, also stops
+  the host reference recording their goldens.
 """
 
 import numpy as np
@@ -35,15 +42,31 @@ FAMILY = "SupportFunctions"
 PREFIX = "support"
 FIXED = ("q7", "q15", "q31")
 # The entry's suffix for float32 is "float" in the conversion names.
-NAMES = {"q7": "q7", "q15": "q15", "q31": "q31", "f32": "float", "f64": "f64"}
+NAMES = {"q7": "q7", "q15": "q15", "q31": "q31", "f16": "f16", "f32": "float", "f64": "f64"}
 CONVERSIONS = (
     ("f32", "q31"), ("f32", "q15"), ("f32", "q7"), ("f32", "f64"),
     ("f64", "q31"), ("f64", "q15"), ("f64", "q7"), ("f64", "f32"),
     ("q31", "f32"), ("q31", "f64"), ("q31", "q15"), ("q31", "q7"),
     ("q15", "f32"), ("q15", "f64"), ("q15", "q31"), ("q15", "q7"),
     ("q7", "f32"), ("q7", "f64"), ("q7", "q31"), ("q7", "q15"),
+    ("f16", "f32"), ("f16", "f64"), ("f32", "f16"), ("f64", "f16"), ("q15", "f16"),
 )
-COPY_FILL = ("f32", "f64", "q7", "q15", "q31")
+COPY_FILL = ("f16", "f32", "f64", "q7", "q15", "q31")
+AVERAGE_FLOATS = ("f16", "f32")
+# float16 cases whose cortex-m55 result differs from the plain C reference, left out until the kernels are fixed.
+F16_DIVERGENT = {
+    # The Helium loop loads eight values but advances pIn and pW by four, so it averages the wrong elements.
+    **dict.fromkeys((
+        "support_weighted_average_f16_n255_unit", "support_weighted_average_f16_n255_wide",
+        "support_weighted_average_f16_n35_unit", "support_weighted_average_f16_n35_wide",
+        "support_weighted_average_f16_n9_unit", "support_weighted_average_f16_n9_wide"), "pointer step"),
+    # The Helium path fuses each weighted add in half precision (vfmaq, four vectors per pass), which rounds
+    # differently from plain C by more than 1 ulp here.
+    "support_barycenter_f16_v9_d8_unit": "lane order",
+}
+# Bit patterns of finite halves: zero, -0, one, -1, the smallest subnormal, the smallest normal, the largest,
+# its negative, and 1/3.
+TYPECAST_BITS = (0x0000, -0x8000, 0x3C00, -0x4400, 0x0001, 0x0400, 0x7BFF, -0x0401, 0x3555)
 SORT_ALGS = ("ARM_SORT_BITONIC", "ARM_SORT_BUBBLE", "ARM_SORT_HEAP", "ARM_SORT_INSERTION", "ARM_SORT_QUICK",
              "ARM_SORT_SELECTION")
 SORT_DIRS = ("ARM_SORT_ASCENDING", "ARM_SORT_DESCENDING")
@@ -89,7 +112,17 @@ def _float_to_fixed_edges(dst):
             1.0 - half, -(1.0 - half)]
 
 
-def _float_edges(src):
+def _half_edges():
+    """Edges of a float source converted to f16."""
+    ulp = 2.0 ** -10
+    return [0.0, -0.0, 1.0, -1.0, 1.0 + ulp / 2, 1.0 + 3 * ulp / 2, -(1.0 + ulp / 2), 65504.0, -65504.0,
+            65519.0, 65520.0, -65520.0, 1.0e5, 2.0 ** -14, 2.0 ** -24, 2.0 ** -25, 3 * 2.0 ** -26, 1.0 / 3.0,
+            1.0e-30]
+
+
+def _float_edges(src, dst=None):
+    if dst == "f16":
+        return _half_edges()
     info = np.finfo(_dtype(src))
     if src == "f64":
         f32 = np.finfo(np.float32)
@@ -105,7 +138,7 @@ def _source_values(case, src, dst, n):
     dtype = _dtype(src)
     if src in bm.FLOATS:
         if kind == "edges":
-            edges = _float_to_fixed_edges(dst) if dst in FIXED else _float_edges(src)
+            edges = _float_to_fixed_edges(dst) if dst in FIXED else _float_edges(src, dst)
             return _tiled(case, edges, n, dtype)
         if kind == "unit":
             return case.rng.uniform(-1.0, 1.0, n).astype(dtype)
@@ -154,23 +187,44 @@ def fill(case):
     return CaseSpec(arrays={}, output="pDst", output_count=n, scalars={"value": value, "blockSize": n})
 
 
-def _weights(case, n):
-    return case.rng.uniform(2.0 ** -8, 1.0, n).astype(np.float32)
+def _weights(case, suffix, n):
+    return case.rng.uniform(2.0 ** -8, 1.0, n).astype(_dtype(suffix))
+
+
+def _average_suffix(entry, op):
+    suffix = entry[len(f"arm_{op}_"):]
+    if suffix not in AVERAGE_FLOATS:
+        raise PackError(f"{entry} is not a {op} this module generates")
+    return suffix
 
 
 def weighted_average(case):
+    suffix = _average_suffix(case.entry, "weighted_average")
     n = _n(case, 1)
-    return CaseSpec(arrays={"in": bm._values(case, "float32_t", n), "weights": _weights(case, n)},
+    return CaseSpec(arrays={"in": bm._values(case, bm.SUFFIXES[suffix], n), "weights": _weights(case, suffix, n)},
                     output="return", output_count=1, scalars={"blockSize": n})
 
 
 def barycenter(case):
+    suffix = _average_suffix(case.entry, "barycenter")
     vectors, dim = case.values.get("vectors"), case.values.get("dim")
     for name, v in (("vectors", vectors), ("dim", dim)):
         if isinstance(v, bool) or not isinstance(v, int) or v < 1:
             raise PackError(f"{case.name}: {name} must be a positive integer, got {v!r}")
-    return CaseSpec(arrays={"in": bm._values(case, "float32_t", vectors * dim), "weights": _weights(case, vectors)},
+    return CaseSpec(arrays={"in": bm._values(case, bm.SUFFIXES[suffix], vectors * dim),
+                            "weights": _weights(case, suffix, vectors)},
                     output="out", output_count=dim, scalars={"nbVectors": vectors, "vecDim": dim})
+
+
+def typecast(case):
+    if case.entry != "arm_typecast_f16_s16":
+        raise PackError(f"{case.entry} is not a typecast this module generates")
+    x = case.values.get("x")
+    if isinstance(x, bool) or not isinstance(x, int) or not -0x8000 <= x <= 0x7FFF:
+        raise PackError(f"{case.name}: x {x!r} is not an int16_t value")
+    if (x & 0x7C00) == 0x7C00:
+        raise PackError(f"{case.name}: x {x:#x} is the bit pattern of an infinity or a NaN")
+    return CaseSpec(arrays={}, output="return", output_count=1, scalars={"x": x})
 
 
 def _sort_values(case, n):
@@ -256,7 +310,7 @@ def descriptors(contracts):
     files = {}
 
     def add(stem, docs):
-        kept = [doc for doc in docs if doc["entry"] in functions]
+        kept = [doc for doc in docs if doc["entry"] in functions and doc["name"] not in F16_DIVERGENT]
         if kept:
             files.setdefault(f"{FAMILY}/{stem}.yaml", []).extend(kept)
 
@@ -270,11 +324,17 @@ def descriptors(contracts):
         # Both element types' lane counts, so the Helium loop over either width and its tail run.
         sizes = sorted(set(bm._sizes(bm.SUFFIXES[src])) | set(bm._sizes(bm.SUFFIXES[dst])))
         add("convert", _sweep(f"{NAMES[src]}_to_{NAMES[dst]}", entry, None, _conversion_kinds(src, dst), sizes))
-    sizes = [n for n in bm._sizes("float32_t") if n > 0]
-    add("weighted_average", _sweep("weighted_average_f32", "arm_weighted_average_f32", None, ("unit", "wide"),
-                                   sizes))
-    add("barycenter", [_doc(f"barycenter_f32_v{v}_d{d}_{kind}", "arm_barycenter_f32", vectors=v, dim=d, values=kind)
-                       for kind in ("unit", "wide") for v in (1, 3, 4, 5, 9) for d in (1, 3, 4, 5, 19)])
+    for suffix in AVERAGE_FLOATS:
+        sizes = [n for n in bm._sizes(bm.SUFFIXES[suffix]) if n > 0]
+        add("weighted_average", _sweep(f"weighted_average_{suffix}", f"arm_weighted_average_{suffix}", None,
+                                       ("unit", "wide"), sizes))
+        lanes = bm.LANES[bm.SUFFIXES[suffix]]
+        dims = sorted({1, 3, lanes - 1, lanes, lanes + 1, 19})
+        add("barycenter", [_doc(f"barycenter_{suffix}_v{v}_d{d}_{kind}", f"arm_barycenter_{suffix}", vectors=v, dim=d,
+                                values=kind)
+                           for kind in ("unit", "wide") for v in (1, 3, 4, 5, 9) for d in dims])
+    add("typecast", [_doc(f"typecast_f16_s16_{'m' if b < 0 else 'p'}{abs(b):04x}", "arm_typecast_f16_s16", x=b)
+                     for b in TYPECAST_BITS])
     for alg in SORT_ALGS:
         for direction in SORT_DIRS:
             add("sort", [_doc(f"sort_f32_{_short(alg)}_{_short(direction)}_n{n}_{kind}", "arm_sort_f32",
@@ -291,8 +351,10 @@ def register(pack):
     pack.generator("support.copy", copy, entries=[f"arm_copy_{s}" for s in COPY_FILL])
     pack.generator("support.fill", fill, entries=[f"arm_fill_{s}" for s in COPY_FILL])
     pack.generator("support.convert", convert, entries=list(CONVERSION_ENTRIES))
-    pack.generator("support.weighted_average", weighted_average, entries=["arm_weighted_average_f32"])
-    pack.generator("support.barycenter", barycenter, entries=["arm_barycenter_f32"])
+    pack.generator("support.weighted_average", weighted_average,
+                   entries=[f"arm_weighted_average_{s}" for s in AVERAGE_FLOATS])
+    pack.generator("support.barycenter", barycenter, entries=[f"arm_barycenter_{s}" for s in AVERAGE_FLOATS])
+    pack.generator("support.typecast", typecast, entries=["arm_typecast_f16_s16"])
     pack.generator("support.sort", sort, entries=["arm_sort_f32"])
     pack.generator("support.merge_sort", merge_sort, entries=["arm_merge_sort_f32"])
     pack.descriptor_source(descriptors)

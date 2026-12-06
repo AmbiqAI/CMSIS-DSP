@@ -1,4 +1,31 @@
 schema: hct/descriptor/1
+name: mat_cmplx_mult_f16_1x1x1_unit
+entry: arm_mat_cmplx_mult_f16
+params:
+  rows: 1
+  inner: 1
+  cols: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: mat_cmplx_mult_f16_1x1x1_wide
+entry: arm_mat_cmplx_mult_f16
+params:
+  rows: 1
+  inner: 1
+  cols: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: mat_cmplx_mult_f16_3x3x3_wide
+entry: arm_mat_cmplx_mult_f16
+params:
+  rows: 3
+  inner: 3
+  cols: 3
+  values: wide
+---
+schema: hct/descriptor/1
 name: mat_cmplx_mult_f32_1x1x1_unit
 entry: arm_mat_cmplx_mult_f32
 params:
