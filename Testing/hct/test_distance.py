@@ -117,6 +117,36 @@ class DistanceTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             dist._path_length([[dist.F32_MAX, dist.F32_MAX], [dist.F32_MAX, 0.0]])
 
+    def test_shape_refuses_non_integer_dimensions(self):
+        for rows, cols in ((3.0, 3), (3, 3.0), (True, 1), (1, True)):
+            with self.subTest(rows=rows, cols=cols), self.assertRaises(ValueError):
+                dist._shape(_case("arm_dtw_path_f32", rows=rows, cols=cols), dist.DTW_SHAPES + dist.PATH_SHAPES)
+        self.assertEqual(dist._shape(_case("arm_dtw_path_f32", rows=3, cols=3), dist.DTW_SHAPES), (3, 3))
+
+    @needs_numpy
+    def test_jensenshannon_operands_differ_at_one_element(self):
+        for suffix in ("f16", "f32"):
+            for kind in ("prob", "spread", "subnormal", "huge"):
+                for seed in range(16):
+                    with self.subTest(suffix=suffix, kind=kind, seed=seed):
+                        spec = dist.float_distance(_case(f"arm_jensenshannon_distance_{suffix}", seed=seed, n=1,
+                                                         values=kind))
+                        self.assertNotEqual(spec["arrays"]["pA"][0], spec["arrays"]["pB"][0])
+            info = np.finfo(dist._dtype(suffix))
+            boundary = {"subnormal": info.smallest_subnormal, "huge": info.max / 2}
+            for kind, value in boundary.items():
+                spec = dist.float_distance(_case(f"arm_jensenshannon_distance_{suffix}", n=1, values=kind))
+                self.assertEqual(spec["arrays"]["pA"][0], value.astype(dist._dtype(suffix)))
+
+    @needs_numpy
+    def test_jensenshannon_dominant_halves_the_mean(self):
+        for suffix in ("f16", "f32"):
+            dtype = dist._dtype(suffix)
+            spec = dist.float_distance(_case(f"arm_jensenshannon_distance_{suffix}", n=9, values="dominant"))
+            a, b = spec["arrays"]["pA"], spec["arrays"]["pB"]
+            np.testing.assert_array_equal(b, np.full(9, np.finfo(dtype).smallest_normal, dtype=dtype))
+            np.testing.assert_array_equal((a + b) / dtype(2), a / dtype(2))
+
     @needs_numpy
     def test_dtw_cases(self):
         spec = dist.dtw_path(_case("arm_dtw_path_f32", rows=4, cols=7, values="unit"))

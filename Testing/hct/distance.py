@@ -6,7 +6,9 @@ lanes+1, a typical block and a long one); a distance of empty vectors is not def
 the first element and runs away on 0), so 0 is left out. float16 runs where ARM_FLOAT16_SUPPORTED is set, which the
 target build sets on cortex-m55 only; its wide values stay within +-4 so that sums of squares and cubes do not
 overflow float16. Jensen-Shannon takes probabilities: positive values, as its documentation requires, including
-spread, subnormal, very large and equal vectors.
+spread, subnormal, very large and equal vectors; the subnormal and very large cases force their boundary value into pA
+only, so pB differs from pA at every size. In the dominant cases pB is the smallest normal number, so the mean of pA
+and pB is pA / 2 and the distance is about sqrt(sum(pA) * ln 2 / 2).
 
 Boolean distances take packed words. Every kernel reads the word after the last full one even when numberOfBools is a
 multiple of 32 (it then uses none of its bits), so each vector is given numberOfBools / 32 + 1 words.
@@ -49,7 +51,7 @@ FLOAT_OPS = {
     "minkowski": ("f16", "f32"),
 }
 KINDS = ("unit", "wide", "edges")
-JS_KINDS = ("prob", "spread", "subnormal", "huge", "equal")
+JS_KINDS = ("prob", "spread", "subnormal", "huge", "equal", "dominant")
 ORDERS = (1, 2, 3)
 BOOLEAN_OPS = ("dice", "hamming", "jaccard", "kulsinski", "rogerstanimoto", "russellrao", "sokalmichener",
                "sokalsneath", "yule")
@@ -72,7 +74,7 @@ MEAN_F32 = "Helium arm_mean_f32 sums in lane order; the centred in-place input d
 SUM_F16 = "Helium sums float16 in eight lanes; plain C rounds a running float16 sum, which differs by several ulp"
 MEAN_F16 = "Helium float16 mean and power sum in eight lanes; the centred inputs and the distance differ"
 POW_F16 = "Helium vpowq_f16 is up to 2 % off powf (n = 1, order 1: 1.9619 against 1.9219)"
-JS_F16 = ("Helium float16 Jensen-Shannon: 2 % to 90 % off plain C on ordinary input, 0 on subnormal input, 0.025 "
+JS_F16 = ("Helium float16 Jensen-Shannon: 0.15 % to 90 % off plain C on ordinary input, 0 on subnormal input, 0.025 "
           "for two equal one-element vectors")
 EXCLUDED = {
     "dist_braycurtis_f16_n255_unit": SUM_F16,
@@ -95,28 +97,35 @@ EXCLUDED = {
     "dist_correlation_f32_n255_wide": MEAN_F32,
     "dist_euclidean_f16_n255_wide": SUM_F16,
     "dist_jensenshannon_f16_n1_equal": JS_F16,
+    "dist_jensenshannon_f16_n1_huge": JS_F16,
     "dist_jensenshannon_f16_n1_prob": JS_F16,
     "dist_jensenshannon_f16_n1_spread": JS_F16,
+    "dist_jensenshannon_f16_n1_subnormal": JS_F16,
+    "dist_jensenshannon_f16_n255_dominant": JS_F16,
     "dist_jensenshannon_f16_n255_equal": JS_F16,
     "dist_jensenshannon_f16_n255_huge": JS_F16,
     "dist_jensenshannon_f16_n255_prob": JS_F16,
     "dist_jensenshannon_f16_n255_spread": JS_F16,
     "dist_jensenshannon_f16_n255_subnormal": JS_F16,
+    "dist_jensenshannon_f16_n35_dominant": JS_F16,
     "dist_jensenshannon_f16_n35_equal": JS_F16,
     "dist_jensenshannon_f16_n35_huge": JS_F16,
     "dist_jensenshannon_f16_n35_prob": JS_F16,
     "dist_jensenshannon_f16_n35_spread": JS_F16,
     "dist_jensenshannon_f16_n35_subnormal": JS_F16,
+    "dist_jensenshannon_f16_n7_dominant": JS_F16,
     "dist_jensenshannon_f16_n7_equal": JS_F16,
     "dist_jensenshannon_f16_n7_huge": JS_F16,
     "dist_jensenshannon_f16_n7_prob": JS_F16,
     "dist_jensenshannon_f16_n7_spread": JS_F16,
     "dist_jensenshannon_f16_n7_subnormal": JS_F16,
+    "dist_jensenshannon_f16_n8_dominant": JS_F16,
     "dist_jensenshannon_f16_n8_equal": JS_F16,
     "dist_jensenshannon_f16_n8_huge": JS_F16,
     "dist_jensenshannon_f16_n8_prob": JS_F16,
     "dist_jensenshannon_f16_n8_spread": JS_F16,
     "dist_jensenshannon_f16_n8_subnormal": JS_F16,
+    "dist_jensenshannon_f16_n9_dominant": JS_F16,
     "dist_jensenshannon_f16_n9_equal": JS_F16,
     "dist_jensenshannon_f16_n9_huge": JS_F16,
     "dist_jensenshannon_f16_n9_prob": JS_F16,
@@ -126,6 +135,7 @@ EXCLUDED = {
     "dist_jensenshannon_f32_n19_huge": JS_HUGE,
     "dist_jensenshannon_f32_n19_subnormal": JS_SUBNORMAL,
     "dist_jensenshannon_f32_n1_equal": JS_EQUAL,
+    "dist_jensenshannon_f32_n1_huge": JS_HUGE,
     "dist_jensenshannon_f32_n255_equal": JS_EQUAL,
     "dist_jensenshannon_f32_n255_huge": JS_HUGE,
     "dist_jensenshannon_f32_n255_subnormal": JS_SUBNORMAL,
@@ -235,7 +245,7 @@ def _floats(case, suffix, kind, n):
     return values.astype(dtype)
 
 
-def _probabilities(case, suffix, kind, n):
+def _probabilities(case, suffix, kind, n, boundary=True):
     dtype = _dtype(suffix)
     info = np.finfo(dtype)
     rng = case.rng
@@ -247,10 +257,12 @@ def _probabilities(case, suffix, kind, n):
         low = float(info.smallest_subnormal)
         tiny = rng.uniform(low, float(info.tiny), n)
         values = np.where(rng.random(n) < 0.5, tiny, rng.uniform(0.05, 1.0, n))
-        values[rng.integers(0, n)] = low
+        if boundary:
+            values[rng.integers(0, n)] = low
     elif kind == "huge":
         values = rng.uniform(float(info.max) / 8, float(info.max) / 2, n)
-        values[rng.integers(0, n)] = float(info.max) / 2
+        if boundary:
+            values[rng.integers(0, n)] = float(info.max) / 2
     else:
         raise PackError(f"{case.name}: values {kind!r} do not apply to Jensen-Shannon")
     values = values.astype(dtype)
@@ -265,8 +277,14 @@ def float_distance(case):
     kind = case.values.get("values")
     if op == "jensenshannon":
         kind = _choice(case, "values", JS_KINDS)
-        a = _probabilities(case, suffix, kind, n)
-        b = a.copy() if kind == "equal" else _probabilities(case, suffix, kind, n)
+        if kind == "dominant":
+            a = _probabilities(case, suffix, "prob", n)
+            b = np.full(n, np.finfo(a.dtype).smallest_normal, dtype=a.dtype)
+        else:
+            a = _probabilities(case, suffix, kind, n)
+            b = a.copy() if kind == "equal" else _probabilities(case, suffix, kind, n, boundary=False)
+        if kind != "equal" and np.array_equal(a, b):
+            raise PackError(f"{case.name}: the two {kind} operands are equal")
     else:
         kind = _choice(case, "values", KINDS)
         a, b = _floats(case, suffix, kind, n), _floats(case, suffix, kind, n)
@@ -308,7 +326,7 @@ def boolean_distance(case):
 
 def _shape(case, shapes):
     shape = (case.values.get("rows"), case.values.get("cols"))
-    if shape not in shapes:
+    if any(isinstance(v, bool) or not isinstance(v, int) for v in shape) or shape not in shapes:
         raise PackError(f"{case.name}: rows x cols must be one of {shapes}, got {shape}")
     return shape
 
