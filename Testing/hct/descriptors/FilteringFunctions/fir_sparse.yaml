@@ -1,0 +1,1057 @@
+schema: hct/descriptor/1
+name: fir_sparse_f32_t2_d0_b1_unit
+entry: arm_fir_sparse_f32
+params:
+  taps: 2
+  max_delay: 0
+  n: 1
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_f32_t2_d1_b1_unit
+entry: arm_fir_sparse_f32
+params:
+  taps: 2
+  max_delay: 1
+  n: 1
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_f32_t2_d4_b4_unit
+entry: arm_fir_sparse_f32
+params:
+  taps: 2
+  max_delay: 4
+  n: 4
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_f32_t3_d8_b5_unit
+entry: arm_fir_sparse_f32
+params:
+  taps: 3
+  max_delay: 8
+  n: 5
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_f32_t4_d16_b8_unit
+entry: arm_fir_sparse_f32
+params:
+  taps: 4
+  max_delay: 16
+  n: 8
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_f32_t5_d7_b17_unit
+entry: arm_fir_sparse_f32
+params:
+  taps: 5
+  max_delay: 7
+  n: 17
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_f32_t8_d32_b16_unit
+entry: arm_fir_sparse_f32
+params:
+  taps: 8
+  max_delay: 32
+  n: 16
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_f32_t16_d40_b33_unit
+entry: arm_fir_sparse_f32
+params:
+  taps: 16
+  max_delay: 40
+  n: 33
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_f32_t3_d64_b64_unit
+entry: arm_fir_sparse_f32
+params:
+  taps: 3
+  max_delay: 64
+  n: 64
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_f32_t2_d0_b1_wide
+entry: arm_fir_sparse_f32
+params:
+  taps: 2
+  max_delay: 0
+  n: 1
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_f32_t2_d1_b1_wide
+entry: arm_fir_sparse_f32
+params:
+  taps: 2
+  max_delay: 1
+  n: 1
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_f32_t2_d4_b4_wide
+entry: arm_fir_sparse_f32
+params:
+  taps: 2
+  max_delay: 4
+  n: 4
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_f32_t3_d8_b5_wide
+entry: arm_fir_sparse_f32
+params:
+  taps: 3
+  max_delay: 8
+  n: 5
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_f32_t4_d16_b8_wide
+entry: arm_fir_sparse_f32
+params:
+  taps: 4
+  max_delay: 16
+  n: 8
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_f32_t5_d7_b17_wide
+entry: arm_fir_sparse_f32
+params:
+  taps: 5
+  max_delay: 7
+  n: 17
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_f32_t8_d32_b16_wide
+entry: arm_fir_sparse_f32
+params:
+  taps: 8
+  max_delay: 32
+  n: 16
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_f32_t3_d64_b64_wide
+entry: arm_fir_sparse_f32
+params:
+  taps: 3
+  max_delay: 64
+  n: 64
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_f32_t3_d8_b5_unit_stream
+entry: arm_fir_sparse_f32
+params:
+  taps: 3
+  max_delay: 8
+  n: 5
+  values: unit
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_sparse_f32_t8_d32_b16_unit_stream
+entry: arm_fir_sparse_f32
+params:
+  taps: 8
+  max_delay: 32
+  n: 16
+  values: unit
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_sparse_f32_t5_d7_b17_unit_stream
+entry: arm_fir_sparse_f32
+params:
+  taps: 5
+  max_delay: 7
+  n: 17
+  values: unit
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_sparse_f32_t3_d8_b5_wide_stream
+entry: arm_fir_sparse_f32
+params:
+  taps: 3
+  max_delay: 8
+  n: 5
+  values: wide
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_sparse_f32_t8_d32_b16_wide_stream
+entry: arm_fir_sparse_f32
+params:
+  taps: 8
+  max_delay: 32
+  n: 16
+  values: wide
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_sparse_f32_t5_d7_b17_wide_stream
+entry: arm_fir_sparse_f32
+params:
+  taps: 5
+  max_delay: 7
+  n: 17
+  values: wide
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_sparse_q31_t2_d0_b1_full
+entry: arm_fir_sparse_q31
+params:
+  taps: 2
+  max_delay: 0
+  n: 1
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q31_t2_d1_b1_full
+entry: arm_fir_sparse_q31
+params:
+  taps: 2
+  max_delay: 1
+  n: 1
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q31_t2_d4_b4_full
+entry: arm_fir_sparse_q31
+params:
+  taps: 2
+  max_delay: 4
+  n: 4
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q31_t3_d8_b5_full
+entry: arm_fir_sparse_q31
+params:
+  taps: 3
+  max_delay: 8
+  n: 5
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q31_t4_d16_b8_full
+entry: arm_fir_sparse_q31
+params:
+  taps: 4
+  max_delay: 16
+  n: 8
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q31_t5_d7_b17_full
+entry: arm_fir_sparse_q31
+params:
+  taps: 5
+  max_delay: 7
+  n: 17
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q31_t8_d32_b16_full
+entry: arm_fir_sparse_q31
+params:
+  taps: 8
+  max_delay: 32
+  n: 16
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q31_t16_d40_b33_full
+entry: arm_fir_sparse_q31
+params:
+  taps: 16
+  max_delay: 40
+  n: 33
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q31_t3_d64_b64_full
+entry: arm_fir_sparse_q31
+params:
+  taps: 3
+  max_delay: 64
+  n: 64
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q31_t2_d0_b1_edges
+entry: arm_fir_sparse_q31
+params:
+  taps: 2
+  max_delay: 0
+  n: 1
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q31_t2_d1_b1_edges
+entry: arm_fir_sparse_q31
+params:
+  taps: 2
+  max_delay: 1
+  n: 1
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q31_t2_d4_b4_edges
+entry: arm_fir_sparse_q31
+params:
+  taps: 2
+  max_delay: 4
+  n: 4
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q31_t3_d8_b5_edges
+entry: arm_fir_sparse_q31
+params:
+  taps: 3
+  max_delay: 8
+  n: 5
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q31_t4_d16_b8_edges
+entry: arm_fir_sparse_q31
+params:
+  taps: 4
+  max_delay: 16
+  n: 8
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q31_t5_d7_b17_edges
+entry: arm_fir_sparse_q31
+params:
+  taps: 5
+  max_delay: 7
+  n: 17
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q31_t8_d32_b16_edges
+entry: arm_fir_sparse_q31
+params:
+  taps: 8
+  max_delay: 32
+  n: 16
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q31_t16_d40_b33_edges
+entry: arm_fir_sparse_q31
+params:
+  taps: 16
+  max_delay: 40
+  n: 33
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q31_t3_d64_b64_edges
+entry: arm_fir_sparse_q31
+params:
+  taps: 3
+  max_delay: 64
+  n: 64
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q31_t3_d8_b5_full_stream
+entry: arm_fir_sparse_q31
+params:
+  taps: 3
+  max_delay: 8
+  n: 5
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_sparse_q31_t8_d32_b16_full_stream
+entry: arm_fir_sparse_q31
+params:
+  taps: 8
+  max_delay: 32
+  n: 16
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_sparse_q31_t5_d7_b17_full_stream
+entry: arm_fir_sparse_q31
+params:
+  taps: 5
+  max_delay: 7
+  n: 17
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_sparse_q31_t3_d8_b5_edges_stream
+entry: arm_fir_sparse_q31
+params:
+  taps: 3
+  max_delay: 8
+  n: 5
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_sparse_q31_t8_d32_b16_edges_stream
+entry: arm_fir_sparse_q31
+params:
+  taps: 8
+  max_delay: 32
+  n: 16
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_sparse_q31_t5_d7_b17_edges_stream
+entry: arm_fir_sparse_q31
+params:
+  taps: 5
+  max_delay: 7
+  n: 17
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_sparse_q15_t2_d0_b1_full
+entry: arm_fir_sparse_q15
+params:
+  taps: 2
+  max_delay: 0
+  n: 1
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q15_t2_d1_b1_full
+entry: arm_fir_sparse_q15
+params:
+  taps: 2
+  max_delay: 1
+  n: 1
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q15_t2_d4_b4_full
+entry: arm_fir_sparse_q15
+params:
+  taps: 2
+  max_delay: 4
+  n: 4
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q15_t3_d8_b5_full
+entry: arm_fir_sparse_q15
+params:
+  taps: 3
+  max_delay: 8
+  n: 5
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q15_t4_d16_b8_full
+entry: arm_fir_sparse_q15
+params:
+  taps: 4
+  max_delay: 16
+  n: 8
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q15_t5_d7_b17_full
+entry: arm_fir_sparse_q15
+params:
+  taps: 5
+  max_delay: 7
+  n: 17
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q15_t8_d32_b16_full
+entry: arm_fir_sparse_q15
+params:
+  taps: 8
+  max_delay: 32
+  n: 16
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q15_t16_d40_b33_full
+entry: arm_fir_sparse_q15
+params:
+  taps: 16
+  max_delay: 40
+  n: 33
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q15_t3_d64_b64_full
+entry: arm_fir_sparse_q15
+params:
+  taps: 3
+  max_delay: 64
+  n: 64
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q15_t2_d0_b1_edges
+entry: arm_fir_sparse_q15
+params:
+  taps: 2
+  max_delay: 0
+  n: 1
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q15_t2_d1_b1_edges
+entry: arm_fir_sparse_q15
+params:
+  taps: 2
+  max_delay: 1
+  n: 1
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q15_t2_d4_b4_edges
+entry: arm_fir_sparse_q15
+params:
+  taps: 2
+  max_delay: 4
+  n: 4
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q15_t3_d8_b5_edges
+entry: arm_fir_sparse_q15
+params:
+  taps: 3
+  max_delay: 8
+  n: 5
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q15_t4_d16_b8_edges
+entry: arm_fir_sparse_q15
+params:
+  taps: 4
+  max_delay: 16
+  n: 8
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q15_t5_d7_b17_edges
+entry: arm_fir_sparse_q15
+params:
+  taps: 5
+  max_delay: 7
+  n: 17
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q15_t8_d32_b16_edges
+entry: arm_fir_sparse_q15
+params:
+  taps: 8
+  max_delay: 32
+  n: 16
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q15_t16_d40_b33_edges
+entry: arm_fir_sparse_q15
+params:
+  taps: 16
+  max_delay: 40
+  n: 33
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q15_t3_d64_b64_edges
+entry: arm_fir_sparse_q15
+params:
+  taps: 3
+  max_delay: 64
+  n: 64
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q15_t3_d8_b5_full_stream
+entry: arm_fir_sparse_q15
+params:
+  taps: 3
+  max_delay: 8
+  n: 5
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_sparse_q15_t8_d32_b16_full_stream
+entry: arm_fir_sparse_q15
+params:
+  taps: 8
+  max_delay: 32
+  n: 16
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_sparse_q15_t5_d7_b17_full_stream
+entry: arm_fir_sparse_q15
+params:
+  taps: 5
+  max_delay: 7
+  n: 17
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_sparse_q15_t3_d8_b5_edges_stream
+entry: arm_fir_sparse_q15
+params:
+  taps: 3
+  max_delay: 8
+  n: 5
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_sparse_q15_t8_d32_b16_edges_stream
+entry: arm_fir_sparse_q15
+params:
+  taps: 8
+  max_delay: 32
+  n: 16
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_sparse_q15_t5_d7_b17_edges_stream
+entry: arm_fir_sparse_q15
+params:
+  taps: 5
+  max_delay: 7
+  n: 17
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_sparse_q7_t2_d0_b1_full
+entry: arm_fir_sparse_q7
+params:
+  taps: 2
+  max_delay: 0
+  n: 1
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q7_t2_d1_b1_full
+entry: arm_fir_sparse_q7
+params:
+  taps: 2
+  max_delay: 1
+  n: 1
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q7_t2_d4_b4_full
+entry: arm_fir_sparse_q7
+params:
+  taps: 2
+  max_delay: 4
+  n: 4
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q7_t3_d8_b5_full
+entry: arm_fir_sparse_q7
+params:
+  taps: 3
+  max_delay: 8
+  n: 5
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q7_t4_d16_b8_full
+entry: arm_fir_sparse_q7
+params:
+  taps: 4
+  max_delay: 16
+  n: 8
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q7_t5_d7_b17_full
+entry: arm_fir_sparse_q7
+params:
+  taps: 5
+  max_delay: 7
+  n: 17
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q7_t8_d32_b16_full
+entry: arm_fir_sparse_q7
+params:
+  taps: 8
+  max_delay: 32
+  n: 16
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q7_t16_d40_b33_full
+entry: arm_fir_sparse_q7
+params:
+  taps: 16
+  max_delay: 40
+  n: 33
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q7_t3_d64_b64_full
+entry: arm_fir_sparse_q7
+params:
+  taps: 3
+  max_delay: 64
+  n: 64
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q7_t2_d0_b1_edges
+entry: arm_fir_sparse_q7
+params:
+  taps: 2
+  max_delay: 0
+  n: 1
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q7_t2_d1_b1_edges
+entry: arm_fir_sparse_q7
+params:
+  taps: 2
+  max_delay: 1
+  n: 1
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q7_t2_d4_b4_edges
+entry: arm_fir_sparse_q7
+params:
+  taps: 2
+  max_delay: 4
+  n: 4
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q7_t3_d8_b5_edges
+entry: arm_fir_sparse_q7
+params:
+  taps: 3
+  max_delay: 8
+  n: 5
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q7_t4_d16_b8_edges
+entry: arm_fir_sparse_q7
+params:
+  taps: 4
+  max_delay: 16
+  n: 8
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q7_t5_d7_b17_edges
+entry: arm_fir_sparse_q7
+params:
+  taps: 5
+  max_delay: 7
+  n: 17
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q7_t8_d32_b16_edges
+entry: arm_fir_sparse_q7
+params:
+  taps: 8
+  max_delay: 32
+  n: 16
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q7_t16_d40_b33_edges
+entry: arm_fir_sparse_q7
+params:
+  taps: 16
+  max_delay: 40
+  n: 33
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q7_t3_d64_b64_edges
+entry: arm_fir_sparse_q7
+params:
+  taps: 3
+  max_delay: 64
+  n: 64
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q7_t3_d8_b5_full_stream
+entry: arm_fir_sparse_q7
+params:
+  taps: 3
+  max_delay: 8
+  n: 5
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_sparse_q7_t8_d32_b16_full_stream
+entry: arm_fir_sparse_q7
+params:
+  taps: 8
+  max_delay: 32
+  n: 16
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_sparse_q7_t5_d7_b17_full_stream
+entry: arm_fir_sparse_q7
+params:
+  taps: 5
+  max_delay: 7
+  n: 17
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_sparse_q7_t3_d8_b5_edges_stream
+entry: arm_fir_sparse_q7
+params:
+  taps: 3
+  max_delay: 8
+  n: 5
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_sparse_q7_t8_d32_b16_edges_stream
+entry: arm_fir_sparse_q7
+params:
+  taps: 8
+  max_delay: 32
+  n: 16
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_sparse_q7_t5_d7_b17_edges_stream
+entry: arm_fir_sparse_q7
+params:
+  taps: 5
+  max_delay: 7
+  n: 17
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_sparse_init_f32_t2_d0_b1
+entry: arm_fir_sparse_init_f32
+params:
+  taps: 2
+  max_delay: 0
+  n: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: fir_sparse_init_f32_t5_d7_b17
+entry: arm_fir_sparse_init_f32
+params:
+  taps: 5
+  max_delay: 7
+  n: 17
+  values: unit
+---
+schema: hct/descriptor/1
+name: fir_sparse_init_f32_t16_d40_b33
+entry: arm_fir_sparse_init_f32
+params:
+  taps: 16
+  max_delay: 40
+  n: 33
+  values: unit
+---
+schema: hct/descriptor/1
+name: fir_sparse_init_q31_t2_d0_b1
+entry: arm_fir_sparse_init_q31
+params:
+  taps: 2
+  max_delay: 0
+  n: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: fir_sparse_init_q31_t5_d7_b17
+entry: arm_fir_sparse_init_q31
+params:
+  taps: 5
+  max_delay: 7
+  n: 17
+  values: full
+---
+schema: hct/descriptor/1
+name: fir_sparse_init_q31_t16_d40_b33
+entry: arm_fir_sparse_init_q31
+params:
+  taps: 16
+  max_delay: 40
+  n: 33
+  values: full
+---
+schema: hct/descriptor/1
+name: fir_sparse_init_q15_t2_d0_b1
+entry: arm_fir_sparse_init_q15
+params:
+  taps: 2
+  max_delay: 0
+  n: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: fir_sparse_init_q15_t5_d7_b17
+entry: arm_fir_sparse_init_q15
+params:
+  taps: 5
+  max_delay: 7
+  n: 17
+  values: full
+---
+schema: hct/descriptor/1
+name: fir_sparse_init_q15_t16_d40_b33
+entry: arm_fir_sparse_init_q15
+params:
+  taps: 16
+  max_delay: 40
+  n: 33
+  values: full
+---
+schema: hct/descriptor/1
+name: fir_sparse_init_q7_t2_d0_b1
+entry: arm_fir_sparse_init_q7
+params:
+  taps: 2
+  max_delay: 0
+  n: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: fir_sparse_init_q7_t5_d7_b17
+entry: arm_fir_sparse_init_q7
+params:
+  taps: 5
+  max_delay: 7
+  n: 17
+  values: full
+---
+schema: hct/descriptor/1
+name: fir_sparse_init_q7_t16_d40_b33
+entry: arm_fir_sparse_init_q7
+params:
+  taps: 16
+  max_delay: 40
+  n: 33
+  values: full

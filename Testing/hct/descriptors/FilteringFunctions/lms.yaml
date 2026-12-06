@@ -1,0 +1,804 @@
+schema: hct/descriptor/1
+name: lms_f32_t1_b1_unit
+entry: arm_lms_f32
+params:
+  taps: 1
+  n: 1
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_f32_t2_b4_unit
+entry: arm_lms_f32
+params:
+  taps: 2
+  n: 4
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_f32_t3_b5_unit
+entry: arm_lms_f32
+params:
+  taps: 3
+  n: 5
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_f32_t4_b8_unit
+entry: arm_lms_f32
+params:
+  taps: 4
+  n: 8
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_f32_t5_b16_unit
+entry: arm_lms_f32
+params:
+  taps: 5
+  n: 16
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_f32_t8_b17_unit
+entry: arm_lms_f32
+params:
+  taps: 8
+  n: 17
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_f32_t9_b33_unit
+entry: arm_lms_f32
+params:
+  taps: 9
+  n: 33
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_f32_t16_b16_unit
+entry: arm_lms_f32
+params:
+  taps: 16
+  n: 16
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_f32_t32_b64_unit
+entry: arm_lms_f32
+params:
+  taps: 32
+  n: 64
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_f32_t4_b0_unit
+entry: arm_lms_f32
+params:
+  taps: 4
+  n: 0
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_f32_t1_b1_wide
+entry: arm_lms_f32
+params:
+  taps: 1
+  n: 1
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_f32_t2_b4_wide
+entry: arm_lms_f32
+params:
+  taps: 2
+  n: 4
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_f32_t3_b5_wide
+entry: arm_lms_f32
+params:
+  taps: 3
+  n: 5
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_f32_t4_b8_wide
+entry: arm_lms_f32
+params:
+  taps: 4
+  n: 8
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_f32_t5_b16_wide
+entry: arm_lms_f32
+params:
+  taps: 5
+  n: 16
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_f32_t8_b17_wide
+entry: arm_lms_f32
+params:
+  taps: 8
+  n: 17
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_f32_t16_b16_wide
+entry: arm_lms_f32
+params:
+  taps: 16
+  n: 16
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_f32_t4_b0_wide
+entry: arm_lms_f32
+params:
+  taps: 4
+  n: 0
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_f32_t4_b8_unit_stream
+entry: arm_lms_f32
+params:
+  taps: 4
+  n: 8
+  values: unit
+  stream: 1
+---
+schema: hct/descriptor/1
+name: lms_f32_t9_b17_unit_stream
+entry: arm_lms_f32
+params:
+  taps: 9
+  n: 17
+  values: unit
+  stream: 1
+---
+schema: hct/descriptor/1
+name: lms_f32_t16_b33_unit_stream
+entry: arm_lms_f32
+params:
+  taps: 16
+  n: 33
+  values: unit
+  stream: 1
+---
+schema: hct/descriptor/1
+name: lms_f32_t4_b8_wide_stream
+entry: arm_lms_f32
+params:
+  taps: 4
+  n: 8
+  values: wide
+  stream: 1
+---
+schema: hct/descriptor/1
+name: lms_f32_t16_b33_wide_stream
+entry: arm_lms_f32
+params:
+  taps: 16
+  n: 33
+  values: wide
+  stream: 1
+---
+schema: hct/descriptor/1
+name: lms_q31_t1_b1_p0_full
+entry: arm_lms_q31
+params:
+  taps: 1
+  n: 1
+  post_shift: 0
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q31_t2_b4_p0_full
+entry: arm_lms_q31
+params:
+  taps: 2
+  n: 4
+  post_shift: 0
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q31_t3_b5_p1_full
+entry: arm_lms_q31
+params:
+  taps: 3
+  n: 5
+  post_shift: 1
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q31_t4_b8_p0_full
+entry: arm_lms_q31
+params:
+  taps: 4
+  n: 8
+  post_shift: 0
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q31_t5_b16_p3_full
+entry: arm_lms_q31
+params:
+  taps: 5
+  n: 16
+  post_shift: 3
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q31_t8_b17_p1_full
+entry: arm_lms_q31
+params:
+  taps: 8
+  n: 17
+  post_shift: 1
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q31_t9_b33_p0_full
+entry: arm_lms_q31
+params:
+  taps: 9
+  n: 33
+  post_shift: 0
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q31_t16_b16_p2_full
+entry: arm_lms_q31
+params:
+  taps: 16
+  n: 16
+  post_shift: 2
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q31_t32_b64_p0_full
+entry: arm_lms_q31
+params:
+  taps: 32
+  n: 64
+  post_shift: 0
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q31_t4_b0_p0_full
+entry: arm_lms_q31
+params:
+  taps: 4
+  n: 0
+  post_shift: 0
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q31_t1_b1_p0_edges
+entry: arm_lms_q31
+params:
+  taps: 1
+  n: 1
+  post_shift: 0
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q31_t2_b4_p0_edges
+entry: arm_lms_q31
+params:
+  taps: 2
+  n: 4
+  post_shift: 0
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q31_t3_b5_p1_edges
+entry: arm_lms_q31
+params:
+  taps: 3
+  n: 5
+  post_shift: 1
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q31_t4_b8_p0_edges
+entry: arm_lms_q31
+params:
+  taps: 4
+  n: 8
+  post_shift: 0
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q31_t5_b16_p3_edges
+entry: arm_lms_q31
+params:
+  taps: 5
+  n: 16
+  post_shift: 3
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q31_t8_b17_p1_edges
+entry: arm_lms_q31
+params:
+  taps: 8
+  n: 17
+  post_shift: 1
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q31_t9_b33_p0_edges
+entry: arm_lms_q31
+params:
+  taps: 9
+  n: 33
+  post_shift: 0
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q31_t16_b16_p2_edges
+entry: arm_lms_q31
+params:
+  taps: 16
+  n: 16
+  post_shift: 2
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q31_t32_b64_p0_edges
+entry: arm_lms_q31
+params:
+  taps: 32
+  n: 64
+  post_shift: 0
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q31_t4_b0_p0_edges
+entry: arm_lms_q31
+params:
+  taps: 4
+  n: 0
+  post_shift: 0
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q31_t4_b8_p0_full_stream
+entry: arm_lms_q31
+params:
+  taps: 4
+  n: 8
+  post_shift: 0
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: lms_q31_t9_b17_p1_full_stream
+entry: arm_lms_q31
+params:
+  taps: 9
+  n: 17
+  post_shift: 1
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: lms_q31_t16_b33_p0_full_stream
+entry: arm_lms_q31
+params:
+  taps: 16
+  n: 33
+  post_shift: 0
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: lms_q31_t4_b8_p0_edges_stream
+entry: arm_lms_q31
+params:
+  taps: 4
+  n: 8
+  post_shift: 0
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: lms_q31_t9_b17_p1_edges_stream
+entry: arm_lms_q31
+params:
+  taps: 9
+  n: 17
+  post_shift: 1
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: lms_q31_t16_b33_p0_edges_stream
+entry: arm_lms_q31
+params:
+  taps: 16
+  n: 33
+  post_shift: 0
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: lms_q15_t1_b1_p0_full
+entry: arm_lms_q15
+params:
+  taps: 1
+  n: 1
+  post_shift: 0
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q15_t2_b4_p0_full
+entry: arm_lms_q15
+params:
+  taps: 2
+  n: 4
+  post_shift: 0
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q15_t3_b5_p1_full
+entry: arm_lms_q15
+params:
+  taps: 3
+  n: 5
+  post_shift: 1
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q15_t4_b8_p0_full
+entry: arm_lms_q15
+params:
+  taps: 4
+  n: 8
+  post_shift: 0
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q15_t5_b16_p3_full
+entry: arm_lms_q15
+params:
+  taps: 5
+  n: 16
+  post_shift: 3
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q15_t8_b17_p1_full
+entry: arm_lms_q15
+params:
+  taps: 8
+  n: 17
+  post_shift: 1
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q15_t9_b33_p0_full
+entry: arm_lms_q15
+params:
+  taps: 9
+  n: 33
+  post_shift: 0
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q15_t16_b16_p2_full
+entry: arm_lms_q15
+params:
+  taps: 16
+  n: 16
+  post_shift: 2
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q15_t32_b64_p0_full
+entry: arm_lms_q15
+params:
+  taps: 32
+  n: 64
+  post_shift: 0
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q15_t4_b0_p0_full
+entry: arm_lms_q15
+params:
+  taps: 4
+  n: 0
+  post_shift: 0
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q15_t1_b1_p0_edges
+entry: arm_lms_q15
+params:
+  taps: 1
+  n: 1
+  post_shift: 0
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q15_t2_b4_p0_edges
+entry: arm_lms_q15
+params:
+  taps: 2
+  n: 4
+  post_shift: 0
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q15_t3_b5_p1_edges
+entry: arm_lms_q15
+params:
+  taps: 3
+  n: 5
+  post_shift: 1
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q15_t4_b8_p0_edges
+entry: arm_lms_q15
+params:
+  taps: 4
+  n: 8
+  post_shift: 0
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q15_t5_b16_p3_edges
+entry: arm_lms_q15
+params:
+  taps: 5
+  n: 16
+  post_shift: 3
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q15_t8_b17_p1_edges
+entry: arm_lms_q15
+params:
+  taps: 8
+  n: 17
+  post_shift: 1
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q15_t9_b33_p0_edges
+entry: arm_lms_q15
+params:
+  taps: 9
+  n: 33
+  post_shift: 0
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q15_t16_b16_p2_edges
+entry: arm_lms_q15
+params:
+  taps: 16
+  n: 16
+  post_shift: 2
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q15_t32_b64_p0_edges
+entry: arm_lms_q15
+params:
+  taps: 32
+  n: 64
+  post_shift: 0
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q15_t4_b0_p0_edges
+entry: arm_lms_q15
+params:
+  taps: 4
+  n: 0
+  post_shift: 0
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: lms_q15_t4_b8_p0_full_stream
+entry: arm_lms_q15
+params:
+  taps: 4
+  n: 8
+  post_shift: 0
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: lms_q15_t9_b17_p1_full_stream
+entry: arm_lms_q15
+params:
+  taps: 9
+  n: 17
+  post_shift: 1
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: lms_q15_t16_b33_p0_full_stream
+entry: arm_lms_q15
+params:
+  taps: 16
+  n: 33
+  post_shift: 0
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: lms_q15_t4_b8_p0_edges_stream
+entry: arm_lms_q15
+params:
+  taps: 4
+  n: 8
+  post_shift: 0
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: lms_q15_t9_b17_p1_edges_stream
+entry: arm_lms_q15
+params:
+  taps: 9
+  n: 17
+  post_shift: 1
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: lms_q15_t16_b33_p0_edges_stream
+entry: arm_lms_q15
+params:
+  taps: 16
+  n: 33
+  post_shift: 0
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: lms_init_f32_t1_b1
+entry: arm_lms_init_f32
+params:
+  taps: 1
+  n: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: lms_init_f32_t9_b33
+entry: arm_lms_init_f32
+params:
+  taps: 9
+  n: 33
+  values: unit
+---
+schema: hct/descriptor/1
+name: lms_init_f32_t32_b64
+entry: arm_lms_init_f32
+params:
+  taps: 32
+  n: 64
+  values: unit
+---
+schema: hct/descriptor/1
+name: lms_init_q31_t1_b1_p0
+entry: arm_lms_init_q31
+params:
+  taps: 1
+  n: 1
+  post_shift: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: lms_init_q31_t9_b33_p1
+entry: arm_lms_init_q31
+params:
+  taps: 9
+  n: 33
+  post_shift: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: lms_init_q31_t32_b64_p3
+entry: arm_lms_init_q31
+params:
+  taps: 32
+  n: 64
+  post_shift: 3
+  values: full
+---
+schema: hct/descriptor/1
+name: lms_init_q15_t1_b1_p0
+entry: arm_lms_init_q15
+params:
+  taps: 1
+  n: 1
+  post_shift: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: lms_init_q15_t9_b33_p1
+entry: arm_lms_init_q15
+params:
+  taps: 9
+  n: 33
+  post_shift: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: lms_init_q15_t32_b64_p3
+entry: arm_lms_init_q15
+params:
+  taps: 32
+  n: 64
+  post_shift: 3
+  values: full

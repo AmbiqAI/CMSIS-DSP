@@ -1,0 +1,890 @@
+schema: hct/descriptor/1
+name: fir_interpolate_f32_l1_p1_b4_unit
+entry: arm_fir_interpolate_f32
+params:
+  L: 1
+  phase: 1
+  n: 4
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_f32_l2_p1_b3_unit
+entry: arm_fir_interpolate_f32
+params:
+  L: 2
+  phase: 1
+  n: 3
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_f32_l2_p4_b8_unit
+entry: arm_fir_interpolate_f32
+params:
+  L: 2
+  phase: 4
+  n: 8
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_f32_l3_p3_b5_unit
+entry: arm_fir_interpolate_f32
+params:
+  L: 3
+  phase: 3
+  n: 5
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_f32_l4_p2_b16_unit
+entry: arm_fir_interpolate_f32
+params:
+  L: 4
+  phase: 2
+  n: 16
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_f32_l4_p5_b17_unit
+entry: arm_fir_interpolate_f32
+params:
+  L: 4
+  phase: 5
+  n: 17
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_f32_l8_p4_b9_unit
+entry: arm_fir_interpolate_f32
+params:
+  L: 8
+  phase: 4
+  n: 9
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_f32_l3_p8_b33_unit
+entry: arm_fir_interpolate_f32
+params:
+  L: 3
+  phase: 8
+  n: 33
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_f32_l5_p9_b7_unit
+entry: arm_fir_interpolate_f32
+params:
+  L: 5
+  phase: 9
+  n: 7
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_f32_l2_p16_b64_unit
+entry: arm_fir_interpolate_f32
+params:
+  L: 2
+  phase: 16
+  n: 64
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_f32_l2_p3_b0_unit
+entry: arm_fir_interpolate_f32
+params:
+  L: 2
+  phase: 3
+  n: 0
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_f32_l1_p1_b4_wide
+entry: arm_fir_interpolate_f32
+params:
+  L: 1
+  phase: 1
+  n: 4
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_f32_l2_p1_b3_wide
+entry: arm_fir_interpolate_f32
+params:
+  L: 2
+  phase: 1
+  n: 3
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_f32_l3_p3_b5_wide
+entry: arm_fir_interpolate_f32
+params:
+  L: 3
+  phase: 3
+  n: 5
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_f32_l4_p2_b16_wide
+entry: arm_fir_interpolate_f32
+params:
+  L: 4
+  phase: 2
+  n: 16
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_f32_l4_p5_b17_wide
+entry: arm_fir_interpolate_f32
+params:
+  L: 4
+  phase: 5
+  n: 17
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_f32_l8_p4_b9_wide
+entry: arm_fir_interpolate_f32
+params:
+  L: 8
+  phase: 4
+  n: 9
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_f32_l5_p9_b7_wide
+entry: arm_fir_interpolate_f32
+params:
+  L: 5
+  phase: 9
+  n: 7
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_f32_l2_p3_b0_wide
+entry: arm_fir_interpolate_f32
+params:
+  L: 2
+  phase: 3
+  n: 0
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_f32_l2_p4_b8_unit_stream
+entry: arm_fir_interpolate_f32
+params:
+  L: 2
+  phase: 4
+  n: 8
+  values: unit
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_interpolate_f32_l3_p5_b9_unit_stream
+entry: arm_fir_interpolate_f32
+params:
+  L: 3
+  phase: 5
+  n: 9
+  values: unit
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_interpolate_f32_l4_p8_b16_unit_stream
+entry: arm_fir_interpolate_f32
+params:
+  L: 4
+  phase: 8
+  n: 16
+  values: unit
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_interpolate_f32_l2_p4_b8_wide_stream
+entry: arm_fir_interpolate_f32
+params:
+  L: 2
+  phase: 4
+  n: 8
+  values: wide
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_interpolate_f32_l3_p5_b9_wide_stream
+entry: arm_fir_interpolate_f32
+params:
+  L: 3
+  phase: 5
+  n: 9
+  values: wide
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_interpolate_f32_l4_p8_b16_wide_stream
+entry: arm_fir_interpolate_f32
+params:
+  L: 4
+  phase: 8
+  n: 16
+  values: wide
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q31_l1_p1_b4_full
+entry: arm_fir_interpolate_q31
+params:
+  L: 1
+  phase: 1
+  n: 4
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q31_l2_p1_b3_full
+entry: arm_fir_interpolate_q31
+params:
+  L: 2
+  phase: 1
+  n: 3
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q31_l2_p4_b8_full
+entry: arm_fir_interpolate_q31
+params:
+  L: 2
+  phase: 4
+  n: 8
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q31_l3_p3_b5_full
+entry: arm_fir_interpolate_q31
+params:
+  L: 3
+  phase: 3
+  n: 5
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q31_l4_p2_b16_full
+entry: arm_fir_interpolate_q31
+params:
+  L: 4
+  phase: 2
+  n: 16
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q31_l4_p5_b17_full
+entry: arm_fir_interpolate_q31
+params:
+  L: 4
+  phase: 5
+  n: 17
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q31_l8_p4_b9_full
+entry: arm_fir_interpolate_q31
+params:
+  L: 8
+  phase: 4
+  n: 9
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q31_l3_p8_b33_full
+entry: arm_fir_interpolate_q31
+params:
+  L: 3
+  phase: 8
+  n: 33
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q31_l5_p9_b7_full
+entry: arm_fir_interpolate_q31
+params:
+  L: 5
+  phase: 9
+  n: 7
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q31_l2_p16_b64_full
+entry: arm_fir_interpolate_q31
+params:
+  L: 2
+  phase: 16
+  n: 64
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q31_l2_p3_b0_full
+entry: arm_fir_interpolate_q31
+params:
+  L: 2
+  phase: 3
+  n: 0
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q31_l1_p1_b4_edges
+entry: arm_fir_interpolate_q31
+params:
+  L: 1
+  phase: 1
+  n: 4
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q31_l2_p1_b3_edges
+entry: arm_fir_interpolate_q31
+params:
+  L: 2
+  phase: 1
+  n: 3
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q31_l2_p4_b8_edges
+entry: arm_fir_interpolate_q31
+params:
+  L: 2
+  phase: 4
+  n: 8
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q31_l3_p3_b5_edges
+entry: arm_fir_interpolate_q31
+params:
+  L: 3
+  phase: 3
+  n: 5
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q31_l4_p2_b16_edges
+entry: arm_fir_interpolate_q31
+params:
+  L: 4
+  phase: 2
+  n: 16
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q31_l4_p5_b17_edges
+entry: arm_fir_interpolate_q31
+params:
+  L: 4
+  phase: 5
+  n: 17
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q31_l8_p4_b9_edges
+entry: arm_fir_interpolate_q31
+params:
+  L: 8
+  phase: 4
+  n: 9
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q31_l3_p8_b33_edges
+entry: arm_fir_interpolate_q31
+params:
+  L: 3
+  phase: 8
+  n: 33
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q31_l5_p9_b7_edges
+entry: arm_fir_interpolate_q31
+params:
+  L: 5
+  phase: 9
+  n: 7
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q31_l2_p16_b64_edges
+entry: arm_fir_interpolate_q31
+params:
+  L: 2
+  phase: 16
+  n: 64
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q31_l2_p3_b0_edges
+entry: arm_fir_interpolate_q31
+params:
+  L: 2
+  phase: 3
+  n: 0
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q31_l2_p4_b8_full_stream
+entry: arm_fir_interpolate_q31
+params:
+  L: 2
+  phase: 4
+  n: 8
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q31_l3_p5_b9_full_stream
+entry: arm_fir_interpolate_q31
+params:
+  L: 3
+  phase: 5
+  n: 9
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q31_l4_p8_b16_full_stream
+entry: arm_fir_interpolate_q31
+params:
+  L: 4
+  phase: 8
+  n: 16
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q31_l2_p4_b8_edges_stream
+entry: arm_fir_interpolate_q31
+params:
+  L: 2
+  phase: 4
+  n: 8
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q31_l3_p5_b9_edges_stream
+entry: arm_fir_interpolate_q31
+params:
+  L: 3
+  phase: 5
+  n: 9
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q31_l4_p8_b16_edges_stream
+entry: arm_fir_interpolate_q31
+params:
+  L: 4
+  phase: 8
+  n: 16
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q15_l1_p1_b4_full
+entry: arm_fir_interpolate_q15
+params:
+  L: 1
+  phase: 1
+  n: 4
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q15_l2_p1_b3_full
+entry: arm_fir_interpolate_q15
+params:
+  L: 2
+  phase: 1
+  n: 3
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q15_l2_p4_b8_full
+entry: arm_fir_interpolate_q15
+params:
+  L: 2
+  phase: 4
+  n: 8
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q15_l3_p3_b5_full
+entry: arm_fir_interpolate_q15
+params:
+  L: 3
+  phase: 3
+  n: 5
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q15_l4_p2_b16_full
+entry: arm_fir_interpolate_q15
+params:
+  L: 4
+  phase: 2
+  n: 16
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q15_l4_p5_b17_full
+entry: arm_fir_interpolate_q15
+params:
+  L: 4
+  phase: 5
+  n: 17
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q15_l8_p4_b9_full
+entry: arm_fir_interpolate_q15
+params:
+  L: 8
+  phase: 4
+  n: 9
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q15_l3_p8_b33_full
+entry: arm_fir_interpolate_q15
+params:
+  L: 3
+  phase: 8
+  n: 33
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q15_l5_p9_b7_full
+entry: arm_fir_interpolate_q15
+params:
+  L: 5
+  phase: 9
+  n: 7
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q15_l2_p16_b64_full
+entry: arm_fir_interpolate_q15
+params:
+  L: 2
+  phase: 16
+  n: 64
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q15_l2_p3_b0_full
+entry: arm_fir_interpolate_q15
+params:
+  L: 2
+  phase: 3
+  n: 0
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q15_l1_p1_b4_edges
+entry: arm_fir_interpolate_q15
+params:
+  L: 1
+  phase: 1
+  n: 4
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q15_l2_p1_b3_edges
+entry: arm_fir_interpolate_q15
+params:
+  L: 2
+  phase: 1
+  n: 3
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q15_l2_p4_b8_edges
+entry: arm_fir_interpolate_q15
+params:
+  L: 2
+  phase: 4
+  n: 8
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q15_l3_p3_b5_edges
+entry: arm_fir_interpolate_q15
+params:
+  L: 3
+  phase: 3
+  n: 5
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q15_l4_p2_b16_edges
+entry: arm_fir_interpolate_q15
+params:
+  L: 4
+  phase: 2
+  n: 16
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q15_l4_p5_b17_edges
+entry: arm_fir_interpolate_q15
+params:
+  L: 4
+  phase: 5
+  n: 17
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q15_l8_p4_b9_edges
+entry: arm_fir_interpolate_q15
+params:
+  L: 8
+  phase: 4
+  n: 9
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q15_l3_p8_b33_edges
+entry: arm_fir_interpolate_q15
+params:
+  L: 3
+  phase: 8
+  n: 33
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q15_l5_p9_b7_edges
+entry: arm_fir_interpolate_q15
+params:
+  L: 5
+  phase: 9
+  n: 7
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q15_l2_p16_b64_edges
+entry: arm_fir_interpolate_q15
+params:
+  L: 2
+  phase: 16
+  n: 64
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q15_l2_p3_b0_edges
+entry: arm_fir_interpolate_q15
+params:
+  L: 2
+  phase: 3
+  n: 0
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q15_l2_p4_b8_full_stream
+entry: arm_fir_interpolate_q15
+params:
+  L: 2
+  phase: 4
+  n: 8
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q15_l3_p5_b9_full_stream
+entry: arm_fir_interpolate_q15
+params:
+  L: 3
+  phase: 5
+  n: 9
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q15_l4_p8_b16_full_stream
+entry: arm_fir_interpolate_q15
+params:
+  L: 4
+  phase: 8
+  n: 16
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q15_l2_p4_b8_edges_stream
+entry: arm_fir_interpolate_q15
+params:
+  L: 2
+  phase: 4
+  n: 8
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q15_l3_p5_b9_edges_stream
+entry: arm_fir_interpolate_q15
+params:
+  L: 3
+  phase: 5
+  n: 9
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_interpolate_q15_l4_p8_b16_edges_stream
+entry: arm_fir_interpolate_q15
+params:
+  L: 4
+  phase: 8
+  n: 16
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_interpolate_init_f32_l1_p1_b1
+entry: arm_fir_interpolate_init_f32
+params:
+  L: 1
+  phase: 1
+  n: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: fir_interpolate_init_f32_l3_p5_b9
+entry: arm_fir_interpolate_init_f32
+params:
+  L: 3
+  phase: 5
+  n: 9
+  values: unit
+---
+schema: hct/descriptor/1
+name: fir_interpolate_init_f32_l2_p16_b64
+entry: arm_fir_interpolate_init_f32
+params:
+  L: 2
+  phase: 16
+  n: 64
+  values: unit
+---
+schema: hct/descriptor/1
+name: fir_interpolate_init_q31_l1_p1_b1
+entry: arm_fir_interpolate_init_q31
+params:
+  L: 1
+  phase: 1
+  n: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: fir_interpolate_init_q31_l3_p5_b9
+entry: arm_fir_interpolate_init_q31
+params:
+  L: 3
+  phase: 5
+  n: 9
+  values: full
+---
+schema: hct/descriptor/1
+name: fir_interpolate_init_q31_l2_p16_b64
+entry: arm_fir_interpolate_init_q31
+params:
+  L: 2
+  phase: 16
+  n: 64
+  values: full
+---
+schema: hct/descriptor/1
+name: fir_interpolate_init_q15_l1_p1_b1
+entry: arm_fir_interpolate_init_q15
+params:
+  L: 1
+  phase: 1
+  n: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: fir_interpolate_init_q15_l3_p5_b9
+entry: arm_fir_interpolate_init_q15
+params:
+  L: 3
+  phase: 5
+  n: 9
+  values: full
+---
+schema: hct/descriptor/1
+name: fir_interpolate_init_q15_l2_p16_b64
+entry: arm_fir_interpolate_init_q15
+params:
+  L: 2
+  phase: 16
+  n: 64
+  values: full
