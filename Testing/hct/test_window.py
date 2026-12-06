@@ -9,10 +9,16 @@ from unittest import mock
 
 import yaml
 
+try:
+    import numpy as np
+except ImportError:
+    np = None
+
 HERE = pathlib.Path(__file__).resolve().parent
 SOURCE = HERE.parent.parent / "Source" / "WindowFunctions"
 
 
+@unittest.skipIf(np is None, "needs numpy")
 class WindowTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
