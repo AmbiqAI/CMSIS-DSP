@@ -11,8 +11,12 @@ import types
 import unittest
 from unittest import mock
 
-import numpy as np
 import yaml
+
+try:
+    import numpy as np
+except ImportError:
+    np = None
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -35,6 +39,7 @@ def _load():
     return module
 
 
+@unittest.skipIf(np is None, "needs numpy")
 class FilteringFirTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
