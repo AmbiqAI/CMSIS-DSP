@@ -237,6 +237,36 @@ class ProfileTest(unittest.TestCase):
         self.assertEqual(len(docs), len(expected))
         self.assertEqual(actual, expected)
 
+    def test_transform_descriptor_coverage(self):
+        docs = []
+        for name in ("cfft_float", "cfft_fixed", "cfft_legacy", "rfft_fast", "mfcc", "buffer_sizes"):
+            path = os.path.join(HERE, "descriptors", "TransformFunctions", f"{name}.yaml")
+            with open(path, encoding="utf-8") as handle:
+                docs += list(yaml.load_all(handle, Loader=_UniqueLoader))
+        names = [doc["name"] for doc in docs]
+        self.assertEqual(len(names), len(set(names)))
+        with open(os.path.join(HERE, "kernel_contracts.json"), encoding="utf-8") as handle:
+            functions = {f["name"] for f in json.load(handle)["functions"]}
+        processes = {f for f in functions
+                     if re.fullmatch(r"arm_(cfft|cfft_radix[24]|rfft_fast|mfcc)_(f64|f32|f16|q31|q15)", f)}
+        helpers = {f for f in functions if re.fullmatch(r"arm_(cfft|cifft|rfft|rifft|mfcc)_\w+_buffer_size", f)}
+        self.assertEqual({doc["entry"] for doc in docs}, processes | helpers)
+        sizes = {(doc["entry"], doc["params"]["n"]) for doc in docs if "n" in doc["params"]}
+        # transform.py says why f16 keeps its unsupported-length cases only.
+        for entry in processes:
+            stem, suffix = entry.rsplit("_", 1)
+            if suffix == "f16":
+                self.assertTrue(all(doc["name"].endswith("_unsupported_length") for doc in docs
+                                    if doc["entry"] == entry), entry)
+                continue
+            for init in functions:
+                match = re.fullmatch(rf"{stem}_init_(\d+)_{suffix}", init)
+                if match:
+                    self.assertIn((entry, int(match.group(1))), sizes, init)
+        for doc in docs:
+            if doc["entry"] in ("arm_cfft_radix2_q15", "arm_cfft_radix2_q31", "arm_cfft_f32"):
+                self.assertEqual(doc["params"]["bitrev"], 1, doc["name"])
+
 
 class ControllerSinCosTest(unittest.TestCase):
     @classmethod
