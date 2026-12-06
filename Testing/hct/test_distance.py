@@ -59,7 +59,10 @@ class DistanceTest(unittest.TestCase):
         entries = collections.Counter(doc["entry"] for docs in files.values() for doc in docs)
         family = {name for name in contracts.functions
                   if name.endswith("_distance") or "_distance_f" in name or name.startswith("arm_dtw_")}
-        self.assertEqual(set(entries), family)
+        with mock.patch.object(dist, "EXCLUDED", {}):
+            generated = {doc["entry"] for docs in dist.descriptors(contracts).values() for doc in docs}
+        self.assertEqual(generated, family)
+        self.assertEqual(family - set(entries), {"arm_jensenshannon_distance_f16"})
         self.assertEqual(dist.descriptors(types.SimpleNamespace(functions={})), {})
 
     @needs_numpy
@@ -142,10 +145,26 @@ class DistanceTest(unittest.TestCase):
     def test_jensenshannon_dominant_halves_the_mean(self):
         for suffix in ("f16", "f32"):
             dtype = dist._dtype(suffix)
-            spec = dist.float_distance(_case(f"arm_jensenshannon_distance_{suffix}", n=9, values="dominant"))
-            a, b = spec["arrays"]["pA"], spec["arrays"]["pB"]
-            np.testing.assert_array_equal(b, np.full(9, np.finfo(dtype).smallest_normal, dtype=dtype))
-            np.testing.assert_array_equal((a + b) / dtype(2), a / dtype(2))
+            for n in (1, 7, 8, 9, 35, 255):
+                for seed in range(32):
+                    with self.subTest(suffix=suffix, n=n, seed=seed):
+                        spec = dist.float_distance(_case(f"arm_jensenshannon_distance_{suffix}", seed=seed, n=n,
+                                                         values="dominant"))
+                        a, b = spec["arrays"]["pA"], spec["arrays"]["pB"]
+                        np.testing.assert_array_equal(b, np.full(n, np.finfo(dtype).smallest_normal, dtype=dtype))
+                        np.testing.assert_array_equal((a + b) / dtype(2), a / dtype(2))
+
+    @needs_numpy
+    def test_jensenshannon_f16_dominant_lower_bound(self):
+        tiny = np.finfo(np.float16).smallest_normal
+        low = np.float16(dist.F16_DOMINANT_LOW)
+        every = np.arange(0, 0x7C00, dtype=np.uint16).view(np.float16)
+        span = every[(every >= low) & (every <= np.float16(1.0))]
+        self.assertEqual(span[0], low)
+        np.testing.assert_array_equal((span + tiny) / np.float16(2), span / np.float16(2))
+        below = np.nextafter(low, np.float16(0))
+        self.assertNotEqual((below + tiny) / np.float16(2), below / np.float16(2))
+        self.assertNotEqual((np.float16(0.0625) + tiny) / np.float16(2), np.float16(0.03125))
 
     @needs_numpy
     def test_dtw_cases(self):

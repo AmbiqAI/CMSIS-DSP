@@ -8,7 +8,8 @@ target build sets on cortex-m55 only; its wide values stay within +-4 so that su
 overflow float16. Jensen-Shannon takes probabilities: positive values, as its documentation requires, including
 spread, subnormal, very large and equal vectors; the subnormal and very large cases force their boundary value into pA
 only, so pB differs from pA at every size. In the dominant cases pB is the smallest normal number, so the mean of pA
-and pB is pA / 2 and the distance is about sqrt(sum(pA) * ln 2 / 2).
+and pB is pA / 2 and the distance is about sqrt(sum(pA) * ln 2 / 2); float16 pA is drawn from [0.25, 1], where pA + pB
+rounds back to pA (below 0.25 it can round up by an ulp).
 
 Boolean distances take packed words. Every kernel reads the word after the last full one even when numberOfBools is a
 multiple of 32 (it then uses none of its bits), so each vector is given numberOfBools / 32 + 1 words.
@@ -52,6 +53,7 @@ FLOAT_OPS = {
 }
 KINDS = ("unit", "wide", "edges")
 JS_KINDS = ("prob", "spread", "subnormal", "huge", "equal", "dominant")
+F16_DOMINANT_LOW = 0.25
 ORDERS = (1, 2, 3)
 BOOLEAN_OPS = ("dice", "hamming", "jaccard", "kulsinski", "rogerstanimoto", "russellrao", "sokalmichener",
                "sokalsneath", "yule")
@@ -96,6 +98,7 @@ EXCLUDED = {
     "dist_correlation_f16_n8_wide": MEAN_F16,
     "dist_correlation_f32_n255_wide": MEAN_F32,
     "dist_euclidean_f16_n255_wide": SUM_F16,
+    "dist_jensenshannon_f16_n1_dominant": JS_F16,
     "dist_jensenshannon_f16_n1_equal": JS_F16,
     "dist_jensenshannon_f16_n1_huge": JS_F16,
     "dist_jensenshannon_f16_n1_prob": JS_F16,
@@ -278,7 +281,10 @@ def float_distance(case):
     if op == "jensenshannon":
         kind = _choice(case, "values", JS_KINDS)
         if kind == "dominant":
-            a = _probabilities(case, suffix, "prob", n)
+            if suffix == "f16":
+                a = case.rng.uniform(F16_DOMINANT_LOW, 1.0, n).astype(np.float16)
+            else:
+                a = _probabilities(case, suffix, "prob", n)
             b = np.full(n, np.finfo(a.dtype).smallest_normal, dtype=a.dtype)
         else:
             a = _probabilities(case, suffix, kind, n)
