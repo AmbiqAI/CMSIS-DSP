@@ -4,7 +4,9 @@ reference.
 SVM predict builds its instance with the matching init function and compares the chosen class. The intercept is set
 so that the decision value is at least half the sum of |dual coefficient * (1 + |kernel value|)| away from zero, so
 the class does not depend on rounding or on the Helium exp and tanh approximations; the edge cases make the sum
-exactly zero (the first class) or the intercept alone. The SVM initialisers are compared on the float fields they
+exactly zero (the first class) or the intercept alone. In the "against" cases the kernel sum decides the class against
+the intercept's sign: the intercept is minus half the sum, and both stay at least a tenth of the sum of
+|dual coefficient * (1 + |kernel value|)| from zero, so dropping the kernel sum flips the class. The SVM initialisers are compared on the float fields they
 set, over an instance filled with other values (the suite of an init case is float, so its integer fields are
 covered by predict only).
 
@@ -31,10 +33,14 @@ SVM_SHAPES = ((1, 1), (1, 4), (2, 3), (3, 2), (3, 5), (4, 4), (4, 8), (5, 7), (6
               (11, 33), (13, 24))
 SVM_KINDS = ("positive", "negative")
 SVM_EDGES = ("zero_sum", "intercept_pos", "intercept_neg")
+SVM_AGAINST = ("against_pos", "against_neg")
+SVM_AGAINST_SHAPES = ((1, 1), (3, 5), (4, 8), (7, 16), (11, 33))
+AGAINST_SAFETY = 0.1
 INIT_KINDS = ("random", "edges")
 BAYES_SHAPES = ((1, 1), (2, 1), (2, 3), (2, 4), (3, 5), (3, 8), (4, 7), (5, 9), (2, 15), (3, 16), (4, 17),
                 (7, 33), (9, 12), (10, 24))
 BAYES_TIE_SHAPES = ((3, 5), (4, 16))
+BAYES_EPSILON = {"f32": 1.0e-2, "f16": 1.0e-4}
 DRAWS = 2
 # Excluded until the kernel is fixed: on cortex-m55 these log-probabilities differ from plain C by 1.1 to 5.7 times
 # the f16 tolerance (the class returned matches).
@@ -130,8 +136,22 @@ def svm(case):
     if op == "init":
         return _svm_init(case, kernel, dtype, kind, draw)
     nsv, dim = case.values.get("nsv"), case.values.get("dim")
-    if (nsv, dim) not in SVM_SHAPES or kind not in SVM_KINDS + SVM_EDGES:
-        raise PackError(f"{case.name}: invalid SVM predict configuration")
+    if kind in SVM_AGAINST:
+        if (nsv, dim) not in SVM_AGAINST_SHAPES:
+            raise PackError(f"{case.name}: invalid SVM predict configuration")
+        params, x, sv, alpha, intercept = _against(case, kernel, dtype, nsv, dim, kind == "against_pos")
+        classes = _classes(case, draw)
+    else:
+        if (nsv, dim) not in SVM_SHAPES or kind not in SVM_KINDS + SVM_EDGES:
+            raise PackError(f"{case.name}: invalid SVM predict configuration")
+        params, x, sv, classes, alpha, intercept = _with_margin(case, kernel, dtype, nsv, dim, kind, draw)
+    args = {"nbOfSupportVectors": nsv, "vectorDimension": dim, "intercept": intercept, "dualCoefficients": alpha,
+            "supportVectors": sv.reshape(-1), "classes": classes, **params}
+    return CaseSpec(arrays={"in": x}, outputs={"pResult": 1},
+                    instances={"S": Instance(init=f"arm_svm_{kernel}_init_{suffix}", args=args)})
+
+
+def _with_margin(case, kernel, dtype, nsv, dim, kind, draw):
     params = _kernel_params(case, kernel, dtype, dim)
     x = _cast(dtype, case.rng.uniform(-1.0, 1.0, size=dim))
     sv = _cast(dtype, case.rng.uniform(-1.0, 1.0, size=(nsv, dim)))
@@ -153,10 +173,33 @@ def svm(case):
         decision = intercept + partial
         if abs(decision) < 0.9 * margin or (decision > 0) != (kind == "positive"):
             raise PackError(f"{case.name}: decision value {decision} is too close to zero")
-    args = {"nbOfSupportVectors": nsv, "vectorDimension": dim, "intercept": intercept, "dualCoefficients": alpha,
-            "supportVectors": sv.reshape(-1), "classes": classes, **params}
-    return CaseSpec(arrays={"in": x}, outputs={"pResult": 1},
-                    instances={"S": Instance(init=f"arm_svm_{kernel}_init_{suffix}", args=args)})
+    return params, x, sv, classes, alpha, intercept
+
+
+def against_decision(kernel, x, sv, alpha, intercept, params):
+    """Return (decision, safety bound) of an SVM case, in float64."""
+    k = _kernel_values(kernel, x, sv, params)
+    a64 = alpha.astype(np.float64)
+    return intercept + float(a64 @ k), AGAINST_SAFETY * float(np.sum(np.abs(a64) * (1.0 + np.abs(k))))
+
+
+def _against(case, kernel, dtype, nsv, dim, positive):
+    sign = 1.0 if positive else -1.0
+    for _ in range(TRIES):
+        params = _kernel_params(case, kernel, dtype, dim)
+        x = _cast(dtype, case.rng.uniform(-1.0, 1.0, size=dim))
+        sv = _cast(dtype, case.rng.uniform(-1.0, 1.0, size=(nsv, dim)))
+        k = _kernel_values(kernel, x, sv, params)
+        if not np.all(np.isfinite(k)):
+            raise PackError(f"{case.name}: kernel values are not finite")
+        magnitude = case.rng.uniform(0.25, 1.0, size=nsv)
+        alpha = _cast(dtype, sign * magnitude * np.where(k < 0.0, -1.0, 1.0))
+        partial = float(alpha.astype(np.float64) @ k)
+        intercept = _scalar(dtype, -0.5 * partial)
+        decision, safety = against_decision(kernel, x, sv, alpha, intercept, params)
+        if sign * decision >= safety and -sign * intercept >= safety:
+            return params, x, sv, alpha, intercept
+    raise PackError(f"{case.name}: no draw where the kernel sum outweighs the intercept in {TRIES} tries")
 
 
 def _svm_init(case, kernel, dtype, kind, draw):
@@ -204,7 +247,7 @@ def bayes(case):
     if (nclass, dim) not in (BAYES_SHAPES if kind == "clear" else BAYES_TIE_SHAPES):
         raise PackError(f"{case.name}: invalid naive Bayes shape")
     dtype = DTYPES[suffix]
-    epsilon = _scalar(dtype, 1.0e-4 if dtype is np.float16 else 1.0e-9)
+    epsilon = _scalar(dtype, BAYES_EPSILON[suffix])
     for _ in range(TRIES):
         rows = 1 if kind == "tie" else nclass
         theta = _cast(dtype, case.rng.uniform(-2.0, 2.0, size=(rows, dim)))
@@ -251,6 +294,10 @@ def descriptors(contracts):
                 continue
             for index, (nsv, dim) in enumerate(SVM_SHAPES):
                 for sign, kind in enumerate(SVM_KINDS):
+                    svm_docs.append(_doc(f"svm_{kernel}_predict_{suffix}_sv{nsv}_d{dim}_{kind}", entry,
+                                         nsv=nsv, dim=dim, values=kind, draw=(index + sign) % DRAWS))
+            for index, (nsv, dim) in enumerate(SVM_AGAINST_SHAPES):
+                for sign, kind in enumerate(SVM_AGAINST):
                     svm_docs.append(_doc(f"svm_{kernel}_predict_{suffix}_sv{nsv}_d{dim}_{kind}", entry,
                                          nsv=nsv, dim=dim, values=kind, draw=(index + sign) % DRAWS))
             for draw, (nsv, dim) in enumerate(((5, 7), (9, 17))):
