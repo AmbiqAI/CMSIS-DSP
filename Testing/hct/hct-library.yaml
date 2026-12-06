@@ -28,8 +28,9 @@ host_reference:
   manifest: cmsis_dsp_host_reference.json
   build_inputs: [Include, PrivateInclude, Source, cmake, Testing/hct/host_reference]
   # The Helium paths of a few float kernels sum in lane order, which the plain C kernels cannot match within
-  # the float tolerance on wide inputs, and those of the fixed-point FFTs round at other places; cortex-m55
-  # goldens come from host_reference/helium_order instead.
+  # the float tolerance on wide inputs, those of the fixed-point FFTs round at other places, and that of
+  # arm_biquad_cascade_df1_f32 computes four outputs at a time; cortex-m55 goldens come from
+  # host_reference/helium_order instead.
   variants:
     helium_order:
       definitions: {CMSISDSP_HOST_REFERENCE_ORDER: helium}
@@ -38,7 +39,7 @@ pack:
   api: "1.5"
   descriptors: descriptors
   modules: [basic_math, statistics, matrix, complex_math, fast_math, support, interpolation, controller_sin_cos,
-            controller_clarke_park, controller_pid, transform_rfft_fixed]
+            controller_clarke_park, controller_pid, transform_rfft_fixed, filtering_iir, filtering_conv]
 # The FVP tests link CMSISDSP from Source/ through target/CMakeLists.txt, which keeps float sums in source
 # order (-fno-associative-math) under hct's -Ofast, as the recorded goldens sum. Helium on cortex-m55;
 # float16 is left out where GCC has no MVE to lower it with (cortex-m55-dsp is the M55 with MVE turned off).
