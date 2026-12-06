@@ -1,0 +1,143 @@
+schema: hct/descriptor/1
+name: dist_dtw_path_1x1_unit
+entry: arm_dtw_path_f32
+params:
+  rows: 1
+  cols: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_dtw_path_1x1_wide
+entry: arm_dtw_path_f32
+params:
+  rows: 1
+  cols: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_dtw_path_1x1_edges
+entry: arm_dtw_path_f32
+params:
+  rows: 1
+  cols: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_dtw_path_1x5_unit
+entry: arm_dtw_path_f32
+params:
+  rows: 1
+  cols: 5
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_dtw_path_1x5_wide
+entry: arm_dtw_path_f32
+params:
+  rows: 1
+  cols: 5
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_dtw_path_1x5_edges
+entry: arm_dtw_path_f32
+params:
+  rows: 1
+  cols: 5
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_dtw_path_5x1_unit
+entry: arm_dtw_path_f32
+params:
+  rows: 5
+  cols: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_dtw_path_5x1_wide
+entry: arm_dtw_path_f32
+params:
+  rows: 5
+  cols: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_dtw_path_5x1_edges
+entry: arm_dtw_path_f32
+params:
+  rows: 5
+  cols: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_dtw_path_3x3_unit
+entry: arm_dtw_path_f32
+params:
+  rows: 3
+  cols: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_dtw_path_3x3_wide
+entry: arm_dtw_path_f32
+params:
+  rows: 3
+  cols: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_dtw_path_3x3_edges
+entry: arm_dtw_path_f32
+params:
+  rows: 3
+  cols: 3
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_dtw_path_4x7_unit
+entry: arm_dtw_path_f32
+params:
+  rows: 4
+  cols: 7
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_dtw_path_4x7_wide
+entry: arm_dtw_path_f32
+params:
+  rows: 4
+  cols: 7
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_dtw_path_4x7_edges
+entry: arm_dtw_path_f32
+params:
+  rows: 4
+  cols: 7
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_dtw_path_16x17_unit
+entry: arm_dtw_path_f32
+params:
+  rows: 16
+  cols: 17
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_dtw_path_16x17_wide
+entry: arm_dtw_path_f32
+params:
+  rows: 16
+  cols: 17
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_dtw_path_16x17_edges
+entry: arm_dtw_path_f32
+params:
+  rows: 16
+  cols: 17
+  values: edges

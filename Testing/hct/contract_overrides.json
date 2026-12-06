@@ -253,6 +253,10 @@
       "direction": "in,out",
       "reason": "Documented [in]; Source/DistanceFunctions/arm_correlation_distance_f32.c subtracts the mean from it in place (\"The input vectors are modified in place\")."
     },
+    "arm_dtw_init_window_q7.pWindow": {
+      "direction": "out",
+      "reason": "Documented [in,out] for its dimensions; Source/DistanceFunctions/arm_dtw_init_window_q7.c reads numRows and numCols and writes every element of pData before anything reads it, as the arm_mat_* destinations documented [out] do."
+    },
     "arm_fir_decimate_init_f32.pState": {
       "direction": "out",
       "reason": "Documented [in] as the pointer the instance keeps; the call zeroes the state buffer before anything reads it."

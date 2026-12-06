@@ -1,0 +1,1448 @@
+schema: hct/descriptor/1
+name: dist_dice_n1_random
+entry: arm_dice_distance
+params:
+  n: 1
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_dice_n31_random
+entry: arm_dice_distance
+params:
+  n: 31
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_dice_n32_random
+entry: arm_dice_distance
+params:
+  n: 32
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_dice_n33_random
+entry: arm_dice_distance
+params:
+  n: 33
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_dice_n128_random
+entry: arm_dice_distance
+params:
+  n: 128
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_dice_n129_random
+entry: arm_dice_distance
+params:
+  n: 129
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_dice_n300_random
+entry: arm_dice_distance
+params:
+  n: 300
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_dice_n1_sparse
+entry: arm_dice_distance
+params:
+  n: 1
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_dice_n31_sparse
+entry: arm_dice_distance
+params:
+  n: 31
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_dice_n32_sparse
+entry: arm_dice_distance
+params:
+  n: 32
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_dice_n33_sparse
+entry: arm_dice_distance
+params:
+  n: 33
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_dice_n128_sparse
+entry: arm_dice_distance
+params:
+  n: 128
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_dice_n129_sparse
+entry: arm_dice_distance
+params:
+  n: 129
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_dice_n300_sparse
+entry: arm_dice_distance
+params:
+  n: 300
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_dice_n1_dense
+entry: arm_dice_distance
+params:
+  n: 1
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_dice_n31_dense
+entry: arm_dice_distance
+params:
+  n: 31
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_dice_n32_dense
+entry: arm_dice_distance
+params:
+  n: 32
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_dice_n33_dense
+entry: arm_dice_distance
+params:
+  n: 33
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_dice_n128_dense
+entry: arm_dice_distance
+params:
+  n: 128
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_dice_n129_dense
+entry: arm_dice_distance
+params:
+  n: 129
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_dice_n300_dense
+entry: arm_dice_distance
+params:
+  n: 300
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_dice_n32_equal
+entry: arm_dice_distance
+params:
+  n: 32
+  values: equal
+---
+schema: hct/descriptor/1
+name: dist_dice_n129_equal
+entry: arm_dice_distance
+params:
+  n: 129
+  values: equal
+---
+schema: hct/descriptor/1
+name: dist_hamming_n1_random
+entry: arm_hamming_distance
+params:
+  n: 1
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_hamming_n31_random
+entry: arm_hamming_distance
+params:
+  n: 31
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_hamming_n32_random
+entry: arm_hamming_distance
+params:
+  n: 32
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_hamming_n33_random
+entry: arm_hamming_distance
+params:
+  n: 33
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_hamming_n128_random
+entry: arm_hamming_distance
+params:
+  n: 128
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_hamming_n129_random
+entry: arm_hamming_distance
+params:
+  n: 129
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_hamming_n300_random
+entry: arm_hamming_distance
+params:
+  n: 300
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_hamming_n1_sparse
+entry: arm_hamming_distance
+params:
+  n: 1
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_hamming_n31_sparse
+entry: arm_hamming_distance
+params:
+  n: 31
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_hamming_n32_sparse
+entry: arm_hamming_distance
+params:
+  n: 32
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_hamming_n33_sparse
+entry: arm_hamming_distance
+params:
+  n: 33
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_hamming_n128_sparse
+entry: arm_hamming_distance
+params:
+  n: 128
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_hamming_n129_sparse
+entry: arm_hamming_distance
+params:
+  n: 129
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_hamming_n300_sparse
+entry: arm_hamming_distance
+params:
+  n: 300
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_hamming_n1_dense
+entry: arm_hamming_distance
+params:
+  n: 1
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_hamming_n31_dense
+entry: arm_hamming_distance
+params:
+  n: 31
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_hamming_n32_dense
+entry: arm_hamming_distance
+params:
+  n: 32
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_hamming_n33_dense
+entry: arm_hamming_distance
+params:
+  n: 33
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_hamming_n128_dense
+entry: arm_hamming_distance
+params:
+  n: 128
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_hamming_n129_dense
+entry: arm_hamming_distance
+params:
+  n: 129
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_hamming_n300_dense
+entry: arm_hamming_distance
+params:
+  n: 300
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_hamming_n32_equal
+entry: arm_hamming_distance
+params:
+  n: 32
+  values: equal
+---
+schema: hct/descriptor/1
+name: dist_hamming_n129_equal
+entry: arm_hamming_distance
+params:
+  n: 129
+  values: equal
+---
+schema: hct/descriptor/1
+name: dist_jaccard_n1_random
+entry: arm_jaccard_distance
+params:
+  n: 1
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_jaccard_n31_random
+entry: arm_jaccard_distance
+params:
+  n: 31
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_jaccard_n32_random
+entry: arm_jaccard_distance
+params:
+  n: 32
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_jaccard_n33_random
+entry: arm_jaccard_distance
+params:
+  n: 33
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_jaccard_n128_random
+entry: arm_jaccard_distance
+params:
+  n: 128
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_jaccard_n129_random
+entry: arm_jaccard_distance
+params:
+  n: 129
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_jaccard_n300_random
+entry: arm_jaccard_distance
+params:
+  n: 300
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_jaccard_n1_sparse
+entry: arm_jaccard_distance
+params:
+  n: 1
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_jaccard_n31_sparse
+entry: arm_jaccard_distance
+params:
+  n: 31
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_jaccard_n32_sparse
+entry: arm_jaccard_distance
+params:
+  n: 32
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_jaccard_n33_sparse
+entry: arm_jaccard_distance
+params:
+  n: 33
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_jaccard_n128_sparse
+entry: arm_jaccard_distance
+params:
+  n: 128
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_jaccard_n129_sparse
+entry: arm_jaccard_distance
+params:
+  n: 129
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_jaccard_n300_sparse
+entry: arm_jaccard_distance
+params:
+  n: 300
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_jaccard_n1_dense
+entry: arm_jaccard_distance
+params:
+  n: 1
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_jaccard_n31_dense
+entry: arm_jaccard_distance
+params:
+  n: 31
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_jaccard_n32_dense
+entry: arm_jaccard_distance
+params:
+  n: 32
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_jaccard_n33_dense
+entry: arm_jaccard_distance
+params:
+  n: 33
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_jaccard_n128_dense
+entry: arm_jaccard_distance
+params:
+  n: 128
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_jaccard_n129_dense
+entry: arm_jaccard_distance
+params:
+  n: 129
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_jaccard_n300_dense
+entry: arm_jaccard_distance
+params:
+  n: 300
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_jaccard_n32_equal
+entry: arm_jaccard_distance
+params:
+  n: 32
+  values: equal
+---
+schema: hct/descriptor/1
+name: dist_jaccard_n129_equal
+entry: arm_jaccard_distance
+params:
+  n: 129
+  values: equal
+---
+schema: hct/descriptor/1
+name: dist_kulsinski_n1_random
+entry: arm_kulsinski_distance
+params:
+  n: 1
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_kulsinski_n31_random
+entry: arm_kulsinski_distance
+params:
+  n: 31
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_kulsinski_n32_random
+entry: arm_kulsinski_distance
+params:
+  n: 32
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_kulsinski_n33_random
+entry: arm_kulsinski_distance
+params:
+  n: 33
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_kulsinski_n128_random
+entry: arm_kulsinski_distance
+params:
+  n: 128
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_kulsinski_n129_random
+entry: arm_kulsinski_distance
+params:
+  n: 129
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_kulsinski_n300_random
+entry: arm_kulsinski_distance
+params:
+  n: 300
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_kulsinski_n1_sparse
+entry: arm_kulsinski_distance
+params:
+  n: 1
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_kulsinski_n31_sparse
+entry: arm_kulsinski_distance
+params:
+  n: 31
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_kulsinski_n32_sparse
+entry: arm_kulsinski_distance
+params:
+  n: 32
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_kulsinski_n33_sparse
+entry: arm_kulsinski_distance
+params:
+  n: 33
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_kulsinski_n128_sparse
+entry: arm_kulsinski_distance
+params:
+  n: 128
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_kulsinski_n129_sparse
+entry: arm_kulsinski_distance
+params:
+  n: 129
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_kulsinski_n300_sparse
+entry: arm_kulsinski_distance
+params:
+  n: 300
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_kulsinski_n1_dense
+entry: arm_kulsinski_distance
+params:
+  n: 1
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_kulsinski_n31_dense
+entry: arm_kulsinski_distance
+params:
+  n: 31
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_kulsinski_n32_dense
+entry: arm_kulsinski_distance
+params:
+  n: 32
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_kulsinski_n33_dense
+entry: arm_kulsinski_distance
+params:
+  n: 33
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_kulsinski_n128_dense
+entry: arm_kulsinski_distance
+params:
+  n: 128
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_kulsinski_n129_dense
+entry: arm_kulsinski_distance
+params:
+  n: 129
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_kulsinski_n300_dense
+entry: arm_kulsinski_distance
+params:
+  n: 300
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_kulsinski_n32_equal
+entry: arm_kulsinski_distance
+params:
+  n: 32
+  values: equal
+---
+schema: hct/descriptor/1
+name: dist_kulsinski_n129_equal
+entry: arm_kulsinski_distance
+params:
+  n: 129
+  values: equal
+---
+schema: hct/descriptor/1
+name: dist_rogerstanimoto_n1_random
+entry: arm_rogerstanimoto_distance
+params:
+  n: 1
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_rogerstanimoto_n31_random
+entry: arm_rogerstanimoto_distance
+params:
+  n: 31
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_rogerstanimoto_n32_random
+entry: arm_rogerstanimoto_distance
+params:
+  n: 32
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_rogerstanimoto_n33_random
+entry: arm_rogerstanimoto_distance
+params:
+  n: 33
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_rogerstanimoto_n128_random
+entry: arm_rogerstanimoto_distance
+params:
+  n: 128
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_rogerstanimoto_n129_random
+entry: arm_rogerstanimoto_distance
+params:
+  n: 129
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_rogerstanimoto_n300_random
+entry: arm_rogerstanimoto_distance
+params:
+  n: 300
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_rogerstanimoto_n1_sparse
+entry: arm_rogerstanimoto_distance
+params:
+  n: 1
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_rogerstanimoto_n31_sparse
+entry: arm_rogerstanimoto_distance
+params:
+  n: 31
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_rogerstanimoto_n32_sparse
+entry: arm_rogerstanimoto_distance
+params:
+  n: 32
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_rogerstanimoto_n33_sparse
+entry: arm_rogerstanimoto_distance
+params:
+  n: 33
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_rogerstanimoto_n128_sparse
+entry: arm_rogerstanimoto_distance
+params:
+  n: 128
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_rogerstanimoto_n129_sparse
+entry: arm_rogerstanimoto_distance
+params:
+  n: 129
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_rogerstanimoto_n300_sparse
+entry: arm_rogerstanimoto_distance
+params:
+  n: 300
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_rogerstanimoto_n1_dense
+entry: arm_rogerstanimoto_distance
+params:
+  n: 1
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_rogerstanimoto_n31_dense
+entry: arm_rogerstanimoto_distance
+params:
+  n: 31
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_rogerstanimoto_n32_dense
+entry: arm_rogerstanimoto_distance
+params:
+  n: 32
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_rogerstanimoto_n33_dense
+entry: arm_rogerstanimoto_distance
+params:
+  n: 33
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_rogerstanimoto_n128_dense
+entry: arm_rogerstanimoto_distance
+params:
+  n: 128
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_rogerstanimoto_n129_dense
+entry: arm_rogerstanimoto_distance
+params:
+  n: 129
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_rogerstanimoto_n300_dense
+entry: arm_rogerstanimoto_distance
+params:
+  n: 300
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_rogerstanimoto_n32_equal
+entry: arm_rogerstanimoto_distance
+params:
+  n: 32
+  values: equal
+---
+schema: hct/descriptor/1
+name: dist_rogerstanimoto_n129_equal
+entry: arm_rogerstanimoto_distance
+params:
+  n: 129
+  values: equal
+---
+schema: hct/descriptor/1
+name: dist_russellrao_n1_random
+entry: arm_russellrao_distance
+params:
+  n: 1
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_russellrao_n31_random
+entry: arm_russellrao_distance
+params:
+  n: 31
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_russellrao_n32_random
+entry: arm_russellrao_distance
+params:
+  n: 32
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_russellrao_n33_random
+entry: arm_russellrao_distance
+params:
+  n: 33
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_russellrao_n128_random
+entry: arm_russellrao_distance
+params:
+  n: 128
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_russellrao_n129_random
+entry: arm_russellrao_distance
+params:
+  n: 129
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_russellrao_n300_random
+entry: arm_russellrao_distance
+params:
+  n: 300
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_russellrao_n1_sparse
+entry: arm_russellrao_distance
+params:
+  n: 1
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_russellrao_n31_sparse
+entry: arm_russellrao_distance
+params:
+  n: 31
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_russellrao_n32_sparse
+entry: arm_russellrao_distance
+params:
+  n: 32
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_russellrao_n33_sparse
+entry: arm_russellrao_distance
+params:
+  n: 33
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_russellrao_n128_sparse
+entry: arm_russellrao_distance
+params:
+  n: 128
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_russellrao_n129_sparse
+entry: arm_russellrao_distance
+params:
+  n: 129
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_russellrao_n300_sparse
+entry: arm_russellrao_distance
+params:
+  n: 300
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_russellrao_n1_dense
+entry: arm_russellrao_distance
+params:
+  n: 1
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_russellrao_n31_dense
+entry: arm_russellrao_distance
+params:
+  n: 31
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_russellrao_n32_dense
+entry: arm_russellrao_distance
+params:
+  n: 32
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_russellrao_n33_dense
+entry: arm_russellrao_distance
+params:
+  n: 33
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_russellrao_n128_dense
+entry: arm_russellrao_distance
+params:
+  n: 128
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_russellrao_n129_dense
+entry: arm_russellrao_distance
+params:
+  n: 129
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_russellrao_n300_dense
+entry: arm_russellrao_distance
+params:
+  n: 300
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_russellrao_n32_equal
+entry: arm_russellrao_distance
+params:
+  n: 32
+  values: equal
+---
+schema: hct/descriptor/1
+name: dist_russellrao_n129_equal
+entry: arm_russellrao_distance
+params:
+  n: 129
+  values: equal
+---
+schema: hct/descriptor/1
+name: dist_sokalmichener_n1_random
+entry: arm_sokalmichener_distance
+params:
+  n: 1
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_sokalmichener_n31_random
+entry: arm_sokalmichener_distance
+params:
+  n: 31
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_sokalmichener_n32_random
+entry: arm_sokalmichener_distance
+params:
+  n: 32
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_sokalmichener_n33_random
+entry: arm_sokalmichener_distance
+params:
+  n: 33
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_sokalmichener_n128_random
+entry: arm_sokalmichener_distance
+params:
+  n: 128
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_sokalmichener_n129_random
+entry: arm_sokalmichener_distance
+params:
+  n: 129
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_sokalmichener_n300_random
+entry: arm_sokalmichener_distance
+params:
+  n: 300
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_sokalmichener_n1_sparse
+entry: arm_sokalmichener_distance
+params:
+  n: 1
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_sokalmichener_n31_sparse
+entry: arm_sokalmichener_distance
+params:
+  n: 31
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_sokalmichener_n32_sparse
+entry: arm_sokalmichener_distance
+params:
+  n: 32
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_sokalmichener_n33_sparse
+entry: arm_sokalmichener_distance
+params:
+  n: 33
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_sokalmichener_n128_sparse
+entry: arm_sokalmichener_distance
+params:
+  n: 128
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_sokalmichener_n129_sparse
+entry: arm_sokalmichener_distance
+params:
+  n: 129
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_sokalmichener_n300_sparse
+entry: arm_sokalmichener_distance
+params:
+  n: 300
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_sokalmichener_n1_dense
+entry: arm_sokalmichener_distance
+params:
+  n: 1
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_sokalmichener_n31_dense
+entry: arm_sokalmichener_distance
+params:
+  n: 31
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_sokalmichener_n32_dense
+entry: arm_sokalmichener_distance
+params:
+  n: 32
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_sokalmichener_n33_dense
+entry: arm_sokalmichener_distance
+params:
+  n: 33
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_sokalmichener_n128_dense
+entry: arm_sokalmichener_distance
+params:
+  n: 128
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_sokalmichener_n129_dense
+entry: arm_sokalmichener_distance
+params:
+  n: 129
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_sokalmichener_n300_dense
+entry: arm_sokalmichener_distance
+params:
+  n: 300
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_sokalmichener_n32_equal
+entry: arm_sokalmichener_distance
+params:
+  n: 32
+  values: equal
+---
+schema: hct/descriptor/1
+name: dist_sokalmichener_n129_equal
+entry: arm_sokalmichener_distance
+params:
+  n: 129
+  values: equal
+---
+schema: hct/descriptor/1
+name: dist_sokalsneath_n1_random
+entry: arm_sokalsneath_distance
+params:
+  n: 1
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_sokalsneath_n31_random
+entry: arm_sokalsneath_distance
+params:
+  n: 31
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_sokalsneath_n32_random
+entry: arm_sokalsneath_distance
+params:
+  n: 32
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_sokalsneath_n33_random
+entry: arm_sokalsneath_distance
+params:
+  n: 33
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_sokalsneath_n128_random
+entry: arm_sokalsneath_distance
+params:
+  n: 128
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_sokalsneath_n129_random
+entry: arm_sokalsneath_distance
+params:
+  n: 129
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_sokalsneath_n300_random
+entry: arm_sokalsneath_distance
+params:
+  n: 300
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_sokalsneath_n1_sparse
+entry: arm_sokalsneath_distance
+params:
+  n: 1
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_sokalsneath_n31_sparse
+entry: arm_sokalsneath_distance
+params:
+  n: 31
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_sokalsneath_n32_sparse
+entry: arm_sokalsneath_distance
+params:
+  n: 32
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_sokalsneath_n33_sparse
+entry: arm_sokalsneath_distance
+params:
+  n: 33
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_sokalsneath_n128_sparse
+entry: arm_sokalsneath_distance
+params:
+  n: 128
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_sokalsneath_n129_sparse
+entry: arm_sokalsneath_distance
+params:
+  n: 129
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_sokalsneath_n300_sparse
+entry: arm_sokalsneath_distance
+params:
+  n: 300
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_sokalsneath_n1_dense
+entry: arm_sokalsneath_distance
+params:
+  n: 1
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_sokalsneath_n31_dense
+entry: arm_sokalsneath_distance
+params:
+  n: 31
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_sokalsneath_n32_dense
+entry: arm_sokalsneath_distance
+params:
+  n: 32
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_sokalsneath_n33_dense
+entry: arm_sokalsneath_distance
+params:
+  n: 33
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_sokalsneath_n128_dense
+entry: arm_sokalsneath_distance
+params:
+  n: 128
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_sokalsneath_n129_dense
+entry: arm_sokalsneath_distance
+params:
+  n: 129
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_sokalsneath_n300_dense
+entry: arm_sokalsneath_distance
+params:
+  n: 300
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_sokalsneath_n32_equal
+entry: arm_sokalsneath_distance
+params:
+  n: 32
+  values: equal
+---
+schema: hct/descriptor/1
+name: dist_sokalsneath_n129_equal
+entry: arm_sokalsneath_distance
+params:
+  n: 129
+  values: equal
+---
+schema: hct/descriptor/1
+name: dist_yule_n1_random
+entry: arm_yule_distance
+params:
+  n: 1
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_yule_n31_random
+entry: arm_yule_distance
+params:
+  n: 31
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_yule_n32_random
+entry: arm_yule_distance
+params:
+  n: 32
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_yule_n33_random
+entry: arm_yule_distance
+params:
+  n: 33
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_yule_n128_random
+entry: arm_yule_distance
+params:
+  n: 128
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_yule_n129_random
+entry: arm_yule_distance
+params:
+  n: 129
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_yule_n300_random
+entry: arm_yule_distance
+params:
+  n: 300
+  values: random
+---
+schema: hct/descriptor/1
+name: dist_yule_n1_sparse
+entry: arm_yule_distance
+params:
+  n: 1
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_yule_n31_sparse
+entry: arm_yule_distance
+params:
+  n: 31
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_yule_n32_sparse
+entry: arm_yule_distance
+params:
+  n: 32
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_yule_n33_sparse
+entry: arm_yule_distance
+params:
+  n: 33
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_yule_n128_sparse
+entry: arm_yule_distance
+params:
+  n: 128
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_yule_n129_sparse
+entry: arm_yule_distance
+params:
+  n: 129
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_yule_n300_sparse
+entry: arm_yule_distance
+params:
+  n: 300
+  values: sparse
+---
+schema: hct/descriptor/1
+name: dist_yule_n1_dense
+entry: arm_yule_distance
+params:
+  n: 1
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_yule_n31_dense
+entry: arm_yule_distance
+params:
+  n: 31
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_yule_n32_dense
+entry: arm_yule_distance
+params:
+  n: 32
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_yule_n33_dense
+entry: arm_yule_distance
+params:
+  n: 33
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_yule_n128_dense
+entry: arm_yule_distance
+params:
+  n: 128
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_yule_n129_dense
+entry: arm_yule_distance
+params:
+  n: 129
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_yule_n300_dense
+entry: arm_yule_distance
+params:
+  n: 300
+  values: dense
+---
+schema: hct/descriptor/1
+name: dist_yule_n32_equal
+entry: arm_yule_distance
+params:
+  n: 32
+  values: equal
+---
+schema: hct/descriptor/1
+name: dist_yule_n129_equal
+entry: arm_yule_distance
+params:
+  n: 129
+  values: equal

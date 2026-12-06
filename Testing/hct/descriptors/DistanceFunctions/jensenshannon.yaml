@@ -1,0 +1,139 @@
+schema: hct/descriptor/1
+name: dist_jensenshannon_f16_n1_dominant
+entry: arm_jensenshannon_distance_f16
+params:
+  n: 1
+  values: dominant
+---
+schema: hct/descriptor/1
+name: dist_jensenshannon_f32_n1_prob
+entry: arm_jensenshannon_distance_f32
+params:
+  n: 1
+  values: prob
+---
+schema: hct/descriptor/1
+name: dist_jensenshannon_f32_n3_prob
+entry: arm_jensenshannon_distance_f32
+params:
+  n: 3
+  values: prob
+---
+schema: hct/descriptor/1
+name: dist_jensenshannon_f32_n4_prob
+entry: arm_jensenshannon_distance_f32
+params:
+  n: 4
+  values: prob
+---
+schema: hct/descriptor/1
+name: dist_jensenshannon_f32_n5_prob
+entry: arm_jensenshannon_distance_f32
+params:
+  n: 5
+  values: prob
+---
+schema: hct/descriptor/1
+name: dist_jensenshannon_f32_n19_prob
+entry: arm_jensenshannon_distance_f32
+params:
+  n: 19
+  values: prob
+---
+schema: hct/descriptor/1
+name: dist_jensenshannon_f32_n255_prob
+entry: arm_jensenshannon_distance_f32
+params:
+  n: 255
+  values: prob
+---
+schema: hct/descriptor/1
+name: dist_jensenshannon_f32_n1_spread
+entry: arm_jensenshannon_distance_f32
+params:
+  n: 1
+  values: spread
+---
+schema: hct/descriptor/1
+name: dist_jensenshannon_f32_n3_spread
+entry: arm_jensenshannon_distance_f32
+params:
+  n: 3
+  values: spread
+---
+schema: hct/descriptor/1
+name: dist_jensenshannon_f32_n4_spread
+entry: arm_jensenshannon_distance_f32
+params:
+  n: 4
+  values: spread
+---
+schema: hct/descriptor/1
+name: dist_jensenshannon_f32_n5_spread
+entry: arm_jensenshannon_distance_f32
+params:
+  n: 5
+  values: spread
+---
+schema: hct/descriptor/1
+name: dist_jensenshannon_f32_n19_spread
+entry: arm_jensenshannon_distance_f32
+params:
+  n: 19
+  values: spread
+---
+schema: hct/descriptor/1
+name: dist_jensenshannon_f32_n255_spread
+entry: arm_jensenshannon_distance_f32
+params:
+  n: 255
+  values: spread
+---
+schema: hct/descriptor/1
+name: dist_jensenshannon_f32_n1_subnormal
+entry: arm_jensenshannon_distance_f32
+params:
+  n: 1
+  values: subnormal
+---
+schema: hct/descriptor/1
+name: dist_jensenshannon_f32_n1_dominant
+entry: arm_jensenshannon_distance_f32
+params:
+  n: 1
+  values: dominant
+---
+schema: hct/descriptor/1
+name: dist_jensenshannon_f32_n3_dominant
+entry: arm_jensenshannon_distance_f32
+params:
+  n: 3
+  values: dominant
+---
+schema: hct/descriptor/1
+name: dist_jensenshannon_f32_n4_dominant
+entry: arm_jensenshannon_distance_f32
+params:
+  n: 4
+  values: dominant
+---
+schema: hct/descriptor/1
+name: dist_jensenshannon_f32_n5_dominant
+entry: arm_jensenshannon_distance_f32
+params:
+  n: 5
+  values: dominant
+---
+schema: hct/descriptor/1
+name: dist_jensenshannon_f32_n19_dominant
+entry: arm_jensenshannon_distance_f32
+params:
+  n: 19
+  values: dominant
+---
+schema: hct/descriptor/1
+name: dist_jensenshannon_f32_n255_dominant
+entry: arm_jensenshannon_distance_f32
+params:
+  n: 255
+  values: dominant

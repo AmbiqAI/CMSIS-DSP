@@ -1,0 +1,471 @@
+schema: hct/descriptor/1
+name: dist_minkowski_f16_n1_edges_p1
+entry: arm_minkowski_distance_f16
+params:
+  n: 1
+  values: edges
+  order: 1
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f16_n7_edges_p3
+entry: arm_minkowski_distance_f16
+params:
+  n: 7
+  values: edges
+  order: 3
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f16_n8_edges_p3
+entry: arm_minkowski_distance_f16
+params:
+  n: 8
+  values: edges
+  order: 3
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f16_n9_edges_p3
+entry: arm_minkowski_distance_f16
+params:
+  n: 9
+  values: edges
+  order: 3
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f16_n35_edges_p3
+entry: arm_minkowski_distance_f16
+params:
+  n: 35
+  values: edges
+  order: 3
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f16_n255_edges_p2
+entry: arm_minkowski_distance_f16
+params:
+  n: 255
+  values: edges
+  order: 2
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f16_n255_edges_p3
+entry: arm_minkowski_distance_f16
+params:
+  n: 255
+  values: edges
+  order: 3
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n1_unit_p1
+entry: arm_minkowski_distance_f32
+params:
+  n: 1
+  values: unit
+  order: 1
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n1_unit_p2
+entry: arm_minkowski_distance_f32
+params:
+  n: 1
+  values: unit
+  order: 2
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n1_unit_p3
+entry: arm_minkowski_distance_f32
+params:
+  n: 1
+  values: unit
+  order: 3
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n3_unit_p1
+entry: arm_minkowski_distance_f32
+params:
+  n: 3
+  values: unit
+  order: 1
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n3_unit_p2
+entry: arm_minkowski_distance_f32
+params:
+  n: 3
+  values: unit
+  order: 2
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n3_unit_p3
+entry: arm_minkowski_distance_f32
+params:
+  n: 3
+  values: unit
+  order: 3
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n4_unit_p1
+entry: arm_minkowski_distance_f32
+params:
+  n: 4
+  values: unit
+  order: 1
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n4_unit_p2
+entry: arm_minkowski_distance_f32
+params:
+  n: 4
+  values: unit
+  order: 2
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n4_unit_p3
+entry: arm_minkowski_distance_f32
+params:
+  n: 4
+  values: unit
+  order: 3
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n5_unit_p1
+entry: arm_minkowski_distance_f32
+params:
+  n: 5
+  values: unit
+  order: 1
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n5_unit_p2
+entry: arm_minkowski_distance_f32
+params:
+  n: 5
+  values: unit
+  order: 2
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n5_unit_p3
+entry: arm_minkowski_distance_f32
+params:
+  n: 5
+  values: unit
+  order: 3
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n19_unit_p1
+entry: arm_minkowski_distance_f32
+params:
+  n: 19
+  values: unit
+  order: 1
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n19_unit_p2
+entry: arm_minkowski_distance_f32
+params:
+  n: 19
+  values: unit
+  order: 2
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n19_unit_p3
+entry: arm_minkowski_distance_f32
+params:
+  n: 19
+  values: unit
+  order: 3
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n255_unit_p1
+entry: arm_minkowski_distance_f32
+params:
+  n: 255
+  values: unit
+  order: 1
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n255_unit_p2
+entry: arm_minkowski_distance_f32
+params:
+  n: 255
+  values: unit
+  order: 2
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n255_unit_p3
+entry: arm_minkowski_distance_f32
+params:
+  n: 255
+  values: unit
+  order: 3
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n1_wide_p1
+entry: arm_minkowski_distance_f32
+params:
+  n: 1
+  values: wide
+  order: 1
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n1_wide_p2
+entry: arm_minkowski_distance_f32
+params:
+  n: 1
+  values: wide
+  order: 2
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n3_wide_p1
+entry: arm_minkowski_distance_f32
+params:
+  n: 3
+  values: wide
+  order: 1
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n3_wide_p2
+entry: arm_minkowski_distance_f32
+params:
+  n: 3
+  values: wide
+  order: 2
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n3_wide_p3
+entry: arm_minkowski_distance_f32
+params:
+  n: 3
+  values: wide
+  order: 3
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n4_wide_p1
+entry: arm_minkowski_distance_f32
+params:
+  n: 4
+  values: wide
+  order: 1
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n4_wide_p2
+entry: arm_minkowski_distance_f32
+params:
+  n: 4
+  values: wide
+  order: 2
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n4_wide_p3
+entry: arm_minkowski_distance_f32
+params:
+  n: 4
+  values: wide
+  order: 3
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n5_wide_p1
+entry: arm_minkowski_distance_f32
+params:
+  n: 5
+  values: wide
+  order: 1
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n5_wide_p2
+entry: arm_minkowski_distance_f32
+params:
+  n: 5
+  values: wide
+  order: 2
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n5_wide_p3
+entry: arm_minkowski_distance_f32
+params:
+  n: 5
+  values: wide
+  order: 3
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n19_wide_p1
+entry: arm_minkowski_distance_f32
+params:
+  n: 19
+  values: wide
+  order: 1
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n19_wide_p2
+entry: arm_minkowski_distance_f32
+params:
+  n: 19
+  values: wide
+  order: 2
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n19_wide_p3
+entry: arm_minkowski_distance_f32
+params:
+  n: 19
+  values: wide
+  order: 3
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n255_wide_p1
+entry: arm_minkowski_distance_f32
+params:
+  n: 255
+  values: wide
+  order: 1
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n255_wide_p2
+entry: arm_minkowski_distance_f32
+params:
+  n: 255
+  values: wide
+  order: 2
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n255_wide_p3
+entry: arm_minkowski_distance_f32
+params:
+  n: 255
+  values: wide
+  order: 3
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n1_edges_p1
+entry: arm_minkowski_distance_f32
+params:
+  n: 1
+  values: edges
+  order: 1
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n1_edges_p2
+entry: arm_minkowski_distance_f32
+params:
+  n: 1
+  values: edges
+  order: 2
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n1_edges_p3
+entry: arm_minkowski_distance_f32
+params:
+  n: 1
+  values: edges
+  order: 3
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n3_edges_p1
+entry: arm_minkowski_distance_f32
+params:
+  n: 3
+  values: edges
+  order: 1
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n3_edges_p2
+entry: arm_minkowski_distance_f32
+params:
+  n: 3
+  values: edges
+  order: 2
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n3_edges_p3
+entry: arm_minkowski_distance_f32
+params:
+  n: 3
+  values: edges
+  order: 3
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n4_edges_p1
+entry: arm_minkowski_distance_f32
+params:
+  n: 4
+  values: edges
+  order: 1
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n4_edges_p2
+entry: arm_minkowski_distance_f32
+params:
+  n: 4
+  values: edges
+  order: 2
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n4_edges_p3
+entry: arm_minkowski_distance_f32
+params:
+  n: 4
+  values: edges
+  order: 3
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n5_edges_p1
+entry: arm_minkowski_distance_f32
+params:
+  n: 5
+  values: edges
+  order: 1
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n5_edges_p3
+entry: arm_minkowski_distance_f32
+params:
+  n: 5
+  values: edges
+  order: 3
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n19_edges_p1
+entry: arm_minkowski_distance_f32
+params:
+  n: 19
+  values: edges
+  order: 1
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n19_edges_p2
+entry: arm_minkowski_distance_f32
+params:
+  n: 19
+  values: edges
+  order: 2
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n19_edges_p3
+entry: arm_minkowski_distance_f32
+params:
+  n: 19
+  values: edges
+  order: 3
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n255_edges_p1
+entry: arm_minkowski_distance_f32
+params:
+  n: 255
+  values: edges
+  order: 1
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n255_edges_p2
+entry: arm_minkowski_distance_f32
+params:
+  n: 255
+  values: edges
+  order: 2
+---
+schema: hct/descriptor/1
+name: dist_minkowski_f32_n255_edges_p3
+entry: arm_minkowski_distance_f32
+params:
+  n: 255
+  values: edges
+  order: 3
