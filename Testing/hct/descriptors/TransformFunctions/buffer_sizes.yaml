@@ -1,0 +1,2615 @@
+schema: hct/descriptor/1
+name: cfft_tmp_scalar_f16_n256_buf_id1
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F16
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: cfft_tmp_scalar_f32_n256_buf_id0
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 0
+---
+schema: hct/descriptor/1
+name: cfft_tmp_scalar_f32_n256_buf_id1
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: cfft_tmp_scalar_f32_n256_buf_id2
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 2
+---
+schema: hct/descriptor/1
+name: cfft_tmp_scalar_f32_n256_buf_id3
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 3
+---
+schema: hct/descriptor/1
+name: cfft_tmp_scalar_f64_n256_buf_id1
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F64
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: cfft_tmp_scalar_q7_n256_buf_id1
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q7
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: cfft_tmp_scalar_q15_n256_buf_id1
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q15
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: cfft_tmp_scalar_q15_n0_buf_id1
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q15
+  n: 0
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: cfft_tmp_scalar_q15_n4096_buf_id1
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q15
+  n: 4096
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: cfft_tmp_scalar_q31_n256_buf_id1
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q31
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: cfft_tmp_dsp_extensions_f16_n256_buf_id1
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F16
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: cfft_tmp_dsp_extensions_f32_n256_buf_id0
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 0
+---
+schema: hct/descriptor/1
+name: cfft_tmp_dsp_extensions_f32_n256_buf_id1
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: cfft_tmp_dsp_extensions_f32_n256_buf_id2
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 2
+---
+schema: hct/descriptor/1
+name: cfft_tmp_dsp_extensions_f32_n256_buf_id3
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 3
+---
+schema: hct/descriptor/1
+name: cfft_tmp_dsp_extensions_f64_n256_buf_id1
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F64
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: cfft_tmp_dsp_extensions_q7_n256_buf_id1
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q7
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: cfft_tmp_dsp_extensions_q15_n256_buf_id1
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q15
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: cfft_tmp_dsp_extensions_q15_n0_buf_id1
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q15
+  n: 0
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: cfft_tmp_dsp_extensions_q15_n4096_buf_id1
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q15
+  n: 4096
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: cfft_tmp_dsp_extensions_q31_n256_buf_id1
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q31
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: cfft_tmp_helium_f16_n256_buf_id1
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F16
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: cfft_tmp_helium_f32_n256_buf_id0
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 0
+---
+schema: hct/descriptor/1
+name: cfft_tmp_helium_f32_n256_buf_id1
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: cfft_tmp_helium_f32_n256_buf_id2
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 2
+---
+schema: hct/descriptor/1
+name: cfft_tmp_helium_f32_n256_buf_id3
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 3
+---
+schema: hct/descriptor/1
+name: cfft_tmp_helium_f64_n256_buf_id1
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F64
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: cfft_tmp_helium_q7_n256_buf_id1
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q7
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: cfft_tmp_helium_q15_n256_buf_id1
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q15
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: cfft_tmp_helium_q15_n0_buf_id1
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q15
+  n: 0
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: cfft_tmp_helium_q15_n4096_buf_id1
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q15
+  n: 4096
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: cfft_tmp_helium_q31_n256_buf_id1
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q31
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: cfft_tmp_neon_f16_n256_buf_id1
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F16
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: cfft_tmp_neon_f32_n256_buf_id0
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 0
+---
+schema: hct/descriptor/1
+name: cfft_tmp_neon_f32_n256_buf_id1
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: cfft_tmp_neon_f32_n256_buf_id2
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 2
+---
+schema: hct/descriptor/1
+name: cfft_tmp_neon_f32_n256_buf_id3
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 3
+---
+schema: hct/descriptor/1
+name: cfft_tmp_neon_f64_n256_buf_id1
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F64
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: cfft_tmp_neon_q7_n256_buf_id1
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q7
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: cfft_tmp_neon_q15_n256_buf_id1
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q15
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: cfft_tmp_neon_q15_n0_buf_id1
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q15
+  n: 0
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: cfft_tmp_neon_q15_n4096_buf_id1
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q15
+  n: 4096
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: cfft_tmp_neon_q31_n256_buf_id1
+entry: arm_cfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q31
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: cfft_output_scalar_f16_n256
+entry: arm_cfft_output_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F16
+  n: 256
+---
+schema: hct/descriptor/1
+name: cfft_output_scalar_f32_n256
+entry: arm_cfft_output_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+---
+schema: hct/descriptor/1
+name: cfft_output_scalar_f64_n256
+entry: arm_cfft_output_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F64
+  n: 256
+---
+schema: hct/descriptor/1
+name: cfft_output_scalar_q7_n256
+entry: arm_cfft_output_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q7
+  n: 256
+---
+schema: hct/descriptor/1
+name: cfft_output_scalar_q15_n256
+entry: arm_cfft_output_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q15
+  n: 256
+---
+schema: hct/descriptor/1
+name: cfft_output_scalar_q15_n0
+entry: arm_cfft_output_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q15
+  n: 0
+---
+schema: hct/descriptor/1
+name: cfft_output_scalar_q15_n4096
+entry: arm_cfft_output_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q15
+  n: 4096
+---
+schema: hct/descriptor/1
+name: cfft_output_scalar_q31_n256
+entry: arm_cfft_output_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q31
+  n: 256
+---
+schema: hct/descriptor/1
+name: cfft_output_dsp_extensions_f16_n256
+entry: arm_cfft_output_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F16
+  n: 256
+---
+schema: hct/descriptor/1
+name: cfft_output_dsp_extensions_f32_n256
+entry: arm_cfft_output_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+---
+schema: hct/descriptor/1
+name: cfft_output_dsp_extensions_f64_n256
+entry: arm_cfft_output_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F64
+  n: 256
+---
+schema: hct/descriptor/1
+name: cfft_output_dsp_extensions_q7_n256
+entry: arm_cfft_output_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q7
+  n: 256
+---
+schema: hct/descriptor/1
+name: cfft_output_dsp_extensions_q15_n256
+entry: arm_cfft_output_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q15
+  n: 256
+---
+schema: hct/descriptor/1
+name: cfft_output_dsp_extensions_q15_n0
+entry: arm_cfft_output_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q15
+  n: 0
+---
+schema: hct/descriptor/1
+name: cfft_output_dsp_extensions_q15_n4096
+entry: arm_cfft_output_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q15
+  n: 4096
+---
+schema: hct/descriptor/1
+name: cfft_output_dsp_extensions_q31_n256
+entry: arm_cfft_output_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q31
+  n: 256
+---
+schema: hct/descriptor/1
+name: cfft_output_helium_f16_n256
+entry: arm_cfft_output_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F16
+  n: 256
+---
+schema: hct/descriptor/1
+name: cfft_output_helium_f32_n256
+entry: arm_cfft_output_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+---
+schema: hct/descriptor/1
+name: cfft_output_helium_f64_n256
+entry: arm_cfft_output_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F64
+  n: 256
+---
+schema: hct/descriptor/1
+name: cfft_output_helium_q7_n256
+entry: arm_cfft_output_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q7
+  n: 256
+---
+schema: hct/descriptor/1
+name: cfft_output_helium_q15_n256
+entry: arm_cfft_output_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q15
+  n: 256
+---
+schema: hct/descriptor/1
+name: cfft_output_helium_q15_n0
+entry: arm_cfft_output_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q15
+  n: 0
+---
+schema: hct/descriptor/1
+name: cfft_output_helium_q15_n4096
+entry: arm_cfft_output_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q15
+  n: 4096
+---
+schema: hct/descriptor/1
+name: cfft_output_helium_q31_n256
+entry: arm_cfft_output_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q31
+  n: 256
+---
+schema: hct/descriptor/1
+name: cfft_output_neon_f16_n256
+entry: arm_cfft_output_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F16
+  n: 256
+---
+schema: hct/descriptor/1
+name: cfft_output_neon_f32_n256
+entry: arm_cfft_output_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+---
+schema: hct/descriptor/1
+name: cfft_output_neon_f64_n256
+entry: arm_cfft_output_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F64
+  n: 256
+---
+schema: hct/descriptor/1
+name: cfft_output_neon_q7_n256
+entry: arm_cfft_output_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q7
+  n: 256
+---
+schema: hct/descriptor/1
+name: cfft_output_neon_q15_n256
+entry: arm_cfft_output_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q15
+  n: 256
+---
+schema: hct/descriptor/1
+name: cfft_output_neon_q15_n0
+entry: arm_cfft_output_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q15
+  n: 0
+---
+schema: hct/descriptor/1
+name: cfft_output_neon_q15_n4096
+entry: arm_cfft_output_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q15
+  n: 4096
+---
+schema: hct/descriptor/1
+name: cfft_output_neon_q31_n256
+entry: arm_cfft_output_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q31
+  n: 256
+---
+schema: hct/descriptor/1
+name: cifft_output_scalar_f16_n256
+entry: arm_cifft_output_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F16
+  n: 256
+---
+schema: hct/descriptor/1
+name: cifft_output_scalar_f32_n256
+entry: arm_cifft_output_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+---
+schema: hct/descriptor/1
+name: cifft_output_scalar_f64_n256
+entry: arm_cifft_output_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F64
+  n: 256
+---
+schema: hct/descriptor/1
+name: cifft_output_scalar_q7_n256
+entry: arm_cifft_output_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q7
+  n: 256
+---
+schema: hct/descriptor/1
+name: cifft_output_scalar_q15_n256
+entry: arm_cifft_output_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q15
+  n: 256
+---
+schema: hct/descriptor/1
+name: cifft_output_scalar_q15_n0
+entry: arm_cifft_output_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q15
+  n: 0
+---
+schema: hct/descriptor/1
+name: cifft_output_scalar_q15_n4096
+entry: arm_cifft_output_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q15
+  n: 4096
+---
+schema: hct/descriptor/1
+name: cifft_output_scalar_q31_n256
+entry: arm_cifft_output_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q31
+  n: 256
+---
+schema: hct/descriptor/1
+name: cifft_output_dsp_extensions_f16_n256
+entry: arm_cifft_output_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F16
+  n: 256
+---
+schema: hct/descriptor/1
+name: cifft_output_dsp_extensions_f32_n256
+entry: arm_cifft_output_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+---
+schema: hct/descriptor/1
+name: cifft_output_dsp_extensions_f64_n256
+entry: arm_cifft_output_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F64
+  n: 256
+---
+schema: hct/descriptor/1
+name: cifft_output_dsp_extensions_q7_n256
+entry: arm_cifft_output_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q7
+  n: 256
+---
+schema: hct/descriptor/1
+name: cifft_output_dsp_extensions_q15_n256
+entry: arm_cifft_output_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q15
+  n: 256
+---
+schema: hct/descriptor/1
+name: cifft_output_dsp_extensions_q15_n0
+entry: arm_cifft_output_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q15
+  n: 0
+---
+schema: hct/descriptor/1
+name: cifft_output_dsp_extensions_q15_n4096
+entry: arm_cifft_output_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q15
+  n: 4096
+---
+schema: hct/descriptor/1
+name: cifft_output_dsp_extensions_q31_n256
+entry: arm_cifft_output_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q31
+  n: 256
+---
+schema: hct/descriptor/1
+name: cifft_output_helium_f16_n256
+entry: arm_cifft_output_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F16
+  n: 256
+---
+schema: hct/descriptor/1
+name: cifft_output_helium_f32_n256
+entry: arm_cifft_output_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+---
+schema: hct/descriptor/1
+name: cifft_output_helium_f64_n256
+entry: arm_cifft_output_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F64
+  n: 256
+---
+schema: hct/descriptor/1
+name: cifft_output_helium_q7_n256
+entry: arm_cifft_output_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q7
+  n: 256
+---
+schema: hct/descriptor/1
+name: cifft_output_helium_q15_n256
+entry: arm_cifft_output_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q15
+  n: 256
+---
+schema: hct/descriptor/1
+name: cifft_output_helium_q15_n0
+entry: arm_cifft_output_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q15
+  n: 0
+---
+schema: hct/descriptor/1
+name: cifft_output_helium_q15_n4096
+entry: arm_cifft_output_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q15
+  n: 4096
+---
+schema: hct/descriptor/1
+name: cifft_output_helium_q31_n256
+entry: arm_cifft_output_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q31
+  n: 256
+---
+schema: hct/descriptor/1
+name: cifft_output_neon_f16_n256
+entry: arm_cifft_output_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F16
+  n: 256
+---
+schema: hct/descriptor/1
+name: cifft_output_neon_f32_n256
+entry: arm_cifft_output_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+---
+schema: hct/descriptor/1
+name: cifft_output_neon_f64_n256
+entry: arm_cifft_output_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F64
+  n: 256
+---
+schema: hct/descriptor/1
+name: cifft_output_neon_q7_n256
+entry: arm_cifft_output_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q7
+  n: 256
+---
+schema: hct/descriptor/1
+name: cifft_output_neon_q15_n256
+entry: arm_cifft_output_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q15
+  n: 256
+---
+schema: hct/descriptor/1
+name: cifft_output_neon_q15_n0
+entry: arm_cifft_output_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q15
+  n: 0
+---
+schema: hct/descriptor/1
+name: cifft_output_neon_q15_n4096
+entry: arm_cifft_output_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q15
+  n: 4096
+---
+schema: hct/descriptor/1
+name: cifft_output_neon_q31_n256
+entry: arm_cifft_output_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q31
+  n: 256
+---
+schema: hct/descriptor/1
+name: rfft_tmp_scalar_f16_n256_buf_id1
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F16
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: rfft_tmp_scalar_f32_n256_buf_id0
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 0
+---
+schema: hct/descriptor/1
+name: rfft_tmp_scalar_f32_n256_buf_id1
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: rfft_tmp_scalar_f32_n256_buf_id2
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 2
+---
+schema: hct/descriptor/1
+name: rfft_tmp_scalar_f32_n256_buf_id3
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 3
+---
+schema: hct/descriptor/1
+name: rfft_tmp_scalar_f64_n256_buf_id1
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F64
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: rfft_tmp_scalar_q7_n256_buf_id1
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q7
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: rfft_tmp_scalar_q15_n256_buf_id1
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q15
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: rfft_tmp_scalar_q15_n0_buf_id1
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q15
+  n: 0
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: rfft_tmp_scalar_q15_n4096_buf_id1
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q15
+  n: 4096
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: rfft_tmp_scalar_q31_n256_buf_id1
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q31
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: rfft_tmp_dsp_extensions_f16_n256_buf_id1
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F16
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: rfft_tmp_dsp_extensions_f32_n256_buf_id0
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 0
+---
+schema: hct/descriptor/1
+name: rfft_tmp_dsp_extensions_f32_n256_buf_id1
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: rfft_tmp_dsp_extensions_f32_n256_buf_id2
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 2
+---
+schema: hct/descriptor/1
+name: rfft_tmp_dsp_extensions_f32_n256_buf_id3
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 3
+---
+schema: hct/descriptor/1
+name: rfft_tmp_dsp_extensions_f64_n256_buf_id1
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F64
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: rfft_tmp_dsp_extensions_q7_n256_buf_id1
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q7
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: rfft_tmp_dsp_extensions_q15_n256_buf_id1
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q15
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: rfft_tmp_dsp_extensions_q15_n0_buf_id1
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q15
+  n: 0
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: rfft_tmp_dsp_extensions_q15_n4096_buf_id1
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q15
+  n: 4096
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: rfft_tmp_dsp_extensions_q31_n256_buf_id1
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q31
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: rfft_tmp_helium_f16_n256_buf_id1
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F16
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: rfft_tmp_helium_f32_n256_buf_id0
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 0
+---
+schema: hct/descriptor/1
+name: rfft_tmp_helium_f32_n256_buf_id1
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: rfft_tmp_helium_f32_n256_buf_id2
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 2
+---
+schema: hct/descriptor/1
+name: rfft_tmp_helium_f32_n256_buf_id3
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 3
+---
+schema: hct/descriptor/1
+name: rfft_tmp_helium_f64_n256_buf_id1
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F64
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: rfft_tmp_helium_q7_n256_buf_id1
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q7
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: rfft_tmp_helium_q15_n256_buf_id1
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q15
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: rfft_tmp_helium_q15_n0_buf_id1
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q15
+  n: 0
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: rfft_tmp_helium_q15_n4096_buf_id1
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q15
+  n: 4096
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: rfft_tmp_helium_q31_n256_buf_id1
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q31
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: rfft_tmp_neon_f16_n256_buf_id1
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F16
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: rfft_tmp_neon_f32_n256_buf_id0
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 0
+---
+schema: hct/descriptor/1
+name: rfft_tmp_neon_f32_n256_buf_id1
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: rfft_tmp_neon_f32_n256_buf_id2
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 2
+---
+schema: hct/descriptor/1
+name: rfft_tmp_neon_f32_n256_buf_id3
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 3
+---
+schema: hct/descriptor/1
+name: rfft_tmp_neon_f64_n256_buf_id1
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F64
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: rfft_tmp_neon_q7_n256_buf_id1
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q7
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: rfft_tmp_neon_q15_n256_buf_id1
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q15
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: rfft_tmp_neon_q15_n0_buf_id1
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q15
+  n: 0
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: rfft_tmp_neon_q15_n4096_buf_id1
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q15
+  n: 4096
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: rfft_tmp_neon_q31_n256_buf_id1
+entry: arm_rfft_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q31
+  n: 256
+  buf_id: 1
+---
+schema: hct/descriptor/1
+name: rfft_output_scalar_f16_n256
+entry: arm_rfft_output_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F16
+  n: 256
+---
+schema: hct/descriptor/1
+name: rfft_output_scalar_f32_n256
+entry: arm_rfft_output_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+---
+schema: hct/descriptor/1
+name: rfft_output_scalar_f64_n256
+entry: arm_rfft_output_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F64
+  n: 256
+---
+schema: hct/descriptor/1
+name: rfft_output_scalar_q7_n256
+entry: arm_rfft_output_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q7
+  n: 256
+---
+schema: hct/descriptor/1
+name: rfft_output_scalar_q15_n256
+entry: arm_rfft_output_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q15
+  n: 256
+---
+schema: hct/descriptor/1
+name: rfft_output_scalar_q15_n0
+entry: arm_rfft_output_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q15
+  n: 0
+---
+schema: hct/descriptor/1
+name: rfft_output_scalar_q15_n4096
+entry: arm_rfft_output_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q15
+  n: 4096
+---
+schema: hct/descriptor/1
+name: rfft_output_scalar_q31_n256
+entry: arm_rfft_output_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q31
+  n: 256
+---
+schema: hct/descriptor/1
+name: rfft_output_dsp_extensions_f16_n256
+entry: arm_rfft_output_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F16
+  n: 256
+---
+schema: hct/descriptor/1
+name: rfft_output_dsp_extensions_f32_n256
+entry: arm_rfft_output_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+---
+schema: hct/descriptor/1
+name: rfft_output_dsp_extensions_f64_n256
+entry: arm_rfft_output_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F64
+  n: 256
+---
+schema: hct/descriptor/1
+name: rfft_output_dsp_extensions_q7_n256
+entry: arm_rfft_output_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q7
+  n: 256
+---
+schema: hct/descriptor/1
+name: rfft_output_dsp_extensions_q15_n256
+entry: arm_rfft_output_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q15
+  n: 256
+---
+schema: hct/descriptor/1
+name: rfft_output_dsp_extensions_q15_n0
+entry: arm_rfft_output_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q15
+  n: 0
+---
+schema: hct/descriptor/1
+name: rfft_output_dsp_extensions_q15_n4096
+entry: arm_rfft_output_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q15
+  n: 4096
+---
+schema: hct/descriptor/1
+name: rfft_output_dsp_extensions_q31_n256
+entry: arm_rfft_output_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q31
+  n: 256
+---
+schema: hct/descriptor/1
+name: rfft_output_helium_f16_n256
+entry: arm_rfft_output_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F16
+  n: 256
+---
+schema: hct/descriptor/1
+name: rfft_output_helium_f32_n256
+entry: arm_rfft_output_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+---
+schema: hct/descriptor/1
+name: rfft_output_helium_f64_n256
+entry: arm_rfft_output_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F64
+  n: 256
+---
+schema: hct/descriptor/1
+name: rfft_output_helium_q7_n256
+entry: arm_rfft_output_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q7
+  n: 256
+---
+schema: hct/descriptor/1
+name: rfft_output_helium_q15_n256
+entry: arm_rfft_output_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q15
+  n: 256
+---
+schema: hct/descriptor/1
+name: rfft_output_helium_q15_n0
+entry: arm_rfft_output_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q15
+  n: 0
+---
+schema: hct/descriptor/1
+name: rfft_output_helium_q15_n4096
+entry: arm_rfft_output_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q15
+  n: 4096
+---
+schema: hct/descriptor/1
+name: rfft_output_helium_q31_n256
+entry: arm_rfft_output_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q31
+  n: 256
+---
+schema: hct/descriptor/1
+name: rfft_output_neon_f16_n256
+entry: arm_rfft_output_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F16
+  n: 256
+---
+schema: hct/descriptor/1
+name: rfft_output_neon_f32_n256
+entry: arm_rfft_output_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+---
+schema: hct/descriptor/1
+name: rfft_output_neon_f64_n256
+entry: arm_rfft_output_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F64
+  n: 256
+---
+schema: hct/descriptor/1
+name: rfft_output_neon_q7_n256
+entry: arm_rfft_output_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q7
+  n: 256
+---
+schema: hct/descriptor/1
+name: rfft_output_neon_q15_n256
+entry: arm_rfft_output_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q15
+  n: 256
+---
+schema: hct/descriptor/1
+name: rfft_output_neon_q15_n0
+entry: arm_rfft_output_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q15
+  n: 0
+---
+schema: hct/descriptor/1
+name: rfft_output_neon_q15_n4096
+entry: arm_rfft_output_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q15
+  n: 4096
+---
+schema: hct/descriptor/1
+name: rfft_output_neon_q31_n256
+entry: arm_rfft_output_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q31
+  n: 256
+---
+schema: hct/descriptor/1
+name: rifft_input_scalar_f16_n256
+entry: arm_rifft_input_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F16
+  n: 256
+---
+schema: hct/descriptor/1
+name: rifft_input_scalar_f32_n256
+entry: arm_rifft_input_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+---
+schema: hct/descriptor/1
+name: rifft_input_scalar_f64_n256
+entry: arm_rifft_input_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F64
+  n: 256
+---
+schema: hct/descriptor/1
+name: rifft_input_scalar_q7_n256
+entry: arm_rifft_input_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q7
+  n: 256
+---
+schema: hct/descriptor/1
+name: rifft_input_scalar_q15_n256
+entry: arm_rifft_input_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q15
+  n: 256
+---
+schema: hct/descriptor/1
+name: rifft_input_scalar_q15_n0
+entry: arm_rifft_input_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q15
+  n: 0
+---
+schema: hct/descriptor/1
+name: rifft_input_scalar_q15_n4096
+entry: arm_rifft_input_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q15
+  n: 4096
+---
+schema: hct/descriptor/1
+name: rifft_input_scalar_q31_n256
+entry: arm_rifft_input_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q31
+  n: 256
+---
+schema: hct/descriptor/1
+name: rifft_input_dsp_extensions_f16_n256
+entry: arm_rifft_input_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F16
+  n: 256
+---
+schema: hct/descriptor/1
+name: rifft_input_dsp_extensions_f32_n256
+entry: arm_rifft_input_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+---
+schema: hct/descriptor/1
+name: rifft_input_dsp_extensions_f64_n256
+entry: arm_rifft_input_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F64
+  n: 256
+---
+schema: hct/descriptor/1
+name: rifft_input_dsp_extensions_q7_n256
+entry: arm_rifft_input_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q7
+  n: 256
+---
+schema: hct/descriptor/1
+name: rifft_input_dsp_extensions_q15_n256
+entry: arm_rifft_input_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q15
+  n: 256
+---
+schema: hct/descriptor/1
+name: rifft_input_dsp_extensions_q15_n0
+entry: arm_rifft_input_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q15
+  n: 0
+---
+schema: hct/descriptor/1
+name: rifft_input_dsp_extensions_q15_n4096
+entry: arm_rifft_input_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q15
+  n: 4096
+---
+schema: hct/descriptor/1
+name: rifft_input_dsp_extensions_q31_n256
+entry: arm_rifft_input_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q31
+  n: 256
+---
+schema: hct/descriptor/1
+name: rifft_input_helium_f16_n256
+entry: arm_rifft_input_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F16
+  n: 256
+---
+schema: hct/descriptor/1
+name: rifft_input_helium_f32_n256
+entry: arm_rifft_input_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+---
+schema: hct/descriptor/1
+name: rifft_input_helium_f64_n256
+entry: arm_rifft_input_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F64
+  n: 256
+---
+schema: hct/descriptor/1
+name: rifft_input_helium_q7_n256
+entry: arm_rifft_input_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q7
+  n: 256
+---
+schema: hct/descriptor/1
+name: rifft_input_helium_q15_n256
+entry: arm_rifft_input_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q15
+  n: 256
+---
+schema: hct/descriptor/1
+name: rifft_input_helium_q15_n0
+entry: arm_rifft_input_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q15
+  n: 0
+---
+schema: hct/descriptor/1
+name: rifft_input_helium_q15_n4096
+entry: arm_rifft_input_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q15
+  n: 4096
+---
+schema: hct/descriptor/1
+name: rifft_input_helium_q31_n256
+entry: arm_rifft_input_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q31
+  n: 256
+---
+schema: hct/descriptor/1
+name: rifft_input_neon_f16_n256
+entry: arm_rifft_input_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F16
+  n: 256
+---
+schema: hct/descriptor/1
+name: rifft_input_neon_f32_n256
+entry: arm_rifft_input_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+---
+schema: hct/descriptor/1
+name: rifft_input_neon_f64_n256
+entry: arm_rifft_input_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F64
+  n: 256
+---
+schema: hct/descriptor/1
+name: rifft_input_neon_q7_n256
+entry: arm_rifft_input_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q7
+  n: 256
+---
+schema: hct/descriptor/1
+name: rifft_input_neon_q15_n256
+entry: arm_rifft_input_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q15
+  n: 256
+---
+schema: hct/descriptor/1
+name: rifft_input_neon_q15_n0
+entry: arm_rifft_input_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q15
+  n: 0
+---
+schema: hct/descriptor/1
+name: rifft_input_neon_q15_n4096
+entry: arm_rifft_input_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q15
+  n: 4096
+---
+schema: hct/descriptor/1
+name: rifft_input_neon_q31_n256
+entry: arm_rifft_input_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q31
+  n: 256
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_scalar_f16_n256_buf_id1_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F16
+  n: 256
+  buf_id: 1
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_scalar_f16_n256_buf_id1_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F16
+  n: 256
+  buf_id: 1
+  use_cfft: 1
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_scalar_f32_n256_buf_id0_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 0
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_scalar_f32_n256_buf_id0_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 0
+  use_cfft: 1
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_scalar_f32_n256_buf_id1_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 1
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_scalar_f32_n256_buf_id1_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 1
+  use_cfft: 1
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_scalar_f32_n256_buf_id2_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 2
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_scalar_f32_n256_buf_id2_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 2
+  use_cfft: 1
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_scalar_f32_n256_buf_id3_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 3
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_scalar_f32_n256_buf_id3_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 3
+  use_cfft: 1
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_scalar_f64_n256_buf_id1_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F64
+  n: 256
+  buf_id: 1
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_scalar_f64_n256_buf_id1_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_F64
+  n: 256
+  buf_id: 1
+  use_cfft: 1
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_scalar_q7_n256_buf_id1_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q7
+  n: 256
+  buf_id: 1
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_scalar_q7_n256_buf_id1_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q7
+  n: 256
+  buf_id: 1
+  use_cfft: 1
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_scalar_q15_n256_buf_id1_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q15
+  n: 256
+  buf_id: 1
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_scalar_q15_n256_buf_id1_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q15
+  n: 256
+  buf_id: 1
+  use_cfft: 1
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_scalar_q15_n0_buf_id1_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q15
+  n: 0
+  buf_id: 1
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_scalar_q15_n4096_buf_id1_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q15
+  n: 4096
+  buf_id: 1
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_scalar_q31_n256_buf_id1_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q31
+  n: 256
+  buf_id: 1
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_scalar_q31_n256_buf_id1_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_SCALAR_ARCH
+  dt: ARM_MATH_Q31
+  n: 256
+  buf_id: 1
+  use_cfft: 1
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_dsp_extensions_f16_n256_buf_id1_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F16
+  n: 256
+  buf_id: 1
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_dsp_extensions_f16_n256_buf_id1_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F16
+  n: 256
+  buf_id: 1
+  use_cfft: 1
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_dsp_extensions_f32_n256_buf_id0_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 0
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_dsp_extensions_f32_n256_buf_id0_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 0
+  use_cfft: 1
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_dsp_extensions_f32_n256_buf_id1_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 1
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_dsp_extensions_f32_n256_buf_id1_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 1
+  use_cfft: 1
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_dsp_extensions_f32_n256_buf_id2_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 2
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_dsp_extensions_f32_n256_buf_id2_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 2
+  use_cfft: 1
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_dsp_extensions_f32_n256_buf_id3_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 3
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_dsp_extensions_f32_n256_buf_id3_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 3
+  use_cfft: 1
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_dsp_extensions_f64_n256_buf_id1_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F64
+  n: 256
+  buf_id: 1
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_dsp_extensions_f64_n256_buf_id1_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_F64
+  n: 256
+  buf_id: 1
+  use_cfft: 1
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_dsp_extensions_q7_n256_buf_id1_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q7
+  n: 256
+  buf_id: 1
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_dsp_extensions_q7_n256_buf_id1_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q7
+  n: 256
+  buf_id: 1
+  use_cfft: 1
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_dsp_extensions_q15_n256_buf_id1_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q15
+  n: 256
+  buf_id: 1
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_dsp_extensions_q15_n256_buf_id1_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q15
+  n: 256
+  buf_id: 1
+  use_cfft: 1
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_dsp_extensions_q15_n0_buf_id1_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q15
+  n: 0
+  buf_id: 1
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_dsp_extensions_q15_n4096_buf_id1_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q15
+  n: 4096
+  buf_id: 1
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_dsp_extensions_q31_n256_buf_id1_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q31
+  n: 256
+  buf_id: 1
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_dsp_extensions_q31_n256_buf_id1_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_DSP_EXTENSIONS_ARCH
+  dt: ARM_MATH_Q31
+  n: 256
+  buf_id: 1
+  use_cfft: 1
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_helium_f16_n256_buf_id1_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F16
+  n: 256
+  buf_id: 1
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_helium_f16_n256_buf_id1_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F16
+  n: 256
+  buf_id: 1
+  use_cfft: 1
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_helium_f32_n256_buf_id0_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 0
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_helium_f32_n256_buf_id0_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 0
+  use_cfft: 1
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_helium_f32_n256_buf_id1_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 1
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_helium_f32_n256_buf_id1_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 1
+  use_cfft: 1
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_helium_f32_n256_buf_id2_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 2
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_helium_f32_n256_buf_id2_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 2
+  use_cfft: 1
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_helium_f32_n256_buf_id3_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 3
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_helium_f32_n256_buf_id3_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 3
+  use_cfft: 1
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_helium_f64_n256_buf_id1_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F64
+  n: 256
+  buf_id: 1
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_helium_f64_n256_buf_id1_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_F64
+  n: 256
+  buf_id: 1
+  use_cfft: 1
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_helium_q7_n256_buf_id1_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q7
+  n: 256
+  buf_id: 1
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_helium_q7_n256_buf_id1_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q7
+  n: 256
+  buf_id: 1
+  use_cfft: 1
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_helium_q15_n256_buf_id1_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q15
+  n: 256
+  buf_id: 1
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_helium_q15_n256_buf_id1_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q15
+  n: 256
+  buf_id: 1
+  use_cfft: 1
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_helium_q15_n0_buf_id1_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q15
+  n: 0
+  buf_id: 1
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_helium_q15_n4096_buf_id1_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q15
+  n: 4096
+  buf_id: 1
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_helium_q31_n256_buf_id1_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q31
+  n: 256
+  buf_id: 1
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_helium_q31_n256_buf_id1_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_HELIUM_ARCH
+  dt: ARM_MATH_Q31
+  n: 256
+  buf_id: 1
+  use_cfft: 1
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_neon_f16_n256_buf_id1_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F16
+  n: 256
+  buf_id: 1
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_neon_f16_n256_buf_id1_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F16
+  n: 256
+  buf_id: 1
+  use_cfft: 1
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_neon_f32_n256_buf_id0_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 0
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_neon_f32_n256_buf_id0_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 0
+  use_cfft: 1
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_neon_f32_n256_buf_id1_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 1
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_neon_f32_n256_buf_id1_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 1
+  use_cfft: 1
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_neon_f32_n256_buf_id2_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 2
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_neon_f32_n256_buf_id2_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 2
+  use_cfft: 1
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_neon_f32_n256_buf_id3_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 3
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_neon_f32_n256_buf_id3_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F32
+  n: 256
+  buf_id: 3
+  use_cfft: 1
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_neon_f64_n256_buf_id1_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F64
+  n: 256
+  buf_id: 1
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_neon_f64_n256_buf_id1_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_F64
+  n: 256
+  buf_id: 1
+  use_cfft: 1
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_neon_q7_n256_buf_id1_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q7
+  n: 256
+  buf_id: 1
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_neon_q7_n256_buf_id1_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q7
+  n: 256
+  buf_id: 1
+  use_cfft: 1
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_neon_q15_n256_buf_id1_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q15
+  n: 256
+  buf_id: 1
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_neon_q15_n256_buf_id1_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q15
+  n: 256
+  buf_id: 1
+  use_cfft: 1
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_neon_q15_n0_buf_id1_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q15
+  n: 0
+  buf_id: 1
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_neon_q15_n4096_buf_id1_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q15
+  n: 4096
+  buf_id: 1
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_neon_q31_n256_buf_id1_use_cfft0
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q31
+  n: 256
+  buf_id: 1
+  use_cfft: 0
+---
+schema: hct/descriptor/1
+name: mfcc_tmp_neon_q31_n256_buf_id1_use_cfft1
+entry: arm_mfcc_tmp_buffer_size
+params:
+  arch: ARM_MATH_NEON_ARCH
+  dt: ARM_MATH_Q31
+  n: 256
+  buf_id: 1
+  use_cfft: 1
