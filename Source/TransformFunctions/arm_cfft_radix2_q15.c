@@ -76,7 +76,10 @@ ARM_DSP_ATTRIBUTE void arm_cfft_radix2_q15(
     arm_radix2_butterfly_q15 (pSrc, S->fftLen, S->pTwiddle, S->twidCoefModifier);
   }
 
-  arm_bitreversal_q15(pSrc, S->fftLen, S->bitRevFactor, S->pBitRevTable);
+  if (S->bitReverseFlag == 1U)
+  {
+    arm_bitreversal_q15(pSrc, S->fftLen, S->bitRevFactor, S->pBitRevTable);
+  }
 }
 
 /**
