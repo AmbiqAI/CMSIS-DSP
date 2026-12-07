@@ -93,6 +93,7 @@ add_executable(test main.cpp
     Source/Tests/FIRQ15.cpp
     Source/Tests/FIRQ31.cpp
     Source/Tests/SparseFIR.cpp
+    Source/Tests/FilterZeroLength.cpp
     Source/Tests/FilterExactQ31.cpp
     Source/Tests/FilterExactQ15.cpp
     Source/Tests/FilterFastOpt.cpp
@@ -186,6 +187,7 @@ if (NOT DISABLEFLOAT16)
            Source/Tests/FastMathClassF16.cpp
            Source/Tests/FastMathF16.cpp
            Source/Tests/FIRF16.cpp
+           Source/Tests/FilterZeroLengthF16.cpp
            Source/Tests/InterpolationTestsF16.cpp
            Source/Tests/MatInitF16.cpp
            Source/Tests/MatrixTrackGF16.cpp
