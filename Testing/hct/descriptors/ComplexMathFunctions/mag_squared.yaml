@@ -251,6 +251,146 @@ params:
   values: edges
 ---
 schema: hct/descriptor/1
+name: cmplx_mag_squared_f16_n0_unit
+entry: arm_cmplx_mag_squared_f16
+params:
+  n: 0
+  values: unit
+---
+schema: hct/descriptor/1
+name: cmplx_mag_squared_f16_n1_unit
+entry: arm_cmplx_mag_squared_f16
+params:
+  n: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: cmplx_mag_squared_f16_n3_unit
+entry: arm_cmplx_mag_squared_f16
+params:
+  n: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: cmplx_mag_squared_f16_n4_unit
+entry: arm_cmplx_mag_squared_f16
+params:
+  n: 4
+  values: unit
+---
+schema: hct/descriptor/1
+name: cmplx_mag_squared_f16_n5_unit
+entry: arm_cmplx_mag_squared_f16
+params:
+  n: 5
+  values: unit
+---
+schema: hct/descriptor/1
+name: cmplx_mag_squared_f16_n7_unit
+entry: arm_cmplx_mag_squared_f16
+params:
+  n: 7
+  values: unit
+---
+schema: hct/descriptor/1
+name: cmplx_mag_squared_f16_n8_unit
+entry: arm_cmplx_mag_squared_f16
+params:
+  n: 8
+  values: unit
+---
+schema: hct/descriptor/1
+name: cmplx_mag_squared_f16_n9_unit
+entry: arm_cmplx_mag_squared_f16
+params:
+  n: 9
+  values: unit
+---
+schema: hct/descriptor/1
+name: cmplx_mag_squared_f16_n35_unit
+entry: arm_cmplx_mag_squared_f16
+params:
+  n: 35
+  values: unit
+---
+schema: hct/descriptor/1
+name: cmplx_mag_squared_f16_n255_unit
+entry: arm_cmplx_mag_squared_f16
+params:
+  n: 255
+  values: unit
+---
+schema: hct/descriptor/1
+name: cmplx_mag_squared_f16_n0_wide
+entry: arm_cmplx_mag_squared_f16
+params:
+  n: 0
+  values: wide
+---
+schema: hct/descriptor/1
+name: cmplx_mag_squared_f16_n1_wide
+entry: arm_cmplx_mag_squared_f16
+params:
+  n: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: cmplx_mag_squared_f16_n3_wide
+entry: arm_cmplx_mag_squared_f16
+params:
+  n: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: cmplx_mag_squared_f16_n4_wide
+entry: arm_cmplx_mag_squared_f16
+params:
+  n: 4
+  values: wide
+---
+schema: hct/descriptor/1
+name: cmplx_mag_squared_f16_n5_wide
+entry: arm_cmplx_mag_squared_f16
+params:
+  n: 5
+  values: wide
+---
+schema: hct/descriptor/1
+name: cmplx_mag_squared_f16_n7_wide
+entry: arm_cmplx_mag_squared_f16
+params:
+  n: 7
+  values: wide
+---
+schema: hct/descriptor/1
+name: cmplx_mag_squared_f16_n8_wide
+entry: arm_cmplx_mag_squared_f16
+params:
+  n: 8
+  values: wide
+---
+schema: hct/descriptor/1
+name: cmplx_mag_squared_f16_n9_wide
+entry: arm_cmplx_mag_squared_f16
+params:
+  n: 9
+  values: wide
+---
+schema: hct/descriptor/1
+name: cmplx_mag_squared_f16_n35_wide
+entry: arm_cmplx_mag_squared_f16
+params:
+  n: 35
+  values: wide
+---
+schema: hct/descriptor/1
+name: cmplx_mag_squared_f16_n255_wide
+entry: arm_cmplx_mag_squared_f16
+params:
+  n: 255
+  values: wide
+---
+schema: hct/descriptor/1
 name: cmplx_mag_squared_f32_n0_unit
 entry: arm_cmplx_mag_squared_f32
 params:

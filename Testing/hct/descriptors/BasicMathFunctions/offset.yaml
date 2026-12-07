@@ -1007,6 +1007,230 @@ params:
   offset: 2147483647
 ---
 schema: hct/descriptor/1
+name: offset_f16_n0_unit_pos
+entry: arm_offset_f16
+params:
+  n: 0
+  values: unit
+  offset: 0.75
+---
+schema: hct/descriptor/1
+name: offset_f16_n0_unit_neg
+entry: arm_offset_f16
+params:
+  n: 0
+  values: unit
+  offset: -12.5
+---
+schema: hct/descriptor/1
+name: offset_f16_n1_unit_pos
+entry: arm_offset_f16
+params:
+  n: 1
+  values: unit
+  offset: 0.75
+---
+schema: hct/descriptor/1
+name: offset_f16_n1_unit_neg
+entry: arm_offset_f16
+params:
+  n: 1
+  values: unit
+  offset: -12.5
+---
+schema: hct/descriptor/1
+name: offset_f16_n7_unit_pos
+entry: arm_offset_f16
+params:
+  n: 7
+  values: unit
+  offset: 0.75
+---
+schema: hct/descriptor/1
+name: offset_f16_n7_unit_neg
+entry: arm_offset_f16
+params:
+  n: 7
+  values: unit
+  offset: -12.5
+---
+schema: hct/descriptor/1
+name: offset_f16_n8_unit_pos
+entry: arm_offset_f16
+params:
+  n: 8
+  values: unit
+  offset: 0.75
+---
+schema: hct/descriptor/1
+name: offset_f16_n8_unit_neg
+entry: arm_offset_f16
+params:
+  n: 8
+  values: unit
+  offset: -12.5
+---
+schema: hct/descriptor/1
+name: offset_f16_n9_unit_pos
+entry: arm_offset_f16
+params:
+  n: 9
+  values: unit
+  offset: 0.75
+---
+schema: hct/descriptor/1
+name: offset_f16_n9_unit_neg
+entry: arm_offset_f16
+params:
+  n: 9
+  values: unit
+  offset: -12.5
+---
+schema: hct/descriptor/1
+name: offset_f16_n35_unit_pos
+entry: arm_offset_f16
+params:
+  n: 35
+  values: unit
+  offset: 0.75
+---
+schema: hct/descriptor/1
+name: offset_f16_n35_unit_neg
+entry: arm_offset_f16
+params:
+  n: 35
+  values: unit
+  offset: -12.5
+---
+schema: hct/descriptor/1
+name: offset_f16_n255_unit_pos
+entry: arm_offset_f16
+params:
+  n: 255
+  values: unit
+  offset: 0.75
+---
+schema: hct/descriptor/1
+name: offset_f16_n255_unit_neg
+entry: arm_offset_f16
+params:
+  n: 255
+  values: unit
+  offset: -12.5
+---
+schema: hct/descriptor/1
+name: offset_f16_n0_wide_pos
+entry: arm_offset_f16
+params:
+  n: 0
+  values: wide
+  offset: 0.75
+---
+schema: hct/descriptor/1
+name: offset_f16_n0_wide_neg
+entry: arm_offset_f16
+params:
+  n: 0
+  values: wide
+  offset: -12.5
+---
+schema: hct/descriptor/1
+name: offset_f16_n1_wide_pos
+entry: arm_offset_f16
+params:
+  n: 1
+  values: wide
+  offset: 0.75
+---
+schema: hct/descriptor/1
+name: offset_f16_n1_wide_neg
+entry: arm_offset_f16
+params:
+  n: 1
+  values: wide
+  offset: -12.5
+---
+schema: hct/descriptor/1
+name: offset_f16_n7_wide_pos
+entry: arm_offset_f16
+params:
+  n: 7
+  values: wide
+  offset: 0.75
+---
+schema: hct/descriptor/1
+name: offset_f16_n7_wide_neg
+entry: arm_offset_f16
+params:
+  n: 7
+  values: wide
+  offset: -12.5
+---
+schema: hct/descriptor/1
+name: offset_f16_n8_wide_pos
+entry: arm_offset_f16
+params:
+  n: 8
+  values: wide
+  offset: 0.75
+---
+schema: hct/descriptor/1
+name: offset_f16_n8_wide_neg
+entry: arm_offset_f16
+params:
+  n: 8
+  values: wide
+  offset: -12.5
+---
+schema: hct/descriptor/1
+name: offset_f16_n9_wide_pos
+entry: arm_offset_f16
+params:
+  n: 9
+  values: wide
+  offset: 0.75
+---
+schema: hct/descriptor/1
+name: offset_f16_n9_wide_neg
+entry: arm_offset_f16
+params:
+  n: 9
+  values: wide
+  offset: -12.5
+---
+schema: hct/descriptor/1
+name: offset_f16_n35_wide_pos
+entry: arm_offset_f16
+params:
+  n: 35
+  values: wide
+  offset: 0.75
+---
+schema: hct/descriptor/1
+name: offset_f16_n35_wide_neg
+entry: arm_offset_f16
+params:
+  n: 35
+  values: wide
+  offset: -12.5
+---
+schema: hct/descriptor/1
+name: offset_f16_n255_wide_pos
+entry: arm_offset_f16
+params:
+  n: 255
+  values: wide
+  offset: 0.75
+---
+schema: hct/descriptor/1
+name: offset_f16_n255_wide_neg
+entry: arm_offset_f16
+params:
+  n: 255
+  values: wide
+  offset: -12.5
+---
+schema: hct/descriptor/1
 name: offset_f32_n0_unit_pos
 entry: arm_offset_f32
 params:
