@@ -183,6 +183,10 @@ class Plan(unittest.TestCase):
                        'SupportFunctions/arm_merge_sort_init_f32.c'):
             self.assertEqual(run_changed(['Source/' + kernel]), ['spline_sort_bounds'], kernel)
         self.assertEqual(run_changed(['Testing/Regression/spline_sort_bounds.c']), ['spline_sort_bounds'])
+        for kernel in ('arm_boolean_distance_template.h', 'arm_boolean_distance.c', 'arm_yule_distance.c'):
+            self.assertEqual(run_changed(['Source/DistanceFunctions/' + kernel]), ['boolean_distance_words'], kernel)
+        for own in ('Testing/Regression/boolean_distance_words.c', 'Testing/Regression/run_boolean_distance_words.py'):
+            self.assertEqual(run_changed([own]), ['boolean_distance_words'])
         self.assertEqual(run_changed(['Testing/Regression/mve_tail_loads_f16.c']), ['mve_tail_loads_f16'])
         for t in ('f32', 'f16'):
             for i in ('', '_init'):
