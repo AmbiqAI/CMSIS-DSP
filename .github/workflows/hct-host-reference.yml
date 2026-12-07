@@ -6,6 +6,7 @@ name: hct host reference
 on:
   pull_request:
     branches: [ambiq/integration]
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
 
 permissions:
@@ -22,6 +23,7 @@ env:
 
 jobs:
   host-reference:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     strategy:
       fail-fast: false
       matrix:

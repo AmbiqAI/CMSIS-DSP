@@ -2,6 +2,7 @@ name: GCC 15 __QSUB/__QADD workaround
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'Include/**'
       - 'Source/**'
@@ -10,8 +11,13 @@ on:
       - '.github/workflows/gcc15-qsub-ifcvt.yml'
   workflow_dispatch:
 
+concurrency:
+  group: gcc15-qsub-ifcvt-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   canary:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
