@@ -82,9 +82,7 @@ ARM_DSP_ATTRIBUTE void arm_lms_q31(
         q31_t e = 0;                                   /* Error of data sample */
         q31_t alpha;                                   /* Intermediate constant for taps update */
         q31_t coef;                                    /* Temporary variable for coef */
-        q31_t acc_l, acc_h;                            /* Temporary input */
-        uint32_t uShift = ((uint32_t) S->postShift + 1U);
-        uint32_t lShift = 32U - uShift;                /*  Shift to be applied to the output */
+        uint32_t lShift = 31U - (uint32_t) S->postShift;    /*  Shift to be applied to the output */
 
   /* S->pState points to buffer which contains previous frame (numTaps - 1) samples */
   /* pStateCurnt points to the location where the new input data should be written */
@@ -151,13 +149,7 @@ ARM_DSP_ATTRIBUTE void arm_lms_q31(
     }
 
     /* Converting the result to 1.31 format */
-    /* Calc lower part of acc */
-    acc_l = acc & 0xffffffff;
-
-    /* Calc upper part of acc */
-    acc_h = (acc >> 32) & 0xffffffff;
-
-    acc = (uint32_t) acc_l >> lShift | acc_h << uShift;
+    acc = (q31_t) (acc >> lShift);
 
     /* Store the result from accumulator into the destination buffer. */
     *pOut++ = (q31_t) acc;

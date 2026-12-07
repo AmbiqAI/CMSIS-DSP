@@ -48,7 +48,7 @@
   @param[in]     pState     points to state buffer
   @param[in]     mu         step size that controls filter coefficient updates
   @param[in]     blockSize  number of samples to process
-  @param[in]     postShift  bit shift applied to coefficients
+  @param[in]     postShift  bit shift applied to coefficients, 0 to 31. Larger values are outside the contract.
 
   @par           Details
                    <code>pCoeffs</code> points to the array of filter coefficients stored in time reversed order:
