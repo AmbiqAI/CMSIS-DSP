@@ -120,6 +120,7 @@ add_executable(test main.cpp
     Source/Tests/MISCQ15.cpp
     Source/Tests/MISCQ31.cpp
     Source/Tests/QuaternionTestsF32.cpp
+    Source/Tests/DistanceExactF32.cpp
     Source/Tests/SortExactF32.cpp
     Source/Tests/StatsClassF32.cpp
     Source/Tests/StatsTestsF32.cpp
@@ -182,6 +183,7 @@ if (NOT DISABLEFLOAT16)
            Source/Tests/BinaryTestsF16.cpp
            Source/Tests/BIQUADF16.cpp
            Source/Tests/ComplexTestsF16.cpp
+           Source/Tests/DistanceExactF16.cpp
            Source/Tests/DistanceTestsF16.cpp
            Source/Tests/FastMathClassF16.cpp
            Source/Tests/FastMathF16.cpp

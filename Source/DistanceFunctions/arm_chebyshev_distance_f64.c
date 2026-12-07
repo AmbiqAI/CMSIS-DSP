@@ -46,7 +46,7 @@
  * @param[in]    pA         First vector
  * @param[in]    pB         Second vector
  * @param[in]    blockSize  vector length
- * @return distance
+ * @return distance; 0 when blockSize is 0
  *
  */
 ARM_DSP_ATTRIBUTE float64_t arm_chebyshev_distance_f64(const float64_t *pA,const float64_t *pB, uint32_t blockSize)
@@ -54,6 +54,10 @@ ARM_DSP_ATTRIBUTE float64_t arm_chebyshev_distance_f64(const float64_t *pA,const
     
     float64_t diff=0.,  maxVal,tmpA, tmpB;
     uint32_t blkCnt;
+    if (blockSize == 0U)
+    {
+        return 0.;
+    }
     maxVal = F64_MIN;
 #if defined(ARM_MATH_NEON) && defined(__aarch64__) 
     float64x2_t diffV , tmpAV , tmpBV , maxValV ;

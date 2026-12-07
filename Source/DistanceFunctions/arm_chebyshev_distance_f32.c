@@ -46,7 +46,7 @@
  * @param[in]    pA         First vector
  * @param[in]    pB         Second vector
  * @param[in]    blockSize  vector length
- * @return distance
+ * @return distance; 0 when blockSize is 0
  *
  */
 
@@ -112,6 +112,11 @@ ARM_DSP_ATTRIBUTE float32_t arm_chebyshev_distance_f32(const float32_t *pA,const
    uint32_t blkCnt;
    float32x4_t a,b,diffV, maxValV;
    float32x2_t maxValV2;
+
+   if (blockSize == 0U)
+   {
+      return 0.0f;
+   }
 
    if (blockSize <= 3)
    {
@@ -186,6 +191,11 @@ ARM_DSP_ATTRIBUTE float32_t arm_chebyshev_distance_f32(const float32_t *pA,const
 ARM_DSP_ATTRIBUTE float32_t arm_chebyshev_distance_f32(const float32_t *pA,const float32_t *pB, uint32_t blockSize)
 {
    float32_t diff=0.0f,  maxVal,tmpA, tmpB;
+
+   if (blockSize == 0U)
+   {
+      return 0.0f;
+   }
 
    tmpA = *pA++;
    tmpB = *pB++;

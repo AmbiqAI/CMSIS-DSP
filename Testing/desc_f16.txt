@@ -641,6 +641,23 @@ group Root {
                  arm_minkowski_distance_f16:test_minkowski_distance_f16
               }
            }
+
+           // Ambiq: arm_chebyshev_distance_f16 at blockSize 0 and around the vector width, exactly.
+           suite Distance exact F16 {
+              class = DistanceExactF16
+              folder = DistanceExactF16
+
+              Pattern SIZES_U32_ID : Sizes1_u32.txt
+              Pattern INPUTA_F16_ID : InputA1_f16.txt
+              Pattern INPUTB_F16_ID : InputB1_f16.txt
+              Pattern REF_F16_ID : Ref1_f16.txt
+
+              Output  OUT_F16_ID : Output
+
+              Functions {
+                 arm_chebyshev_distance_f16:test_chebyshev_distance_f16
+              }
+           }
         }
 
         group Filtering Tests {
