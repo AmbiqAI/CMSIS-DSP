@@ -1718,3 +1718,18 @@ upstream kernels must report `shift exponent 32`, and any mismatch must be at po
 where the host's shift by 32 leaves the high word in place (`FAIL: post_shift masks q15 lms=0x8000 ...`).
 `test_run_lms_post_shift.py` checks the model against the upstream expression with target shift semantics at
 every postShift, the case plan and both verdicts.
+## Radix-2 fixed-point CFFT bitReverseFlag regression
+
+`cfft_radix2_fixed_bitrev_flag.c` checks that the deprecated `arm_cfft_radix2_q15` and `arm_cfft_radix2_q31` honour
+`bitReverseFlag`, as their initializers document and every other radix-2 and radix-4 wrapper does: with the flag at
+0 the output stays in bit-reversed order. For every length 16 to 4096, forward and inverse, and both types (36
+cases), element `i` of a flag-0 call must equal element `rev(i)` of a flag-1 call on the same input, and canary words
+after each buffer must survive. Each case prints an FNV-1a hash of both outputs.
+
+`run_cfft_radix2_fixed_bitrev_flag.py` takes the common Corstone-300 options, `--compiler`, `--linker`, `--opt` and
+`--source`. It builds three images, Helium (`-mcpu=cortex-m55`), DSP extension (`+nomve`) and plain C
+(`+nomve+nodsp`); each must print `PASS: 36 radix-2 bitReverseFlag cases (<path>)`, and the three must print the
+same hashes. For the negative control, pass the upstream `arm_cfft_radix2_q15.c` or `_q31.c`, or both, through
+`--source`: every image must print `FAIL: <type> <direction> len <n> bitReverseFlag 0 output is not in bit-reversed
+order` for each case of a replaced kernel (18 per type) and a matching `FAIL: <count> of 36` summary, and nothing
+else. `test_run_cfft_radix2_fixed_bitrev_flag.py` pins the verdict.
