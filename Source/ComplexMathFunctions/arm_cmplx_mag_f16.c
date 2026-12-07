@@ -56,6 +56,8 @@
 
 /* Bits of the smallest normal float16, 2^-14. */
 #define CMPLX_MAG_F16_MIN_NORMAL 0x0400
+/* Bits of +inf in float16. */
+#define CMPLX_MAG_F16_INF 0x7C00
 
 
 ARM_DSP_ATTRIBUTE void arm_cmplx_mag_f16(
@@ -67,7 +69,7 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mag_f16(
     uint32_t  blkCnt;           /* loop counters */
     f16x8x2_t vecSrc;
     f16x8_t sum;
-    mve_pred16_t small;
+    mve_pred16_t small, overflow;
 
     /* Compute 4 complex samples at a time */
     blkCnt = blockSize >> 3;
@@ -89,6 +91,8 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mag_f16(
          */
         small = vcmpltq_n_s16((q15x8_t) sum, CMPLX_MAG_F16_MIN_NORMAL);
         sum = vmulq_m_n_f16(sum, sum, (float16_t)1024.0f, small);
+        /* A sum of squares beyond the float16 range is +inf; its root is +inf, not the iteration's result. */
+        overflow = vcmpeqq_n_s16((q15x8_t) sum, CMPLX_MAG_F16_INF);
 
         /*
          * inlined Fast SQRT using inverse SQRT newton-raphson method
@@ -116,6 +120,7 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mag_f16(
          */
         sum = vmulq(sum, invSqrt);
         sum = vmulq_m_n_f16(sum, sum, (float16_t)0.03125f, small);
+        sum = (f16x8_t) vdupq_m_n_s16((q15x8_t) sum, CMPLX_MAG_F16_INF, overflow);
         vstrhq_f16(pDst, sum); 
         pDst += 8;
         /*
@@ -145,6 +150,8 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mag_f16(
         /* a subnormal sum is scaled as in the loop above */
         small = vcmpltq_n_s16((q15x8_t) sum, CMPLX_MAG_F16_MIN_NORMAL);
         sum = vmulq_m_n_f16(sum, sum, (float16_t)1024.0f, small);
+        /* A sum of squares beyond the float16 range is +inf; its root is +inf, not the iteration's result. */
+        overflow = vcmpeqq_n_s16((q15x8_t) sum, CMPLX_MAG_F16_INF);
 
         /*
          * inlined Fast SQRT using inverse SQRT newton-raphson method
@@ -167,6 +174,7 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mag_f16(
          */
         sum = vmulq(sum, invSqrt);
         sum = vmulq_m_n_f16(sum, sum, (float16_t)0.03125f, small);
+        sum = (f16x8_t) vdupq_m_n_s16((q15x8_t) sum, CMPLX_MAG_F16_INF, overflow);
         vstrhq_p_f16(pDst, sum, p0);
     }
 }
