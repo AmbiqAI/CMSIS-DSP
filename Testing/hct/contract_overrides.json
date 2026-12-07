@@ -572,6 +572,38 @@
     "arm_spline_init_f32.tempBuffer": {
       "direction": "in,out",
       "reason": "Documented [in] as a buffer for internal computations; the call writes intermediate results to it and reads them back."
+    },
+    "arm_svm_linear_init_f16.S": {
+      "direction": "out",
+      "reason": "Documented [in]; Source/SVMFunctions/arm_svm_linear_init_f16.c sets every field of the instance and reads none."
+    },
+    "arm_svm_linear_init_f32.S": {
+      "direction": "out",
+      "reason": "Documented [in]; Source/SVMFunctions/arm_svm_linear_init_f32.c sets every field of the instance and reads none."
+    },
+    "arm_svm_polynomial_init_f16.S": {
+      "direction": "out",
+      "reason": "Documented [in]; Source/SVMFunctions/arm_svm_polynomial_init_f16.c sets every field of the instance and reads none."
+    },
+    "arm_svm_polynomial_init_f32.S": {
+      "direction": "out",
+      "reason": "Documented [in]; Source/SVMFunctions/arm_svm_polynomial_init_f32.c sets every field of the instance and reads none."
+    },
+    "arm_svm_rbf_init_f16.S": {
+      "direction": "out",
+      "reason": "Documented [in]; Source/SVMFunctions/arm_svm_rbf_init_f16.c sets every field of the instance and reads none."
+    },
+    "arm_svm_rbf_init_f32.S": {
+      "direction": "out",
+      "reason": "Documented [in]; Source/SVMFunctions/arm_svm_rbf_init_f32.c sets every field of the instance and reads none."
+    },
+    "arm_svm_sigmoid_init_f16.S": {
+      "direction": "out",
+      "reason": "Documented [in]; Source/SVMFunctions/arm_svm_sigmoid_init_f16.c sets every field of the instance and reads none."
+    },
+    "arm_svm_sigmoid_init_f32.S": {
+      "direction": "out",
+      "reason": "Documented [in]; Source/SVMFunctions/arm_svm_sigmoid_init_f32.c sets every field of the instance and reads none."
     }
   }
 }

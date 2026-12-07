@@ -1,0 +1,269 @@
+schema: hct/descriptor/1
+name: gaussian_naive_bayes_f32_c1_d1_0
+entry: arm_gaussian_naive_bayes_predict_f32
+params:
+  classes: 1
+  dim: 1
+  values: clear
+  draw: 0
+---
+schema: hct/descriptor/1
+name: gaussian_naive_bayes_f32_c1_d1_1
+entry: arm_gaussian_naive_bayes_predict_f32
+params:
+  classes: 1
+  dim: 1
+  values: clear
+  draw: 1
+---
+schema: hct/descriptor/1
+name: gaussian_naive_bayes_f32_c2_d1_0
+entry: arm_gaussian_naive_bayes_predict_f32
+params:
+  classes: 2
+  dim: 1
+  values: clear
+  draw: 0
+---
+schema: hct/descriptor/1
+name: gaussian_naive_bayes_f32_c2_d1_1
+entry: arm_gaussian_naive_bayes_predict_f32
+params:
+  classes: 2
+  dim: 1
+  values: clear
+  draw: 1
+---
+schema: hct/descriptor/1
+name: gaussian_naive_bayes_f32_c2_d3_0
+entry: arm_gaussian_naive_bayes_predict_f32
+params:
+  classes: 2
+  dim: 3
+  values: clear
+  draw: 0
+---
+schema: hct/descriptor/1
+name: gaussian_naive_bayes_f32_c2_d3_1
+entry: arm_gaussian_naive_bayes_predict_f32
+params:
+  classes: 2
+  dim: 3
+  values: clear
+  draw: 1
+---
+schema: hct/descriptor/1
+name: gaussian_naive_bayes_f32_c2_d4_0
+entry: arm_gaussian_naive_bayes_predict_f32
+params:
+  classes: 2
+  dim: 4
+  values: clear
+  draw: 0
+---
+schema: hct/descriptor/1
+name: gaussian_naive_bayes_f32_c2_d4_1
+entry: arm_gaussian_naive_bayes_predict_f32
+params:
+  classes: 2
+  dim: 4
+  values: clear
+  draw: 1
+---
+schema: hct/descriptor/1
+name: gaussian_naive_bayes_f32_c3_d5_0
+entry: arm_gaussian_naive_bayes_predict_f32
+params:
+  classes: 3
+  dim: 5
+  values: clear
+  draw: 0
+---
+schema: hct/descriptor/1
+name: gaussian_naive_bayes_f32_c3_d5_1
+entry: arm_gaussian_naive_bayes_predict_f32
+params:
+  classes: 3
+  dim: 5
+  values: clear
+  draw: 1
+---
+schema: hct/descriptor/1
+name: gaussian_naive_bayes_f32_c3_d8_0
+entry: arm_gaussian_naive_bayes_predict_f32
+params:
+  classes: 3
+  dim: 8
+  values: clear
+  draw: 0
+---
+schema: hct/descriptor/1
+name: gaussian_naive_bayes_f32_c3_d8_1
+entry: arm_gaussian_naive_bayes_predict_f32
+params:
+  classes: 3
+  dim: 8
+  values: clear
+  draw: 1
+---
+schema: hct/descriptor/1
+name: gaussian_naive_bayes_f32_c4_d7_0
+entry: arm_gaussian_naive_bayes_predict_f32
+params:
+  classes: 4
+  dim: 7
+  values: clear
+  draw: 0
+---
+schema: hct/descriptor/1
+name: gaussian_naive_bayes_f32_c4_d7_1
+entry: arm_gaussian_naive_bayes_predict_f32
+params:
+  classes: 4
+  dim: 7
+  values: clear
+  draw: 1
+---
+schema: hct/descriptor/1
+name: gaussian_naive_bayes_f32_c5_d9_0
+entry: arm_gaussian_naive_bayes_predict_f32
+params:
+  classes: 5
+  dim: 9
+  values: clear
+  draw: 0
+---
+schema: hct/descriptor/1
+name: gaussian_naive_bayes_f32_c5_d9_1
+entry: arm_gaussian_naive_bayes_predict_f32
+params:
+  classes: 5
+  dim: 9
+  values: clear
+  draw: 1
+---
+schema: hct/descriptor/1
+name: gaussian_naive_bayes_f32_c2_d15_0
+entry: arm_gaussian_naive_bayes_predict_f32
+params:
+  classes: 2
+  dim: 15
+  values: clear
+  draw: 0
+---
+schema: hct/descriptor/1
+name: gaussian_naive_bayes_f32_c2_d15_1
+entry: arm_gaussian_naive_bayes_predict_f32
+params:
+  classes: 2
+  dim: 15
+  values: clear
+  draw: 1
+---
+schema: hct/descriptor/1
+name: gaussian_naive_bayes_f32_c3_d16_0
+entry: arm_gaussian_naive_bayes_predict_f32
+params:
+  classes: 3
+  dim: 16
+  values: clear
+  draw: 0
+---
+schema: hct/descriptor/1
+name: gaussian_naive_bayes_f32_c3_d16_1
+entry: arm_gaussian_naive_bayes_predict_f32
+params:
+  classes: 3
+  dim: 16
+  values: clear
+  draw: 1
+---
+schema: hct/descriptor/1
+name: gaussian_naive_bayes_f32_c4_d17_0
+entry: arm_gaussian_naive_bayes_predict_f32
+params:
+  classes: 4
+  dim: 17
+  values: clear
+  draw: 0
+---
+schema: hct/descriptor/1
+name: gaussian_naive_bayes_f32_c4_d17_1
+entry: arm_gaussian_naive_bayes_predict_f32
+params:
+  classes: 4
+  dim: 17
+  values: clear
+  draw: 1
+---
+schema: hct/descriptor/1
+name: gaussian_naive_bayes_f32_c7_d33_0
+entry: arm_gaussian_naive_bayes_predict_f32
+params:
+  classes: 7
+  dim: 33
+  values: clear
+  draw: 0
+---
+schema: hct/descriptor/1
+name: gaussian_naive_bayes_f32_c7_d33_1
+entry: arm_gaussian_naive_bayes_predict_f32
+params:
+  classes: 7
+  dim: 33
+  values: clear
+  draw: 1
+---
+schema: hct/descriptor/1
+name: gaussian_naive_bayes_f32_c9_d12_0
+entry: arm_gaussian_naive_bayes_predict_f32
+params:
+  classes: 9
+  dim: 12
+  values: clear
+  draw: 0
+---
+schema: hct/descriptor/1
+name: gaussian_naive_bayes_f32_c9_d12_1
+entry: arm_gaussian_naive_bayes_predict_f32
+params:
+  classes: 9
+  dim: 12
+  values: clear
+  draw: 1
+---
+schema: hct/descriptor/1
+name: gaussian_naive_bayes_f32_c10_d24_0
+entry: arm_gaussian_naive_bayes_predict_f32
+params:
+  classes: 10
+  dim: 24
+  values: clear
+  draw: 0
+---
+schema: hct/descriptor/1
+name: gaussian_naive_bayes_f32_c10_d24_1
+entry: arm_gaussian_naive_bayes_predict_f32
+params:
+  classes: 10
+  dim: 24
+  values: clear
+  draw: 1
+---
+schema: hct/descriptor/1
+name: gaussian_naive_bayes_f32_c3_d5_tie
+entry: arm_gaussian_naive_bayes_predict_f32
+params:
+  classes: 3
+  dim: 5
+  values: tie
+  draw: 0
+---
+schema: hct/descriptor/1
+name: gaussian_naive_bayes_f32_c4_d16_tie
+entry: arm_gaussian_naive_bayes_predict_f32
+params:
+  classes: 4
+  dim: 16
+  values: tie
+  draw: 0

@@ -12457,7 +12457,7 @@
       "returns": "void",
       "params": [
         {
-          "direction": "in",
+          "direction": "out",
           "name": "S",
           "type": "arm_svm_linear_instance_f32 *"
         },
@@ -12525,7 +12525,7 @@
       "returns": "void",
       "params": [
         {
-          "direction": "in",
+          "direction": "out",
           "name": "S",
           "type": "arm_svm_polynomial_instance_f32 *"
         },
@@ -12608,7 +12608,7 @@
       "returns": "void",
       "params": [
         {
-          "direction": "in",
+          "direction": "out",
           "name": "S",
           "type": "arm_svm_rbf_instance_f32 *"
         },
@@ -12681,7 +12681,7 @@
       "returns": "void",
       "params": [
         {
-          "direction": "in",
+          "direction": "out",
           "name": "S",
           "type": "arm_svm_sigmoid_instance_f32 *"
         },
@@ -19441,7 +19441,7 @@
       "returns": "void",
       "params": [
         {
-          "direction": "in",
+          "direction": "out",
           "name": "S",
           "type": "arm_svm_linear_instance_f16 *"
         },
@@ -19513,7 +19513,7 @@
       "returns": "void",
       "params": [
         {
-          "direction": "in",
+          "direction": "out",
           "name": "S",
           "type": "arm_svm_polynomial_instance_f16 *"
         },
@@ -19600,7 +19600,7 @@
       "returns": "void",
       "params": [
         {
-          "direction": "in",
+          "direction": "out",
           "name": "S",
           "type": "arm_svm_rbf_instance_f16 *"
         },
@@ -19677,7 +19677,7 @@
       "returns": "void",
       "params": [
         {
-          "direction": "in",
+          "direction": "out",
           "name": "S",
           "type": "arm_svm_sigmoid_instance_f16 *"
         },
