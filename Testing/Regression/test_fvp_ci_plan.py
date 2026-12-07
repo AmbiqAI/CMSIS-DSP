@@ -258,11 +258,15 @@ class Plan(unittest.TestCase):
         self.assertEqual(run_changed(['Source/CommonTables/arm_common_tables.c']),
                          ['mve_sin_cos_q31', 'cmplx_mag_mult_real_exact', 'mve_cmplx_mag_q31_exact', 'mve_fast_math_exact',
                           'mve_kullback_leibler_special', 'mve_cfft_q31_guard', 'mve_cfft_q15_unaligned',
-                          'mve_cfft_overread', 'mve_fixed_fft_reference', 'mve_rfft_input_bound',
+                          'mve_cfft_f16_unaligned', 'mve_cfft_overread', 'mve_fixed_fft_reference', 'mve_rfft_input_bound',
                           'mve_svm_predict_exact', 'mve_rfft_table_guards'])
         self.assertEqual(run_changed(['Source/CommonTables/arm_common_tables_f16.c']),
-                         ['mve_fast_math_f16_exact', 'mve_kullback_leibler_special', 'mve_cfft_overread',
-                          'mve_svm_predict_exact'])
+                         ['mve_fast_math_f16_exact', 'mve_kullback_leibler_special', 'mve_cfft_f16_unaligned',
+                          'mve_cfft_overread', 'mve_svm_predict_exact'])
+        self.assertEqual(run_changed(['Source/TransformFunctions/arm_cfft_f16.c']),
+                         ['mve_cfft_f16_unaligned', 'mve_cfft_overread'])
+        for own in ('mve_cfft_f16_unaligned.c', 'run_mve_cfft_f16_unaligned.py'):
+            self.assertEqual(run_changed(['Testing/Regression/' + own]), ['mve_cfft_f16_unaligned'])
         for own in ('Scripts/genFixedRFFTTwiddleCoefs.py', 'Testing/Regression/mve_rfft_input_bound.c',
                     'Testing/Regression/run_mve_rfft_input_bound.py'):
             self.assertEqual(run_changed([own]), ['mve_rfft_input_bound'])
