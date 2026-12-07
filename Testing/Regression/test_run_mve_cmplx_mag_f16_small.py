@@ -68,11 +68,29 @@ class Model(unittest.TestCase):
             self.assertIn(cm.round_f16(exact), found)
             self.assertLessEqual(found[-1] - found[0], 2)
 
-    def test_an_overflowing_square_has_no_intervals(self):
-        self.assertIsNone(cm.sums(0x5C00, 0))          # 256 squared is 65536
-        self.assertIsNotNone(cm.sums(0x5BFF, 0))
-        self.assertIsNone(cm.intervals(0x5C00, 0))
-        self.assertIsNone(cm.intervals(0x5A80, 0x5A80))   # 208 squared, twice
+    def test_an_overflowing_sum_needs_plus_infinity(self):
+        self.assertEqual(cm.sums(0x5C00, 0), [cm.INFINITY])          # 256 squared is 65536
+        self.assertEqual(cm.intervals(0x5C00, 0), [(cm.INFINITY, cm.INFINITY)])
+        self.assertEqual(cm.intervals(0xFBFF, 0x7BFF), [(cm.INFINITY, cm.INFINITY)])
+        self.assertEqual(cm.intervals(0x5A80, 0x5A80), [(cm.INFINITY, cm.INFINITY)])   # 208 squared, twice
+        self.assertNotIn(cm.INFINITY, cm.sums(0x5BFF, 0))
+        # 180.875 twice stays in the range, 181 twice does not.
+        self.assertEqual(cm.sums(0x59A7, 0x59A7), [0x7BFD])
+        self.assertEqual(cm.sums(0x59A8, 0x59A8), [cm.INFINITY])
+        for v in (cm.INFINITY - 1, cm.INFINITY + 1, 0x7E00):
+            self.assertFalse(cm.accepted(cm.intervals(0x5C00, 0), v), hex(v))
+        self.assertEqual(cm.interval(cm.INFINITY), (cm.INFINITY, cm.INFINITY))
+
+    def test_a_sum_at_the_end_of_the_range_may_round_either_way(self):
+        # Rounding the larger square first gives 65504, the exact sum rounds to +inf.
+        found = cm.intervals(0x5BD9, 0x522F)
+        self.assertEqual(cm.sums(0x5BD9, 0x522F), [0x7BFF, cm.INFINITY])
+        self.assertEqual(found[-1], (cm.INFINITY, cm.INFINITY))
+        self.assertEqual(len(found), 2)
+        self.assertTrue(cm.accepted(found, found[0][1]) and cm.accepted(found, cm.INFINITY))
+        self.assertFalse(cm.accepted(found, found[0][1] + 1))
+
+    def test_an_infinite_or_nan_input_has_no_intervals(self):
         for special in (0x7C00, 0xFC00, 0x7E00, 0xFFFF):
             self.assertIsNone(cm.intervals(special, 0))
             self.assertIsNone(cm.intervals(0x3C00, special))
@@ -168,8 +186,12 @@ class CasePlan(unittest.TestCase):
 
     def test_edges_cover_the_defect_and_both_parts(self):
         pairs = set(cm.edges())
-        for bits in (0x0000, 0x0001, 0x09A9, 0x0CE7, 0x183B, 0x1BA3, 0x1BA4, 0x2000, 0x3C00, 0x5BFF):
+        for bits in (0x0000, 0x0001, 0x09A9, 0x0CE7, 0x183B, 0x1BA3, 0x1BA4, 0x2000, 0x3C00, 0x5BFF, 0x5C00, 0x7BFF):
             self.assertIn((bits, 0), pairs)
+        # Sums beyond the float16 range, and one that is beyond it in one rounding order only.
+        self.assertTrue(any(cm.sums(*p) == [cm.INFINITY] for p in pairs))
+        self.assertIn((0x59A7, 0x59A7), pairs)
+        self.assertIn((0x5BD9, 0x522F), pairs)
         self.assertTrue(any(a == 0 and b for a, b in pairs))
         self.assertTrue(any(a & 0x7FFF and b & 0x7FFF for a, b in pairs))
         self.assertTrue(any(a & 0x8000 or b & 0x8000 for a, b in pairs))
@@ -180,13 +202,14 @@ class CasePlan(unittest.TestCase):
         self.assertEqual({len(cm.intervals(*p)) for p in pairs}, {1, 2})
         self.assertIn((0x0A00, 0x0A00), pairs)
 
-    def test_sweeps_end_where_the_square_overflows(self):
+    def test_sweeps_hold_every_finite_magnitude(self):
         zero, equal = (cm.sweep_limit(imaginary) for _, imaginary in cm.SWEEPS)
-        self.assertEqual(zero, 0x5C00)
-        self.assertIsNotNone(cm.sums(equal - 1, equal - 1))
-        self.assertIsNone(cm.sums(equal, equal))
+        self.assertEqual((zero, equal), (cm.INFINITY, cm.INFINITY))
+        self.assertEqual(sweep(0)[0x5C00:], [[(cm.INFINITY, cm.INFINITY)]] * (cm.INFINITY - 0x5C00))
+        self.assertEqual(sweep(1)[0x59A8], [(cm.INFINITY, cm.INFINITY)])
+        self.assertNotIn((cm.INFINITY, cm.INFINITY), sweep(1)[0x59A7])
         self.assertEqual(cm.pass_line(28, 2 * (zero + equal), 'helium'),
-                         'PASS: 28 complex magnitude cases, 93008 sweep inputs (helium)')
+                         'PASS: 28 complex magnitude cases, 126976 sweep inputs (helium)')
 
     def test_sweeps_hold_inputs_with_two_intervals(self):
         equal = sweep(1)

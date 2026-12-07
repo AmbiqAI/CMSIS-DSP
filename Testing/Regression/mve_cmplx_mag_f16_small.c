@@ -1,21 +1,25 @@
 /* Copyright (c) 2026 Ambiq Micro, Inc.
  * SPDX-License-Identifier: Apache-2.0
  */
-/* Cortex-M55 regression for the small magnitudes of arm_cmplx_mag_f16. Built
- * for Helium and for the plain C path; both images must pass.
+/* Cortex-M55 regression for the small and large magnitudes of
+ * arm_cmplx_mag_f16. Built for Helium and for the plain C path; both images
+ * must pass.
  *
  * The Helium kernel squares its estimate of 1/sqrt(sum), which left the
- * float16 range for a magnitude under 3.7e-3: the result was 0 or +inf.
+ * float16 range for a magnitude under 3.7e-3: the result was 0 or +inf. For a
+ * sum of squares beyond the float16 range its loop returned NaN, where the
+ * plain C path returns +inf.
  *
- * Each sweep of run_mve_cmplx_mag_f16_small.py (every float16 magnitude whose
- * square stays finite, with a zero imaginary part and with two equal parts)
+ * Each sweep of run_mve_cmplx_mag_f16_small.py (every finite float16
+ * magnitude, with a zero imaginary part and with two equal parts)
  * runs twice: in blocks of whole vectors, so that every input meets the
  * Helium loop, and in blocks of 7, which the Helium kernel sends through its
  * predicated tail. The cases are the edges and blocks of every remainder.
  *
  * The runner computes, in exact arithmetic, the intervals of float16 values
  * that are a right result: for each float16 sum of the two squares a path may
- * form, its square root within the relative error of Arm's ComplexTestsF16.
+ * form, its square root within the relative error of Arm's ComplexTestsF16,
+ * or +inf for a sum beyond the float16 range.
  * An output is right only inside one of them. A table holds the first
  * interval of each input and, sorted by input, the further ones. Before the
  * kernel runs, the image tries its check on the runner's probes: the ends of

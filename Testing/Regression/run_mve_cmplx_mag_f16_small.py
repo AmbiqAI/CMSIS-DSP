@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Ambiq Micro, Inc.
 # SPDX-License-Identifier: Apache-2.0
-"""Build/run the small-magnitude regression of arm_cmplx_mag_f16 on Corstone-300 (M55).
+"""Build/run the small- and large-magnitude regression of arm_cmplx_mag_f16 on Corstone-300 (M55).
 
 The Helium kernel takes the square root of the float16 sum of squares with a Newton iteration on 1/sqrt(sum),
 whose estimate it squares. For a magnitude under 3.7e-3 that square left the float16 range and the result was 0
-or +inf. The image runs every float16 magnitude whose square stays finite, with a zero imaginary part and with
-two equal parts, in whole vectors and through the predicated tail, and 28 edge and remainder cases.
+or +inf; for a sum of squares beyond the float16 range (+inf) its loop returned NaN, where the plain C path and
+its own tail return +inf. The image runs every finite float16 magnitude, with a zero imaginary part and with two
+equal parts, in whole vectors and through the predicated tail, and 28 edge and remainder cases.
 
 The expected values are computed here in exact arithmetic (intervals): a result is right when it is, within the
 relative error of Arm's ComplexTestsF16 suite (REL), the square root of a float16 sum of the two squares, in any
-of the orders a path may round them (sums). Each such sum gives an interval of float16 bit patterns, and the image
-accepts an output only inside one of them: where the sum is a few units of the smallest subnormal the intervals
-of two sums do not meet, and a value between them is wrong. The image compares integers.
+of the orders a path may round them (sums), and +inf when that sum is beyond the float16 range. Each such sum
+gives an interval of float16 bit patterns, and the image accepts an output only inside one of them: where the sum
+is a few units of the smallest subnormal the intervals of two sums do not meet, and a value between them is wrong;
+near 65520 one order may give a finite sum and another +inf. The image compares integers.
 
 Two images are built and run, Helium (-mcpu=cortex-m55) and scalar (-mcpu=cortex-m55+nomve, the kernel's plain C
 path); each must pass. The regression compiles with the given compiler (Arm GNU or an ATfE clang) and the
@@ -76,24 +78,30 @@ def round_f16(x):
 
 
 def sums(re_bits, im_bits):
-    """The float16 sums of the two squares a path may form: either square, both or neither rounded first. None
-    for an infinite or NaN input and for a square or a sum beyond the float16 range."""
+    """The float16 sums of the two squares a path may form: either square, both or neither rounded first;
+    INFINITY for a square or a sum beyond the float16 range. None for an infinite or NaN input."""
     if max(re_bits & 0x7FFF, im_bits & 0x7FFF) > MAX_FINITE:
         return None
     a, b = exact(re_bits) ** 2, exact(im_bits) ** 2
-    rounded = lambda v: exact(round_f16(v)) if round_f16(v) != INFINITY else None
-    ra, rb = rounded(a), rounded(b)
-    if ra is None or rb is None:
-        return None
-    found = {round_f16(s) for s in (a + b, ra + b, a + rb, ra + rb)}
-    return None if INFINITY in found else sorted(found)
+    found = set()
+    for x in (a, round_f16(a)):
+        for y in (b, round_f16(b)):
+            if INFINITY in (x, y):
+                found.add(INFINITY)
+            else:
+                x_value = x if isinstance(x, Fraction) else exact(x)
+                y_value = y if isinstance(y, Fraction) else exact(y)
+                found.add(round_f16(x_value + y_value))
+    return sorted(found)
 
 
 def interval(sum_bits):
     """(lowest, highest) float16 bits within REL of the square root of the float16 sum, or None when there is
-    none.
+    none. The root of an infinite sum is +inf alone.
 
     r is within REL of sqrt(s) when sqrt(s) * (2 - REL) / (2 + REL) <= r <= sqrt(s) * (2 + REL) / (2 - REL)."""
+    if sum_bits == INFINITY:
+        return (INFINITY, INFINITY)
     low = exact(sum_bits) * ((2 - REL) / (2 + REL)) ** 2
     high = exact(sum_bits) * ((2 + REL) / (2 - REL)) ** 2
 
@@ -114,7 +122,7 @@ def interval(sum_bits):
 
 def intervals(re_bits, im_bits):
     """The intervals of float16 bits of a right result, ascending and apart: one for each sum of squares a path
-    may form, those that overlap or touch joined. None when a sum of squares leaves the float16 range."""
+    may form, those that overlap or touch joined. None for an infinite or NaN input."""
     candidates = sums(re_bits, im_bits)
     if candidates is None:
         return None
@@ -135,7 +143,7 @@ def accepted(found, value):
 
 
 def sweep_limit(imaginary):
-    """The number of real-part bit patterns, from 0, whose sum of squares stays in the float16 range."""
+    """The number of real-part bit patterns, from 0, that are finite."""
     lo, hi = 0, INFINITY
     while lo < hi:
         mid = (lo + hi) // 2
@@ -152,14 +160,17 @@ def sweep_intervals(imaginary):
 
 def edges():
     """(real, imaginary) bits: zeros, subnormals, the magnitudes where the iteration left the float16 range (under
-    3.7e-3), the smallest normal sum of squares (2^-7 squared), ordinary values, the largest squares, and pairs
-    with two intervals."""
+    3.7e-3), the smallest normal sum of squares (2^-7 squared), ordinary values, the largest finite squares, sums
+    of squares beyond the float16 range, and pairs with two intervals."""
     values = [0x0000, 0x8000, 0x0001, 0x0200, 0x03FF, 0x0400, 0x09A9, 0x0C00, 0x0CE7, 0x1000, 0x1400, 0x183B,
               0x1BA3, 0x1BA4, 0x1FFF, 0x2000, 0x2001, 0x2400, 0x3000, 0x3C00, 0xBC00, 0x4900, 0x5640, 0x5A80,
-              0x5BFF]
+              0x5BFF, 0x5C00, 0xDC00, 0x6000, 0x7BFF, 0xFBFF]
     pairs = [(v, 0) for v in values] + [(0, v) for v in values[2:]]
     pairs += [(a, b) for a in (0x0CE7, 0x1400, 0x1BA4, 0x2000, 0x9000) for b in (0x0001, 0x0C00, 0x1800, 0x9C00)]
     pairs += [(0x3C00, 0x3C00), (0x5640, 0x5640), (0x4200, 0xC400), (0x0C00, 0x3C00)]
+    # Sums of squares either side of the float16 range (180.875 and 181 twice), beyond it, and by the order of the
+    # roundings within it or beyond it, which gives a finite interval and +inf.
+    pairs += [(0x59A7, 0x59A7), (0x59A8, 0xD9A8), (0x7BFF, 0x7BFF), (0x5BD9, 0x522F), (0xDBE0, 0x51A0)]
     # Two equal squares of about half a unit of the smallest subnormal: their sum is that unit or two of them, or
     # zero or one, by the order of the roundings, and the intervals of the two roots are apart.
     pairs += [(0x0A00, 0x0A00), (0x0A00, 0x8A00), (0x0801, 0x0801), (0x09A8, 0x89A8)]
