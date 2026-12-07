@@ -29,7 +29,7 @@ S = 'Source/'
 BM, CT, CM = S + 'BasicMathFunctions/', S + 'CommonTables/', S + 'ComplexMathFunctions/'
 FI, MA, ST = S + 'FilteringFunctions/', S + 'MatrixFunctions/', S + 'StatisticsFunctions/'
 SU, TR, FM = S + 'SupportFunctions/', S + 'TransformFunctions/', S + 'FastMathFunctions/'
-IN = S + 'InterpolationFunctions/'
+IN, DI = S + 'InterpolationFunctions/', S + 'DistanceFunctions/'
 MIN_MAX = ['min', 'max', 'absmin', 'absmax']
 CFFT_TYPES = ['f32', 'q31', 'q15', 'f16']
 CMPLX_MAG_EXACT = ['mult_real_q31', 'mag_squared_q15', 'mag_squared_q31', 'mag_fast_q15']
@@ -40,6 +40,7 @@ SPLINE_SORT = [IN + 'arm_spline_interp_f32.c'] + [SU + f'arm_{k}_sort_f32.c' for
                                                                                      'bitonic')]
 FAST_MATH_F16 = ['arm_vlog_f16.c', 'arm_vexp_f16.c']
 KULLBACK_LEIBLER_TYPES = ['f16', 'f32']
+JENSEN_SHANNON_TYPES = ['f16', 'f32']
 # The kernels the helium-order host reference stands for (Testing/hct/host_reference/CMakeLists.txt): float, then
 # fixed-point FFTs.
 HELIUM_ORDER = [CM + 'arm_cmplx_mult_cmplx_f32.c', MA + 'arm_mat_cmplx_mult_f32.c', MA + 'arm_mat_vec_mult_f32.c',
@@ -176,6 +177,12 @@ RUNNERS = [
      'paths': [ST + f'arm_kullback_leibler_{t}.c' for t in KULLBACK_LEIBLER_TYPES]
      + [CT + 'arm_common_tables.c', CT + 'arm_common_tables_f16.c'],
      'control': [a for t in KULLBACK_LEIBLER_TYPES for a in ('--source', '@' + ST + f'arm_kullback_leibler_{t}.c')]},
+    {'name': 'mve_jensenshannon_special', 'script': 'run_mve_jensenshannon_special.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [DI + f'arm_jensenshannon_distance_{t}.c' for t in JENSEN_SHANNON_TYPES]
+     + [CT + 'arm_common_tables.c', CT + 'arm_common_tables_f16.c'],
+     'control': [a for t in JENSEN_SHANNON_TYPES
+                 for a in ('--source', '@' + DI + f'arm_jensenshannon_distance_{t}.c')]},
     # The upstream arm_cfft_q31.c passes this guard test with Arm GNU 14.3.1 (it fails only under 15.2.1).
     {'name': 'mve_cfft_q31_guard', 'script': 'run_mve_cfft_q31_guard.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH,

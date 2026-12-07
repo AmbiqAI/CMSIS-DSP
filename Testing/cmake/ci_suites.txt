@@ -27,6 +27,8 @@ QuaternionTestsF32
 DistanceTestsF64
 DistanceTestsF32
 DistanceTestsU32
+# arm_jensenshannon_distance_f32 at subnormals, the largest values and means from 2^126 up
+DistanceClassF32
 # E19: Matrix Binary
 BinaryTestsF64
 BinaryTestsF32
@@ -183,6 +185,8 @@ SVMF16
 BayesF16
 # Bray-Curtis, Canberra, Chebyshev, city block, correlation, cosine, Euclidean, Jensen-Shannon and Minkowski
 DistanceTestsF16
+# arm_jensenshannon_distance_f16 at subnormals, the largest values and means from 2^14 up
+DistanceClassF16
 # arm_cfft_f16, forward and inverse, at each length from 16 to 4096
 TransformCF16
 # arm_rfft_fast_f16, forward and inverse, at each length from 32 to 4096

@@ -40,13 +40,32 @@
   @{
  */
 
-#if !defined(ARM_MATH_MVEF) || defined(ARM_MATH_AUTOVECTORIZE)
 /// @private
 __STATIC_INLINE float32_t rel_entr(float32_t x, float32_t y)
 {
     return (x * logf(x / y));
 }
-#endif
+
+/// @private
+__STATIC_INLINE float32_t jensenshannon_distance_scalar_f32(const float32_t *pA,const float32_t *pB, uint32_t blockSize)
+{
+    float32_t left, right,sum, result, tmp;
+    uint32_t i;
+
+    left = 0.0f; 
+    right = 0.0f;
+    for(i=0; i < blockSize; i++)
+    {
+      tmp = (pA[i] + pB[i]) / 2.0f;
+      left  += rel_entr(pA[i], tmp);
+      right += rel_entr(pB[i], tmp);
+    }
+
+
+    sum = left + right;
+    arm_sqrt_f32(sum/2.0f, &result);
+    return(result);
+}
 
 
 #if defined(ARM_MATH_MVEF) && !defined(ARM_MATH_AUTOVECTORIZE)
@@ -59,6 +78,8 @@ ARM_DSP_ATTRIBUTE float32_t arm_jensenshannon_distance_f32(const float32_t *pA,c
     uint32_t        blkCnt;
     float32_t       tmp;
     f32x4_t         a, b, t, tmpV, accumV;
+    uint32x4_t      vWorst = vdupq_n_u32(0U);
+    const float32_t *pSrcA = pA, *pSrcB = pB;
 
     accumV = vdupq_n_f32(0.0f);
 
@@ -70,11 +91,22 @@ ARM_DSP_ATTRIBUTE float32_t arm_jensenshannon_distance_f32(const float32_t *pA,c
         t = vaddq(a, b);
         t = vmulq(t, 0.5f);
 
+        /*
+         * Ambiq: the vector arithmetic holds where t is a normal below
+         * 2^126 (vrecip_medprec_f32 is subnormal from there, which Helium
+         * flushes, as it flushes subnormal inputs) and both quotients are
+         * positive normals. vWorst reaches 0x7E800000 at any other lane.
+         * It is taken from the bits, which -ffast-math cannot fold.
+         */
+        vWorst = vmaxq_u32(vWorst, vqaddq_n_u32(vsubq_n_u32(vreinterpretq_u32_f32(t), 0x00800000), 0x00800000));
+
         tmpV = vmulq(a, vrecip_medprec_f32(t));
+        vWorst = vmaxq_u32(vWorst, vsubq_n_u32(vreinterpretq_u32_f32(tmpV), 0x00800000));
         tmpV = vlogq_f32(tmpV);
         accumV = vfmaq(accumV, a, tmpV);
 
         tmpV = vmulq_f32(b, vrecip_medprec_f32(t));
+        vWorst = vmaxq_u32(vWorst, vsubq_n_u32(vreinterpretq_u32_f32(tmpV), 0x00800000));
         tmpV = vlogq_f32(tmpV);
         accumV = vfmaq(accumV, b, tmpV);
 
@@ -97,14 +129,25 @@ ARM_DSP_ATTRIBUTE float32_t arm_jensenshannon_distance_f32(const float32_t *pA,c
         t = vaddq(a, b);
         t = vmulq(t, 0.5f);
 
+        vWorst = vmaxq_m_u32(vWorst, vWorst,
+                             vqaddq_n_u32(vsubq_n_u32(vreinterpretq_u32_f32(t), 0x00800000), 0x00800000), p0);
+
         tmpV = vmulq_f32(a, vrecip_medprec_f32(t));
+        vWorst = vmaxq_m_u32(vWorst, vWorst, vsubq_n_u32(vreinterpretq_u32_f32(tmpV), 0x00800000), p0);
         tmpV = vlogq_f32(tmpV);
         accumV = vfmaq_m_f32(accumV, a, tmpV, p0);
 
         tmpV = vmulq_f32(b, vrecip_medprec_f32(t));
+        vWorst = vmaxq_m_u32(vWorst, vWorst, vsubq_n_u32(vreinterpretq_u32_f32(tmpV), 0x00800000), p0);
         tmpV = vlogq_f32(tmpV);
         accumV = vfmaq_m_f32(accumV, b, tmpV, p0);
 
+    }
+
+    if (vmaxvq_u32(0U, vWorst) >= 0x7E800000U)
+    {
+        /* Ambiq: the whole call as the plain C path computes it. */
+        return jensenshannon_distance_scalar_f32(pSrcA, pSrcB, blockSize);
     }
 
     arm_sqrt_f32(vecAddAcrossF32Mve(accumV) / 2.0f, &tmp);
@@ -223,23 +266,7 @@ ARM_DSP_ATTRIBUTE float32_t arm_jensenshannon_distance_f32(const float32_t *pA,c
 
 ARM_DSP_ATTRIBUTE float32_t arm_jensenshannon_distance_f32(const float32_t *pA,const float32_t *pB, uint32_t blockSize)
 {
-    float32_t left, right,sum, result, tmp;
-    uint32_t i;
-
-    left = 0.0f; 
-    right = 0.0f;
-    for(i=0; i < blockSize; i++)
-    {
-      tmp = (pA[i] + pB[i]) / 2.0f;
-      left  += rel_entr(pA[i], tmp);
-      right += rel_entr(pB[i], tmp);
-    }
-
-
-    sum = left + right;
-    arm_sqrt_f32(sum/2.0f, &result);
-    return(result);
-
+    return jensenshannon_distance_scalar_f32(pA, pB, blockSize);
 }
 
 #endif

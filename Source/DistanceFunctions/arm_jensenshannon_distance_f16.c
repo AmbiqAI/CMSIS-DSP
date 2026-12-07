@@ -53,13 +53,33 @@
   @{
  */
 
-#if !defined(ARM_MATH_MVE_FLOAT16) || defined(ARM_MATH_AUTOVECTORIZE)
 /// @private
 __STATIC_INLINE float16_t rel_entr(float16_t x, float16_t y)
 {
     return ((_Float16)x * (_Float16)logf((float32_t)((_Float16)x / (_Float16)y)));
 }
-#endif
+
+/// @private
+__STATIC_INLINE float16_t jensenshannon_distance_scalar_f16(const float16_t *pA,const float16_t *pB, uint32_t blockSize)
+{
+    _Float16 left, right,sum, tmp;
+    float16_t result;
+    uint32_t i;
+
+    left = 0.0f16; 
+    right = 0.0f16;
+    for(i=0; i < blockSize; i++)
+    {
+      tmp = ((_Float16)pA[i] + (_Float16)pB[i]) / 2.0f16;
+      left  += (_Float16)rel_entr(pA[i], tmp);
+      right += (_Float16)rel_entr(pB[i], tmp);
+    }
+
+
+    sum = left + right;
+    arm_sqrt_f16((_Float16)sum/2.0f16, &result);
+    return(result);
+}
 
 
 #if defined(ARM_MATH_MVE_FLOAT16) && !defined(ARM_MATH_AUTOVECTORIZE)
@@ -72,6 +92,8 @@ ARM_DSP_ATTRIBUTE float16_t arm_jensenshannon_distance_f16(const float16_t *pA,c
     uint32_t        blkCnt;
     float16_t       tmp;
     f16x8_t         a, b, t, tmpV, accumV;
+    uint16x8_t      vWorst = vdupq_n_u16(0U);
+    const float16_t *pSrcA = pA, *pSrcB = pB;
 
     accumV = vdupq_n_f16(0.0f);
 
@@ -83,11 +105,22 @@ ARM_DSP_ATTRIBUTE float16_t arm_jensenshannon_distance_f16(const float16_t *pA,c
         t = vaddq(a, b);
         t = vmulq(t, 0.5f);
 
+        /*
+         * Ambiq: the vector arithmetic holds where t is a normal below
+         * 2^14 (vrecip_medprec_f16 reads a subnormal as a normal and is
+         * subnormal from 2^14) and both quotients are positive normals.
+         * vWorst reaches 0x7400 at any other lane. It is taken from the
+         * bits, which -ffast-math cannot fold.
+         */
+        vWorst = vmaxq_u16(vWorst, vqaddq_n_u16(vsubq_n_u16(vreinterpretq_u16_f16(t), 0x0400), 0x0400));
+
         tmpV = vmulq(a, vrecip_medprec_f16(t));
+        vWorst = vmaxq_u16(vWorst, vsubq_n_u16(vreinterpretq_u16_f16(tmpV), 0x0400));
         tmpV = vlogq_f16(tmpV);
         accumV = vfmaq(accumV, a, tmpV);
 
         tmpV = vmulq_f16(b, vrecip_medprec_f16(t));
+        vWorst = vmaxq_u16(vWorst, vsubq_n_u16(vreinterpretq_u16_f16(tmpV), 0x0400));
         tmpV = vlogq_f16(tmpV);
         accumV = vfmaq(accumV, b, tmpV);
 
@@ -110,14 +143,25 @@ ARM_DSP_ATTRIBUTE float16_t arm_jensenshannon_distance_f16(const float16_t *pA,c
         t = vaddq(a, b);
         t = vmulq(t, 0.5f);
 
+        vWorst = vmaxq_m_u16(vWorst, vWorst,
+                             vqaddq_n_u16(vsubq_n_u16(vreinterpretq_u16_f16(t), 0x0400), 0x0400), p0);
+
         tmpV = vmulq_f16(a, vrecip_medprec_f16(t));
+        vWorst = vmaxq_m_u16(vWorst, vWorst, vsubq_n_u16(vreinterpretq_u16_f16(tmpV), 0x0400), p0);
         tmpV = vlogq_f16(tmpV);
         accumV = vfmaq_m_f16(accumV, a, tmpV, p0);
 
         tmpV = vmulq_f16(b, vrecip_medprec_f16(t));
+        vWorst = vmaxq_m_u16(vWorst, vWorst, vsubq_n_u16(vreinterpretq_u16_f16(tmpV), 0x0400), p0);
         tmpV = vlogq_f16(tmpV);
         accumV = vfmaq_m_f16(accumV, b, tmpV, p0);
 
+    }
+
+    if (vmaxvq_u16(0U, vWorst) >= 0x7400U)
+    {
+        /* Ambiq: the whole call as the plain C path computes it. */
+        return jensenshannon_distance_scalar_f16(pSrcA, pSrcB, blockSize);
     }
 
     arm_sqrt_f16((_Float16)vecAddAcrossF16Mve(accumV) / 2.0f16, &tmp);
@@ -150,24 +194,7 @@ ARM_DSP_ATTRIBUTE float16_t arm_jensenshannon_distance_f16(const float16_t *pA,c
 
 ARM_DSP_ATTRIBUTE float16_t arm_jensenshannon_distance_f16(const float16_t *pA,const float16_t *pB, uint32_t blockSize)
 {
-    _Float16 left, right,sum, tmp;
-    float16_t result;
-    uint32_t i;
-
-    left = 0.0f16; 
-    right = 0.0f16;
-    for(i=0; i < blockSize; i++)
-    {
-      tmp = ((_Float16)pA[i] + (_Float16)pB[i]) / 2.0f16;
-      left  += (_Float16)rel_entr(pA[i], tmp);
-      right += (_Float16)rel_entr(pB[i], tmp);
-    }
-
-
-    sum = left + right;
-    arm_sqrt_f16((_Float16)sum/2.0f16, &result);
-    return(result);
-
+    return jensenshannon_distance_scalar_f16(pA, pB, blockSize);
 }
 
 #endif /* defined(ARM_MATH_MVEF) && !defined(ARM_MATH_AUTOVECTORIZE) */

@@ -62,7 +62,7 @@ class DistanceTest(unittest.TestCase):
         with mock.patch.object(dist, "EXCLUDED", {}):
             generated = {doc["entry"] for docs in dist.descriptors(contracts).values() for doc in docs}
         self.assertEqual(generated, family)
-        self.assertEqual(family - set(entries), {"arm_jensenshannon_distance_f16"})
+        self.assertEqual(family - set(entries), set())
         self.assertEqual(dist.descriptors(types.SimpleNamespace(functions={})), {})
 
     @needs_numpy
