@@ -641,6 +641,24 @@ group Root {
                  arm_minkowski_distance_f16:test_minkowski_distance_f16
               }
            }
+
+           // Ambiq: arm_jensenshannon_distance_f16 at the special inputs its Helium loop cannot compute.
+           suite Distance Class F16 {
+              class = DistanceClassF16
+              folder = DistanceClassF16
+
+              Pattern BASEA_F16_ID : BaseA1_f16.txt
+              Pattern BASEB_F16_ID : BaseB1_f16.txt
+              Pattern PAIRS_F16_ID : Pairs1_f16.txt
+              Pattern CONFIGS_U32_ID : Configs1_u32.txt
+              Pattern REFS_F16_ID : Refs1_f16.txt
+
+              Output  OUT_F16_ID : Output
+
+              Functions {
+                arm_jensenshannon_distance_f16:test_jensenshannon_class_f16
+              }
+           }
         }
 
         group Filtering Tests {

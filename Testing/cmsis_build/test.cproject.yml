@@ -118,6 +118,8 @@ project:
         - file: ../Source/Tests/MISCQ31.cpp
         - file: ../Source/Tests/QuaternionTestsF32.cpp
         - file: ../Source/Tests/SortExactF32.cpp
+        - file: ../Source/Tests/DistanceClassF16.cpp
+        - file: ../Source/Tests/DistanceClassF32.cpp
         - file: ../Source/Tests/StatsClassF16.cpp
         - file: ../Source/Tests/StatsClassF32.cpp
         - file: ../Source/Tests/StatsTestsF16.cpp
