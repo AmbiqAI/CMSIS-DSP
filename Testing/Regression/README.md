@@ -1687,3 +1687,18 @@ predicted class, which is checked too, depends on the partial vector.
 expects `PASS: 60 Gaussian Bayes tail cases`. For the negative control, pass the upstream kernels through `--source`:
 every case of a replaced kernel must print `FAIL: <type> vectorDimension=<n> <buffer> read past its end` (18 for
 float32, 42 for float16), with no other `FAIL:` line and no `PASS:`. `test_run_mve_bayes_tail.py` pins the verdict.
+
+## Clip tail-load regression
+
+`mve_clip_tail_loads.c` checks that the Helium `arm_clip_q7`, `_q15`, `_q31`, `_f32` and `_f16` read no element past
+the source. The kernels load one vector ahead of the one they clip; before the fix, the first load, the look-ahead
+load of the last pair of vectors and that of the tail read a whole vector, so every length, 0 and whole multiples of
+the vector included, read past the source. For n = 0 to three vectors and 64, 100, 255 and 257 elements (145 cases),
+the source ends at an MPU guard; a fault in the guard is recovered and reported. The output is compared bit for bit
+with a scalar clip, and the element on each side of it must keep its canary.
+
+`run_mve_clip_tail_loads.py` takes the common Corstone-300 options, `--compiler`, `--linker`, `--opt` and `--source`,
+and expects `PASS: 145 MVE clip tail-load cases`. For the negative control, pass upstream `arm_clip_<type>.c` files
+through `--source`: every case of a replaced kernel must print `FAIL: arm_clip_<type> n=<n> read past its end` (53
+for q7, 29 for q15 and f16, 17 for q31 and f32), with no other `FAIL:` line and no `PASS:`.
+`test_run_mve_clip_tail_loads.py` pins the verdict.

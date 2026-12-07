@@ -55,6 +55,7 @@ BAYES = S + 'BayesFunctions/'
 BAYES_KERNELS = [f'arm_gaussian_naive_bayes_predict_{t}.c' for t in ('f32', 'f16')]
 BIQUADF16 = 'Testing/Patterns/DSP/Filtering/BIQUAD/BIQUADF16/'
 BIQUADF16_COEFS = ['BiquadCoefs1_f16.txt', 'AllBiquadCoefs2_f16.txt']
+CLIP = [f'arm_clip_{t}.c' for t in ('q7', 'q15', 'q31', 'f32', 'f16')]
 
 
 def mve_tail_loads(group, sources, control):
@@ -263,6 +264,9 @@ RUNNERS = [
     {'name': 'mve_bayes_tail', 'script': 'run_mve_bayes_tail.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH, 'paths': [BAYES + f for f in BAYES_KERNELS],
      'control': [a for f in BAYES_KERNELS for a in ('--source', '@' + BAYES + f)]},
+    {'name': 'mve_clip_tail_loads', 'script': 'run_mve_clip_tail_loads.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH, 'paths': [BM + f for f in CLIP],
+     'control': [a for f in CLIP for a in ('--source', '@' + BM + f)]},
     {'name': 'mve_fir_decimate_f32_state', 'script': 'run_mve_fir_decimate_f32_state.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH, 'paths': [FI + 'arm_fir_decimate_f32.c', FI + 'arm_fir_decimate_init_f32.c'],
      'control': ['--decimate-source', '@' + FI + 'arm_fir_decimate_f32.c']},
