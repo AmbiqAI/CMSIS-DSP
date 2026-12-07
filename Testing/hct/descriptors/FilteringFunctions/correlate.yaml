@@ -575,6 +575,14 @@ params:
   values: edges
 ---
 schema: hct/descriptor/1
+name: correlate_q15_a3_b7_edges
+entry: arm_correlate_q15
+params:
+  a: 3
+  b: 7
+  values: edges
+---
+schema: hct/descriptor/1
 name: correlate_q15_a8_b8_edges
 entry: arm_correlate_q15
 params:
@@ -588,6 +596,14 @@ entry: arm_correlate_q15
 params:
   a: 17
   b: 9
+  values: edges
+---
+schema: hct/descriptor/1
+name: correlate_q15_a9_b17_edges
+entry: arm_correlate_q15
+params:
+  a: 9
+  b: 17
   values: edges
 ---
 schema: hct/descriptor/1

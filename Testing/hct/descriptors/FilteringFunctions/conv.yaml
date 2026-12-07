@@ -151,11 +151,35 @@ params:
   values: full
 ---
 schema: hct/descriptor/1
+name: conv_q15_a7_b3_edges
+entry: arm_conv_q15
+params:
+  a: 7
+  b: 3
+  values: edges
+---
+schema: hct/descriptor/1
 name: conv_q15_a8_b8_edges
 entry: arm_conv_q15
 params:
   a: 8
   b: 8
+  values: edges
+---
+schema: hct/descriptor/1
+name: conv_q15_a17_b9_edges
+entry: arm_conv_q15
+params:
+  a: 17
+  b: 9
+  values: edges
+---
+schema: hct/descriptor/1
+name: conv_q15_a33_b12_edges
+entry: arm_conv_q15
+params:
+  a: 33
+  b: 12
   values: edges
 ---
 schema: hct/descriptor/1
