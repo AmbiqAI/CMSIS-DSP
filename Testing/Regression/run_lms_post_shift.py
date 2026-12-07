@@ -185,9 +185,11 @@ MASKS = re.compile(r'FAIL: post_shift masks q15 lms=0x([0-9a-f]+) norm=0x([0-9a-
                    r'q31 lms=0x([0-9a-f]+) norm=0x([0-9a-f]+)$')
 
 
-def host_control_verdict(log):
-    """True when the host build of the upstream kernels reports the shift by 32 in all four kernels and every
-    mismatch is at postShift 15 (q15) or 31 (q31)."""
+def host_control_verdict(log, returncode):
+    """True when the host build of the upstream kernels exits normally (0, or 1 for mismatches), reports the shift
+    by 32 in all four kernels and every mismatch is at postShift 15 (q15) or 31 (q31)."""
+    if returncode not in (0, 1):
+        return False
     if {m.group(1) for m in UBSAN.finditer(log)} != {k[:-2] for k in KERNELS}:
         return False
     if 'runtime error' in UBSAN.sub('', log):
@@ -306,7 +308,7 @@ def main(argv=None):
         (args.build_dir.resolve() / image / 'run.log').write_text(log)
         print(log)
         if sources:
-            if host_control_verdict(log):
+            if host_control_verdict(log, returncode):
                 print(f'{image}: negative control failed as expected (shift by 32 in all four upstream kernels)')
             else:
                 print(f'{image}: negative control did not report the shift by 32 in all four upstream kernels')

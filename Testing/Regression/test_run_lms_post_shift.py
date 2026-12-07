@@ -91,12 +91,15 @@ class LMSModel(unittest.TestCase):
         flagged = ''.join(f'/u/{k}:150:46: runtime error: shift exponent 32 is too large for 32-bit type\n'
                           for k in runner.KERNELS)
         masks = 'FAIL: post_shift masks q15 lms=0x{:04x} norm=0x8000 q31 lms=0x80000000 norm=0x80000000\n'
-        self.assertTrue(runner.host_control_verdict(flagged + masks.format(0x8000) + 'FAIL: 9 LMS\n'))
-        self.assertTrue(runner.host_control_verdict(flagged + good + '\n'))
-        self.assertFalse(runner.host_control_verdict(flagged + masks.format(0x8001)))
-        self.assertFalse(runner.host_control_verdict(flagged.split('\n', 1)[1] + good))
-        self.assertFalse(runner.host_control_verdict(flagged + 'x.c:1:1: runtime error: other\n' + good))
-        self.assertFalse(runner.host_control_verdict(good))
+        self.assertTrue(runner.host_control_verdict(flagged + masks.format(0x8000) + 'FAIL: 9 LMS\n', 1))
+        self.assertTrue(runner.host_control_verdict(flagged + good + '\n', 1))
+        self.assertFalse(runner.host_control_verdict(flagged + masks.format(0x8001), 1))
+        self.assertFalse(runner.host_control_verdict(flagged.split('\n', 1)[1] + good, 1))
+        self.assertFalse(runner.host_control_verdict(flagged + 'x.c:1:1: runtime error: other\n' + good, 1))
+        self.assertFalse(runner.host_control_verdict(good, 1))
+        self.assertTrue(runner.host_control_verdict(flagged + good + '\n', 0))
+        for status in (-11, 2, 134):
+            self.assertFalse(runner.host_control_verdict(flagged + masks.format(0x8000) + 'FAIL: 9 LMS\n', status))
 
 
 if __name__ == '__main__':
