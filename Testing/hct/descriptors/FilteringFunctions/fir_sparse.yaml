@@ -1,4 +1,34 @@
 schema: hct/descriptor/1
+name: fir_sparse_f32_t1_d0_b1_unit
+entry: arm_fir_sparse_f32
+params:
+  taps: 1
+  max_delay: 0
+  n: 1
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_f32_t1_d5_b4_unit
+entry: arm_fir_sparse_f32
+params:
+  taps: 1
+  max_delay: 5
+  n: 4
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_f32_t1_d16_b17_unit
+entry: arm_fir_sparse_f32
+params:
+  taps: 1
+  max_delay: 16
+  n: 17
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
 name: fir_sparse_f32_t2_d0_b1_unit
 entry: arm_fir_sparse_f32
 params:
@@ -89,6 +119,36 @@ params:
   stream: 0
 ---
 schema: hct/descriptor/1
+name: fir_sparse_f32_t1_d0_b1_wide
+entry: arm_fir_sparse_f32
+params:
+  taps: 1
+  max_delay: 0
+  n: 1
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_f32_t1_d5_b4_wide
+entry: arm_fir_sparse_f32
+params:
+  taps: 1
+  max_delay: 5
+  n: 4
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_f32_t1_d16_b17_wide
+entry: arm_fir_sparse_f32
+params:
+  taps: 1
+  max_delay: 16
+  n: 17
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
 name: fir_sparse_f32_t2_d0_b1_wide
 entry: arm_fir_sparse_f32
 params:
@@ -169,6 +229,16 @@ params:
   stream: 0
 ---
 schema: hct/descriptor/1
+name: fir_sparse_f32_t1_d6_b8_unit_stream
+entry: arm_fir_sparse_f32
+params:
+  taps: 1
+  max_delay: 6
+  n: 8
+  values: unit
+  stream: 1
+---
+schema: hct/descriptor/1
 name: fir_sparse_f32_t3_d8_b5_unit_stream
 entry: arm_fir_sparse_f32
 params:
@@ -196,6 +266,16 @@ params:
   max_delay: 7
   n: 17
   values: unit
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_sparse_f32_t1_d6_b8_wide_stream
+entry: arm_fir_sparse_f32
+params:
+  taps: 1
+  max_delay: 6
+  n: 8
+  values: wide
   stream: 1
 ---
 schema: hct/descriptor/1
@@ -227,6 +307,36 @@ params:
   n: 17
   values: wide
   stream: 1
+---
+schema: hct/descriptor/1
+name: fir_sparse_q31_t1_d0_b1_full
+entry: arm_fir_sparse_q31
+params:
+  taps: 1
+  max_delay: 0
+  n: 1
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q31_t1_d5_b4_full
+entry: arm_fir_sparse_q31
+params:
+  taps: 1
+  max_delay: 5
+  n: 4
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q31_t1_d16_b17_full
+entry: arm_fir_sparse_q31
+params:
+  taps: 1
+  max_delay: 16
+  n: 17
+  values: full
+  stream: 0
 ---
 schema: hct/descriptor/1
 name: fir_sparse_q31_t2_d0_b1_full
@@ -316,6 +426,36 @@ params:
   max_delay: 64
   n: 64
   values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q31_t1_d0_b1_edges
+entry: arm_fir_sparse_q31
+params:
+  taps: 1
+  max_delay: 0
+  n: 1
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q31_t1_d5_b4_edges
+entry: arm_fir_sparse_q31
+params:
+  taps: 1
+  max_delay: 5
+  n: 4
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q31_t1_d16_b17_edges
+entry: arm_fir_sparse_q31
+params:
+  taps: 1
+  max_delay: 16
+  n: 17
+  values: edges
   stream: 0
 ---
 schema: hct/descriptor/1
@@ -409,6 +549,16 @@ params:
   stream: 0
 ---
 schema: hct/descriptor/1
+name: fir_sparse_q31_t1_d6_b8_full_stream
+entry: arm_fir_sparse_q31
+params:
+  taps: 1
+  max_delay: 6
+  n: 8
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
 name: fir_sparse_q31_t3_d8_b5_full_stream
 entry: arm_fir_sparse_q31
 params:
@@ -436,6 +586,16 @@ params:
   max_delay: 7
   n: 17
   values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_sparse_q31_t1_d6_b8_edges_stream
+entry: arm_fir_sparse_q31
+params:
+  taps: 1
+  max_delay: 6
+  n: 8
+  values: edges
   stream: 1
 ---
 schema: hct/descriptor/1
@@ -467,6 +627,36 @@ params:
   n: 17
   values: edges
   stream: 1
+---
+schema: hct/descriptor/1
+name: fir_sparse_q15_t1_d0_b1_full
+entry: arm_fir_sparse_q15
+params:
+  taps: 1
+  max_delay: 0
+  n: 1
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q15_t1_d5_b4_full
+entry: arm_fir_sparse_q15
+params:
+  taps: 1
+  max_delay: 5
+  n: 4
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q15_t1_d16_b17_full
+entry: arm_fir_sparse_q15
+params:
+  taps: 1
+  max_delay: 16
+  n: 17
+  values: full
+  stream: 0
 ---
 schema: hct/descriptor/1
 name: fir_sparse_q15_t2_d0_b1_full
@@ -556,6 +746,36 @@ params:
   max_delay: 64
   n: 64
   values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q15_t1_d0_b1_edges
+entry: arm_fir_sparse_q15
+params:
+  taps: 1
+  max_delay: 0
+  n: 1
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q15_t1_d5_b4_edges
+entry: arm_fir_sparse_q15
+params:
+  taps: 1
+  max_delay: 5
+  n: 4
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q15_t1_d16_b17_edges
+entry: arm_fir_sparse_q15
+params:
+  taps: 1
+  max_delay: 16
+  n: 17
+  values: edges
   stream: 0
 ---
 schema: hct/descriptor/1
@@ -649,6 +869,16 @@ params:
   stream: 0
 ---
 schema: hct/descriptor/1
+name: fir_sparse_q15_t1_d6_b8_full_stream
+entry: arm_fir_sparse_q15
+params:
+  taps: 1
+  max_delay: 6
+  n: 8
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
 name: fir_sparse_q15_t3_d8_b5_full_stream
 entry: arm_fir_sparse_q15
 params:
@@ -676,6 +906,16 @@ params:
   max_delay: 7
   n: 17
   values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_sparse_q15_t1_d6_b8_edges_stream
+entry: arm_fir_sparse_q15
+params:
+  taps: 1
+  max_delay: 6
+  n: 8
+  values: edges
   stream: 1
 ---
 schema: hct/descriptor/1
@@ -707,6 +947,36 @@ params:
   n: 17
   values: edges
   stream: 1
+---
+schema: hct/descriptor/1
+name: fir_sparse_q7_t1_d0_b1_full
+entry: arm_fir_sparse_q7
+params:
+  taps: 1
+  max_delay: 0
+  n: 1
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q7_t1_d5_b4_full
+entry: arm_fir_sparse_q7
+params:
+  taps: 1
+  max_delay: 5
+  n: 4
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q7_t1_d16_b17_full
+entry: arm_fir_sparse_q7
+params:
+  taps: 1
+  max_delay: 16
+  n: 17
+  values: full
+  stream: 0
 ---
 schema: hct/descriptor/1
 name: fir_sparse_q7_t2_d0_b1_full
@@ -796,6 +1066,36 @@ params:
   max_delay: 64
   n: 64
   values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q7_t1_d0_b1_edges
+entry: arm_fir_sparse_q7
+params:
+  taps: 1
+  max_delay: 0
+  n: 1
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q7_t1_d5_b4_edges
+entry: arm_fir_sparse_q7
+params:
+  taps: 1
+  max_delay: 5
+  n: 4
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_sparse_q7_t1_d16_b17_edges
+entry: arm_fir_sparse_q7
+params:
+  taps: 1
+  max_delay: 16
+  n: 17
+  values: edges
   stream: 0
 ---
 schema: hct/descriptor/1
@@ -889,6 +1189,16 @@ params:
   stream: 0
 ---
 schema: hct/descriptor/1
+name: fir_sparse_q7_t1_d6_b8_full_stream
+entry: arm_fir_sparse_q7
+params:
+  taps: 1
+  max_delay: 6
+  n: 8
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
 name: fir_sparse_q7_t3_d8_b5_full_stream
 entry: arm_fir_sparse_q7
 params:
@@ -916,6 +1226,16 @@ params:
   max_delay: 7
   n: 17
   values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_sparse_q7_t1_d6_b8_edges_stream
+entry: arm_fir_sparse_q7
+params:
+  taps: 1
+  max_delay: 6
+  n: 8
+  values: edges
   stream: 1
 ---
 schema: hct/descriptor/1
@@ -949,6 +1269,15 @@ params:
   stream: 1
 ---
 schema: hct/descriptor/1
+name: fir_sparse_init_f32_t1_d3_b4
+entry: arm_fir_sparse_init_f32
+params:
+  taps: 1
+  max_delay: 3
+  n: 4
+  values: unit
+---
+schema: hct/descriptor/1
 name: fir_sparse_init_f32_t2_d0_b1
 entry: arm_fir_sparse_init_f32
 params:
@@ -974,6 +1303,15 @@ params:
   max_delay: 40
   n: 33
   values: unit
+---
+schema: hct/descriptor/1
+name: fir_sparse_init_q31_t1_d3_b4
+entry: arm_fir_sparse_init_q31
+params:
+  taps: 1
+  max_delay: 3
+  n: 4
+  values: full
 ---
 schema: hct/descriptor/1
 name: fir_sparse_init_q31_t2_d0_b1
@@ -1003,6 +1341,15 @@ params:
   values: full
 ---
 schema: hct/descriptor/1
+name: fir_sparse_init_q15_t1_d3_b4
+entry: arm_fir_sparse_init_q15
+params:
+  taps: 1
+  max_delay: 3
+  n: 4
+  values: full
+---
+schema: hct/descriptor/1
 name: fir_sparse_init_q15_t2_d0_b1
 entry: arm_fir_sparse_init_q15
 params:
@@ -1027,6 +1374,15 @@ params:
   taps: 16
   max_delay: 40
   n: 33
+  values: full
+---
+schema: hct/descriptor/1
+name: fir_sparse_init_q7_t1_d3_b4
+entry: arm_fir_sparse_init_q7
+params:
+  taps: 1
+  max_delay: 3
+  n: 4
   values: full
 ---
 schema: hct/descriptor/1

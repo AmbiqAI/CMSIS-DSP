@@ -24,9 +24,8 @@ Not covered: 34 cortex-m55 float cases (EXCLUDED), where the Helium arm_fir_f32,
 and GCC's vectorized arm_fir_sparse_f32, arm_lms_f32 and arm_lms_norm_f32 sum in another order or unfused;
 arm_fir_interpolate_init_*'s error for a numTaps that is not a multiple of L, which is documented as
 ARM_MATH_ARGUMENT_ERROR but returned as ARM_MATH_LENGTH_ERROR on every path (EXCLUDED); arm_fir_init_q15's
-error for an odd or short numTaps, which only the ARM_MATH_LOOPUNROLL build returns; sparse filters with one tap
-(numTaps - 2 wraps and the tap loop runs away on every path); LMS postShift 15 (q15) and 31 (q31), refused, where
-the kernels shift the 32-bit acc_h left by 32.
+error for an odd or short numTaps, which only the ARM_MATH_LOOPUNROLL build returns; LMS postShift 15 (q15) and 31
+(q31), refused, where the kernels shift the 32-bit acc_h left by 32.
 """
 
 import math
@@ -138,10 +137,10 @@ LATTICE_SHAPES = ((1, 1), (1, 4), (2, 5), (3, 8), (4, 4), (5, 16), (8, 17), (9, 
 LATTICE_STREAM = ((3, 8), (9, 16), (17, 33))
 LATTICE_INIT = (1, 4, 17)
 # (numTaps, maxDelay, blockSize)
-SPARSE_SHAPES = ((2, 0, 1), (2, 1, 1), (2, 4, 4), (3, 8, 5), (4, 16, 8), (5, 7, 17), (8, 32, 16), (16, 40, 33),
-                 (3, 64, 64))
-SPARSE_STREAM = ((3, 8, 5), (8, 32, 16), (5, 7, 17))
-SPARSE_INIT = ((2, 0, 1), (5, 7, 17), (16, 40, 33))
+SPARSE_SHAPES = ((1, 0, 1), (1, 5, 4), (1, 16, 17), (2, 0, 1), (2, 1, 1), (2, 4, 4), (3, 8, 5), (4, 16, 8),
+                 (5, 7, 17), (8, 32, 16), (16, 40, 33), (3, 64, 64))
+SPARSE_STREAM = ((1, 6, 8), (3, 8, 5), (8, 32, 16), (5, 7, 17))
+SPARSE_INIT = ((1, 3, 4), (2, 0, 1), (5, 7, 17), (16, 40, 33))
 # (numTaps, blockSize, postShift)
 LMS_SHAPES = ((1, 1, 0), (2, 4, 0), (3, 5, 1), (4, 8, 0), (5, 16, 3), (8, 17, 1), (9, 33, 0), (16, 16, 2),
               (32, 64, 0), (4, 0, 0))
@@ -430,7 +429,7 @@ def lattice_init(case):
 # ---- arm_fir_sparse_* ----------------------------------------------------------------------------------------------
 
 def _sparse_shape(case):
-    taps = _int(case, "taps", 2)
+    taps = _int(case, "taps", 1)
     delay = _int(case, "max_delay", 0)
     n = _int(case, "n", 1, 1 << 16)
     if delay + n > 0xFFFF:
@@ -441,7 +440,9 @@ def _sparse_shape(case):
 def _delays(case, taps, delay):
     delays = case.rng.integers(0, delay, taps, endpoint=True).astype(np.int32)
     picks = case.rng.permutation(taps)[:2]
-    delays[picks[0]], delays[picks[1]] = delay, 0
+    delays[picks[0]] = delay
+    if taps > 1:
+        delays[picks[1]] = 0
     return delays
 
 
