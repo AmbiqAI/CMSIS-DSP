@@ -1687,3 +1687,19 @@ predicted class, which is checked too, depends on the partial vector.
 expects `PASS: 60 Gaussian Bayes tail cases`. For the negative control, pass the upstream kernels through `--source`:
 every case of a replaced kernel must print `FAIL: <type> vectorDimension=<n> <buffer> read past its end` (18 for
 float32, 42 for float16), with no other `FAIL:` line and no `PASS:`. `test_run_mve_bayes_tail.py` pins the verdict.
+
+## Float16 atan2 signed-zero regression
+
+`fast_math_atan2_f16_zero.c` checks the zero operands of `arm_atan2_f16`, which has one path, plain C. For x < 0 and
+y = −0 it returned +π: under the library's `-ffast-math` (`-fno-signed-zeros`) Arm GNU drops its `signbit(y)` test.
+The kernel now takes the sign of y from its bits, as `arm_atan2_f32` does since #125.
+
+`run_fast_math_atan2_f16_zero.py` builds it for `-mcpu=cortex-m55` with the library's `-ffast-math` (under
+`+nomve` Arm GNU 14.3.1 cannot run scalar float16 code) and expects `PASS: 18 atan2_f16 zero-operand cases`:
+(±0, x < 0) gives ±`PIF16` (0x4248) exactly for x = −2^−24, −2^−14, −1, −2.5 and −65504; (±0, ±0) returns
+`ARM_MATH_NANINF` and leaves the output untouched; (±1.25, ±0) gives ±`PI16HALF`. It takes the options of the
+min/max runner (`--compiler`, `--linker`, `--opt`, `--source`). For the negative control, pass the upstream
+`arm_atan2_f16.c` through `--source`: with Arm GNU the image must print
+`FAIL: atan2_f16 (0x8000, <x>): expected 0 0xC248, got 0 0x4248` for each of the five negative x and nothing else.
+ATfE keeps the `signbit(y)` test, so with it the upstream kernel passes and the control expects the `PASS:` line.
+`test_run_fast_math_atan2_f16_zero.py` pins the cases and the verdict.

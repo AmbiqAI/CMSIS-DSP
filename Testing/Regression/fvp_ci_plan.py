@@ -164,6 +164,10 @@ RUNNERS = [
                                                  S + 'SVMFunctions/arm_svm_sigmoid_predict_f16.c'],
      'control': [a for f in FAST_MATH_F16 for a in ('--source', '@' + FM + f)]
      + ['--vec-math-header', '@Include/arm_vec_math_f16.h']},
+    # The upstream kernel passes with ATfE, which keeps the signbit(y) test; the runner expects that.
+    {'name': 'fast_math_atan2_f16_zero', 'script': 'run_fast_math_atan2_f16_zero.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH, 'paths': [FM + 'arm_atan2_f16.c'],
+     'control': ['--source', '@' + FM + 'arm_atan2_f16.c']},
     # The Helium loops take the logarithm of arm_vec_math.h and arm_vec_math_f16.h (Include/**, which selects
     # every runner) with the tables of CommonTables.
     {'name': 'mve_kullback_leibler_special', 'script': 'run_mve_kullback_leibler_special.py', 'args': [],
