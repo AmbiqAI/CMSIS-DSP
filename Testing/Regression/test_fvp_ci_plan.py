@@ -275,6 +275,12 @@ class Plan(unittest.TestCase):
                     'Testing/Regression/run_mve_cfft_q15_unaligned.py'):
             self.assertEqual(run_changed([own]), ['mve_cfft_q15_unaligned'])
 
+        for kind in ('f32', 'q31', 'q15', 'q7'):
+            for own in (f'arm_fir_sparse_{kind}.c', f'arm_fir_sparse_init_{kind}.c'):
+                self.assertEqual(run_changed(['Source/FilteringFunctions/' + own]), ['fir_sparse_short_taps'])
+        for own in ('Testing/Regression/fir_sparse_short_taps.c', 'Testing/Regression/run_fir_sparse_short_taps.py'):
+            self.assertEqual(run_changed([own]), ['fir_sparse_short_taps'])
+
     def test_unrelated_change_selects_nothing(self):
         self.assertEqual(run_changed(['README.md', 'Source/DistanceFunctions/DistanceFunctions.c']), [])
         self.assertEqual(run_changed([]), [])

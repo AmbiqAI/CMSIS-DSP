@@ -167,7 +167,7 @@ class FilteringFirTest(unittest.TestCase):
             (self.module.interpolate, "arm_fir_interpolate_q15", dict(L=256, phase=4, n=4, values="full")),
             (self.module.interpolate_init, "arm_fir_interpolate_init_q15", dict(L=2, phase=4, n=4, values="full",
                                                                                  bad=1)),
-            (self.module.sparse, "arm_fir_sparse_q7", dict(taps=1, max_delay=4, n=4, values="full")),
+            (self.module.sparse, "arm_fir_sparse_q7", dict(taps=0, max_delay=4, n=4, values="full")),
             (self.module.sparse, "arm_fir_sparse_q7", dict(taps=2, max_delay=4, n=0, values="full")),
             (self.module.lms, "arm_lms_q15", dict(taps=4, n=4, values="full", post_shift=16)),
             (self.module.lattice, "arm_fir_lattice_q31", dict(stages=0, n=4, values="full")),

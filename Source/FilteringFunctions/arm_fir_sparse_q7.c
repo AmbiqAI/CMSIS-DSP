@@ -54,6 +54,9 @@
   @param[in]     pScratchIn  points to a temporary buffer of size blockSize
   @param[in]     pScratchOut points to a temporary buffer of size blockSize
   @param[in]     blockSize   number of input samples to process
+  @par           Filter length
+                   <code>numTaps</code> must be at least 1. With <code>numTaps</code> 0 the function returns without
+                   writing <code>pDst</code>, the state or <code>stateIndex</code>.
 
   @par           Scaling and Overflow Behavior
                    The function is implemented using a 32-bit internal accumulator.
@@ -85,11 +88,19 @@ ARM_DSP_ATTRIBUTE void arm_fir_sparse_q7(
         uint32_t tapCnt, blkCnt;                       /* loop counters */
         q31_t *pScr2 = pScratchOut;                    /* Working pointer for scratch buffer of output values */
         q31_t in;
-        q7_t coeff = *pCoeffs++;                       /* Read the coefficient value */
+        q7_t coeff;
 
 #if defined (ARM_MATH_LOOPUNROLL)
         q7_t in1, in2, in3, in4;
 #endif
+
+  if (numTaps == 0U)
+  {
+    return;
+  }
+
+  /* Read the first coefficient value */
+  coeff = *pCoeffs++;
 
   /* BlockSize of Input samples are copied into the state buffer */
   /* StateIndex points to the starting position to write in the state buffer */
@@ -157,24 +168,100 @@ ARM_DSP_ATTRIBUTE void arm_fir_sparse_q7(
     blkCnt--;
   }
 
-  /* Load the coefficient value and
-   * increment the coefficient buffer for the next set of state values */
-  coeff = *pCoeffs++;
-
-  /* Read Index, from where the state buffer should be read, is calculated. */
-  readIndex = (int32_t) (S->stateIndex - blockSize) - *pTapDelay++;
-
-  /* Wraparound of readIndex */
-  if (readIndex < 0)
+  if (numTaps > 1U)
   {
-    readIndex += (int32_t) delaySize;
-  }
+    /* Load the coefficient value and
+     * increment the coefficient buffer for the next set of state values */
+    coeff = *pCoeffs++;
 
-  /* Loop over the number of taps. */
-  tapCnt = (uint32_t) numTaps - 2U;
+    /* Read Index, from where the state buffer should be read, is calculated. */
+    readIndex = (int32_t) (S->stateIndex - blockSize) - *pTapDelay++;
 
-  while (tapCnt > 0U)
-  {
+    /* Wraparound of readIndex */
+    if (readIndex < 0)
+    {
+      readIndex += (int32_t) delaySize;
+    }
+
+    /* Loop over the number of taps. */
+    tapCnt = (uint32_t) numTaps - 2U;
+
+    while (tapCnt > 0U)
+    {
+      /* Working pointer for state buffer is updated */
+      py = pState;
+
+      /* blockSize samples are read from the state buffer */
+      arm_circularRead_q7(py, (int32_t) delaySize, &readIndex, 1,
+                          pb, pb, (int32_t) blockSize, 1, blockSize);
+
+      /* Working pointer for the scratch buffer of state values */
+      px = pb;
+
+      /* Working pointer for scratch buffer of output values */
+      pScratchOut = pScr2;
+
+
+#if defined (ARM_MATH_LOOPUNROLL)
+
+      /* Loop unrolling: Compute 4 outputs at a time. */
+      blkCnt = blockSize >> 2U;
+
+      while (blkCnt > 0U)
+      {
+        /* Perform Multiply-Accumulate */
+        in = *pScratchOut + ((q31_t) * px++ * coeff);
+        *pScratchOut++ = in;
+        in = *pScratchOut + ((q31_t) * px++ * coeff);
+        *pScratchOut++ = in;
+        in = *pScratchOut + ((q31_t) * px++ * coeff);
+        *pScratchOut++ = in;
+        in = *pScratchOut + ((q31_t) * px++ * coeff);
+        *pScratchOut++ = in;
+
+        /* Decrement loop counter */
+        blkCnt--;
+      }
+
+      /* Loop unrolling: Compute remaining outputs */
+      blkCnt = blockSize % 0x4U;
+
+#else
+
+      /* Initialize blkCnt with number of samples */
+      blkCnt = blockSize;
+
+#endif /* #if defined (ARM_MATH_LOOPUNROLL) */
+
+      while (blkCnt > 0U)
+      {
+        /* Perform Multiply-Accumulate */
+        in = *pScratchOut + ((q31_t) *px++ * coeff);
+        *pScratchOut++ = in;
+
+        /* Decrement loop counter */
+        blkCnt--;
+      }
+
+      /* Load the coefficient value and
+       * increment the coefficient buffer for the next set of state values */
+      coeff = *pCoeffs++;
+
+      /* Read Index, from where the state buffer should be read, is calculated. */
+      readIndex = (int32_t) (S->stateIndex - blockSize) - *pTapDelay++;
+
+      /* Wraparound of readIndex */
+      if (readIndex < 0)
+      {
+        readIndex += (int32_t) delaySize;
+      }
+
+      /* Decrement loop counter */
+      tapCnt--;
+    }
+
+    /* Compute last tap without the final read of pTapDelay */
+
     /* Working pointer for state buffer is updated */
     py = pState;
 
@@ -197,13 +284,13 @@ ARM_DSP_ATTRIBUTE void arm_fir_sparse_q7(
     while (blkCnt > 0U)
     {
       /* Perform Multiply-Accumulate */
-      in = *pScratchOut + ((q31_t) * px++ * coeff);
+      in = *pScratchOut + ((q31_t) *px++ * coeff);
       *pScratchOut++ = in;
-      in = *pScratchOut + ((q31_t) * px++ * coeff);
+      in = *pScratchOut + ((q31_t) *px++ * coeff);
       *pScratchOut++ = in;
-      in = *pScratchOut + ((q31_t) * px++ * coeff);
+      in = *pScratchOut + ((q31_t) *px++ * coeff);
       *pScratchOut++ = in;
-      in = *pScratchOut + ((q31_t) * px++ * coeff);
+      in = *pScratchOut + ((q31_t) *px++ * coeff);
       *pScratchOut++ = in;
 
       /* Decrement loop counter */
@@ -229,79 +316,6 @@ ARM_DSP_ATTRIBUTE void arm_fir_sparse_q7(
       /* Decrement loop counter */
       blkCnt--;
     }
-
-    /* Load the coefficient value and
-     * increment the coefficient buffer for the next set of state values */
-    coeff = *pCoeffs++;
-
-    /* Read Index, from where the state buffer should be read, is calculated. */
-    readIndex = (int32_t) (S->stateIndex - blockSize) - *pTapDelay++;
-
-    /* Wraparound of readIndex */
-    if (readIndex < 0)
-    {
-      readIndex += (int32_t) delaySize;
-    }
-
-    /* Decrement loop counter */
-    tapCnt--;
-  }
-
-  /* Compute last tap without the final read of pTapDelay */
-
-  /* Working pointer for state buffer is updated */
-  py = pState;
-
-  /* blockSize samples are read from the state buffer */
-  arm_circularRead_q7(py, (int32_t) delaySize, &readIndex, 1,
-                      pb, pb, (int32_t) blockSize, 1, blockSize);
-
-  /* Working pointer for the scratch buffer of state values */
-  px = pb;
-
-  /* Working pointer for scratch buffer of output values */
-  pScratchOut = pScr2;
-
-
-#if defined (ARM_MATH_LOOPUNROLL)
-
-  /* Loop unrolling: Compute 4 outputs at a time. */
-  blkCnt = blockSize >> 2U;
-
-  while (blkCnt > 0U)
-  {
-    /* Perform Multiply-Accumulate */
-    in = *pScratchOut + ((q31_t) *px++ * coeff);
-    *pScratchOut++ = in;
-    in = *pScratchOut + ((q31_t) *px++ * coeff);
-    *pScratchOut++ = in;
-    in = *pScratchOut + ((q31_t) *px++ * coeff);
-    *pScratchOut++ = in;
-    in = *pScratchOut + ((q31_t) *px++ * coeff);
-    *pScratchOut++ = in;
-
-    /* Decrement loop counter */
-    blkCnt--;
-  }
-
-  /* Loop unrolling: Compute remaining outputs */
-  blkCnt = blockSize % 0x4U;
-
-#else
-
-  /* Initialize blkCnt with number of samples */
-  blkCnt = blockSize;
-
-#endif /* #if defined (ARM_MATH_LOOPUNROLL) */
-
-  while (blkCnt > 0U)
-  {
-    /* Perform Multiply-Accumulate */
-    in = *pScratchOut + ((q31_t) *px++ * coeff);
-    *pScratchOut++ = in;
-
-    /* Decrement loop counter */
-    blkCnt--;
   }
 
   /* All the output values are in pScratchOut buffer.

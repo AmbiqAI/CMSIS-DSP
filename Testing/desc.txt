@@ -3643,6 +3643,10 @@ group Root {
               Pattern INPUTS_Q7_ID : Inputs1_q7.txt
               Pattern COEFS_Q7_ID : Coefs1_q7.txt
               Pattern REFS_Q7_ID : Refs1_q7.txt
+              Pattern ONE_TAP_REFS_F32_ID : OneTapRefs1_f32.txt
+              Pattern ONE_TAP_REFS_Q31_ID : OneTapRefs1_q31.txt
+              Pattern ONE_TAP_REFS_Q15_ID : OneTapRefs1_q15.txt
+              Pattern ONE_TAP_REFS_Q7_ID : OneTapRefs1_q7.txt
 
               Output OUT_F32_ID : Output
               Output OUT_Q31_ID : Output
@@ -3654,6 +3658,10 @@ group Root {
                 Test sparse_q31:test_sparse_q31
                 Test sparse_q15:test_sparse_q15
                 Test sparse_q7:test_sparse_q7
+                Test sparse_short_f32:test_sparse_short_f32
+                Test sparse_short_q31:test_sparse_short_q31
+                Test sparse_short_q15:test_sparse_short_q15
+                Test sparse_short_q7:test_sparse_short_q7
               }
            }
 

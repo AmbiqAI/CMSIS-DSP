@@ -49,7 +49,7 @@
 /**
   @brief         Initialization function for the Q31 sparse FIR filter.
   @param[in,out] S          points to an instance of the Q31 sparse FIR structure
-  @param[in]     numTaps    number of nonzero coefficients in the filter
+  @param[in]     numTaps    number of nonzero coefficients in the filter, at least 1
   @param[in]     pCoeffs    points to the array of filter coefficients
   @param[in]     pState     points to the state buffer
   @param[in]     pTapDelay  points to the array of offset times

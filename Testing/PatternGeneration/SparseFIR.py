@@ -1,6 +1,7 @@
 # Copyright (c) 2026 Ambiq Micro, Inc.
 # SPDX-License-Identifier: Apache-2.0
-"""Patterns for sparse FIR processing: three calls per instance at each tested block size."""
+"""Patterns for sparse FIR processing: three calls per instance at each tested block size, with four taps and with
+one (the first coefficient at the third delay)."""
 import os
 import struct
 
@@ -11,6 +12,7 @@ FOLDER = os.path.join(HERE, "..", "Patterns", "DSP", "Filtering", "SparseFIR")
 BLOCK_SIZES = tuple(range(1, 10)) + (31, 32, 33)
 CALLS = 3
 DELAYS = (0, 1, 7, 30)
+ONE_TAP_DELAY = DELAYS[2]
 MAX_DELAY = max(DELAYS)
 SEED = 20261203
 
@@ -64,6 +66,24 @@ def fixed_references(values, coefficients, kind):
     return refs
 
 
+def one_tap_references(inputs, configs, kind, coefficient):
+    refs = []
+    for block_size, offset in zip(configs[0::2], configs[1::2]):
+        stream = inputs[offset:offset + CALLS * block_size]
+        for index in range(len(stream)):
+            sample = stream[index - ONE_TAP_DELAY] if index >= ONE_TAP_DELAY else 0
+            if kind == "f32":
+                product = float(np.float32(sample * coefficient))
+                assert product == sample * coefficient
+                refs.append(product)
+            elif kind == "q31":
+                refs.append((((sample * coefficient) >> 32 << 1) + 2**31) % 2**32 - 2**31)
+            else:
+                shift, low, high = (15, -(2**15), 2**15 - 1) if kind == "q15" else (7, -(2**7), 2**7 - 1)
+                refs.append(max(low, min(high, (sample * coefficient) >> shift)))
+    return refs
+
+
 def cases(kind, rng, coefficients):
     inputs, refs, configs = [], [], []
     for block_size in BLOCK_SIZES:
@@ -99,6 +119,7 @@ def patterns():
         result[f"Inputs1_{kind}.txt"] = render(inputs, kind)
         result[f"Coefs1_{kind}.txt"] = render(coefficients, kind)
         result[f"Refs1_{kind}.txt"] = render(refs, kind)
+        result[f"OneTapRefs1_{kind}.txt"] = render(one_tap_references(inputs, configs, kind, coefficients[0]), kind)
     result["Configs1_u32.txt"] = render(all_configs, "u32")
     return result
 
