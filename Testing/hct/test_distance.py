@@ -94,8 +94,8 @@ class DistanceTest(unittest.TestCase):
             self.assertIn(np.finfo(dist._dtype(suffix)).smallest_subnormal, spec["arrays"]["pA"])
 
     @needs_numpy
-    def test_boolean_words_cover_the_kernel_reads(self):
-        for n, words in ((1, 1), (31, 1), (32, 2), (33, 2), (128, 5), (300, 10)):
+    def test_boolean_words_are_the_documented_count(self):
+        for n, words in ((1, 1), (31, 1), (32, 1), (33, 2), (128, 4), (129, 5), (300, 10)):
             spec = dist.boolean_distance(_case("arm_yule_distance", n=n, values="random"))
             self.assertEqual(spec["arrays"]["pA"].dtype, np.uint32)
             self.assertEqual(spec["arrays"]["pA"].size, words)

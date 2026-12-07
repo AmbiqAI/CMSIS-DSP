@@ -53,7 +53,9 @@ extern void arm_boolean_distance_TT_TF_FT(const uint32_t *pA
  *
  * Booleans are packed in 32 bit words.
  * numberOfBooleans argument is the number of booleans and not the
- * number of words.
+ * number of words. Each vector holds (numberOfBools + 31) / 32 words; no
+ * word past them is read. A last, partial word holds its booleans in its
+ * most significant bits.
  *
  * Bits are packed in big-endian mode (because of behavior of numpy packbits in
  * in version < 1.17)

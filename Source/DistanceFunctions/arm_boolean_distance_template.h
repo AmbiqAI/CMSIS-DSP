@@ -114,7 +114,7 @@ void FUNC(EXT)(const uint32_t *pA
 #ifdef FT
     uint32_t _cft=0;
 #endif
-    uint32_t        a, b, ba, bb;
+    uint32_t        a = 0U, b = 0U, ba, bb;
     int shift;
     const uint8_t  *pA8 = (const uint8_t *) pA;
     const uint8_t  *pB8 = (const uint8_t *) pB;
@@ -189,11 +189,11 @@ void FUNC(EXT)(const uint32_t *pA
        blkCnt -= 32;
     }
 
-    a = *pA++;
-    b = *pB++;
-
-    a = a >> (32 - blkCnt);
-    b = b >> (32 - blkCnt);
+    if (blkCnt > 0U)
+    {
+       a = *pA >> (32U - blkCnt);
+       b = *pB >> (32U - blkCnt);
+    }
 
     while(blkCnt > 0)
     {
@@ -265,7 +265,7 @@ void FUNC(EXT)(const uint32_t *pA
     uint32_t _cft=0;
 #endif
     uint32_t nbBoolBlock;
-    uint32_t a,b,ba,bb;
+    uint32_t a = 0U, b = 0U, ba, bb;
     int shift;
     uint32x4_t aV, bV;
 #ifdef TT
@@ -411,11 +411,11 @@ void FUNC(EXT)(const uint32_t *pA
        nbBoolBlock -= 32;
     }
 
-    a = *pA++;
-    b = *pB++;
-
-    a = a >> (32 - nbBoolBlock);
-    b = b >> (32 - nbBoolBlock);
+    if (nbBoolBlock > 0U)
+    {
+       a = *pA >> (32U - nbBoolBlock);
+       b = *pB >> (32U - nbBoolBlock);
+    }
 
     while(nbBoolBlock > 0)
     {
@@ -485,7 +485,7 @@ void FUNC(EXT)(const uint32_t *pA
 #ifdef FT
     uint32_t _cft=0;
 #endif
-    uint32_t a,b,ba,bb;
+    uint32_t a = 0U, b = 0U, ba, bb;
     int shift;
 
     while(numberOfBools >= 32)
@@ -517,11 +517,11 @@ void FUNC(EXT)(const uint32_t *pA
        numberOfBools -= 32;
     }
 
-    a = *pA++;
-    b = *pB++;
-
-    a = a >> (32 - numberOfBools);
-    b = b >> (32 - numberOfBools);
+    if (numberOfBools > 0U)
+    {
+       a = *pA >> (32U - numberOfBools);
+       b = *pB >> (32U - numberOfBools);
+    }
 
     while(numberOfBools > 0)
     {

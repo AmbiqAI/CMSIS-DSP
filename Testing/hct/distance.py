@@ -11,8 +11,8 @@ only, so pB differs from pA at every size. In the dominant cases pB is the small
 and pB is pA / 2 and the distance is about sqrt(sum(pA) * ln 2 / 2); float16 pA is drawn from [0.25, 1], where pA + pB
 rounds back to pA (below 0.25 it can round up by an ulp).
 
-Boolean distances take packed words. Every kernel reads the word after the last full one even when numberOfBools is a
-multiple of 32 (it then uses none of its bits), so each vector is given numberOfBools / 32 + 1 words.
+Boolean distances take packed words, (numberOfBools + 31) / 32 per vector, as the BoolDist documentation states; a
+last, partial word holds its booleans in its most significant bits and random bits below them.
 
 DTW: the window initialiser runs both window types over several sizes; arm_dtw_distance_f32 takes a distance matrix of
 two sequences and a window from those types (or all ones), always one through which a path exists, as no error status
@@ -316,7 +316,7 @@ def boolean_distance(case):
     _bool_op(case.entry)
     n = _int(case, "n", 1, 1 << 16)
     kind = _choice(case, "values", BOOL_KINDS + ("equal",))
-    words = n // 32 + 1
+    words = (n + 31) // 32
 
     weights = np.left_shift(np.uint64(1), np.arange(32, dtype=np.uint64))
 

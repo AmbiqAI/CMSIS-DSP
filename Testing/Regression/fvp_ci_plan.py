@@ -52,6 +52,10 @@ SVM = S + 'SVMFunctions/'
 HO = 'Testing/hct/host_reference/helium_order/'
 SVM_KERNELS = [f'arm_svm_{k}_predict_{t}.c' for t in ('f32', 'f16') for k in ('polynomial', 'rbf', 'sigmoid')]
 BAYES = S + 'BayesFunctions/'
+DI = S + 'DistanceFunctions/'
+BOOLEAN = ['arm_boolean_distance_template.h', 'arm_boolean_distance.c'] + [
+    f'arm_{d}_distance.c' for d in ('dice', 'hamming', 'jaccard', 'kulsinski', 'rogerstanimoto', 'russellrao',
+                                    'sokalmichener', 'sokalsneath', 'yule')]
 BAYES_KERNELS = [f'arm_gaussian_naive_bayes_predict_{t}.c' for t in ('f32', 'f16')]
 BIQUADF16 = 'Testing/Patterns/DSP/Filtering/BIQUAD/BIQUADF16/'
 BIQUADF16_COEFS = ['BiquadCoefs1_f16.txt', 'AllBiquadCoefs2_f16.txt']
@@ -268,6 +272,9 @@ RUNNERS = [
     {'name': 'mve_bayes_tail', 'script': 'run_mve_bayes_tail.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH, 'paths': [BAYES + f for f in BAYES_KERNELS],
      'control': [a for f in BAYES_KERNELS for a in ('--source', '@' + BAYES + f)]},
+    {'name': 'boolean_distance_words', 'script': 'run_boolean_distance_words.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH, 'paths': [DI + f for f in BOOLEAN],
+     'control': ['--source', '@' + DI + 'arm_boolean_distance_template.h']},
     {'name': 'mve_fir_decimate_f32_state', 'script': 'run_mve_fir_decimate_f32_state.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH, 'paths': [FI + 'arm_fir_decimate_f32.c', FI + 'arm_fir_decimate_init_f32.c'],
      'control': ['--decimate-source', '@' + FI + 'arm_fir_decimate_f32.c']},

@@ -1718,3 +1718,23 @@ upstream kernels must report `shift exponent 32`, and any mismatch must be at po
 where the host's shift by 32 leaves the high word in place (`FAIL: post_shift masks q15 lms=0x8000 ...`).
 `test_run_lms_post_shift.py` checks the model against the upstream expression with target shift semantics at
 every postShift, the case plan and both verdicts.
+## Boolean distance word-count regression
+
+`boolean_distance_words.c` checks that the nine boolean distances (`arm_dice_distance` to `arm_yule_distance`) and
+the counts they share (`arm_boolean_distance_TT_FF_TF_FT`) read (numberOfBools + 31) / 32 words of `pA` and `pB` and
+none past them. Each buffer in turn ends at an MPU guard, for numberOfBools 0, 1, 31-33, 63, 64, 96, 127-129, 160,
+255-257 and 300, around the 32-bit words and the 128-bit Helium blocks: 320 cases. The four counts are compared with
+a model of the documented packing (a partial last word holds its booleans in its most significant bits; the bits
+below them are random), and each distance, bit for bit, with the same call on copies padded with a word of ones. Two
+images are built: Helium (`-mcpu=cortex-m55`) and scalar (`-mcpu=cortex-m55 -DARM_MATH_AUTOVECTORIZE`, the plain C
+path).
+
+`run_boolean_distance_words.py` takes the common Corstone-300 options, `--compiler`, `--linker`, `--opt` and
+`--source`, and expects `PASS: 320 boolean distance cases` from both images. For the negative control, pass the
+upstream `arm_boolean_distance_template.h` through `--source` (the runner compiles `arm_boolean_distance.c` from a
+copy next to it). Both images must then print `FAIL: <counts|distance> numberOfBools=<n> <buffer> read past its end`
+for each multiple of 32 (0, 32, 64, 96, 128, 160, 256), every function and either buffer, 140 lines, with no other
+`FAIL:` line and no `PASS:`: the upstream kernels read the word after the last full one there. The control needs
+Arm GNU, as CI's control step builds it: ATfE 20.1.0 at `-O3` moves the upstream load, whose value the loop never
+uses there, behind the loop's test, and its upstream images pass.
+`test_run_boolean_distance_words.py` pins the verdict.
