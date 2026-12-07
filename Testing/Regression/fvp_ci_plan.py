@@ -82,6 +82,11 @@ RUNNERS = [
      'opts': O2_O3, 'compilers': BOTH, 'paths': [FI + f'arm_iir_lattice{i}_{t}.c' for t in ('q15', 'q31')
                                                  for i in ('', '_init')],
      'control': [a for t in ('q15', 'q31') for a in ('--source', '@' + FI + f'arm_iir_lattice_{t}.c')]},
+    {'name': 'lms_post_shift', 'script': 'run_lms_post_shift.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH, 'paths': [FI + f'arm_lms{n}{i}_{t}.c' for t in ('q15', 'q31')
+                                                 for n in ('', '_norm') for i in ('', '_init')],
+     'control': [a for t in ('q15', 'q31') for n in ('', '_norm')
+                 for a in ('--source', '@' + FI + f'arm_lms{n}_{t}.c')]},
     {'name': 'mve_q31_product_truncation', 'script': 'run_mve_q31_product_truncation.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH, 'paths': [BM + 'arm_dot_prod_q31.c', ST + 'arm_power_q31.c'],
      'control': ['--source', '@' + BM + 'arm_dot_prod_q31.c', '--source', '@' + ST + 'arm_power_q31.c']},
