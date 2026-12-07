@@ -47,6 +47,9 @@
   @param[in]     pSrc       points to the block of input data
   @param[out]    pDst       points to the block of output data
   @param[in]     blockSize  number of samples to process
+  @par           Number of taps
+                   <code>S->numTaps</code> must be at least 1. With 0 taps the function returns without writing
+                   <code>pDst</code> or the state.
 
   @par           Scaling and Overflow Behavior
                    The implementation uses an internal 64-bit accumulator.
@@ -684,6 +687,11 @@ ARM_DSP_ATTRIBUTE void arm_fir_q31(
     q31x4_t vecCoeffs;
 
 
+    if (numTaps == 0U)
+    {
+        return;
+    }
+
     /*
      * [1 to 32 taps] specialized routines
      */
@@ -1012,6 +1020,11 @@ ARM_DSP_ATTRIBUTE void arm_fir_q31(
         q31_t x0, x1, x2;                              /* Temporary variables to hold state values */
         q31_t c0;                                      /* Temporary variable to hold coefficient value */
 #endif
+
+  if (numTaps == 0U)
+  {
+    return;
+  }
 
   /* S->pState points to state array which contains previous frame (numTaps - 1) samples */
   /* pStateCurnt points to the location where the new input data should be written */

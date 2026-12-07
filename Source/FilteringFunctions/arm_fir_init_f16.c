@@ -45,7 +45,7 @@
 /**
   @brief         Initialization function for the floating-point FIR filter.
   @param[in,out] S          points to an instance of the floating-point FIR filter structure
-  @param[in]     numTaps    number of filter coefficients in the filter
+  @param[in]     numTaps    number of filter coefficients in the filter, at least 1
   @param[in]     pCoeffs    points to the filter coefficients buffer
   @param[in]     pState     points to the state buffer
   @param[in]     blockSize  number of samples processed per call
@@ -93,11 +93,15 @@ ARM_DSP_ATTRIBUTE void arm_fir_init_f16(
   S->pCoeffs = pCoeffs;
 
   /* Clear state buffer. The size is always (blockSize + numTaps - 1) */
+  /* numTaps + blockSize - 1 wraps when both are 0. */
+  if ((numTaps > 0U) || (blockSize > 0U))
+  {
 #if defined(ARM_MATH_MVE_FLOAT16) && !defined(ARM_MATH_AUTOVECTORIZE)
-  memset(pState, 0, (numTaps + (blockSize - 1U) + ARM_ROUND_UP(blockSize, 8)) * sizeof(float16_t));
+    memset(pState, 0, (numTaps + (blockSize - 1U) + ARM_ROUND_UP(blockSize, 8)) * sizeof(float16_t));
 #else
-  memset(pState, 0, (numTaps + (blockSize - 1U)) * sizeof(float16_t));
+    memset(pState, 0, (numTaps + (blockSize - 1U)) * sizeof(float16_t));
 #endif 
+  }
 
   /* Assign state pointer */
   S->pState = pState;

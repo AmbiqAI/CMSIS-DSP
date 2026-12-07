@@ -160,6 +160,9 @@
   @param[in]     pSrc      points to the block of input data
   @param[out]    pDst      points to the block of output data
   @param[in]     blockSize number of samples to process
+  @par           Number of stages
+                   <code>S->numStages</code> must be at least 1. With 0 stages the function returns without
+                   writing <code>pDst</code> or the state.
 
   @par           Details
                    The function is implemented using an internal 64-bit accumulator.
@@ -300,6 +303,11 @@ ARM_DSP_ATTRIBUTE void arm_biquad_cas_df1_32x64_q31(
     uint32_t  sample, stage = S->numStages; /*  loop counters                     */
     q31x4_t vecCoef = { 0 }, vecIn;
     q63_t     acc;
+
+    if (S->numStages == 0U)
+    {
+        return;
+    }
 
     if (blockSize <= 3)
     {
@@ -542,6 +550,11 @@ ARM_DSP_ATTRIBUTE void arm_biquad_cas_df1_32x64_q31(
         q31_t acc_l, acc_h;                            /* temporary output */
         uint32_t uShift = ((uint32_t) S->postShift + 1U);
         uint32_t lShift = 32U - uShift;                /* Shift to be applied to the output */
+
+  if (S->numStages == 0U)
+  {
+    return;
+  }
 
   do
   {
