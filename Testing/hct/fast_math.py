@@ -67,10 +67,6 @@ F16_DIVERGENT = {
         "fastmath_vexp_f16_n255_edges", "fastmath_vexp_f16_n255_wide", "fastmath_vexp_f16_n35_edges",
         "fastmath_vexp_f16_n35_wide", "fastmath_vexp_f16_n8_edges", "fastmath_vexp_f16_n8_wide",
         "fastmath_vexp_f16_n9_wide"), "vexpq_f16 accuracy"),
-    # vrecip_hiprec_f16 gives 65504 for 1/0 (not +inf) and -inf for 1/65504 (not 1.5e-5).
-    **dict.fromkeys((
-        "fastmath_vinverse_f16_n255_edges", "fastmath_vinverse_f16_n35_edges", "fastmath_vinverse_f16_n8_edges",
-        "fastmath_vinverse_f16_n9_edges"), "vrecip_hiprec_f16 extremes"),
     # vlogq_f16 is more than 1 ulp from the plain C logf on (0, 1).
     **dict.fromkeys((
         "fastmath_vlog_f16_n255_unit", "fastmath_vlog_f16_n35_unit", "fastmath_vlog_f16_n8_unit",

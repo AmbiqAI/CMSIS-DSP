@@ -116,3 +116,31 @@ entry: arm_vinverse_f16
 params:
   n: 7
   values: edges
+---
+schema: hct/descriptor/1
+name: fastmath_vinverse_f16_n8_edges
+entry: arm_vinverse_f16
+params:
+  n: 8
+  values: edges
+---
+schema: hct/descriptor/1
+name: fastmath_vinverse_f16_n9_edges
+entry: arm_vinverse_f16
+params:
+  n: 9
+  values: edges
+---
+schema: hct/descriptor/1
+name: fastmath_vinverse_f16_n35_edges
+entry: arm_vinverse_f16
+params:
+  n: 35
+  values: edges
+---
+schema: hct/descriptor/1
+name: fastmath_vinverse_f16_n255_edges
+entry: arm_vinverse_f16
+params:
+  n: 255
+  values: edges
