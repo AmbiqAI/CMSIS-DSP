@@ -1668,7 +1668,7 @@ void arm_biquad_cascade_df2T_compute_coefs_f32(
           q15_t *pState;       /**< points to the state variable array. The array is of length numTaps+blockSize-1. */
           q15_t *pCoeffs;      /**< points to the coefficient array. The array is of length numTaps. */
           q15_t mu;            /**< step size that controls filter coefficient updates. */
-          uint32_t postShift;  /**< bit shift applied to coefficients. */
+          uint32_t postShift;  /**< bit shift applied to coefficients, 0 to 15. */
   } arm_lms_instance_q15;
 
 
@@ -1680,7 +1680,7 @@ void arm_biquad_cascade_df2T_compute_coefs_f32(
    * @param[in] pState     points to the state buffer.
    * @param[in] mu         step size that controls filter coefficient updates.
    * @param[in] blockSize  number of samples to process.
-   * @param[in] postShift  bit shift applied to coefficients.
+   * @param[in] postShift  bit shift applied to coefficients, 0 to 15. Larger values are outside the contract.
    */
   void arm_lms_init_q15(
         arm_lms_instance_q15 * S,
@@ -1719,7 +1719,7 @@ void arm_biquad_cascade_df2T_compute_coefs_f32(
           q31_t *pState;       /**< points to the state variable array. The array is of length numTaps+blockSize-1. */
           q31_t *pCoeffs;      /**< points to the coefficient array. The array is of length numTaps. */
           q31_t mu;            /**< step size that controls filter coefficient updates. */
-          uint32_t postShift;  /**< bit shift applied to coefficients. */
+          uint32_t postShift;  /**< bit shift applied to coefficients, 0 to 31. */
   } arm_lms_instance_q31;
 
 
@@ -1749,7 +1749,7 @@ void arm_biquad_cascade_df2T_compute_coefs_f32(
    * @param[in] pState     points to state buffer.
    * @param[in] mu         step size that controls filter coefficient updates.
    * @param[in] blockSize  number of samples to process.
-   * @param[in] postShift  bit shift applied to coefficients.
+   * @param[in] postShift  bit shift applied to coefficients, 0 to 31. Larger values are outside the contract.
    */
   void arm_lms_init_q31(
         arm_lms_instance_q31 * S,
@@ -1820,7 +1820,7 @@ void arm_biquad_cascade_df2T_compute_coefs_f32(
           q31_t *pState;        /**< points to the state variable array. The array is of length numTaps+blockSize-1. */
           q31_t *pCoeffs;       /**< points to the coefficient array. The array is of length numTaps. */
           q31_t mu;             /**< step size that controls filter coefficient updates. */
-          uint8_t postShift;    /**< bit shift applied to coefficients. */
+          uint8_t postShift;    /**< bit shift applied to coefficients, 0 to 31. */
     const q31_t *recipTable;    /**< points to the reciprocal initial value table. */
           q31_t energy;         /**< saves previous frame energy. */
           q31_t x0;             /**< saves previous input sample. */
@@ -1853,7 +1853,7 @@ void arm_biquad_cascade_df2T_compute_coefs_f32(
    * @param[in] pState     points to state buffer.
    * @param[in] mu         step size that controls filter coefficient updates.
    * @param[in] blockSize  number of samples to process.
-   * @param[in] postShift  bit shift applied to coefficients.
+   * @param[in] postShift  bit shift applied to coefficients, 0 to 31. Larger values are outside the contract.
    */
   void arm_lms_norm_init_q31(
         arm_lms_norm_instance_q31 * S,
@@ -1874,7 +1874,7 @@ void arm_biquad_cascade_df2T_compute_coefs_f32(
           q15_t *pState;        /**< points to the state variable array. The array is of length numTaps+blockSize-1. */
           q15_t *pCoeffs;       /**< points to the coefficient array. The array is of length numTaps. */
           q15_t mu;             /**< step size that controls filter coefficient updates. */
-          uint8_t postShift;    /**< bit shift applied to coefficients. */
+          uint8_t postShift;    /**< bit shift applied to coefficients, 0 to 15. */
     const q15_t *recipTable;    /**< Points to the reciprocal initial value table. */
           q15_t energy;         /**< saves previous frame energy. */
           q15_t x0;             /**< saves previous input sample. */
@@ -1907,7 +1907,7 @@ void arm_biquad_cascade_df2T_compute_coefs_f32(
    * @param[in] pState     points to state buffer.
    * @param[in] mu         step size that controls filter coefficient updates.
    * @param[in] blockSize  number of samples to process.
-   * @param[in] postShift  bit shift applied to coefficients.
+   * @param[in] postShift  bit shift applied to coefficients, 0 to 15. Larger values are outside the contract.
    */
   void arm_lms_norm_init_q15(
         arm_lms_norm_instance_q15 * S,
