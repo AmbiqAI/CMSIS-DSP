@@ -40,14 +40,7 @@ KINDS = {
     "householder": ("pos", "neg", "wide", "e1", "small", "thr_below", "thr_above"),
 }
 OPS = tuple(KINDS)
-# The Helium arm_mat_ldlt_f32 updates rows w..w+3 for w = k+1, k+5, ... while w < n, so every pivot step k with
-# n - k - 1 > 0 rows below it, not a multiple of 4, reads and writes rows past the end of l. A step runs for each
-# non-zero pivot: n of them for spd and indefinite, n // 2 for rankdef. With n >= 2 steps 0 and 1 (n - 1 and n - 2
-# rows) cannot both be aligned, and a rank-1 rankdef (n = 2, 3) runs only step 0 with 1 or 2 rows, so every f32 case
-# but n = 1, where no row update runs, is excluded.
-_LDLT_OVERRUN = "Helium arm_mat_ldlt_f32 reads and writes up to three rows past the end of l"
 EXCLUDED = {
-    **{f"mat_ldlt_f32_{n}x{n}_{kind}": _LDLT_OVERRUN for n in SQUARE if n > 1 for kind in KINDS["ldlt"]},
     "mat_qr_f32_9x9_wide": "Helium arm_mat_qr_f32 sums in lane order; R[6][7] is 4.5e-6 relative from the plain C",
 }
 INIT_SUFFIXES = ("f32", "f64", "q31", "q15", "q7")

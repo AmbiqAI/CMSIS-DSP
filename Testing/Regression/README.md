@@ -1718,3 +1718,26 @@ upstream kernels must report `shift exponent 32`, and any mismatch must be at po
 where the host's shift by 32 leaves the high word in place (`FAIL: post_shift masks q15 lms=0x8000 ...`).
 `test_run_lms_post_shift.py` checks the model against the upstream expression with target shift semantics at
 every postShift, the case plan and both verdicts.
+
+## Helium LDL^t f32 bounds regression
+
+The Helium `arm_mat_ldlt_f32` updates the rows below each pivot in groups of four (`w` to `w + 3`), then one row at
+a time. The group loop ran while `w < n`, so whenever the number of rows below the pivot is not a multiple of four
+the last group read the pivot column of up to three rows past the end of L, the work matrix, and loaded, updated
+and stored those rows: up to `3 n` elements past L, in every call with `n >= 2`. The group loop now runs while
+`w + 3 < n`, and the single-row loop after it updates the remaining rows with the same operations, so the results
+are unchanged.
+
+`mve_mat_ldlt_f32_bounds.c` runs sizes 1 to 16, 17, 20, 23, 24, 31, 32 and 33, each with a positive definite, an
+indefinite (diagonally dominant) and a rank-deficient input (a positive definite block of n/2 rows, zeros
+elsewhere): 69 cases. A, L, D and the permutation vector each end at an MPU guard; a fault in a guard during the call
+is recovered and reported with the operand it follows. Every result must be finite, by its bits, with permutation
+entries below n, and the positive definite and indefinite results must satisfy `P A Pᵗ = L D Lᵗ` within `1e-5 n` of
+max |A| in double precision. The rank-deficient reconstruction is not checked: every `arm_mat_ldlt_f32` path leaves
+the last nonzero pivot out of D when it stops early.
+
+`run_mve_mat_ldlt_f32_bounds.py` takes the common Corstone-300 options, `--compiler`, `--linker`, `--opt` and
+`--source`, and expects `PASS: 69 MVE LDL^t f32 bounds cases`. For the negative control, pass the upstream
+`arm_mat_ldlt_f32.c` through `--source`: every case with `n >= 2` must print
+`FAIL: arm_mat_ldlt_f32 <kind> n=<n> access past L` (66 lines), with no other `FAIL:` line and no `PASS:`.
+`test_run_mve_mat_ldlt_f32_bounds.py` pins the verdict.
