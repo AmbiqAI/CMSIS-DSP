@@ -1687,3 +1687,20 @@ predicted class, which is checked too, depends on the partial vector.
 expects `PASS: 60 Gaussian Bayes tail cases`. For the negative control, pass the upstream kernels through `--source`:
 every case of a replaced kernel must print `FAIL: <type> vectorDimension=<n> <buffer> read past its end` (18 for
 float32, 42 for float16), with no other `FAIL:` line and no `PASS:`. `test_run_mve_bayes_tail.py` pins the verdict.
+
+## Statistics tail-load regression
+
+`mve_stats_tail_loads.c` checks that eighteen Helium statistics kernels read no element past the source in their
+last partial vector: `arm_absmin`, `arm_absmin_no_idx`, `arm_min_no_idx` and `arm_max_no_idx` for q7, q15 and q31,
+`arm_absmin_no_idx_f32`, `arm_absmax_no_idx_f32`, `arm_absmin_no_idx_f16`, `arm_absmax_f16`, `arm_absmax_no_idx_f16`
+and `arm_min_f16`. Before the fix they loaded a whole vector there and applied the tail predicate only to the
+comparison. For n = 1 to two vectors, and for `arm_absmin_q7` also 255, 256, 257 and 300 (its path above 256
+elements), the source ends at an MPU guard; a fault in the guard is recovered and reported. Each source has one
+extreme element, first or last (616 cases), so that the result depends on the partial vector, or on its zeroed lanes
+not winning; the value and, where the kernel returns one, the index are compared exactly.
+
+`run_mve_stats_tail_loads.py` takes the common Corstone-300 options, `--compiler`, `--linker`, `--opt` and
+`--source`, and expects `PASS: 616 MVE statistics tail-load cases`. For the negative control, pass upstream kernels
+through `--source`: every case of a replaced kernel whose length leaves a partial vector must print
+`FAIL: <kernel> n=<n> <first|last> read past its end` (542 for all eighteen), with no other `FAIL:` line and no
+`PASS:`. `test_run_mve_stats_tail_loads.py` pins the verdict.

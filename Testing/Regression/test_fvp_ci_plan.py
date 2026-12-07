@@ -133,6 +133,21 @@ class Plan(unittest.TestCase):
                         'Source/BayesFunctions/arm_gaussian_naive_bayes_predict_f16.c',
                         'Testing/Regression/mve_bayes_tail.c', 'Testing/Regression/run_mve_bayes_tail.py'):
             self.assertEqual(run_changed([changed]), ['mve_bayes_tail'])
+        for kind in ('q7', 'q15', 'q31'):
+            self.assertEqual(run_changed([f'Source/StatisticsFunctions/arm_absmin_{kind}.c']),
+                             ['mve_min_max_ties', 'mve_min_max_index', 'mve_stats_tail_loads'])
+            for op in ('absmin_no_idx', 'min_no_idx', 'max_no_idx'):
+                self.assertEqual(run_changed([f'Source/StatisticsFunctions/arm_{op}_{kind}.c']),
+                                 ['mve_stats_tail_loads'])
+        for kernel, before, after in (('absmin_no_idx_f32', [], 'f32'), ('absmax_no_idx_f32', [], 'f32'),
+                                      ('absmin_no_idx_f16', [], 'f16'), ('absmax_no_idx_f16', [], 'f16'),
+                                      ('absmax_f16', ['mve_min_max_index'], 'f16'),
+                                      ('min_f16', ['mve_min_max_index'], 'f16')):
+            self.assertEqual(run_changed([f'Source/StatisticsFunctions/arm_{kernel}.c']),
+                             before + ['mve_stats_tail_loads', f'mve_tail_loads_{after}'])
+        for own in ('Testing/Regression/mve_stats_tail_loads.c', 'Testing/Regression/run_mve_stats_tail_loads.py'):
+            self.assertEqual(run_changed([own]), ['mve_stats_tail_loads'])
+        self.assertEqual(run_changed(['Testing/Regression/test_run_mve_stats_tail_loads.py']), [])
         for kind in ('f16', 'f32'):
             self.assertEqual(run_changed([f'Source/StatisticsFunctions/arm_kullback_leibler_{kind}.c']),
                              ['mve_kullback_leibler_special', f'mve_tail_loads_{kind}'])
