@@ -69,15 +69,16 @@ DTW_KINDS = ("unit", "wide", "edges")
 F32_MAX = 3.4028234663852886e38
 # Why each EXCLUDED case is not run: it diverges from the plain C reference on cortex-m55 (Helium).
 JS_EQUAL = "Helium vrecip_medprec_f32 and vlogq_f32 give log(a / m) != 0 for equal vectors; plain C gives 0"
-JS_SUBNORMAL = "Helium returns 0 when a probability is subnormal; plain C returns the distance"
-JS_HUGE = "Helium returns 0 for probabilities near FLT_MAX / 2; plain C returns the distance (+inf at n = 255)"
 POW_F32 = "Helium vpowq_f32 is about 1.4e-6 relative off powf, over the float32 tolerance"
 MEAN_F32 = "Helium arm_mean_f32 sums in lane order; the centred in-place input differs by up to 3.1e-5 near -10"
 SUM_F16 = "Helium sums float16 in eight lanes; plain C rounds a running float16 sum, which differs by several ulp"
 MEAN_F16 = "Helium float16 mean and power sum in eight lanes; the centred inputs and the distance differ"
 POW_F16 = "Helium vpowq_f16 is up to 2 % off powf (n = 1, order 1: 1.9619 against 1.9219)"
-JS_F16 = ("Helium float16 Jensen-Shannon: 0.15 % to 90 % off plain C on ordinary input, 0 on subnormal input, 0.025 "
-          "for two equal one-element vectors")
+JS_F16 = ("Helium float16 Jensen-Shannon (vrecip_medprec_f16, vlogq_f16): 0.15 % to 90 % off plain C on ordinary "
+          "input, 0.025 for two equal one-element vectors")
+JS_F16_ROUNDING = ("float16 Jensen-Shannon near 2^15: Cortex-M55 rounds each float16 operation of plain C, the "
+                   "host reference evaluates them in float (excess precision); 0.2 % to 0.5 % apart "
+                   "(n = 1: 24.703 against 24.578)")
 EXCLUDED = {
     "dist_braycurtis_f16_n255_unit": SUM_F16,
     "dist_braycurtis_f16_n255_wide": SUM_F16,
@@ -100,57 +101,37 @@ EXCLUDED = {
     "dist_euclidean_f16_n255_wide": SUM_F16,
     "dist_jensenshannon_f16_n1_dominant": JS_F16,
     "dist_jensenshannon_f16_n1_equal": JS_F16,
-    "dist_jensenshannon_f16_n1_huge": JS_F16,
+    "dist_jensenshannon_f16_n1_huge": JS_F16_ROUNDING,
     "dist_jensenshannon_f16_n1_prob": JS_F16,
     "dist_jensenshannon_f16_n1_spread": JS_F16,
-    "dist_jensenshannon_f16_n1_subnormal": JS_F16,
     "dist_jensenshannon_f16_n255_dominant": JS_F16,
     "dist_jensenshannon_f16_n255_equal": JS_F16,
-    "dist_jensenshannon_f16_n255_huge": JS_F16,
     "dist_jensenshannon_f16_n255_prob": JS_F16,
     "dist_jensenshannon_f16_n255_spread": JS_F16,
-    "dist_jensenshannon_f16_n255_subnormal": JS_F16,
     "dist_jensenshannon_f16_n35_dominant": JS_F16,
     "dist_jensenshannon_f16_n35_equal": JS_F16,
-    "dist_jensenshannon_f16_n35_huge": JS_F16,
+    "dist_jensenshannon_f16_n35_huge": JS_F16_ROUNDING,
     "dist_jensenshannon_f16_n35_prob": JS_F16,
     "dist_jensenshannon_f16_n35_spread": JS_F16,
-    "dist_jensenshannon_f16_n35_subnormal": JS_F16,
     "dist_jensenshannon_f16_n7_dominant": JS_F16,
     "dist_jensenshannon_f16_n7_equal": JS_F16,
-    "dist_jensenshannon_f16_n7_huge": JS_F16,
     "dist_jensenshannon_f16_n7_prob": JS_F16,
     "dist_jensenshannon_f16_n7_spread": JS_F16,
-    "dist_jensenshannon_f16_n7_subnormal": JS_F16,
     "dist_jensenshannon_f16_n8_dominant": JS_F16,
     "dist_jensenshannon_f16_n8_equal": JS_F16,
-    "dist_jensenshannon_f16_n8_huge": JS_F16,
+    "dist_jensenshannon_f16_n8_huge": JS_F16_ROUNDING,
     "dist_jensenshannon_f16_n8_prob": JS_F16,
     "dist_jensenshannon_f16_n8_spread": JS_F16,
-    "dist_jensenshannon_f16_n8_subnormal": JS_F16,
     "dist_jensenshannon_f16_n9_dominant": JS_F16,
     "dist_jensenshannon_f16_n9_equal": JS_F16,
-    "dist_jensenshannon_f16_n9_huge": JS_F16,
     "dist_jensenshannon_f16_n9_prob": JS_F16,
     "dist_jensenshannon_f16_n9_spread": JS_F16,
-    "dist_jensenshannon_f16_n9_subnormal": JS_F16,
     "dist_jensenshannon_f32_n19_equal": JS_EQUAL,
-    "dist_jensenshannon_f32_n19_huge": JS_HUGE,
-    "dist_jensenshannon_f32_n19_subnormal": JS_SUBNORMAL,
     "dist_jensenshannon_f32_n1_equal": JS_EQUAL,
-    "dist_jensenshannon_f32_n1_huge": JS_HUGE,
     "dist_jensenshannon_f32_n255_equal": JS_EQUAL,
-    "dist_jensenshannon_f32_n255_huge": JS_HUGE,
-    "dist_jensenshannon_f32_n255_subnormal": JS_SUBNORMAL,
     "dist_jensenshannon_f32_n3_equal": JS_EQUAL,
-    "dist_jensenshannon_f32_n3_huge": JS_HUGE,
-    "dist_jensenshannon_f32_n3_subnormal": JS_SUBNORMAL,
     "dist_jensenshannon_f32_n4_equal": JS_EQUAL,
-    "dist_jensenshannon_f32_n4_huge": JS_HUGE,
-    "dist_jensenshannon_f32_n4_subnormal": JS_SUBNORMAL,
     "dist_jensenshannon_f32_n5_equal": JS_EQUAL,
-    "dist_jensenshannon_f32_n5_huge": JS_HUGE,
-    "dist_jensenshannon_f32_n5_subnormal": JS_SUBNORMAL,
     "dist_minkowski_f16_n1_edges_p2": POW_F16,
     "dist_minkowski_f16_n1_edges_p3": POW_F16,
     "dist_minkowski_f16_n1_unit_p1": POW_F16,
