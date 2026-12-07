@@ -49,6 +49,9 @@
   @param[in]     pSrc       points to the block of input data
   @param[out]    pDst       points to the block of output data
   @param[in]     blockSize  number of samples to process
+  @par           Number of taps
+                   <code>S->numTaps</code> must be at least 1. With 0 taps the function returns without writing
+                   <code>pDst</code> or the state.
  */
 
 #if defined(ARM_MATH_MVE_FLOAT16) && !defined(ARM_MATH_AUTOVECTORIZE)
@@ -258,6 +261,11 @@ ARM_DSP_ATTRIBUTE void arm_fir_f16(const arm_fir_instance_f16 * S,
     uint32_t        blkCnt;
     float16_t       c0, c1, c2, c3;
     float16_t       c4, c5, c6, c7;
+
+    if (numTaps == 0U)
+    {
+        return;
+    }
 
     /*
      * [1 to 8 taps] specialized routines
@@ -584,6 +592,11 @@ ARM_DSP_ATTRIBUTE void arm_fir_f16(
         _Float16 x0, x1, x2, x3, x4, x5, x6, x7;               /* Temporary variables to hold state values */
         _Float16 c0;                                           /* Temporary variable to hold coefficient value */
 #endif
+
+  if (numTaps == 0U)
+  {
+    return;
+  }
 
   /* S->pState points to state array which contains previous frame (numTaps - 1) samples */
   /* pStateCurnt points to the location where the new input data should be written */

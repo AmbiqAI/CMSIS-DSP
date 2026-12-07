@@ -50,6 +50,7 @@
   @param[in]     blockSize  number of input samples to process
   @return        execution  status
                    - \ref ARM_MATH_SUCCESS      : Operation successful
+                   - \ref ARM_MATH_ARGUMENT_ERROR : <code>numTaps</code> is 0
                    - \ref ARM_MATH_LENGTH_ERROR : <code>blockSize</code> is not a multiple of <code>M</code>
 
   @par           Details
@@ -74,8 +75,12 @@ ARM_DSP_ATTRIBUTE arm_status arm_fir_decimate_init_q15(
 {
   arm_status status;
 
+  if (numTaps == 0U)
+  {
+    status = ARM_MATH_ARGUMENT_ERROR;
+  }
   /* The size of the input block must be a multiple of the decimation factor */
-  if ((blockSize % M) != 0U)
+  else if ((blockSize % M) != 0U)
   {
     /* Set status as ARM_MATH_LENGTH_ERROR */
     status = ARM_MATH_LENGTH_ERROR;
