@@ -13,6 +13,18 @@ FIR_TAPS_Q15 = (4, 6, 8, 10, 16, 18, 32)
 FIR_TAPS_Q31 = (1, 2, 3, 4, 5, 6, 7, 8, 9, 15, 16, 17, 31, 32, 33)
 
 
+EXACT_SETS = (0, 80)
+
+
+def partial_windows(full):
+    """(firstIndex, numPoints) of the exact partial convolution: the first three, middle and last two firstIndex
+    values, each with one point and with the rest of the result."""
+    windows = []
+    for first in sorted({f for f in (0, 1, 2, full // 2, full - 2, full - 1) if 0 <= f < full}):
+        windows.extend((first, n) for n in sorted({1, full - first}))
+    return windows
+
+
 def signed(value, bits):
     value &= (1 << bits) - 1
     return value - (1 << bits) if value & (1 << (bits - 1)) else value
@@ -207,7 +219,22 @@ def build():
             values.extend(first + second + state)
         refs["BiquadFast" + kind] = values
 
+    # Exact Q15 convolution and correlation: full-range inputs, and -1 against -32767 (one below half an LSB per
+    # product), each set as A at 0 and B at 40.
+    exact_rng = np.random.default_rng(20261208)
+    exact15 = [int(x) for x in exact_rng.integers(-32768, 32768, 80)] + [-1] * 40 + [-32767] * 40
+    refs["ConvQ15"], refs["CorrelateQ15"], refs["ConvPartialQ15"] = [], [], []
+    for base in EXACT_SETS:
+        a, b = exact15[base:base + 40], exact15[base + 40:base + 80]
+        for na, nb in pairs:
+            full = conv(a[:na], b[:nb], "precise", 15)
+            refs["ConvQ15"].extend(full)
+            refs["CorrelateQ15"].extend(correlate(a[:na], b[:nb], "precise", 15, 16))
+            for first, n in partial_windows(na + nb - 1):
+                refs["ConvPartialQ15"].extend(full[first:first + n])
+
     data = {
+        "InputsExactQ15.txt": pattern(exact15, "q15"),
         "InputsQ15.txt": pattern(q15, "q15"),
         "InputsQ31.txt": pattern(q31, "q31"),
         "InputsQ7.txt": pattern(q7, "q7"),

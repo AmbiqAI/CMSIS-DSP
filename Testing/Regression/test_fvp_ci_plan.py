@@ -278,13 +278,19 @@ class Plan(unittest.TestCase):
     def test_conv_partial_late_window(self):
         for kind in ('f32', 'q7', 'q15', 'q31', 'fast_q15', 'fast_q31'):
             self.assertEqual(run_changed([f'Source/FilteringFunctions/arm_conv_partial_{kind}.c']),
-                             ['dsp_conv_partial_late_window'])
+                             (['dsp_conv_q15_exact'] if kind == 'q15' else []) + ['dsp_conv_partial_late_window'])
         for kind in ('opt_q7', 'opt_q15', 'fast_opt_q15'):
             self.assertEqual(run_changed([f'Source/FilteringFunctions/arm_conv_partial_{kind}.c']), [])
         self.assertEqual(run_changed(['Testing/Regression/dsp_conv_partial_late_window.c']),
                          ['dsp_conv_partial_late_window'])
         entry = next(r for r in plan.RUNNERS if r['name'] == 'dsp_conv_partial_late_window')
         self.assertEqual(len(entry['control']), 12)
+
+    def test_conv_q15_exact(self):
+        for kernel in ('conv', 'correlate'):
+            self.assertEqual(run_changed([f'Source/FilteringFunctions/arm_{kernel}_q15.c']), ['dsp_conv_q15_exact'])
+            self.assertEqual(run_changed([f'Source/FilteringFunctions/arm_{kernel}_fast_q15.c']), [])
+        self.assertEqual(run_changed(['Testing/Regression/dsp_conv_q15_exact.c']), ['dsp_conv_q15_exact'])
 
     def test_unrelated_change_selects_nothing(self):
         self.assertEqual(run_changed(['README.md', 'Source/DistanceFunctions/DistanceFunctions.c']), [])

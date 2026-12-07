@@ -414,7 +414,7 @@ ARM_DSP_ATTRIBUTE void arm_correlate_q15(
     {
       /* Perform the multiply-accumulate */
       /* x[0] * y[srcBLen - 1] */
-      sum = __SMLALD(*px++, *py++, sum);
+      sum += (q63_t) ((q31_t) *px++ * *py++);
 
       /* Decrement loop counter */
       k--;
@@ -792,7 +792,7 @@ ARM_DSP_ATTRIBUTE void arm_correlate_q15(
     while (k > 0U)
     {
       /* Perform the multiply-accumulate */
-      sum = __SMLALD(*px++, *py++, sum);
+      sum += (q63_t) ((q31_t) *px++ * *py++);
 
       /* Decrement loop counter */
       k--;

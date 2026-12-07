@@ -335,7 +335,7 @@ ARM_DSP_ATTRIBUTE void arm_conv_q15(
     while (k > 0U)
     {
       /* Perform the multiply-accumulates */
-      sum = __SMLALD(*px++, *py--, sum);
+      sum += (q63_t) ((q31_t) *px++ * *py--);
 
       /* Decrement loop counter */
       k--;
@@ -394,7 +394,7 @@ ARM_DSP_ATTRIBUTE void arm_conv_q15(
     while (k > 0U)
     {
       /* Perform the multiply-accumulate */
-      sum = __SMLALD(*px++, *py--, sum);
+      sum += (q63_t) ((q31_t) *px++ * *py--);
 
       /* Decrement loop counter */
       k--;
@@ -786,7 +786,7 @@ ARM_DSP_ATTRIBUTE void arm_conv_q15(
     while (k > 0U)
     {
       /* sum += x[srcALen - srcBLen + 5] * y[srcBLen - 5] */
-      sum = __SMLALD(*px++, *py--, sum);
+      sum += (q63_t) ((q31_t) *px++ * *py--);
 
       /* Decrement loop counter */
       k--;
@@ -822,7 +822,7 @@ ARM_DSP_ATTRIBUTE void arm_conv_q15(
     {
       /* Perform the multiply-accumulates */
       /* sum +=  x[srcALen-1] * y[srcBLen-1] */
-      sum = __SMLALD(*px++, *py--, sum);
+      sum += (q63_t) ((q31_t) *px++ * *py--);
 
       /* Decrement loop counter */
       k--;
