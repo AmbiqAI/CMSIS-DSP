@@ -37,6 +37,13 @@
 
 #include "arm_vec_math_f16.h"
 
+/* Bits of the smallest normal float16, 2^-14, and of 2^14. */
+#define VINVERSE_F16_MIN_NORMAL 0x0400
+#define VINVERSE_F16_TWO_POW_14 0x7400
+/* Bits of 1.0 and the exponent field. */
+#define VINVERSE_F16_ONE 0x3C00
+#define VINVERSE_F16_EXPONENT 0x7C00
+
 ARM_DSP_ATTRIBUTE void arm_vinverse_f16(
   const float16_t * pSrc,
         float16_t * pDst,
@@ -48,14 +55,43 @@ ARM_DSP_ATTRIBUTE void arm_vinverse_f16(
 
    f16x8_t src;
    f16x8_t dst;
+   q15x8_t mag;
+   q15x8_t scale;
+   mve_pred16_t extreme;
 
    blkCnt = blockSize >> 3;
 
    while (blkCnt > 0U)
    {
       src = vld1q(pSrc);
-      dst = vrecip_hiprec_f16(src);
-      vst1q(pDst, dst);
+      /* Zeros, subnormals, magnitudes from 2^14 (a subnormal or zero reciprocal), infinities and NaN take the
+         plain C expression, which the iteration does not reproduce there. */
+      mag = vandq((q15x8_t)src, vdupq_n_s16(0x7FFF));
+      extreme = vcmpltq_n_s16(mag, VINVERSE_F16_MIN_NORMAL) | vcmpgeq_n_s16(mag, VINVERSE_F16_TWO_POW_14);
+      if (extreme != 0U)
+      {
+         for (uint32_t i = 0; i < 8U; i++)
+         {
+            pDst[i] = 1.0f16 / (_Float16)pSrc[i];
+         }
+      }
+      else
+      {
+         /* A linear estimate of 1/m for the significand m in [1, 2), two Newton steps and one residual step
+            give the correctly rounded reciprocal, except for a significand of all ones, whose reciprocal lies
+            just above a tie the residual step rounds to the even power of two. */
+         scale = vsubq(vdupq_n_s16(VINVERSE_F16_ONE), vandq(mag, vdupq_n_s16(VINVERSE_F16_EXPONENT)));
+         dst = (f16x8_t)vaddq(mag, scale);
+         dst = vfmsq(vdupq_n_f16(1.41176471f16), vdupq_n_f16(0.47058824f16), dst);
+         dst = (f16x8_t)vaddq((q15x8_t)dst, scale);
+         dst = vmulq(dst, vfmsq(vdupq_n_f16(2.0f16), (f16x8_t)mag, dst));
+         dst = vmulq(dst, vfmsq(vdupq_n_f16(2.0f16), (f16x8_t)mag, dst));
+         dst = vfmaq(dst, dst, vfmsq(vdupq_n_f16(1.0f16), (f16x8_t)mag, dst));
+         dst = (f16x8_t)vaddq_m_n_s16((q15x8_t)dst, (q15x8_t)dst, 1,
+                                      vcmpeqq_n_s16(vandq(mag, vdupq_n_s16(0x03FF)), 0x03FF));
+         dst = (f16x8_t)vorrq((q15x8_t)dst, vandq((q15x8_t)src, vdupq_n_s16((int16_t)0x8000)));
+         vst1q(pDst, dst);
+      }
 
       pSrc += 8;
       pDst += 8;

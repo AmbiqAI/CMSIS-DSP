@@ -14,6 +14,9 @@
  * finite result is held to the bound of FastMathF16 where every path meets it: the logarithm of a subnormal and
  * the exponential of an input up to zero.
  *
+ * arm_vinverse_f16 (AMBIQ_PATCHES.md #TBD) returns 1/x rounded to float16 on every path: the same bits as the
+ * reference of Regression/run_mve_vinverse_f16.py, and a NaN for a NaN.
+ *
  * Each configuration row is a call: its blockSize and the offset of its first input. The outputs are preset to
  * a value their reference rejects, so an element that is not written fails, and the GUARD elements after them
  * must stay untouched.
@@ -166,6 +169,42 @@ static void verify(bool isExp, const float16_t *x, const float16_t *expected, ui
         ASSERT_EMPTY_TAIL(output);
     }
 
+    void FastMathClassF16::test_vinverse_class_f16()
+    {
+        const float16_t *x = inputs.ptr();
+        const uint32_t *cfg = configs.ptr();
+        const float16_t *expected = ref.ptr();
+        float16_t *out = output.ptr();
+        const unsigned long nbRows = configs.nbSamples() / 2;
+        unsigned long pos = 0;
+
+        ASSERT_TRUE(nbRows > 0 && configs.nbSamples() % 2 == 0);
+        for (unsigned long r = 0; r < nbRows; r++, cfg += 2)
+        {
+            const uint32_t n = cfg[0], offset = cfg[1];
+
+            ASSERT_TRUE(n <= MAX_N && offset <= inputs.nbSamples() && n <= inputs.nbSamples() - offset);
+            ASSERT_TRUE(pos <= ref.nbSamples() && n <= ref.nbSamples() - pos);
+            preset(&expected[pos], n);
+
+            arm_vinverse_f16(&x[offset], dst, n);
+
+            for (uint32_t i = n; i < n + GUARD; i++)
+            {
+                ASSERT_TRUE(bitsOf(&dst[i]) == CANARY);
+            }
+            for (uint32_t i = 0; i < n; i++)
+            {
+                const uint16_t e = bitsOf(&expected[pos + i]);
+                ASSERT_TRUE(isNaN(e) ? isNaN(bitsOf(&dst[i])) : bitsOf(&dst[i]) == e);
+            }
+            memcpy(&out[pos], dst, n * sizeof(float16_t));
+            pos += n;
+        }
+        ASSERT_TRUE(pos == ref.nbSamples());
+        ASSERT_EMPTY_TAIL(output);
+    }
+
     void FastMathClassF16::setUp(Testing::testID_t id,std::vector<Testing::param_t>& params,Client::PatternMgr *mgr)
     {
         (void)params;
@@ -181,6 +220,12 @@ static void verify(bool isExp, const float16_t *x, const float16_t *expected, ui
                inputs.reload(FastMathClassF16::EXPINPUTS_F16_ID,mgr);
                configs.reload(FastMathClassF16::EXPCONFIGS_U32_ID,mgr);
                ref.reload(FastMathClassF16::EXPREFS_F16_ID,mgr);
+            break;
+
+            case FastMathClassF16::TEST_VINVERSE_CLASS_F16_3:
+               inputs.reload(FastMathClassF16::INVINPUTS_F16_ID,mgr);
+               configs.reload(FastMathClassF16::INVCONFIGS_U32_ID,mgr);
+               ref.reload(FastMathClassF16::INVREFS_F16_ID,mgr);
             break;
         }
         output.create(ref.nbSamples(),FastMathClassF16::OUT_F16_ID,mgr);

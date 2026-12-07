@@ -176,6 +176,9 @@ RUNNERS = [
      'paths': [ST + f'arm_kullback_leibler_{t}.c' for t in KULLBACK_LEIBLER_TYPES]
      + [CT + 'arm_common_tables.c', CT + 'arm_common_tables_f16.c'],
      'control': [a for t in KULLBACK_LEIBLER_TYPES for a in ('--source', '@' + ST + f'arm_kullback_leibler_{t}.c')]},
+    {'name': 'mve_vinverse_f16', 'script': 'run_mve_vinverse_f16.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH, 'paths': [FM + 'arm_vinverse_f16.c'],
+     'control': ['--source', '@' + FM + 'arm_vinverse_f16.c']},
     # The upstream arm_cfft_q31.c passes this guard test with Arm GNU 14.3.1 (it fails only under 15.2.1).
     {'name': 'mve_cfft_q31_guard', 'script': 'run_mve_cfft_q31_guard.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH,
