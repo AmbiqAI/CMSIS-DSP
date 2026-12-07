@@ -3332,7 +3332,7 @@
           "type": "const int32_t"
         },
         {
-          "direction": "in,out",
+          "direction": "out",
           "name": "pWindow",
           "type": "arm_matrix_instance_q7 *"
         }

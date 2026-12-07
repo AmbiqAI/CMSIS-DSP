@@ -1,0 +1,335 @@
+schema: hct/descriptor/1
+name: dist_cityblock_f16_n1_unit
+entry: arm_cityblock_distance_f16
+params:
+  n: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f16_n7_unit
+entry: arm_cityblock_distance_f16
+params:
+  n: 7
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f16_n8_unit
+entry: arm_cityblock_distance_f16
+params:
+  n: 8
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f16_n9_unit
+entry: arm_cityblock_distance_f16
+params:
+  n: 9
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f16_n35_unit
+entry: arm_cityblock_distance_f16
+params:
+  n: 35
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f16_n1_wide
+entry: arm_cityblock_distance_f16
+params:
+  n: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f16_n7_wide
+entry: arm_cityblock_distance_f16
+params:
+  n: 7
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f16_n8_wide
+entry: arm_cityblock_distance_f16
+params:
+  n: 8
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f16_n9_wide
+entry: arm_cityblock_distance_f16
+params:
+  n: 9
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f16_n35_wide
+entry: arm_cityblock_distance_f16
+params:
+  n: 35
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f16_n1_edges
+entry: arm_cityblock_distance_f16
+params:
+  n: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f16_n7_edges
+entry: arm_cityblock_distance_f16
+params:
+  n: 7
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f16_n8_edges
+entry: arm_cityblock_distance_f16
+params:
+  n: 8
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f16_n9_edges
+entry: arm_cityblock_distance_f16
+params:
+  n: 9
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f16_n35_edges
+entry: arm_cityblock_distance_f16
+params:
+  n: 35
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f32_n1_unit
+entry: arm_cityblock_distance_f32
+params:
+  n: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f32_n3_unit
+entry: arm_cityblock_distance_f32
+params:
+  n: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f32_n4_unit
+entry: arm_cityblock_distance_f32
+params:
+  n: 4
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f32_n5_unit
+entry: arm_cityblock_distance_f32
+params:
+  n: 5
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f32_n19_unit
+entry: arm_cityblock_distance_f32
+params:
+  n: 19
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f32_n255_unit
+entry: arm_cityblock_distance_f32
+params:
+  n: 255
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f32_n1_wide
+entry: arm_cityblock_distance_f32
+params:
+  n: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f32_n3_wide
+entry: arm_cityblock_distance_f32
+params:
+  n: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f32_n4_wide
+entry: arm_cityblock_distance_f32
+params:
+  n: 4
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f32_n5_wide
+entry: arm_cityblock_distance_f32
+params:
+  n: 5
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f32_n19_wide
+entry: arm_cityblock_distance_f32
+params:
+  n: 19
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f32_n255_wide
+entry: arm_cityblock_distance_f32
+params:
+  n: 255
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f32_n1_edges
+entry: arm_cityblock_distance_f32
+params:
+  n: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f32_n3_edges
+entry: arm_cityblock_distance_f32
+params:
+  n: 3
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f32_n4_edges
+entry: arm_cityblock_distance_f32
+params:
+  n: 4
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f32_n5_edges
+entry: arm_cityblock_distance_f32
+params:
+  n: 5
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f32_n19_edges
+entry: arm_cityblock_distance_f32
+params:
+  n: 19
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f32_n255_edges
+entry: arm_cityblock_distance_f32
+params:
+  n: 255
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f64_n1_unit
+entry: arm_cityblock_distance_f64
+params:
+  n: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f64_n2_unit
+entry: arm_cityblock_distance_f64
+params:
+  n: 2
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f64_n3_unit
+entry: arm_cityblock_distance_f64
+params:
+  n: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f64_n11_unit
+entry: arm_cityblock_distance_f64
+params:
+  n: 11
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f64_n255_unit
+entry: arm_cityblock_distance_f64
+params:
+  n: 255
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f64_n1_wide
+entry: arm_cityblock_distance_f64
+params:
+  n: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f64_n2_wide
+entry: arm_cityblock_distance_f64
+params:
+  n: 2
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f64_n3_wide
+entry: arm_cityblock_distance_f64
+params:
+  n: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f64_n11_wide
+entry: arm_cityblock_distance_f64
+params:
+  n: 11
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f64_n255_wide
+entry: arm_cityblock_distance_f64
+params:
+  n: 255
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f64_n1_edges
+entry: arm_cityblock_distance_f64
+params:
+  n: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f64_n2_edges
+entry: arm_cityblock_distance_f64
+params:
+  n: 2
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f64_n3_edges
+entry: arm_cityblock_distance_f64
+params:
+  n: 3
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f64_n11_edges
+entry: arm_cityblock_distance_f64
+params:
+  n: 11
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_cityblock_f64_n255_edges
+entry: arm_cityblock_distance_f64
+params:
+  n: 255
+  values: edges

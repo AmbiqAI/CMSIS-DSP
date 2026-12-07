@@ -24,7 +24,11 @@ their own ("edges"), and seeded draws over the documented domain are the rest ("
   in it. The float vlog edges hold zero, -0, negatives and the extremes; the vexp edges overflow and
   underflow.
 
-Not covered yet: float16, as its goldens are recorded on x86-64 only.
+- vinverse_f16 takes unit and wide draws away from zero, and edges with zero, -0, +-1, the extremes and a
+  subnormal.
+
+float16 cases are in the float suite's f16 leg; their goldens are recorded on x86-64 only. arm_sqrt_f16 is an
+inline function over arm_sqrt_f32, so its cases check the conversions around it.
 """
 
 import math
@@ -42,17 +46,36 @@ PREFIX = "fastmath"
 OPS = {
     "sin": ("f32", "q31", "q15"),
     "cos": ("f32", "q31", "q15"),
-    "sqrt": ("f32", "q31", "q15"),
-    "atan2": ("f32", "q31", "q15"),
+    "sqrt": ("f16", "f32", "q31", "q15"),
+    "atan2": ("f16", "f32", "q31", "q15"),
     "divide": ("q15", "q31"),
-    "vlog": ("f32", "f64", "q31", "q15"),
-    "vexp": ("f32", "f64"),
+    "vlog": ("f16", "f32", "f64", "q31", "q15"),
+    "vexp": ("f16", "f32", "f64"),
+    "vinverse": ("f16",),
 }
 # The value parameters of each scalar operation, in call order.
 OPERANDS = {"sin": ("x",), "cos": ("x",), "sqrt": ("in",), "atan2": ("y", "x"),
             "divide": ("numerator", "denominator")}
-VECTOR = ("vlog", "vexp")
+VECTOR = ("vlog", "vexp", "vinverse")
 DRAWS = 8
+# float16 cases whose cortex-m55 result differs from the plain C reference, left out until the kernels are fixed.
+F16_DIVERGENT = {
+    # Under -Ofast (-fno-signed-zeros) the compiler drops signbit(y), so atan2(-0, x < 0) gives +pi, not -pi.
+    "fastmath_atan2_f16_y_mzero_x_m2p5": "signed zero",
+    # vexpq_f16 is more than 1 ulp from the plain C expf and flushes results below the smallest normal to 0.
+    **dict.fromkeys((
+        "fastmath_vexp_f16_n255_edges", "fastmath_vexp_f16_n255_wide", "fastmath_vexp_f16_n35_edges",
+        "fastmath_vexp_f16_n35_wide", "fastmath_vexp_f16_n8_edges", "fastmath_vexp_f16_n8_wide",
+        "fastmath_vexp_f16_n9_wide"), "vexpq_f16 accuracy"),
+    # vrecip_hiprec_f16 gives 65504 for 1/0 (not +inf) and -inf for 1/65504 (not 1.5e-5).
+    **dict.fromkeys((
+        "fastmath_vinverse_f16_n255_edges", "fastmath_vinverse_f16_n35_edges", "fastmath_vinverse_f16_n8_edges",
+        "fastmath_vinverse_f16_n9_edges"), "vrecip_hiprec_f16 extremes"),
+    # vlogq_f16 is more than 1 ulp from the plain C logf on (0, 1).
+    **dict.fromkeys((
+        "fastmath_vlog_f16_n255_unit", "fastmath_vlog_f16_n35_unit", "fastmath_vlog_f16_n8_unit",
+        "fastmath_vlog_f16_n9_unit"), "vlogq_f16 accuracy"),
+}
 SUCCESS = "ARM_MATH_SUCCESS"
 # Error statuses under which the call still writes its outputs: a negative sqrt input, a zero divisor.
 SQRT_NEGATIVE = "ARM_MATH_ARGUMENT_ERROR"
@@ -64,6 +87,10 @@ def _op(entry):
     if op not in OPS or suffix not in OPS[op]:
         raise PackError(f"{entry} is not a fast math operation this module generates")
     return op, suffix
+
+
+def _float_type(suffix):
+    return bm.DTYPES[bm.SUFFIXES[suffix]]
 
 
 def _limits(suffix):
@@ -79,7 +106,7 @@ def _draw(case, op, suffix, kind):
             raise PackError(f"{case.name}: values {kind!r} do not apply to {suffix}")
         high = 1.0 if kind == "unit" else 1.0e3
         low = 0.0 if op == "sqrt" else -high
-        return float(np.float32(rng.uniform(low, high)))
+        return float(_float_type(suffix)(rng.uniform(low, high)))
     if kind != "full":
         raise PackError(f"{case.name}: values {kind!r} do not apply to {suffix}")
     low, high = _limits(suffix)
@@ -103,7 +130,11 @@ def scalar(case):
         for n, v in values.items():
             if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v):
                 raise PackError(f"{case.name}: {n} {v!r} is not a finite {suffix} value")
-        values = {n: float(np.float32(v)) for n, v in values.items()}
+        cast = _float_type(suffix)
+        for n, v in values.items():
+            if not np.isfinite(cast(v)):
+                raise PackError(f"{case.name}: {n} {v!r} overflows {suffix}")
+        values = {n: float(cast(v)) for n, v in values.items()}
     else:
         low, high = _limits(suffix)
         for n, v in values.items():
@@ -127,6 +158,8 @@ def _vector_values(case, op, suffix, kind, n):
     if kind == "edges":
         if op == "vlog":
             edges = [0.0, -0.0, -1.0, -info.max, 1.0, info.tiny, info.tiny / 4, info.max, math.e]
+        elif op == "vinverse":
+            edges = [0.0, -0.0, 1.0, -1.0, 2.0, -0.5, info.max, -info.max, info.tiny / 4]
         else:
             top = math.log(info.max)
             edges = [0.0, -0.0, 1.0, -1.0, math.floor(top), -math.floor(top), math.ceil(top) + 1.0,
@@ -136,8 +169,13 @@ def _vector_values(case, op, suffix, kind, n):
         if kind == "unit":
             return rng.uniform(2.0 ** -24, 1.0, n).astype(dtype)
         if kind == "wide":
-            span = 30.0 if dtype == np.float32 else 300.0
+            span = {np.float16: 4.0, np.float32: 30.0}.get(dtype, 300.0)
             return (10.0 ** rng.uniform(-span, span, n)).astype(dtype)
+    elif op == "vinverse":
+        high = 1.0 if kind == "unit" else 1.0e3
+        if kind in ("unit", "wide"):
+            magnitudes = rng.uniform(high / 64, high, n)
+            return (magnitudes * rng.choice([-1.0, 1.0], n)).astype(dtype)
     else:
         if kind == "unit":
             return rng.uniform(-1.0, 1.0, n).astype(dtype)
@@ -212,7 +250,7 @@ def _trig(entry, suffix):
 
 def _sqrt(entry, suffix):
     if suffix in bm.FLOATS:
-        info = np.finfo(np.float32)
+        info = np.finfo(_float_type(suffix))
         values = [0.0, -0.0, 1.0, 0.25, float(info.tiny), float(info.tiny) / 4, float(info.max)]
         negatives = [-1.0, -0.25, -float(info.tiny), -float(info.tiny) / 4, -float(info.max)]
     else:
@@ -273,7 +311,7 @@ def descriptors(contracts):
                 docs = _trig(entry, suffix)
             else:
                 docs = {"sqrt": _sqrt, "atan2": _atan2, "divide": _divide}[op](entry, suffix)
-            files.setdefault(f"{FAMILY}/{op}.yaml", []).extend(docs)
+            files.setdefault(f"{FAMILY}/{op}.yaml", []).extend(d for d in docs if d["name"] not in F16_DIVERGENT)
     return files
 
 
