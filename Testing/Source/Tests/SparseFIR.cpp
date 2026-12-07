@@ -78,6 +78,61 @@ static void checkState(const q7_t *state, uint32_t length)
     }
 }
 
+static q31_t scratchOutUnused[GUARD + MAX_BLOCK_SIZE + GUARD];
+
+/* A one-tap filter (the first coefficient at the third delay), whose outputs go to output, then a filter with no
+   tap, which must leave every buffer and stateIndex as they are; three calls each per block size. */
+template <typename T, size_t NS, size_t NB, typename Init, typename Run, typename Index>
+static void checkShortFilters(const uint32_t *config, unsigned long rows, const T *inputs, unsigned long nbInputs,
+                              T *output, unsigned long &outputPos, T canary, T (&state)[NS], T (&src)[NB],
+                              T (&dst)[NB], T (&scratch)[NB], q31_t (&scratchOut)[NB], Init init, Run run,
+                              Index stateIndex)
+{
+    for (unsigned long row = 0; row < rows; row++, config += 2)
+    {
+        const uint32_t blockSize = config[0];
+        const uint32_t inputOffset = config[1];
+        const uint32_t stateSize = MAX_DELAY + blockSize;
+
+        ASSERT_TRUE(blockSize >= 1U && blockSize <= MAX_BLOCK_SIZE);
+        ASSERT_TRUE(inputOffset <= nbInputs && 3U * blockSize <= nbInputs - inputOffset);
+        for (const uint16_t numTaps : {(uint16_t)1U, (uint16_t)0U})
+        {
+            fill(state, canary);
+            init(numTaps, &state[GUARD], blockSize);
+            checkState(&state[GUARD], stateSize);
+            checkBuffer(state, GUARD, stateSize, canary);
+            for (uint32_t call = 0; call < 3U; call++)
+            {
+                fill(src, canary);
+                fill(dst, canary);
+                fill(scratch, canary);
+                fill(scratchOut, (q31_t)GUARD_VALUE);
+                memcpy(&src[GUARD], &inputs[inputOffset + call * blockSize], blockSize * sizeof(T));
+                run(&src[GUARD], &dst[GUARD], &scratch[GUARD], &scratchOut[GUARD], blockSize);
+                checkBuffer(src, GUARD, blockSize, canary);
+                checkBuffer(state, GUARD, stateSize, canary);
+                if (numTaps == 0U)
+                {
+                    checkBuffer(dst, 0U, 0U, canary);
+                    checkBuffer(scratch, 0U, 0U, canary);
+                    checkBuffer(scratchOut, 0U, 0U, (q31_t)GUARD_VALUE);
+                    checkState(&state[GUARD], stateSize);
+                    ASSERT_TRUE(stateIndex() == 0U);
+                }
+                else
+                {
+                    memcpy(&output[outputPos], &dst[GUARD], blockSize * sizeof(T));
+                    outputPos += blockSize;
+                    checkBuffer(dst, GUARD, blockSize, canary);
+                    checkBuffer(scratch, GUARD, blockSize, canary);
+                    checkBuffer(scratchOut, GUARD, blockSize, (q31_t)GUARD_VALUE);
+                }
+            }
+        }
+    }
+}
+
     void SparseFIR::test_sparse_f32()
     {
         const uint32_t *config = configs.ptr();
@@ -311,6 +366,108 @@ static void checkState(const q7_t *state, uint32_t length)
         ASSERT_EQ(outputQ7, refQ7);
     }
 
+    void SparseFIR::test_sparse_short_f32()
+    {
+        const float32_t *coefs = coefsF32.ptr();
+        int32_t *tapDelays = delays.ptr();
+        unsigned long outputPos = 0;
+        arm_fir_sparse_instance_f32 instance;
+
+        ASSERT_TRUE(configs.nbSamples() % 2U == 0U && delays.nbSamples() >= 3U);
+        checkShortFilters(configs.ptr(), configs.nbSamples() / 2U, inputsF32.ptr(), inputsF32.nbSamples(),
+                          outputF32.ptr(), outputPos, (float32_t)GUARD_VALUE, stateF32, srcF32, dstF32, scratchF32,
+                          scratchOutUnused,
+                          [&](uint16_t numTaps, float32_t *state, uint32_t blockSize) {
+                              arm_fir_sparse_init_f32(&instance, numTaps, coefs, state, &tapDelays[2], MAX_DELAY,
+                                                     blockSize);
+                          },
+                          [&](const float32_t *in, float32_t *out, float32_t *scratch, q31_t *scratchOut, uint32_t n) {
+                    (void)scratchOut;
+                              arm_fir_sparse_f32(&instance, in, out, scratch, n);
+                          },
+                          [&]() { return instance.stateIndex; });
+
+        ASSERT_TRUE(outputPos == oneTapRefF32.nbSamples());
+        ASSERT_EMPTY_TAIL(outputF32);
+        ASSERT_EQ(outputF32, oneTapRefF32);
+    }
+
+    void SparseFIR::test_sparse_short_q31()
+    {
+        const q31_t *coefs = coefsQ31.ptr();
+        int32_t *tapDelays = delays.ptr();
+        unsigned long outputPos = 0;
+        arm_fir_sparse_instance_q31 instance;
+
+        ASSERT_TRUE(configs.nbSamples() % 2U == 0U && delays.nbSamples() >= 3U);
+        checkShortFilters(configs.ptr(), configs.nbSamples() / 2U, inputsQ31.ptr(), inputsQ31.nbSamples(),
+                          outputQ31.ptr(), outputPos, (q31_t)GUARD_VALUE, stateQ31, srcQ31, dstQ31, scratchQ31,
+                          scratchOutUnused,
+                          [&](uint16_t numTaps, q31_t *state, uint32_t blockSize) {
+                              arm_fir_sparse_init_q31(&instance, numTaps, coefs, state, &tapDelays[2], MAX_DELAY,
+                                                     blockSize);
+                          },
+                          [&](const q31_t *in, q31_t *out, q31_t *scratch, q31_t *scratchOut, uint32_t n) {
+                    (void)scratchOut;
+                              arm_fir_sparse_q31(&instance, in, out, scratch, n);
+                          },
+                          [&]() { return instance.stateIndex; });
+
+        ASSERT_TRUE(outputPos == oneTapRefQ31.nbSamples());
+        ASSERT_EMPTY_TAIL(outputQ31);
+        ASSERT_EQ(outputQ31, oneTapRefQ31);
+    }
+
+    void SparseFIR::test_sparse_short_q15()
+    {
+        const q15_t *coefs = coefsQ15.ptr();
+        int32_t *tapDelays = delays.ptr();
+        unsigned long outputPos = 0;
+        arm_fir_sparse_instance_q15 instance;
+
+        ASSERT_TRUE(configs.nbSamples() % 2U == 0U && delays.nbSamples() >= 3U);
+        checkShortFilters(configs.ptr(), configs.nbSamples() / 2U, inputsQ15.ptr(), inputsQ15.nbSamples(),
+                          outputQ15.ptr(), outputPos, (q15_t)GUARD_VALUE, stateQ15, srcQ15, dstQ15, scratchQ15,
+                          scratchOutQ15,
+                          [&](uint16_t numTaps, q15_t *state, uint32_t blockSize) {
+                              arm_fir_sparse_init_q15(&instance, numTaps, coefs, state, &tapDelays[2], MAX_DELAY,
+                                                     blockSize);
+                          },
+                          [&](const q15_t *in, q15_t *out, q15_t *scratch, q31_t *scratchOut, uint32_t n) {
+                              arm_fir_sparse_q15(&instance, in, out, scratch, scratchOut, n);
+                          },
+                          [&]() { return instance.stateIndex; });
+
+        ASSERT_TRUE(outputPos == oneTapRefQ15.nbSamples());
+        ASSERT_EMPTY_TAIL(outputQ15);
+        ASSERT_EQ(outputQ15, oneTapRefQ15);
+    }
+
+    void SparseFIR::test_sparse_short_q7()
+    {
+        const q7_t *coefs = coefsQ7.ptr();
+        int32_t *tapDelays = delays.ptr();
+        unsigned long outputPos = 0;
+        arm_fir_sparse_instance_q7 instance;
+
+        ASSERT_TRUE(configs.nbSamples() % 2U == 0U && delays.nbSamples() >= 3U);
+        checkShortFilters(configs.ptr(), configs.nbSamples() / 2U, inputsQ7.ptr(), inputsQ7.nbSamples(),
+                          outputQ7.ptr(), outputPos, Q7_CANARY, stateQ7, srcQ7, dstQ7, scratchQ7,
+                          scratchOutQ7,
+                          [&](uint16_t numTaps, q7_t *state, uint32_t blockSize) {
+                              arm_fir_sparse_init_q7(&instance, numTaps, coefs, state, &tapDelays[2], MAX_DELAY,
+                                                     blockSize);
+                          },
+                          [&](const q7_t *in, q7_t *out, q7_t *scratch, q31_t *scratchOut, uint32_t n) {
+                              arm_fir_sparse_q7(&instance, in, out, scratch, scratchOut, n);
+                          },
+                          [&]() { return instance.stateIndex; });
+
+        ASSERT_TRUE(outputPos == oneTapRefQ7.nbSamples());
+        ASSERT_EMPTY_TAIL(outputQ7);
+        ASSERT_EQ(outputQ7, oneTapRefQ7);
+    }
+
     void SparseFIR::setUp(Testing::testID_t id, std::vector<Testing::param_t>& params,
                           Client::PatternMgr *mgr)
     {
@@ -349,6 +506,38 @@ static void checkState(const q7_t *state, uint32_t length)
             refQ7.reload(SparseFIR::REFS_Q7_ID, mgr);
             outputQ7.create(refQ7.nbSamples(), SparseFIR::OUT_Q7_ID, mgr);
             break;
+        case SparseFIR::TEST_SPARSE_SHORT_F32_5:
+            configs.reload(SparseFIR::CONFIGS_U32_ID, mgr);
+            delays.reload(SparseFIR::TAPDELAYS_S32_ID, mgr);
+            inputsF32.reload(SparseFIR::INPUTS_F32_ID, mgr);
+            coefsF32.reload(SparseFIR::COEFS_F32_ID, mgr);
+            oneTapRefF32.reload(SparseFIR::ONE_TAP_REFS_F32_ID, mgr);
+            outputF32.create(oneTapRefF32.nbSamples(), SparseFIR::OUT_F32_ID, mgr);
+            break;
+        case SparseFIR::TEST_SPARSE_SHORT_Q31_6:
+            configs.reload(SparseFIR::CONFIGS_U32_ID, mgr);
+            delays.reload(SparseFIR::TAPDELAYS_S32_ID, mgr);
+            inputsQ31.reload(SparseFIR::INPUTS_Q31_ID, mgr);
+            coefsQ31.reload(SparseFIR::COEFS_Q31_ID, mgr);
+            oneTapRefQ31.reload(SparseFIR::ONE_TAP_REFS_Q31_ID, mgr);
+            outputQ31.create(oneTapRefQ31.nbSamples(), SparseFIR::OUT_Q31_ID, mgr);
+            break;
+        case SparseFIR::TEST_SPARSE_SHORT_Q15_7:
+            configs.reload(SparseFIR::CONFIGS_U32_ID, mgr);
+            delays.reload(SparseFIR::TAPDELAYS_S32_ID, mgr);
+            inputsQ15.reload(SparseFIR::INPUTS_Q15_ID, mgr);
+            coefsQ15.reload(SparseFIR::COEFS_Q15_ID, mgr);
+            oneTapRefQ15.reload(SparseFIR::ONE_TAP_REFS_Q15_ID, mgr);
+            outputQ15.create(oneTapRefQ15.nbSamples(), SparseFIR::OUT_Q15_ID, mgr);
+            break;
+        case SparseFIR::TEST_SPARSE_SHORT_Q7_8:
+            configs.reload(SparseFIR::CONFIGS_U32_ID, mgr);
+            delays.reload(SparseFIR::TAPDELAYS_S32_ID, mgr);
+            inputsQ7.reload(SparseFIR::INPUTS_Q7_ID, mgr);
+            coefsQ7.reload(SparseFIR::COEFS_Q7_ID, mgr);
+            oneTapRefQ7.reload(SparseFIR::ONE_TAP_REFS_Q7_ID, mgr);
+            outputQ7.create(oneTapRefQ7.nbSamples(), SparseFIR::OUT_Q7_ID, mgr);
+            break;
         }
     }
 
@@ -357,15 +546,19 @@ static void checkState(const q7_t *state, uint32_t length)
         switch (id)
         {
         case SparseFIR::TEST_SPARSE_F32_1:
+        case SparseFIR::TEST_SPARSE_SHORT_F32_5:
             outputF32.dump(mgr);
             break;
         case SparseFIR::TEST_SPARSE_Q31_2:
+        case SparseFIR::TEST_SPARSE_SHORT_Q31_6:
             outputQ31.dump(mgr);
             break;
         case SparseFIR::TEST_SPARSE_Q15_3:
+        case SparseFIR::TEST_SPARSE_SHORT_Q15_7:
             outputQ15.dump(mgr);
             break;
         case SparseFIR::TEST_SPARSE_Q7_4:
+        case SparseFIR::TEST_SPARSE_SHORT_Q7_8:
             outputQ7.dump(mgr);
             break;
         }
