@@ -41,6 +41,8 @@ atan for argument between in [0, 1.0]
 */
 
 #define PIF16 3.14f16
+/* The bits of PIF16 */
+#define PIF16_BITS 0x4248U
 #define PI16HALF 1.571f16
 
 #define ATANHALFF16 0.463648f16
@@ -128,6 +130,12 @@ ARM_DSP_ATTRIBUTE arm_status arm_atan2_f16(float16_t y,float16_t x,float16_t *re
     }
     if ((_Float16)x < 0.0f16)
     {
+        /* PIF16 with the sign of y, the result for a zero y, from the bits:
+           -fno-signed-zeros lets the compiler drop signbit(y) */
+        union { float16_t f; uint16_t u; } v;
+        v.f = y;
+        v.u = (uint16_t)((v.u & 0x8000U) | PIF16_BITS);
+        *result = v.f;
         if ((_Float16)y > 0.0f16)
         {
            *result=(_Float16)arm_atan_f16((_Float16)y/(_Float16)x) + (_Float16)PIF16;
@@ -135,17 +143,6 @@ ARM_DSP_ATTRIBUTE arm_status arm_atan2_f16(float16_t y,float16_t x,float16_t *re
         else if ((_Float16)y < 0.0f16)
         {
            *result=(_Float16)arm_atan_f16((_Float16)y/(_Float16)x) - (_Float16)PIF16;
-        }
-        else
-        {
-            if (signbit((float)y))
-            {
-               *result= -(_Float16)PIF16;
-            }
-            else
-            {
-               *result= PIF16;
-            }
         }
         return(ARM_MATH_SUCCESS);
     }
