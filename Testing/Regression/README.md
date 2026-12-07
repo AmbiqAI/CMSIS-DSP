@@ -1742,3 +1742,27 @@ covers negative products.
 The coverage gate reads the framework suites only: `MISCF32`, `MISCQ7`, `MISCQ15` and `MISCQ31` call each of the six
 kernels with srcALen 6, srcBLen 8 and firstIndex 9, which runs the changed line. They also pass with the upstream
 kernels, so they do not detect the defect; this regression does.
+
+## Q15 convolution and correlation exactness regression
+
+`dsp_conv_q15_exact.c` checks `arm_conv_q15`, `arm_correlate_q15` and `arm_conv_partial_q15` against their plain C
+arithmetic: each product added exactly into a 64-bit sum, shifted right by 15 and saturated to 16 bits. Every pair of
+lengths 1-9, 12 and 17 (both orders) runs the full convolution, the correlation (its zero padding must stay zero) and
+every partial window with 1, 2, 3, 5 and all remaining points, on four input pools: full range, negative only, edge
+values, and a reproducer of -1 and -32767, whose product is one below half an LSB; outputs past the result must stay
+untouched. Before the fix, the short stages of the three kernels' DSP paths multiplied single samples with
+`__SMLALD`, which also adds the product of the operands' high halfwords: -1 times -1 for two negative samples, so
+each such pair added 1 to the sum.
+
+`run_dsp_conv_q15_exact.py` takes the common Corstone-300 options, `--compiler`, `--linker`, `--opt` and `--source`,
+builds Helium (`-mcpu=cortex-m55`), DSP (`+nomve`) and plain C (`+nomve+nodsp`) images and expects
+`PASS: 25884 Q15 convolution and correlation calls (<image>)` from each. For the negative control pass the upstream
+kernels through `--source`: the DSP image must print a `FAIL: arm_<kernel>_q15 reproducer <n> of <calls> calls` line
+for each replaced kernel, no failure of another kernel and no `PASS:`. `test_run_dsp_conv_q15_exact.py` pins the case
+plan, the reproducer and the verdict.
+
+The coverage gate reads the framework suites only. `FilterFastOpt` (in `Testing/cmake/ci_suites.txt`) now also calls
+`arm_conv_q15`, `arm_correlate_q15` and `arm_conv_partial_q15` on full-range inputs and on the reproducer, for every
+length pair of the suite and partial windows at the first three, middle and last two firstIndex values, and compares
+the outputs exactly with references from `PatternGeneration/FilterFastOpt.py`. The windows starting at firstIndex 0
+to 2 run the first stage's single-sample loop, which no CI suite reached before.
