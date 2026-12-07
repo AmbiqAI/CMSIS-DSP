@@ -183,6 +183,11 @@ class Plan(unittest.TestCase):
                        'SupportFunctions/arm_merge_sort_init_f32.c'):
             self.assertEqual(run_changed(['Source/' + kernel]), ['spline_sort_bounds'], kernel)
         self.assertEqual(run_changed(['Testing/Regression/spline_sort_bounds.c']), ['spline_sort_bounds'])
+        for t in ('f32', 'f16', 'f64'):
+            self.assertEqual(run_changed([f'Source/DistanceFunctions/arm_chebyshev_distance_{t}.c']),
+                             ['chebyshev_empty'])
+        for own in ('Testing/Regression/chebyshev_empty.c', 'Testing/Regression/run_chebyshev_empty.py'):
+            self.assertEqual(run_changed([own]), ['chebyshev_empty'])
         self.assertEqual(run_changed(['Testing/Regression/mve_tail_loads_f16.c']), ['mve_tail_loads_f16'])
         for t in ('f32', 'f16'):
             for i in ('', '_init'):

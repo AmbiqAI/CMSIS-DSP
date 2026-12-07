@@ -1718,3 +1718,17 @@ upstream kernels must report `shift exponent 32`, and any mismatch must be at po
 where the host's shift by 32 leaves the high word in place (`FAIL: post_shift masks q15 lms=0x8000 ...`).
 `test_run_lms_post_shift.py` checks the model against the upstream expression with target shift semantics at
 every postShift, the case plan and both verdicts.
+## Chebyshev distance of empty vectors
+
+`chebyshev_empty.c` checks that `arm_chebyshev_distance_f32`, `_f16` and `_f64` read nothing past `pA` and `pB` and
+return 0 for `blockSize` 0. Each buffer in turn ends at an MPU guard, for `blockSize` 0 to 9 and 15 to 17 in each
+type: 78 cases. The inputs are multiples of 1/256 in [-4, 4], so every difference is exact and the result, the
+largest |a - b|, is compared bit for bit. Two images are built: Helium (`-mcpu=cortex-m55`) and scalar
+(`-mcpu=cortex-m55 -DARM_MATH_AUTOVECTORIZE`, the plain C paths).
+
+`run_chebyshev_empty.py` takes the common Corstone-300 options, `--compiler`, `--linker`, `--opt` and `--source`, and
+expects `PASS: 78 Chebyshev distance cases` from both images. For the negative control, pass the upstream kernels
+through `--source`. The scalar image must then print `FAIL: <type> blockSize=0 <buffer> read past its end` for
+float32 and float16 (the plain C paths read the first element and ran on for 2^32 - 1 more), and both images
+`FAIL: f64 blockSize=0 <buffer> returned 0xffefffffffffffff expected 0x0000000000000000` (the float64 kernel returned
+-DBL_MAX), with no other `FAIL:` line and no `PASS:`. `test_run_chebyshev_empty.py` pins the verdict.

@@ -52,6 +52,8 @@ SVM = S + 'SVMFunctions/'
 HO = 'Testing/hct/host_reference/helium_order/'
 SVM_KERNELS = [f'arm_svm_{k}_predict_{t}.c' for t in ('f32', 'f16') for k in ('polynomial', 'rbf', 'sigmoid')]
 BAYES = S + 'BayesFunctions/'
+DI = S + 'DistanceFunctions/'
+CHEBYSHEV = [f'arm_chebyshev_distance_{t}.c' for t in ('f32', 'f16', 'f64')]
 BAYES_KERNELS = [f'arm_gaussian_naive_bayes_predict_{t}.c' for t in ('f32', 'f16')]
 BIQUADF16 = 'Testing/Patterns/DSP/Filtering/BIQUAD/BIQUADF16/'
 BIQUADF16_COEFS = ['BiquadCoefs1_f16.txt', 'AllBiquadCoefs2_f16.txt']
@@ -268,6 +270,9 @@ RUNNERS = [
     {'name': 'mve_bayes_tail', 'script': 'run_mve_bayes_tail.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH, 'paths': [BAYES + f for f in BAYES_KERNELS],
      'control': [a for f in BAYES_KERNELS for a in ('--source', '@' + BAYES + f)]},
+    {'name': 'chebyshev_empty', 'script': 'run_chebyshev_empty.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH, 'paths': [DI + f for f in CHEBYSHEV],
+     'control': [a for f in CHEBYSHEV for a in ('--source', '@' + DI + f)]},
     {'name': 'mve_fir_decimate_f32_state', 'script': 'run_mve_fir_decimate_f32_state.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH, 'paths': [FI + 'arm_fir_decimate_f32.c', FI + 'arm_fir_decimate_init_f32.c'],
      'control': ['--decimate-source', '@' + FI + 'arm_fir_decimate_f32.c']},
