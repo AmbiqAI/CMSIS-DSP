@@ -1718,3 +1718,21 @@ upstream kernels must report `shift exponent 32`, and any mismatch must be at po
 where the host's shift by 32 leaves the high word in place (`FAIL: post_shift masks q15 lms=0x8000 ...`).
 `test_run_lms_post_shift.py` checks the model against the upstream expression with target shift semantics at
 every postShift, the case plan and both verdicts.
+## Zero-length filter regression
+
+`filter_zero_length.c` runs each biquad cascade (`df1` f32, q31, q15, fast q31 and q15, `df1_32x64` q31, `df2T` f64
+and f32, stereo `df2T` f32, and the float16 `df1`, `df2T` and stereo `df2T`) with no stage, and `arm_fir_f64`,
+`_f32`, `_f16`, `_q31`, `_q7` and `arm_fir_fast_q31` with no tap, at block sizes 4 and 17: each must return and leave
+the state, the source and the destination as they were. The void FIR inits (f64, f32, f16, q31, q7) given 0 taps
+and a block size of 0 must write nothing and set the fields; `arm_fir_init_q15`, the decimator inits (f64, f32, q31,
+q15) and the interpolator inits (f32, q31, q15) must return `ARM_MATH_ARGUMENT_ERROR` for 0 taps and leave the
+instance and the state alone. The state, source and destination sit between MPU guards and the coefficient pointer
+points into one; a fault, or a case that does not return within a SysTick budget, is recovered and reported. Four
+images: plain C and the DSP extension with `ARM_MATH_LOOPUNROLL` (both without float16, 40 cases), and Helium and
+the auto-vectorized plain C build (`ARM_MATH_AUTOVECTORIZE`), both with `ARM_MATH_LOOPUNROLL` and float16 (49 cases).
+
+`run_filter_zero_length.py` takes the common Corstone-300 options, `--compiler`, `--linker`, `--opt` and `--source`,
+and expects `PASS: <n> zero-length filter cases (<image>)` from each image. For the negative control, pass upstream
+kernel or init files through `--source`: every case of a replaced file must print `FAIL: <case> blockSize=<n>
+(<reason>)` (a fault, a timeout, a write, or the wrong status), followed by the count, and no other case may fail.
+`test_run_filter_zero_length.py` pins the case list and the verdict.
