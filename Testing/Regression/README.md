@@ -1718,3 +1718,20 @@ upstream kernels must report `shift exponent 32`, and any mismatch must be at po
 where the host's shift by 32 leaves the high word in place (`FAIL: post_shift masks q15 lms=0x8000 ...`).
 `test_run_lms_post_shift.py` checks the model against the upstream expression with target shift semantics at
 every postShift, the case plan and both verdicts.
+## Sparse FIR short-filter regression
+
+`fir_sparse_short_taps.c` runs `arm_fir_sparse_f32`, `_q31`, `_q15` and `_q7` with 0 to 4 taps, block sizes 1-5, 7-9,
+16 and 17 and three calls per instance, from random and edge-value data: 400 cases. The coefficients and the tap
+delays each end at an MPU guard, so a read of `pCoeffs[numTaps]` or `pTapDelay[numTaps]` faults; the fault is
+recovered and reported. Outputs must equal, bit for bit, the plain C model of the runner (multi-tap float32 data
+are exact, so the order and fusing of the sums cannot change them). A 0-tap call must write nothing to the output,
+the scratch buffers or the state, and leave `stateIndex` at 0. Canaries surround the output, scratch and state.
+Five images: plain C with and without `ARM_MATH_LOOPUNROLL`, the DSP extension with it, and Helium with and
+without it.
+
+`run_fir_sparse_short_taps.py` takes the common Corstone-300 options, `--compiler`, `--linker`, `--opt` and
+`--source`, and expects `PASS: 400 sparse FIR cases, 3 calls each (<image>)` from each image. For the negative
+control, pass upstream `arm_fir_sparse_<type>.c` files through `--source`: in every image each 0- and 1-tap case of
+a replaced kernel (40 per type) must print `FAIL: <type> case=<i> taps=<n> block=<b> call=0 read past the
+coefficients or delays`, followed by the count, and no other `FAIL:` line. `test_run_fir_sparse_short_taps.py` pins
+the model and the verdict.
