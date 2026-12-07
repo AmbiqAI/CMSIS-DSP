@@ -27,7 +27,7 @@ QuaternionTestsF32
 DistanceTestsF64
 DistanceTestsF32
 DistanceTestsU32
-# #<pr>: arm_chebyshev_distance_f32 and _f64 at blockSize 0 and around the vector widths, exactly
+# #204: arm_chebyshev_distance_f32 and _f64 at blockSize 0 and around the vector widths, exactly
 DistanceExactF32
 # E19: Matrix Binary
 BinaryTestsF64
@@ -185,7 +185,7 @@ SVMF16
 BayesF16
 # Bray-Curtis, Canberra, Chebyshev, city block, correlation, cosine, Euclidean, Jensen-Shannon and Minkowski
 DistanceTestsF16
-# #<pr>: arm_chebyshev_distance_f16 at blockSize 0 and around the vector width, exactly
+# #204: arm_chebyshev_distance_f16 at blockSize 0 and around the vector width, exactly
 DistanceExactF16
 # arm_cfft_f16, forward and inverse, at each length from 16 to 4096
 TransformCF16
