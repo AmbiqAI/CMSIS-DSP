@@ -288,6 +288,11 @@ RUNNERS = [
     mve_tail_loads('remainder', [CM + 'arm_cmplx_mag_f16.c', CM + 'arm_cmplx_mag_squared_f16.c',
                                  MA + 'arm_mat_add_f32.c', MA + 'arm_mat_sub_f32.c', SU + 'arm_float_to_f16.c'],
                    CM + 'arm_cmplx_mag_f16.c'),
+    {'name': 'cfft_radix2_fixed_bitrev_flag', 'script': 'run_cfft_radix2_fixed_bitrev_flag.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH,
+     'paths': [TR + f'arm_cfft_radix2{i}_{t}.c' for t in ('q15', 'q31') for i in ('', '_init')]
+     + [TR + 'arm_bitreversal.c'],
+     'control': [a for t in ('q15', 'q31') for a in ('--source', '@' + TR + f'arm_cfft_radix2_{t}.c')]},
 ]
 
 

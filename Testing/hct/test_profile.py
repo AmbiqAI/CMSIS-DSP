@@ -264,8 +264,10 @@ class ProfileTest(unittest.TestCase):
                 if match:
                     self.assertIn((entry, int(match.group(1))), sizes, init)
         for doc in docs:
-            if doc["entry"] in ("arm_cfft_radix2_q15", "arm_cfft_radix2_q31", "arm_cfft_f32"):
+            if doc["entry"] == "arm_cfft_f32":
                 self.assertEqual(doc["params"]["bitrev"], 1, doc["name"])
+        for entry in ("arm_cfft_radix2_q15", "arm_cfft_radix2_q31"):
+            self.assertEqual({doc["params"]["bitrev"] for doc in docs if doc["entry"] == entry}, {0, 1}, entry)
 
 
 class ControllerSinCosTest(unittest.TestCase):

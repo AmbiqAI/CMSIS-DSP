@@ -27,22 +27,22 @@ void checkFixed(Client::Pattern<T> &input, Client::Pattern<uint32_t> &sizes,
 }
 
 template<typename T, typename Instance, typename Init, typename Execute>
-void checkRadix2FlagDefect(Client::Pattern<T> &input,
-                           Client::Pattern<T> &reference,
-                           Client::Pattern<T> &expectedFlag0,
-                           Client::LocalPattern<T> &output,
-                           Init init,
-                           Execute execute)
+void checkRadix2Flag0(Client::Pattern<T> &input,
+                      Client::Pattern<T> &reference,
+                      Client::Pattern<T> &expectedFlag0,
+                      Client::LocalPattern<T> &output,
+                      Init init,
+                      Execute execute)
 {
     const T *source = input.ptr();
-    const T *observed = reference.ptr();
+    const T *reversed = reference.ptr();
     const T *expected = expectedFlag0.ptr();
     T *results = output.ptr();
     const uint32_t length = 16;
     const uint32_t valueCount = 2 * length;
     const uint32_t guardCount = 8;
     const T guard = static_cast<T>(42);
-    ASSERT_TRUE(source != NULL && observed != NULL && expected != NULL);
+    ASSERT_TRUE(source != NULL && reversed != NULL && expected != NULL);
     ASSERT_TRUE(results != NULL && input.nbSamples() >= valueCount && expectedFlag0.nbSamples() == valueCount);
     ASSERT_TRUE(reference.nbSamples() >= valueCount);
 
@@ -57,9 +57,9 @@ void checkRadix2FlagDefect(Client::Pattern<T> &input,
     }
     std::copy_n(buffer.data(), valueCount, results);
 
-    // The deprecated q15/q31 wrappers currently bit-reverse even with the flag disabled.
-    ASSERT_TRUE(std::memcmp(results, observed, valueCount * sizeof(T)) == 0);
-    ASSERT_TRUE(std::memcmp(results, expected, valueCount * sizeof(T)) != 0);
+    // bitReverseFlag = 0 leaves the output in bit-reversed order.
+    ASSERT_TRUE(std::memcmp(results, expected, valueCount * sizeof(T)) == 0);
+    ASSERT_TRUE(std::memcmp(results, reversed, valueCount * sizeof(T)) != 0);
     ASSERT_EMPTY_TAIL(output);
 }
 
@@ -120,9 +120,9 @@ void LegacyCFFT::test_radix2_q31()
         12);
 }
 
-void LegacyCFFT::test_arm_cfft_radix2_q15_defect_1()
+void LegacyCFFT::test_radix2_q15_flag0()
 {
-    checkRadix2FlagDefect<q15_t, arm_cfft_radix2_instance_q15>(
+    checkRadix2Flag0<q15_t, arm_cfft_radix2_instance_q15>(
         inputQ15, refQ15, expectedRadix2Q15Flag0, outputQ15,
         [](arm_cfft_radix2_instance_q15 *s, uint16_t n, uint8_t i, uint8_t b) {
             return arm_cfft_radix2_init_q15(s, n, i, b);
@@ -130,9 +130,9 @@ void LegacyCFFT::test_arm_cfft_radix2_q15_defect_1()
         [](const arm_cfft_radix2_instance_q15 *s, q15_t *p) { arm_cfft_radix2_q15(s, p); });
 }
 
-void LegacyCFFT::test_arm_cfft_radix2_q31_defect_1()
+void LegacyCFFT::test_radix2_q31_flag0()
 {
-    checkRadix2FlagDefect<q31_t, arm_cfft_radix2_instance_q31>(
+    checkRadix2Flag0<q31_t, arm_cfft_radix2_instance_q31>(
         inputQ31, refQ31, expectedRadix2Q31Flag0, outputQ31,
         [](arm_cfft_radix2_instance_q31 *s, uint16_t n, uint8_t i, uint8_t b) {
             return arm_cfft_radix2_init_q31(s, n, i, b);
@@ -154,7 +154,7 @@ void LegacyCFFT::test_radix4_q31()
 void LegacyCFFT::setUp(Testing::testID_t id, std::vector<Testing::param_t>& params, Client::PatternMgr *mgr)
 {
     (void)params;
-    if (id == TEST_ARM_CFFT_RADIX2_Q15_DEFECT_1_25)
+    if (id == TEST_RADIX2_Q15_FLAG0_25)
     {
         inputQ15.reload(INPUT_Q15_ID, mgr);
         refQ15.reload(REF_RADIX2_Q15_FWD_REV_ID, mgr);
@@ -162,7 +162,7 @@ void LegacyCFFT::setUp(Testing::testID_t id, std::vector<Testing::param_t>& para
         outputQ15.create(32, OUT_Q15_ID, mgr);
         return;
     }
-    if (id == TEST_ARM_CFFT_RADIX2_Q31_DEFECT_1_26)
+    if (id == TEST_RADIX2_Q31_FLAG0_26)
     {
         inputQ31.reload(INPUT_Q31_ID, mgr);
         refQ31.reload(REF_RADIX2_Q31_FWD_REV_ID, mgr);
@@ -208,7 +208,7 @@ void LegacyCFFT::tearDown(Testing::testID_t id, Client::PatternMgr *mgr)
     {
         outputF32.dump(mgr);
     }
-    else if (test < 16 || id == TEST_ARM_CFFT_RADIX2_Q15_DEFECT_1_25)
+    else if (test < 16 || id == TEST_RADIX2_Q15_FLAG0_25)
     {
         outputQ15.dump(mgr);
     }

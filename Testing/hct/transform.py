@@ -5,8 +5,7 @@ Each transform is initialised by its size-specific initializer, or by the generi
 and compared on its whole output. Every generic initializer must reject an unsupported length. The fixed-point
 RFFT is in transform_rfft_fixed.py and the MFCCs in transform_mfcc.py.
 
-Not generated, each a divergence of the target from plain C (EXCLUDED and EXCLUDED_CASES):
-- arm_cfft_radix2_q15/q31 with bitReverseFlag = 0: both bit-reverse their output whatever the flag says.
+Not generated, each a divergence of the target from plain C (EXCLUDED_CASES):
 - arm_cfft_f32 with bitReverseFlag = 0: cortex-m55 leaves the Helium radix-4 order (armBitRevIndexTable_fixed),
   plain C its radix-8 order.
 - HELIUM_ROUNDING: the cortex-m55 Helium radix-4 CFFT, which arm_rfft_fast_f32 calls, rounds otherwise than the
@@ -37,7 +36,6 @@ RADIX4_SIZES = (16, 64, 256, 1024, 4096)
 RFFT_SIZES = (32, 64, 128, 256, 512, 1024, 2048, 4096)
 BAD_SIZES = {"cfft": (100, 8192), "radix2": (100, 8192), "radix4": (32, 100), "rfft_fast": (16, 100)}
 LEGACY = {"radix2": ("f32", "f16", "q31", "q15"), "radix4": ("f32", "f16", "q31", "q15")}
-EXCLUDED = {("radix2", "q31", 0), ("radix2", "q15", 0)}
 HELIUM_ROUNDING = (
     "cfft_f32_n16_inverse_b1_wide", "cfft_f32_n32_forward_b1_wide", "cfft_f32_n64_forward_b1_wide",
     "cfft_f32_n128_forward_b1_wide", "cfft_f32_n256_forward_b1_wide", "cfft_f32_n512_forward_b1_wide",
@@ -140,8 +138,6 @@ def legacy(case):
     n = _size(case, CFFT_SIZES if stem == "radix2" else RADIX4_SIZES, stem)
     ifft, bitrev = _flag(case, "ifft"), _flag(case, "bitrev")
     _generic(case, FLOAT_KINDS if suffix in FLOATS else FIXED_KINDS)
-    if (stem, suffix, bitrev) in EXCLUDED:
-        raise PackError(f"{case.name}: {case.entry} with bitReverseFlag = {bitrev} is excluded")
     args = {"fftLen": n, "ifftFlag": ifft, "bitReverseFlag": bitrev}
     bad = n in BAD_SIZES[stem]
     instance = Instance(init=f"arm_cfft_{stem}_init_{suffix}", args=args,
@@ -199,13 +195,11 @@ def _excluded_case(name):
     return name.startswith("cfft_f32_") and "_b0_" in name
 
 
-def _transform_docs(prefix, entry, sizes, bad_sizes, kinds, bitrevs, excluded=lambda bitrev: False):
+def _transform_docs(prefix, entry, sizes, bad_sizes, kinds, bitrevs):
     docs = []
     for n in sizes:
         for ifft, direction in enumerate(("forward", "inverse")):
             for bitrev in bitrevs:
-                if excluded(bitrev):
-                    continue
                 tag = "" if bitrev is None else f"_b{bitrev}"
                 # bitReverseFlag = 0 is checked on one value kind.
                 for index, kind in enumerate(kinds if bitrev in (None, 1) else kinds[:1]):
@@ -248,7 +242,7 @@ def descriptors(contracts):
             kinds = FLOAT_KINDS[:2] if suffix in FLOATS else FIXED_KINDS[:2]
             docs += _transform_docs(f"cfft_{stem}_{suffix}", entry,
                                     CFFT_SIZES if stem == "radix2" else RADIX4_SIZES, BAD_SIZES[stem], kinds,
-                                    (0, 1), lambda bitrev, s=stem, x=suffix: (s, x, bitrev) in EXCLUDED)
+                                    (0, 1))
     if docs:
         files[f"{FAMILY}/cfft_legacy.yaml"] = docs
     docs = []

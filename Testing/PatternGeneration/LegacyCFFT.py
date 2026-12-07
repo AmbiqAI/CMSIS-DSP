@@ -344,9 +344,7 @@ def reference(values, kind, radix, n, inverse, bitreverse):
     source = list(values)
     output = (radix2_fixed(source, 15 if kind == "q15" else 31, inverse) if radix == 2 else
               radix4_q15(source, inverse) if kind == "q15" else radix4_q31(source, inverse))
-    # The deprecated fixed-point radix-2 wrappers always call bit reversal, even
-    # when their instance flag is zero; radix-4 honors the flag.
-    if radix == 2 or bitreverse:
+    if bitreverse:
         order = [reverse_bits(i, int(math.log2(n))) for i in range(n)]
         output = [x for i in order for x in output[2*i:2*i+2]]
     return output

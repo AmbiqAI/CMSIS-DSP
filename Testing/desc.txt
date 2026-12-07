@@ -4878,8 +4878,8 @@ group Root {
                  Legacy radix4 Q31 forward:test_radix4_q31
                  Legacy radix4 Q31 inverse no bit reversal:test_radix4_q31
                  Legacy radix4 Q31 inverse:test_radix4_q31
-                 test_arm_cfft_radix2_q15_defect_1:test_arm_cfft_radix2_q15_defect_1
-                 test_arm_cfft_radix2_q31_defect_1:test_arm_cfft_radix2_q31_defect_1
+                 Legacy radix2 Q15 forward length 16 without bit reversal:test_radix2_q15_flag0
+                 Legacy radix2 Q31 forward length 16 without bit reversal:test_radix2_q31_flag0
               }
            }
 
