@@ -467,6 +467,21 @@ class Shipped(unittest.TestCase):
             targets, _ = ci_plan.plan(inventory, enabled, ["Source/" + kernel])
             self.assertEqual(targets, [suite], kernel)
 
+    def test_chebyshev_kernels_run_the_exact_distance_suites(self):
+        root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        inventory = ci_plan.Inventory(root)
+        enabled = ci_plan.read_suites(os.path.join(root, "Testing", "cmake", "ci_suites.txt"), inventory)
+        for kind, suites in (("f32", ["DistanceTestsF32", "DistanceExactF32"]),
+                             ("f64", ["DistanceTestsF64", "DistanceExactF32"]),
+                             ("f16", ["DistanceTestsF16", "DistanceExactF16"])):
+            path = f"Source/DistanceFunctions/arm_chebyshev_distance_{kind}.c"
+            self.assertEqual(ci_plan.plan(inventory, enabled, [path])[0], suites, path)
+        for kind in ("F32", "F16"):
+            for path in (f"Testing/Source/Tests/DistanceExact{kind}.cpp", f"Testing/Include/Tests/DistanceExact{kind}.h",
+                         f"Testing/Patterns/DSP/Distance/DistanceExact{kind}/Sizes1_u32.txt"):
+                self.assertTrue(os.path.isfile(os.path.join(root, path)), path)
+                self.assertEqual(ci_plan.plan(inventory, enabled, [path])[0], [f"DistanceExact{kind}"], path)
+
     def test_fast_and_opt_filter_kernels_run_their_suite(self):
         kernels = (
             "arm_biquad_cascade_df1_fast_q15.c", "arm_biquad_cascade_df1_fast_q31.c",

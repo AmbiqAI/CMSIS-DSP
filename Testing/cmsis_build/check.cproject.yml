@@ -61,6 +61,8 @@ project:
         - file: ../Source/Tests/DECIMF32.cpp
         - file: ../Source/Tests/DECIMQ15.cpp
         - file: ../Source/Tests/DECIMQ31.cpp
+        - file: ../Source/Tests/DistanceExactF16.cpp
+        - file: ../Source/Tests/DistanceExactF32.cpp
         - file: ../Source/Tests/DistanceTestsF16.cpp
         - file: ../Source/Tests/DistanceTestsF32.cpp
         - file: ../Source/Tests/DistanceTestsF64.cpp
