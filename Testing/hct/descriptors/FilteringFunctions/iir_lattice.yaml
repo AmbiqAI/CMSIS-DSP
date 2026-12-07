@@ -1,0 +1,854 @@
+schema: hct/descriptor/1
+name: iir_lattice_f32_st1_n0_unit_init
+entry: arm_iir_lattice_f32
+params:
+  mode: init
+  stages: 1
+  block: 0
+  values: unit
+---
+schema: hct/descriptor/1
+name: iir_lattice_f32_st1_n1_unit_init
+entry: arm_iir_lattice_f32
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: iir_lattice_f32_st2_n4_unit_init
+entry: arm_iir_lattice_f32
+params:
+  mode: init
+  stages: 2
+  block: 4
+  values: unit
+---
+schema: hct/descriptor/1
+name: iir_lattice_f32_st3_n5_unit_init
+entry: arm_iir_lattice_f32
+params:
+  mode: init
+  stages: 3
+  block: 5
+  values: unit
+---
+schema: hct/descriptor/1
+name: iir_lattice_f32_st4_n8_unit_init
+entry: arm_iir_lattice_f32
+params:
+  mode: init
+  stages: 4
+  block: 8
+  values: unit
+---
+schema: hct/descriptor/1
+name: iir_lattice_f32_st5_n9_unit_init
+entry: arm_iir_lattice_f32
+params:
+  mode: init
+  stages: 5
+  block: 9
+  values: unit
+---
+schema: hct/descriptor/1
+name: iir_lattice_f32_st8_n16_unit_init
+entry: arm_iir_lattice_f32
+params:
+  mode: init
+  stages: 8
+  block: 16
+  values: unit
+---
+schema: hct/descriptor/1
+name: iir_lattice_f32_st10_n17_unit_init
+entry: arm_iir_lattice_f32
+params:
+  mode: init
+  stages: 10
+  block: 17
+  values: unit
+---
+schema: hct/descriptor/1
+name: iir_lattice_f32_st1_n1_unit_resume
+entry: arm_iir_lattice_f32
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: iir_lattice_f32_st3_n5_unit_resume
+entry: arm_iir_lattice_f32
+params:
+  mode: resume
+  stages: 3
+  block: 5
+  values: unit
+---
+schema: hct/descriptor/1
+name: iir_lattice_f32_st8_n9_unit_resume
+entry: arm_iir_lattice_f32
+params:
+  mode: resume
+  stages: 8
+  block: 9
+  values: unit
+---
+schema: hct/descriptor/1
+name: iir_lattice_f32_st1_n0_wide_init
+entry: arm_iir_lattice_f32
+params:
+  mode: init
+  stages: 1
+  block: 0
+  values: wide
+---
+schema: hct/descriptor/1
+name: iir_lattice_f32_st1_n1_wide_init
+entry: arm_iir_lattice_f32
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: iir_lattice_f32_st2_n4_wide_init
+entry: arm_iir_lattice_f32
+params:
+  mode: init
+  stages: 2
+  block: 4
+  values: wide
+---
+schema: hct/descriptor/1
+name: iir_lattice_f32_st3_n5_wide_init
+entry: arm_iir_lattice_f32
+params:
+  mode: init
+  stages: 3
+  block: 5
+  values: wide
+---
+schema: hct/descriptor/1
+name: iir_lattice_f32_st4_n8_wide_init
+entry: arm_iir_lattice_f32
+params:
+  mode: init
+  stages: 4
+  block: 8
+  values: wide
+---
+schema: hct/descriptor/1
+name: iir_lattice_f32_st5_n9_wide_init
+entry: arm_iir_lattice_f32
+params:
+  mode: init
+  stages: 5
+  block: 9
+  values: wide
+---
+schema: hct/descriptor/1
+name: iir_lattice_f32_st8_n16_wide_init
+entry: arm_iir_lattice_f32
+params:
+  mode: init
+  stages: 8
+  block: 16
+  values: wide
+---
+schema: hct/descriptor/1
+name: iir_lattice_f32_st10_n17_wide_init
+entry: arm_iir_lattice_f32
+params:
+  mode: init
+  stages: 10
+  block: 17
+  values: wide
+---
+schema: hct/descriptor/1
+name: iir_lattice_f32_st1_n1_wide_resume
+entry: arm_iir_lattice_f32
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: iir_lattice_f32_st3_n5_wide_resume
+entry: arm_iir_lattice_f32
+params:
+  mode: resume
+  stages: 3
+  block: 5
+  values: wide
+---
+schema: hct/descriptor/1
+name: iir_lattice_f32_st8_n9_wide_resume
+entry: arm_iir_lattice_f32
+params:
+  mode: resume
+  stages: 8
+  block: 9
+  values: wide
+---
+schema: hct/descriptor/1
+name: iir_lattice_init_f32_st1_n0
+entry: arm_iir_lattice_init_f32
+params:
+  stages: 1
+  block: 0
+---
+schema: hct/descriptor/1
+name: iir_lattice_init_f32_st3_n5
+entry: arm_iir_lattice_init_f32
+params:
+  stages: 3
+  block: 5
+---
+schema: hct/descriptor/1
+name: iir_lattice_init_f32_st8_n16
+entry: arm_iir_lattice_init_f32
+params:
+  stages: 8
+  block: 16
+---
+schema: hct/descriptor/1
+name: iir_lattice_q15_st1_n0_full_init
+entry: arm_iir_lattice_q15
+params:
+  mode: init
+  stages: 1
+  block: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: iir_lattice_q15_st1_n1_full_init
+entry: arm_iir_lattice_q15
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: iir_lattice_q15_st2_n4_full_init
+entry: arm_iir_lattice_q15
+params:
+  mode: init
+  stages: 2
+  block: 4
+  values: full
+---
+schema: hct/descriptor/1
+name: iir_lattice_q15_st3_n5_full_init
+entry: arm_iir_lattice_q15
+params:
+  mode: init
+  stages: 3
+  block: 5
+  values: full
+---
+schema: hct/descriptor/1
+name: iir_lattice_q15_st4_n8_full_init
+entry: arm_iir_lattice_q15
+params:
+  mode: init
+  stages: 4
+  block: 8
+  values: full
+---
+schema: hct/descriptor/1
+name: iir_lattice_q15_st5_n9_full_init
+entry: arm_iir_lattice_q15
+params:
+  mode: init
+  stages: 5
+  block: 9
+  values: full
+---
+schema: hct/descriptor/1
+name: iir_lattice_q15_st8_n16_full_init
+entry: arm_iir_lattice_q15
+params:
+  mode: init
+  stages: 8
+  block: 16
+  values: full
+---
+schema: hct/descriptor/1
+name: iir_lattice_q15_st10_n17_full_init
+entry: arm_iir_lattice_q15
+params:
+  mode: init
+  stages: 10
+  block: 17
+  values: full
+---
+schema: hct/descriptor/1
+name: iir_lattice_q15_st1_n1_full_resume
+entry: arm_iir_lattice_q15
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: iir_lattice_q15_st3_n5_full_resume
+entry: arm_iir_lattice_q15
+params:
+  mode: resume
+  stages: 3
+  block: 5
+  values: full
+---
+schema: hct/descriptor/1
+name: iir_lattice_q15_st8_n9_full_resume
+entry: arm_iir_lattice_q15
+params:
+  mode: resume
+  stages: 8
+  block: 9
+  values: full
+---
+schema: hct/descriptor/1
+name: iir_lattice_q15_st1_n0_small_init
+entry: arm_iir_lattice_q15
+params:
+  mode: init
+  stages: 1
+  block: 0
+  values: small
+---
+schema: hct/descriptor/1
+name: iir_lattice_q15_st1_n1_small_init
+entry: arm_iir_lattice_q15
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: small
+---
+schema: hct/descriptor/1
+name: iir_lattice_q15_st2_n4_small_init
+entry: arm_iir_lattice_q15
+params:
+  mode: init
+  stages: 2
+  block: 4
+  values: small
+---
+schema: hct/descriptor/1
+name: iir_lattice_q15_st3_n5_small_init
+entry: arm_iir_lattice_q15
+params:
+  mode: init
+  stages: 3
+  block: 5
+  values: small
+---
+schema: hct/descriptor/1
+name: iir_lattice_q15_st4_n8_small_init
+entry: arm_iir_lattice_q15
+params:
+  mode: init
+  stages: 4
+  block: 8
+  values: small
+---
+schema: hct/descriptor/1
+name: iir_lattice_q15_st5_n9_small_init
+entry: arm_iir_lattice_q15
+params:
+  mode: init
+  stages: 5
+  block: 9
+  values: small
+---
+schema: hct/descriptor/1
+name: iir_lattice_q15_st8_n16_small_init
+entry: arm_iir_lattice_q15
+params:
+  mode: init
+  stages: 8
+  block: 16
+  values: small
+---
+schema: hct/descriptor/1
+name: iir_lattice_q15_st10_n17_small_init
+entry: arm_iir_lattice_q15
+params:
+  mode: init
+  stages: 10
+  block: 17
+  values: small
+---
+schema: hct/descriptor/1
+name: iir_lattice_q15_st1_n1_small_resume
+entry: arm_iir_lattice_q15
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: small
+---
+schema: hct/descriptor/1
+name: iir_lattice_q15_st3_n5_small_resume
+entry: arm_iir_lattice_q15
+params:
+  mode: resume
+  stages: 3
+  block: 5
+  values: small
+---
+schema: hct/descriptor/1
+name: iir_lattice_q15_st8_n9_small_resume
+entry: arm_iir_lattice_q15
+params:
+  mode: resume
+  stages: 8
+  block: 9
+  values: small
+---
+schema: hct/descriptor/1
+name: iir_lattice_q15_st1_n0_edges_init
+entry: arm_iir_lattice_q15
+params:
+  mode: init
+  stages: 1
+  block: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: iir_lattice_q15_st1_n1_edges_init
+entry: arm_iir_lattice_q15
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: iir_lattice_q15_st2_n4_edges_init
+entry: arm_iir_lattice_q15
+params:
+  mode: init
+  stages: 2
+  block: 4
+  values: edges
+---
+schema: hct/descriptor/1
+name: iir_lattice_q15_st3_n5_edges_init
+entry: arm_iir_lattice_q15
+params:
+  mode: init
+  stages: 3
+  block: 5
+  values: edges
+---
+schema: hct/descriptor/1
+name: iir_lattice_q15_st4_n8_edges_init
+entry: arm_iir_lattice_q15
+params:
+  mode: init
+  stages: 4
+  block: 8
+  values: edges
+---
+schema: hct/descriptor/1
+name: iir_lattice_q15_st5_n9_edges_init
+entry: arm_iir_lattice_q15
+params:
+  mode: init
+  stages: 5
+  block: 9
+  values: edges
+---
+schema: hct/descriptor/1
+name: iir_lattice_q15_st8_n16_edges_init
+entry: arm_iir_lattice_q15
+params:
+  mode: init
+  stages: 8
+  block: 16
+  values: edges
+---
+schema: hct/descriptor/1
+name: iir_lattice_q15_st10_n17_edges_init
+entry: arm_iir_lattice_q15
+params:
+  mode: init
+  stages: 10
+  block: 17
+  values: edges
+---
+schema: hct/descriptor/1
+name: iir_lattice_q15_st1_n1_edges_resume
+entry: arm_iir_lattice_q15
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: iir_lattice_q15_st3_n5_edges_resume
+entry: arm_iir_lattice_q15
+params:
+  mode: resume
+  stages: 3
+  block: 5
+  values: edges
+---
+schema: hct/descriptor/1
+name: iir_lattice_q15_st8_n9_edges_resume
+entry: arm_iir_lattice_q15
+params:
+  mode: resume
+  stages: 8
+  block: 9
+  values: edges
+---
+schema: hct/descriptor/1
+name: iir_lattice_init_q15_st1_n0
+entry: arm_iir_lattice_init_q15
+params:
+  stages: 1
+  block: 0
+---
+schema: hct/descriptor/1
+name: iir_lattice_init_q15_st3_n5
+entry: arm_iir_lattice_init_q15
+params:
+  stages: 3
+  block: 5
+---
+schema: hct/descriptor/1
+name: iir_lattice_init_q15_st8_n16
+entry: arm_iir_lattice_init_q15
+params:
+  stages: 8
+  block: 16
+---
+schema: hct/descriptor/1
+name: iir_lattice_q31_st1_n0_full_init
+entry: arm_iir_lattice_q31
+params:
+  mode: init
+  stages: 1
+  block: 0
+  values: full
+---
+schema: hct/descriptor/1
+name: iir_lattice_q31_st1_n1_full_init
+entry: arm_iir_lattice_q31
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: iir_lattice_q31_st2_n4_full_init
+entry: arm_iir_lattice_q31
+params:
+  mode: init
+  stages: 2
+  block: 4
+  values: full
+---
+schema: hct/descriptor/1
+name: iir_lattice_q31_st3_n5_full_init
+entry: arm_iir_lattice_q31
+params:
+  mode: init
+  stages: 3
+  block: 5
+  values: full
+---
+schema: hct/descriptor/1
+name: iir_lattice_q31_st4_n8_full_init
+entry: arm_iir_lattice_q31
+params:
+  mode: init
+  stages: 4
+  block: 8
+  values: full
+---
+schema: hct/descriptor/1
+name: iir_lattice_q31_st5_n9_full_init
+entry: arm_iir_lattice_q31
+params:
+  mode: init
+  stages: 5
+  block: 9
+  values: full
+---
+schema: hct/descriptor/1
+name: iir_lattice_q31_st8_n16_full_init
+entry: arm_iir_lattice_q31
+params:
+  mode: init
+  stages: 8
+  block: 16
+  values: full
+---
+schema: hct/descriptor/1
+name: iir_lattice_q31_st10_n17_full_init
+entry: arm_iir_lattice_q31
+params:
+  mode: init
+  stages: 10
+  block: 17
+  values: full
+---
+schema: hct/descriptor/1
+name: iir_lattice_q31_st1_n1_full_resume
+entry: arm_iir_lattice_q31
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: iir_lattice_q31_st3_n5_full_resume
+entry: arm_iir_lattice_q31
+params:
+  mode: resume
+  stages: 3
+  block: 5
+  values: full
+---
+schema: hct/descriptor/1
+name: iir_lattice_q31_st8_n9_full_resume
+entry: arm_iir_lattice_q31
+params:
+  mode: resume
+  stages: 8
+  block: 9
+  values: full
+---
+schema: hct/descriptor/1
+name: iir_lattice_q31_st1_n0_small_init
+entry: arm_iir_lattice_q31
+params:
+  mode: init
+  stages: 1
+  block: 0
+  values: small
+---
+schema: hct/descriptor/1
+name: iir_lattice_q31_st1_n1_small_init
+entry: arm_iir_lattice_q31
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: small
+---
+schema: hct/descriptor/1
+name: iir_lattice_q31_st2_n4_small_init
+entry: arm_iir_lattice_q31
+params:
+  mode: init
+  stages: 2
+  block: 4
+  values: small
+---
+schema: hct/descriptor/1
+name: iir_lattice_q31_st3_n5_small_init
+entry: arm_iir_lattice_q31
+params:
+  mode: init
+  stages: 3
+  block: 5
+  values: small
+---
+schema: hct/descriptor/1
+name: iir_lattice_q31_st4_n8_small_init
+entry: arm_iir_lattice_q31
+params:
+  mode: init
+  stages: 4
+  block: 8
+  values: small
+---
+schema: hct/descriptor/1
+name: iir_lattice_q31_st5_n9_small_init
+entry: arm_iir_lattice_q31
+params:
+  mode: init
+  stages: 5
+  block: 9
+  values: small
+---
+schema: hct/descriptor/1
+name: iir_lattice_q31_st8_n16_small_init
+entry: arm_iir_lattice_q31
+params:
+  mode: init
+  stages: 8
+  block: 16
+  values: small
+---
+schema: hct/descriptor/1
+name: iir_lattice_q31_st10_n17_small_init
+entry: arm_iir_lattice_q31
+params:
+  mode: init
+  stages: 10
+  block: 17
+  values: small
+---
+schema: hct/descriptor/1
+name: iir_lattice_q31_st1_n1_small_resume
+entry: arm_iir_lattice_q31
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: small
+---
+schema: hct/descriptor/1
+name: iir_lattice_q31_st3_n5_small_resume
+entry: arm_iir_lattice_q31
+params:
+  mode: resume
+  stages: 3
+  block: 5
+  values: small
+---
+schema: hct/descriptor/1
+name: iir_lattice_q31_st8_n9_small_resume
+entry: arm_iir_lattice_q31
+params:
+  mode: resume
+  stages: 8
+  block: 9
+  values: small
+---
+schema: hct/descriptor/1
+name: iir_lattice_q31_st1_n0_edges_init
+entry: arm_iir_lattice_q31
+params:
+  mode: init
+  stages: 1
+  block: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: iir_lattice_q31_st1_n1_edges_init
+entry: arm_iir_lattice_q31
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: iir_lattice_q31_st2_n4_edges_init
+entry: arm_iir_lattice_q31
+params:
+  mode: init
+  stages: 2
+  block: 4
+  values: edges
+---
+schema: hct/descriptor/1
+name: iir_lattice_q31_st3_n5_edges_init
+entry: arm_iir_lattice_q31
+params:
+  mode: init
+  stages: 3
+  block: 5
+  values: edges
+---
+schema: hct/descriptor/1
+name: iir_lattice_q31_st4_n8_edges_init
+entry: arm_iir_lattice_q31
+params:
+  mode: init
+  stages: 4
+  block: 8
+  values: edges
+---
+schema: hct/descriptor/1
+name: iir_lattice_q31_st5_n9_edges_init
+entry: arm_iir_lattice_q31
+params:
+  mode: init
+  stages: 5
+  block: 9
+  values: edges
+---
+schema: hct/descriptor/1
+name: iir_lattice_q31_st8_n16_edges_init
+entry: arm_iir_lattice_q31
+params:
+  mode: init
+  stages: 8
+  block: 16
+  values: edges
+---
+schema: hct/descriptor/1
+name: iir_lattice_q31_st10_n17_edges_init
+entry: arm_iir_lattice_q31
+params:
+  mode: init
+  stages: 10
+  block: 17
+  values: edges
+---
+schema: hct/descriptor/1
+name: iir_lattice_q31_st1_n1_edges_resume
+entry: arm_iir_lattice_q31
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: iir_lattice_q31_st3_n5_edges_resume
+entry: arm_iir_lattice_q31
+params:
+  mode: resume
+  stages: 3
+  block: 5
+  values: edges
+---
+schema: hct/descriptor/1
+name: iir_lattice_q31_st8_n9_edges_resume
+entry: arm_iir_lattice_q31
+params:
+  mode: resume
+  stages: 8
+  block: 9
+  values: edges
+---
+schema: hct/descriptor/1
+name: iir_lattice_init_q31_st1_n0
+entry: arm_iir_lattice_init_q31
+params:
+  stages: 1
+  block: 0
+---
+schema: hct/descriptor/1
+name: iir_lattice_init_q31_st3_n5
+entry: arm_iir_lattice_init_q31
+params:
+  stages: 3
+  block: 5
+---
+schema: hct/descriptor/1
+name: iir_lattice_init_q31_st8_n16
+entry: arm_iir_lattice_init_q31
+params:
+  stages: 8
+  block: 16

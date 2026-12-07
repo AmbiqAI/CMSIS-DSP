@@ -1,0 +1,251 @@
+schema: hct/descriptor/1
+name: levinson_durbin_f32_p1_white
+entry: arm_levinson_durbin_f32
+params:
+  order: 1
+  values: white
+---
+schema: hct/descriptor/1
+name: levinson_durbin_f32_p2_white
+entry: arm_levinson_durbin_f32
+params:
+  order: 2
+  values: white
+---
+schema: hct/descriptor/1
+name: levinson_durbin_f32_p3_white
+entry: arm_levinson_durbin_f32
+params:
+  order: 3
+  values: white
+---
+schema: hct/descriptor/1
+name: levinson_durbin_f32_p4_white
+entry: arm_levinson_durbin_f32
+params:
+  order: 4
+  values: white
+---
+schema: hct/descriptor/1
+name: levinson_durbin_f32_p5_white
+entry: arm_levinson_durbin_f32
+params:
+  order: 5
+  values: white
+---
+schema: hct/descriptor/1
+name: levinson_durbin_f32_p7_white
+entry: arm_levinson_durbin_f32
+params:
+  order: 7
+  values: white
+---
+schema: hct/descriptor/1
+name: levinson_durbin_f32_p8_white
+entry: arm_levinson_durbin_f32
+params:
+  order: 8
+  values: white
+---
+schema: hct/descriptor/1
+name: levinson_durbin_f32_p9_white
+entry: arm_levinson_durbin_f32
+params:
+  order: 9
+  values: white
+---
+schema: hct/descriptor/1
+name: levinson_durbin_f32_p16_white
+entry: arm_levinson_durbin_f32
+params:
+  order: 16
+  values: white
+---
+schema: hct/descriptor/1
+name: levinson_durbin_f32_p1_colored
+entry: arm_levinson_durbin_f32
+params:
+  order: 1
+  values: colored
+---
+schema: hct/descriptor/1
+name: levinson_durbin_f32_p2_colored
+entry: arm_levinson_durbin_f32
+params:
+  order: 2
+  values: colored
+---
+schema: hct/descriptor/1
+name: levinson_durbin_f32_p3_colored
+entry: arm_levinson_durbin_f32
+params:
+  order: 3
+  values: colored
+---
+schema: hct/descriptor/1
+name: levinson_durbin_f32_p4_colored
+entry: arm_levinson_durbin_f32
+params:
+  order: 4
+  values: colored
+---
+schema: hct/descriptor/1
+name: levinson_durbin_f32_p5_colored
+entry: arm_levinson_durbin_f32
+params:
+  order: 5
+  values: colored
+---
+schema: hct/descriptor/1
+name: levinson_durbin_f32_p7_colored
+entry: arm_levinson_durbin_f32
+params:
+  order: 7
+  values: colored
+---
+schema: hct/descriptor/1
+name: levinson_durbin_f32_p8_colored
+entry: arm_levinson_durbin_f32
+params:
+  order: 8
+  values: colored
+---
+schema: hct/descriptor/1
+name: levinson_durbin_f32_p9_colored
+entry: arm_levinson_durbin_f32
+params:
+  order: 9
+  values: colored
+---
+schema: hct/descriptor/1
+name: levinson_durbin_f32_p16_colored
+entry: arm_levinson_durbin_f32
+params:
+  order: 16
+  values: colored
+---
+schema: hct/descriptor/1
+name: levinson_durbin_q31_p1_white
+entry: arm_levinson_durbin_q31
+params:
+  order: 1
+  values: white
+---
+schema: hct/descriptor/1
+name: levinson_durbin_q31_p2_white
+entry: arm_levinson_durbin_q31
+params:
+  order: 2
+  values: white
+---
+schema: hct/descriptor/1
+name: levinson_durbin_q31_p3_white
+entry: arm_levinson_durbin_q31
+params:
+  order: 3
+  values: white
+---
+schema: hct/descriptor/1
+name: levinson_durbin_q31_p4_white
+entry: arm_levinson_durbin_q31
+params:
+  order: 4
+  values: white
+---
+schema: hct/descriptor/1
+name: levinson_durbin_q31_p5_white
+entry: arm_levinson_durbin_q31
+params:
+  order: 5
+  values: white
+---
+schema: hct/descriptor/1
+name: levinson_durbin_q31_p7_white
+entry: arm_levinson_durbin_q31
+params:
+  order: 7
+  values: white
+---
+schema: hct/descriptor/1
+name: levinson_durbin_q31_p8_white
+entry: arm_levinson_durbin_q31
+params:
+  order: 8
+  values: white
+---
+schema: hct/descriptor/1
+name: levinson_durbin_q31_p9_white
+entry: arm_levinson_durbin_q31
+params:
+  order: 9
+  values: white
+---
+schema: hct/descriptor/1
+name: levinson_durbin_q31_p16_white
+entry: arm_levinson_durbin_q31
+params:
+  order: 16
+  values: white
+---
+schema: hct/descriptor/1
+name: levinson_durbin_q31_p1_colored
+entry: arm_levinson_durbin_q31
+params:
+  order: 1
+  values: colored
+---
+schema: hct/descriptor/1
+name: levinson_durbin_q31_p2_colored
+entry: arm_levinson_durbin_q31
+params:
+  order: 2
+  values: colored
+---
+schema: hct/descriptor/1
+name: levinson_durbin_q31_p3_colored
+entry: arm_levinson_durbin_q31
+params:
+  order: 3
+  values: colored
+---
+schema: hct/descriptor/1
+name: levinson_durbin_q31_p4_colored
+entry: arm_levinson_durbin_q31
+params:
+  order: 4
+  values: colored
+---
+schema: hct/descriptor/1
+name: levinson_durbin_q31_p5_colored
+entry: arm_levinson_durbin_q31
+params:
+  order: 5
+  values: colored
+---
+schema: hct/descriptor/1
+name: levinson_durbin_q31_p7_colored
+entry: arm_levinson_durbin_q31
+params:
+  order: 7
+  values: colored
+---
+schema: hct/descriptor/1
+name: levinson_durbin_q31_p8_colored
+entry: arm_levinson_durbin_q31
+params:
+  order: 8
+  values: colored
+---
+schema: hct/descriptor/1
+name: levinson_durbin_q31_p9_colored
+entry: arm_levinson_durbin_q31
+params:
+  order: 9
+  values: colored
+---
+schema: hct/descriptor/1
+name: levinson_durbin_q31_p16_colored
+entry: arm_levinson_durbin_q31
+params:
+  order: 16
+  values: colored

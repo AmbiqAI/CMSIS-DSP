@@ -1,0 +1,809 @@
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f32_st1_n0_unit_init
+entry: arm_biquad_cascade_df2T_f32
+params:
+  mode: init
+  stages: 1
+  block: 0
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f32_st1_n1_unit_init
+entry: arm_biquad_cascade_df2T_f32
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f32_st1_n4_unit_init
+entry: arm_biquad_cascade_df2T_f32
+params:
+  mode: init
+  stages: 1
+  block: 4
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f32_st2_n3_unit_init
+entry: arm_biquad_cascade_df2T_f32
+params:
+  mode: init
+  stages: 2
+  block: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f32_st2_n8_unit_init
+entry: arm_biquad_cascade_df2T_f32
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f32_st3_n5_unit_init
+entry: arm_biquad_cascade_df2T_f32
+params:
+  mode: init
+  stages: 3
+  block: 5
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f32_st1_n16_unit_init
+entry: arm_biquad_cascade_df2T_f32
+params:
+  mode: init
+  stages: 1
+  block: 16
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f32_st4_n17_unit_init
+entry: arm_biquad_cascade_df2T_f32
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f32_st2_n33_unit_init
+entry: arm_biquad_cascade_df2T_f32
+params:
+  mode: init
+  stages: 2
+  block: 33
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f32_st1_n1_unit_resume
+entry: arm_biquad_cascade_df2T_f32
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f32_st2_n3_unit_resume
+entry: arm_biquad_cascade_df2T_f32
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f32_st1_n4_unit_resume
+entry: arm_biquad_cascade_df2T_f32
+params:
+  mode: resume
+  stages: 1
+  block: 4
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f32_st3_n9_unit_resume
+entry: arm_biquad_cascade_df2T_f32
+params:
+  mode: resume
+  stages: 3
+  block: 9
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f32_st2_n18_unit_resume
+entry: arm_biquad_cascade_df2T_f32
+params:
+  mode: resume
+  stages: 2
+  block: 18
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f32_st1_n0_wide_init
+entry: arm_biquad_cascade_df2T_f32
+params:
+  mode: init
+  stages: 1
+  block: 0
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f32_st1_n1_wide_init
+entry: arm_biquad_cascade_df2T_f32
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f32_st1_n4_wide_init
+entry: arm_biquad_cascade_df2T_f32
+params:
+  mode: init
+  stages: 1
+  block: 4
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f32_st2_n3_wide_init
+entry: arm_biquad_cascade_df2T_f32
+params:
+  mode: init
+  stages: 2
+  block: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f32_st2_n8_wide_init
+entry: arm_biquad_cascade_df2T_f32
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f32_st3_n5_wide_init
+entry: arm_biquad_cascade_df2T_f32
+params:
+  mode: init
+  stages: 3
+  block: 5
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f32_st1_n16_wide_init
+entry: arm_biquad_cascade_df2T_f32
+params:
+  mode: init
+  stages: 1
+  block: 16
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f32_st4_n17_wide_init
+entry: arm_biquad_cascade_df2T_f32
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f32_st2_n33_wide_init
+entry: arm_biquad_cascade_df2T_f32
+params:
+  mode: init
+  stages: 2
+  block: 33
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f32_st1_n1_wide_resume
+entry: arm_biquad_cascade_df2T_f32
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f32_st2_n3_wide_resume
+entry: arm_biquad_cascade_df2T_f32
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f32_st1_n4_wide_resume
+entry: arm_biquad_cascade_df2T_f32
+params:
+  mode: resume
+  stages: 1
+  block: 4
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f32_st3_n9_wide_resume
+entry: arm_biquad_cascade_df2T_f32
+params:
+  mode: resume
+  stages: 3
+  block: 9
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f32_st2_n18_wide_resume
+entry: arm_biquad_cascade_df2T_f32
+params:
+  mode: resume
+  stages: 2
+  block: 18
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f64_st1_n0_unit_init
+entry: arm_biquad_cascade_df2T_f64
+params:
+  mode: init
+  stages: 1
+  block: 0
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f64_st1_n1_unit_init
+entry: arm_biquad_cascade_df2T_f64
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f64_st1_n4_unit_init
+entry: arm_biquad_cascade_df2T_f64
+params:
+  mode: init
+  stages: 1
+  block: 4
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f64_st2_n3_unit_init
+entry: arm_biquad_cascade_df2T_f64
+params:
+  mode: init
+  stages: 2
+  block: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f64_st2_n8_unit_init
+entry: arm_biquad_cascade_df2T_f64
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f64_st3_n5_unit_init
+entry: arm_biquad_cascade_df2T_f64
+params:
+  mode: init
+  stages: 3
+  block: 5
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f64_st1_n16_unit_init
+entry: arm_biquad_cascade_df2T_f64
+params:
+  mode: init
+  stages: 1
+  block: 16
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f64_st4_n17_unit_init
+entry: arm_biquad_cascade_df2T_f64
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f64_st2_n33_unit_init
+entry: arm_biquad_cascade_df2T_f64
+params:
+  mode: init
+  stages: 2
+  block: 33
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f64_st1_n1_unit_resume
+entry: arm_biquad_cascade_df2T_f64
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f64_st2_n3_unit_resume
+entry: arm_biquad_cascade_df2T_f64
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f64_st1_n4_unit_resume
+entry: arm_biquad_cascade_df2T_f64
+params:
+  mode: resume
+  stages: 1
+  block: 4
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f64_st3_n9_unit_resume
+entry: arm_biquad_cascade_df2T_f64
+params:
+  mode: resume
+  stages: 3
+  block: 9
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f64_st2_n18_unit_resume
+entry: arm_biquad_cascade_df2T_f64
+params:
+  mode: resume
+  stages: 2
+  block: 18
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f64_st1_n0_wide_init
+entry: arm_biquad_cascade_df2T_f64
+params:
+  mode: init
+  stages: 1
+  block: 0
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f64_st1_n1_wide_init
+entry: arm_biquad_cascade_df2T_f64
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f64_st1_n4_wide_init
+entry: arm_biquad_cascade_df2T_f64
+params:
+  mode: init
+  stages: 1
+  block: 4
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f64_st2_n3_wide_init
+entry: arm_biquad_cascade_df2T_f64
+params:
+  mode: init
+  stages: 2
+  block: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f64_st2_n8_wide_init
+entry: arm_biquad_cascade_df2T_f64
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f64_st3_n5_wide_init
+entry: arm_biquad_cascade_df2T_f64
+params:
+  mode: init
+  stages: 3
+  block: 5
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f64_st1_n16_wide_init
+entry: arm_biquad_cascade_df2T_f64
+params:
+  mode: init
+  stages: 1
+  block: 16
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f64_st4_n17_wide_init
+entry: arm_biquad_cascade_df2T_f64
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f64_st2_n33_wide_init
+entry: arm_biquad_cascade_df2T_f64
+params:
+  mode: init
+  stages: 2
+  block: 33
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f64_st1_n1_wide_resume
+entry: arm_biquad_cascade_df2T_f64
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f64_st2_n3_wide_resume
+entry: arm_biquad_cascade_df2T_f64
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f64_st1_n4_wide_resume
+entry: arm_biquad_cascade_df2T_f64
+params:
+  mode: resume
+  stages: 1
+  block: 4
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f64_st3_n9_wide_resume
+entry: arm_biquad_cascade_df2T_f64
+params:
+  mode: resume
+  stages: 3
+  block: 9
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_f64_st2_n18_wide_resume
+entry: arm_biquad_cascade_df2T_f64
+params:
+  mode: resume
+  stages: 2
+  block: 18
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_stereo_df2t_f32_st1_n0_unit_init
+entry: arm_biquad_cascade_stereo_df2T_f32
+params:
+  mode: init
+  stages: 1
+  block: 0
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_stereo_df2t_f32_st1_n1_unit_init
+entry: arm_biquad_cascade_stereo_df2T_f32
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_stereo_df2t_f32_st1_n4_unit_init
+entry: arm_biquad_cascade_stereo_df2T_f32
+params:
+  mode: init
+  stages: 1
+  block: 4
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_stereo_df2t_f32_st2_n3_unit_init
+entry: arm_biquad_cascade_stereo_df2T_f32
+params:
+  mode: init
+  stages: 2
+  block: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_stereo_df2t_f32_st2_n8_unit_init
+entry: arm_biquad_cascade_stereo_df2T_f32
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_stereo_df2t_f32_st3_n5_unit_init
+entry: arm_biquad_cascade_stereo_df2T_f32
+params:
+  mode: init
+  stages: 3
+  block: 5
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_stereo_df2t_f32_st1_n16_unit_init
+entry: arm_biquad_cascade_stereo_df2T_f32
+params:
+  mode: init
+  stages: 1
+  block: 16
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_stereo_df2t_f32_st4_n17_unit_init
+entry: arm_biquad_cascade_stereo_df2T_f32
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_stereo_df2t_f32_st2_n33_unit_init
+entry: arm_biquad_cascade_stereo_df2T_f32
+params:
+  mode: init
+  stages: 2
+  block: 33
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_stereo_df2t_f32_st1_n1_unit_resume
+entry: arm_biquad_cascade_stereo_df2T_f32
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_stereo_df2t_f32_st2_n3_unit_resume
+entry: arm_biquad_cascade_stereo_df2T_f32
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_stereo_df2t_f32_st1_n4_unit_resume
+entry: arm_biquad_cascade_stereo_df2T_f32
+params:
+  mode: resume
+  stages: 1
+  block: 4
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_stereo_df2t_f32_st3_n9_unit_resume
+entry: arm_biquad_cascade_stereo_df2T_f32
+params:
+  mode: resume
+  stages: 3
+  block: 9
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_stereo_df2t_f32_st2_n18_unit_resume
+entry: arm_biquad_cascade_stereo_df2T_f32
+params:
+  mode: resume
+  stages: 2
+  block: 18
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_stereo_df2t_f32_st1_n0_wide_init
+entry: arm_biquad_cascade_stereo_df2T_f32
+params:
+  mode: init
+  stages: 1
+  block: 0
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_stereo_df2t_f32_st1_n1_wide_init
+entry: arm_biquad_cascade_stereo_df2T_f32
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_stereo_df2t_f32_st1_n4_wide_init
+entry: arm_biquad_cascade_stereo_df2T_f32
+params:
+  mode: init
+  stages: 1
+  block: 4
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_stereo_df2t_f32_st2_n3_wide_init
+entry: arm_biquad_cascade_stereo_df2T_f32
+params:
+  mode: init
+  stages: 2
+  block: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_stereo_df2t_f32_st2_n8_wide_init
+entry: arm_biquad_cascade_stereo_df2T_f32
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_stereo_df2t_f32_st3_n5_wide_init
+entry: arm_biquad_cascade_stereo_df2T_f32
+params:
+  mode: init
+  stages: 3
+  block: 5
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_stereo_df2t_f32_st1_n16_wide_init
+entry: arm_biquad_cascade_stereo_df2T_f32
+params:
+  mode: init
+  stages: 1
+  block: 16
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_stereo_df2t_f32_st4_n17_wide_init
+entry: arm_biquad_cascade_stereo_df2T_f32
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_stereo_df2t_f32_st2_n33_wide_init
+entry: arm_biquad_cascade_stereo_df2T_f32
+params:
+  mode: init
+  stages: 2
+  block: 33
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_stereo_df2t_f32_st1_n1_wide_resume
+entry: arm_biquad_cascade_stereo_df2T_f32
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_stereo_df2t_f32_st2_n3_wide_resume
+entry: arm_biquad_cascade_stereo_df2T_f32
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_stereo_df2t_f32_st1_n4_wide_resume
+entry: arm_biquad_cascade_stereo_df2T_f32
+params:
+  mode: resume
+  stages: 1
+  block: 4
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_stereo_df2t_f32_st3_n9_wide_resume
+entry: arm_biquad_cascade_stereo_df2T_f32
+params:
+  mode: resume
+  stages: 3
+  block: 9
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_stereo_df2t_f32_st2_n18_wide_resume
+entry: arm_biquad_cascade_stereo_df2T_f32
+params:
+  mode: resume
+  stages: 2
+  block: 18
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_init_f32_st1
+entry: arm_biquad_cascade_df2T_init_f32
+params:
+  stages: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_init_f32_st3
+entry: arm_biquad_cascade_df2T_init_f32
+params:
+  stages: 3
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_init_f32_st8
+entry: arm_biquad_cascade_df2T_init_f32
+params:
+  stages: 8
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_init_f64_st1
+entry: arm_biquad_cascade_df2T_init_f64
+params:
+  stages: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_init_f64_st3
+entry: arm_biquad_cascade_df2T_init_f64
+params:
+  stages: 3
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df2t_init_f64_st8
+entry: arm_biquad_cascade_df2T_init_f64
+params:
+  stages: 8
+---
+schema: hct/descriptor/1
+name: biquad_cascade_stereo_df2t_init_f32_st1
+entry: arm_biquad_cascade_stereo_df2T_init_f32
+params:
+  stages: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_stereo_df2t_init_f32_st3
+entry: arm_biquad_cascade_stereo_df2T_init_f32
+params:
+  stages: 3
+---
+schema: hct/descriptor/1
+name: biquad_cascade_stereo_df2t_init_f32_st8
+entry: arm_biquad_cascade_stereo_df2T_init_f32
+params:
+  stages: 8

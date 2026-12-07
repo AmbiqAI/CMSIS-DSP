@@ -37,6 +37,7 @@ F16_PRODUCT_SUM = {"__fp16": 2050, "_Float16": 2048}
 # The kernels whose Helium paths the helium-order build stands for (HOST_REFERENCE_HELIUM_ORDER_KERNELS).
 FIXED_FFT_KERNELS = ["arm_cfft_q15", "arm_cfft_q31", "arm_rfft_q15", "arm_rfft_q31"]
 HELIUM_ORDER_KERNELS = ["arm_cmplx_mult_cmplx_f32", "arm_mat_cmplx_mult_f32", "arm_mat_vec_mult_f32",
+                        "arm_biquad_cascade_df1_f32",
                         *FIXED_FFT_KERNELS]
 PATH_MACROS = ["ARM_MATH_DSP", "ARM_MATH_MVEI", "ARM_MATH_MVEF", "ARM_MATH_HELIUM", "ARM_MATH_MVE_FLOAT16",
                "ARM_MATH_AUTOVECTORIZE", "ARM_MATH_NEON", "ARM_MATH_NEON_EXPERIMENTAL", "ARM_MATH_NEON_FLOAT16",
