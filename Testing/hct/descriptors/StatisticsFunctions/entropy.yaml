@@ -1,0 +1,384 @@
+schema: hct/descriptor/1
+name: entropy_f16_n0_prob
+entry: arm_entropy_f16
+params:
+  n: 0
+  values: prob
+---
+schema: hct/descriptor/1
+name: entropy_f16_n1_prob
+entry: arm_entropy_f16
+params:
+  n: 1
+  values: prob
+---
+schema: hct/descriptor/1
+name: entropy_f16_n7_prob
+entry: arm_entropy_f16
+params:
+  n: 7
+  values: prob
+---
+schema: hct/descriptor/1
+name: entropy_f16_n1_dist
+entry: arm_entropy_f16
+params:
+  n: 1
+  values: dist
+---
+schema: hct/descriptor/1
+name: entropy_f16_n7_dist
+entry: arm_entropy_f16
+params:
+  n: 7
+  values: dist
+---
+schema: hct/descriptor/1
+name: entropy_f16_n1_spread
+entry: arm_entropy_f16
+params:
+  n: 1
+  values: spread
+---
+schema: hct/descriptor/1
+name: entropy_f16_n7_spread
+entry: arm_entropy_f16
+params:
+  n: 7
+  values: spread
+---
+schema: hct/descriptor/1
+name: entropy_f16_n1_ones
+entry: arm_entropy_f16
+params:
+  n: 1
+  values: ones
+---
+schema: hct/descriptor/1
+name: entropy_f16_n7_ones
+entry: arm_entropy_f16
+params:
+  n: 7
+  values: ones
+---
+schema: hct/descriptor/1
+name: entropy_f32_n0_prob
+entry: arm_entropy_f32
+params:
+  n: 0
+  values: prob
+---
+schema: hct/descriptor/1
+name: entropy_f32_n1_prob
+entry: arm_entropy_f32
+params:
+  n: 1
+  values: prob
+---
+schema: hct/descriptor/1
+name: entropy_f32_n3_prob
+entry: arm_entropy_f32
+params:
+  n: 3
+  values: prob
+---
+schema: hct/descriptor/1
+name: entropy_f32_n4_prob
+entry: arm_entropy_f32
+params:
+  n: 4
+  values: prob
+---
+schema: hct/descriptor/1
+name: entropy_f32_n5_prob
+entry: arm_entropy_f32
+params:
+  n: 5
+  values: prob
+---
+schema: hct/descriptor/1
+name: entropy_f32_n19_prob
+entry: arm_entropy_f32
+params:
+  n: 19
+  values: prob
+---
+schema: hct/descriptor/1
+name: entropy_f32_n255_prob
+entry: arm_entropy_f32
+params:
+  n: 255
+  values: prob
+---
+schema: hct/descriptor/1
+name: entropy_f32_n1_dist
+entry: arm_entropy_f32
+params:
+  n: 1
+  values: dist
+---
+schema: hct/descriptor/1
+name: entropy_f32_n3_dist
+entry: arm_entropy_f32
+params:
+  n: 3
+  values: dist
+---
+schema: hct/descriptor/1
+name: entropy_f32_n4_dist
+entry: arm_entropy_f32
+params:
+  n: 4
+  values: dist
+---
+schema: hct/descriptor/1
+name: entropy_f32_n5_dist
+entry: arm_entropy_f32
+params:
+  n: 5
+  values: dist
+---
+schema: hct/descriptor/1
+name: entropy_f32_n19_dist
+entry: arm_entropy_f32
+params:
+  n: 19
+  values: dist
+---
+schema: hct/descriptor/1
+name: entropy_f32_n255_dist
+entry: arm_entropy_f32
+params:
+  n: 255
+  values: dist
+---
+schema: hct/descriptor/1
+name: entropy_f32_n1_spread
+entry: arm_entropy_f32
+params:
+  n: 1
+  values: spread
+---
+schema: hct/descriptor/1
+name: entropy_f32_n3_spread
+entry: arm_entropy_f32
+params:
+  n: 3
+  values: spread
+---
+schema: hct/descriptor/1
+name: entropy_f32_n4_spread
+entry: arm_entropy_f32
+params:
+  n: 4
+  values: spread
+---
+schema: hct/descriptor/1
+name: entropy_f32_n5_spread
+entry: arm_entropy_f32
+params:
+  n: 5
+  values: spread
+---
+schema: hct/descriptor/1
+name: entropy_f32_n19_spread
+entry: arm_entropy_f32
+params:
+  n: 19
+  values: spread
+---
+schema: hct/descriptor/1
+name: entropy_f32_n255_spread
+entry: arm_entropy_f32
+params:
+  n: 255
+  values: spread
+---
+schema: hct/descriptor/1
+name: entropy_f32_n1_ones
+entry: arm_entropy_f32
+params:
+  n: 1
+  values: ones
+---
+schema: hct/descriptor/1
+name: entropy_f32_n3_ones
+entry: arm_entropy_f32
+params:
+  n: 3
+  values: ones
+---
+schema: hct/descriptor/1
+name: entropy_f32_n4_ones
+entry: arm_entropy_f32
+params:
+  n: 4
+  values: ones
+---
+schema: hct/descriptor/1
+name: entropy_f32_n5_ones
+entry: arm_entropy_f32
+params:
+  n: 5
+  values: ones
+---
+schema: hct/descriptor/1
+name: entropy_f32_n19_ones
+entry: arm_entropy_f32
+params:
+  n: 19
+  values: ones
+---
+schema: hct/descriptor/1
+name: entropy_f32_n255_ones
+entry: arm_entropy_f32
+params:
+  n: 255
+  values: ones
+---
+schema: hct/descriptor/1
+name: entropy_f64_n0_prob
+entry: arm_entropy_f64
+params:
+  n: 0
+  values: prob
+---
+schema: hct/descriptor/1
+name: entropy_f64_n1_prob
+entry: arm_entropy_f64
+params:
+  n: 1
+  values: prob
+---
+schema: hct/descriptor/1
+name: entropy_f64_n2_prob
+entry: arm_entropy_f64
+params:
+  n: 2
+  values: prob
+---
+schema: hct/descriptor/1
+name: entropy_f64_n3_prob
+entry: arm_entropy_f64
+params:
+  n: 3
+  values: prob
+---
+schema: hct/descriptor/1
+name: entropy_f64_n11_prob
+entry: arm_entropy_f64
+params:
+  n: 11
+  values: prob
+---
+schema: hct/descriptor/1
+name: entropy_f64_n255_prob
+entry: arm_entropy_f64
+params:
+  n: 255
+  values: prob
+---
+schema: hct/descriptor/1
+name: entropy_f64_n1_dist
+entry: arm_entropy_f64
+params:
+  n: 1
+  values: dist
+---
+schema: hct/descriptor/1
+name: entropy_f64_n2_dist
+entry: arm_entropy_f64
+params:
+  n: 2
+  values: dist
+---
+schema: hct/descriptor/1
+name: entropy_f64_n3_dist
+entry: arm_entropy_f64
+params:
+  n: 3
+  values: dist
+---
+schema: hct/descriptor/1
+name: entropy_f64_n11_dist
+entry: arm_entropy_f64
+params:
+  n: 11
+  values: dist
+---
+schema: hct/descriptor/1
+name: entropy_f64_n255_dist
+entry: arm_entropy_f64
+params:
+  n: 255
+  values: dist
+---
+schema: hct/descriptor/1
+name: entropy_f64_n1_spread
+entry: arm_entropy_f64
+params:
+  n: 1
+  values: spread
+---
+schema: hct/descriptor/1
+name: entropy_f64_n2_spread
+entry: arm_entropy_f64
+params:
+  n: 2
+  values: spread
+---
+schema: hct/descriptor/1
+name: entropy_f64_n3_spread
+entry: arm_entropy_f64
+params:
+  n: 3
+  values: spread
+---
+schema: hct/descriptor/1
+name: entropy_f64_n11_spread
+entry: arm_entropy_f64
+params:
+  n: 11
+  values: spread
+---
+schema: hct/descriptor/1
+name: entropy_f64_n255_spread
+entry: arm_entropy_f64
+params:
+  n: 255
+  values: spread
+---
+schema: hct/descriptor/1
+name: entropy_f64_n1_ones
+entry: arm_entropy_f64
+params:
+  n: 1
+  values: ones
+---
+schema: hct/descriptor/1
+name: entropy_f64_n2_ones
+entry: arm_entropy_f64
+params:
+  n: 2
+  values: ones
+---
+schema: hct/descriptor/1
+name: entropy_f64_n3_ones
+entry: arm_entropy_f64
+params:
+  n: 3
+  values: ones
+---
+schema: hct/descriptor/1
+name: entropy_f64_n11_ones
+entry: arm_entropy_f64
+params:
+  n: 11
+  values: ones
+---
+schema: hct/descriptor/1
+name: entropy_f64_n255_ones
+entry: arm_entropy_f64
+params:
+  n: 255
+  values: ones
