@@ -3329,3 +3329,1403 @@ entry: arm_q7_to_q15
 params:
   n: 255
   values: edges
+---
+schema: hct/descriptor/1
+name: support_f16_to_float_n0_unit
+entry: arm_f16_to_float
+params:
+  n: 0
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_float_n1_unit
+entry: arm_f16_to_float
+params:
+  n: 1
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_float_n3_unit
+entry: arm_f16_to_float
+params:
+  n: 3
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_float_n4_unit
+entry: arm_f16_to_float
+params:
+  n: 4
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_float_n5_unit
+entry: arm_f16_to_float
+params:
+  n: 5
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_float_n7_unit
+entry: arm_f16_to_float
+params:
+  n: 7
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_float_n8_unit
+entry: arm_f16_to_float
+params:
+  n: 8
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_float_n9_unit
+entry: arm_f16_to_float
+params:
+  n: 9
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_float_n19_unit
+entry: arm_f16_to_float
+params:
+  n: 19
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_float_n35_unit
+entry: arm_f16_to_float
+params:
+  n: 35
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_float_n255_unit
+entry: arm_f16_to_float
+params:
+  n: 255
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_float_n0_wide
+entry: arm_f16_to_float
+params:
+  n: 0
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_float_n1_wide
+entry: arm_f16_to_float
+params:
+  n: 1
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_float_n3_wide
+entry: arm_f16_to_float
+params:
+  n: 3
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_float_n4_wide
+entry: arm_f16_to_float
+params:
+  n: 4
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_float_n5_wide
+entry: arm_f16_to_float
+params:
+  n: 5
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_float_n7_wide
+entry: arm_f16_to_float
+params:
+  n: 7
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_float_n8_wide
+entry: arm_f16_to_float
+params:
+  n: 8
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_float_n9_wide
+entry: arm_f16_to_float
+params:
+  n: 9
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_float_n19_wide
+entry: arm_f16_to_float
+params:
+  n: 19
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_float_n35_wide
+entry: arm_f16_to_float
+params:
+  n: 35
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_float_n255_wide
+entry: arm_f16_to_float
+params:
+  n: 255
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_float_n0_edges
+entry: arm_f16_to_float
+params:
+  n: 0
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_float_n1_edges
+entry: arm_f16_to_float
+params:
+  n: 1
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_float_n3_edges
+entry: arm_f16_to_float
+params:
+  n: 3
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_float_n4_edges
+entry: arm_f16_to_float
+params:
+  n: 4
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_float_n5_edges
+entry: arm_f16_to_float
+params:
+  n: 5
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_float_n7_edges
+entry: arm_f16_to_float
+params:
+  n: 7
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_float_n8_edges
+entry: arm_f16_to_float
+params:
+  n: 8
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_float_n9_edges
+entry: arm_f16_to_float
+params:
+  n: 9
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_float_n19_edges
+entry: arm_f16_to_float
+params:
+  n: 19
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_float_n35_edges
+entry: arm_f16_to_float
+params:
+  n: 35
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_float_n255_edges
+entry: arm_f16_to_float
+params:
+  n: 255
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_f64_n0_unit
+entry: arm_f16_to_f64
+params:
+  n: 0
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_f64_n1_unit
+entry: arm_f16_to_f64
+params:
+  n: 1
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_f64_n2_unit
+entry: arm_f16_to_f64
+params:
+  n: 2
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_f64_n3_unit
+entry: arm_f16_to_f64
+params:
+  n: 3
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_f64_n7_unit
+entry: arm_f16_to_f64
+params:
+  n: 7
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_f64_n8_unit
+entry: arm_f16_to_f64
+params:
+  n: 8
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_f64_n9_unit
+entry: arm_f16_to_f64
+params:
+  n: 9
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_f64_n11_unit
+entry: arm_f16_to_f64
+params:
+  n: 11
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_f64_n35_unit
+entry: arm_f16_to_f64
+params:
+  n: 35
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_f64_n255_unit
+entry: arm_f16_to_f64
+params:
+  n: 255
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_f64_n0_wide
+entry: arm_f16_to_f64
+params:
+  n: 0
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_f64_n1_wide
+entry: arm_f16_to_f64
+params:
+  n: 1
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_f64_n2_wide
+entry: arm_f16_to_f64
+params:
+  n: 2
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_f64_n3_wide
+entry: arm_f16_to_f64
+params:
+  n: 3
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_f64_n7_wide
+entry: arm_f16_to_f64
+params:
+  n: 7
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_f64_n8_wide
+entry: arm_f16_to_f64
+params:
+  n: 8
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_f64_n9_wide
+entry: arm_f16_to_f64
+params:
+  n: 9
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_f64_n11_wide
+entry: arm_f16_to_f64
+params:
+  n: 11
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_f64_n35_wide
+entry: arm_f16_to_f64
+params:
+  n: 35
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_f64_n255_wide
+entry: arm_f16_to_f64
+params:
+  n: 255
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_f64_n0_edges
+entry: arm_f16_to_f64
+params:
+  n: 0
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_f64_n1_edges
+entry: arm_f16_to_f64
+params:
+  n: 1
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_f64_n2_edges
+entry: arm_f16_to_f64
+params:
+  n: 2
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_f64_n3_edges
+entry: arm_f16_to_f64
+params:
+  n: 3
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_f64_n7_edges
+entry: arm_f16_to_f64
+params:
+  n: 7
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_f64_n8_edges
+entry: arm_f16_to_f64
+params:
+  n: 8
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_f64_n9_edges
+entry: arm_f16_to_f64
+params:
+  n: 9
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_f64_n11_edges
+entry: arm_f16_to_f64
+params:
+  n: 11
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_f64_n35_edges
+entry: arm_f16_to_f64
+params:
+  n: 35
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f16_to_f64_n255_edges
+entry: arm_f16_to_f64
+params:
+  n: 255
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_float_to_f16_n0_unit
+entry: arm_float_to_f16
+params:
+  n: 0
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_float_to_f16_n1_unit
+entry: arm_float_to_f16
+params:
+  n: 1
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_float_to_f16_n3_unit
+entry: arm_float_to_f16
+params:
+  n: 3
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_float_to_f16_n4_unit
+entry: arm_float_to_f16
+params:
+  n: 4
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_float_to_f16_n5_unit
+entry: arm_float_to_f16
+params:
+  n: 5
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_float_to_f16_n7_unit
+entry: arm_float_to_f16
+params:
+  n: 7
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_float_to_f16_n8_unit
+entry: arm_float_to_f16
+params:
+  n: 8
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_float_to_f16_n9_unit
+entry: arm_float_to_f16
+params:
+  n: 9
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_float_to_f16_n19_unit
+entry: arm_float_to_f16
+params:
+  n: 19
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_float_to_f16_n35_unit
+entry: arm_float_to_f16
+params:
+  n: 35
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_float_to_f16_n255_unit
+entry: arm_float_to_f16
+params:
+  n: 255
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_float_to_f16_n0_wide
+entry: arm_float_to_f16
+params:
+  n: 0
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_float_to_f16_n1_wide
+entry: arm_float_to_f16
+params:
+  n: 1
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_float_to_f16_n3_wide
+entry: arm_float_to_f16
+params:
+  n: 3
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_float_to_f16_n4_wide
+entry: arm_float_to_f16
+params:
+  n: 4
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_float_to_f16_n5_wide
+entry: arm_float_to_f16
+params:
+  n: 5
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_float_to_f16_n7_wide
+entry: arm_float_to_f16
+params:
+  n: 7
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_float_to_f16_n8_wide
+entry: arm_float_to_f16
+params:
+  n: 8
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_float_to_f16_n9_wide
+entry: arm_float_to_f16
+params:
+  n: 9
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_float_to_f16_n19_wide
+entry: arm_float_to_f16
+params:
+  n: 19
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_float_to_f16_n35_wide
+entry: arm_float_to_f16
+params:
+  n: 35
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_float_to_f16_n255_wide
+entry: arm_float_to_f16
+params:
+  n: 255
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_float_to_f16_n0_edges
+entry: arm_float_to_f16
+params:
+  n: 0
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_float_to_f16_n1_edges
+entry: arm_float_to_f16
+params:
+  n: 1
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_float_to_f16_n3_edges
+entry: arm_float_to_f16
+params:
+  n: 3
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_float_to_f16_n4_edges
+entry: arm_float_to_f16
+params:
+  n: 4
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_float_to_f16_n5_edges
+entry: arm_float_to_f16
+params:
+  n: 5
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_float_to_f16_n7_edges
+entry: arm_float_to_f16
+params:
+  n: 7
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_float_to_f16_n8_edges
+entry: arm_float_to_f16
+params:
+  n: 8
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_float_to_f16_n9_edges
+entry: arm_float_to_f16
+params:
+  n: 9
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_float_to_f16_n19_edges
+entry: arm_float_to_f16
+params:
+  n: 19
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_float_to_f16_n35_edges
+entry: arm_float_to_f16
+params:
+  n: 35
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_float_to_f16_n255_edges
+entry: arm_float_to_f16
+params:
+  n: 255
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f64_to_f16_n0_unit
+entry: arm_f64_to_f16
+params:
+  n: 0
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f64_to_f16_n1_unit
+entry: arm_f64_to_f16
+params:
+  n: 1
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f64_to_f16_n2_unit
+entry: arm_f64_to_f16
+params:
+  n: 2
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f64_to_f16_n3_unit
+entry: arm_f64_to_f16
+params:
+  n: 3
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f64_to_f16_n7_unit
+entry: arm_f64_to_f16
+params:
+  n: 7
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f64_to_f16_n8_unit
+entry: arm_f64_to_f16
+params:
+  n: 8
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f64_to_f16_n9_unit
+entry: arm_f64_to_f16
+params:
+  n: 9
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f64_to_f16_n11_unit
+entry: arm_f64_to_f16
+params:
+  n: 11
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f64_to_f16_n35_unit
+entry: arm_f64_to_f16
+params:
+  n: 35
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f64_to_f16_n255_unit
+entry: arm_f64_to_f16
+params:
+  n: 255
+  values: unit
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f64_to_f16_n0_wide
+entry: arm_f64_to_f16
+params:
+  n: 0
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f64_to_f16_n1_wide
+entry: arm_f64_to_f16
+params:
+  n: 1
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f64_to_f16_n2_wide
+entry: arm_f64_to_f16
+params:
+  n: 2
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f64_to_f16_n3_wide
+entry: arm_f64_to_f16
+params:
+  n: 3
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f64_to_f16_n7_wide
+entry: arm_f64_to_f16
+params:
+  n: 7
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f64_to_f16_n8_wide
+entry: arm_f64_to_f16
+params:
+  n: 8
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f64_to_f16_n9_wide
+entry: arm_f64_to_f16
+params:
+  n: 9
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f64_to_f16_n11_wide
+entry: arm_f64_to_f16
+params:
+  n: 11
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f64_to_f16_n35_wide
+entry: arm_f64_to_f16
+params:
+  n: 35
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f64_to_f16_n255_wide
+entry: arm_f64_to_f16
+params:
+  n: 255
+  values: wide
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f64_to_f16_n0_edges
+entry: arm_f64_to_f16
+params:
+  n: 0
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f64_to_f16_n1_edges
+entry: arm_f64_to_f16
+params:
+  n: 1
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f64_to_f16_n2_edges
+entry: arm_f64_to_f16
+params:
+  n: 2
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f64_to_f16_n3_edges
+entry: arm_f64_to_f16
+params:
+  n: 3
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f64_to_f16_n7_edges
+entry: arm_f64_to_f16
+params:
+  n: 7
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f64_to_f16_n8_edges
+entry: arm_f64_to_f16
+params:
+  n: 8
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f64_to_f16_n9_edges
+entry: arm_f64_to_f16
+params:
+  n: 9
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f64_to_f16_n11_edges
+entry: arm_f64_to_f16
+params:
+  n: 11
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f64_to_f16_n35_edges
+entry: arm_f64_to_f16
+params:
+  n: 35
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_f64_to_f16_n255_edges
+entry: arm_f64_to_f16
+params:
+  n: 255
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_q15_to_f16_n0_full
+entry: arm_q15_to_f16
+params:
+  n: 0
+  values: full
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_q15_to_f16_n1_full
+entry: arm_q15_to_f16
+params:
+  n: 1
+  values: full
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_q15_to_f16_n7_full
+entry: arm_q15_to_f16
+params:
+  n: 7
+  values: full
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_q15_to_f16_n8_full
+entry: arm_q15_to_f16
+params:
+  n: 8
+  values: full
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_q15_to_f16_n9_full
+entry: arm_q15_to_f16
+params:
+  n: 9
+  values: full
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_q15_to_f16_n35_full
+entry: arm_q15_to_f16
+params:
+  n: 35
+  values: full
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_q15_to_f16_n255_full
+entry: arm_q15_to_f16
+params:
+  n: 255
+  values: full
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_q15_to_f16_n0_edges
+entry: arm_q15_to_f16
+params:
+  n: 0
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_q15_to_f16_n1_edges
+entry: arm_q15_to_f16
+params:
+  n: 1
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_q15_to_f16_n7_edges
+entry: arm_q15_to_f16
+params:
+  n: 7
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_q15_to_f16_n8_edges
+entry: arm_q15_to_f16
+params:
+  n: 8
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_q15_to_f16_n9_edges
+entry: arm_q15_to_f16
+params:
+  n: 9
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_q15_to_f16_n35_edges
+entry: arm_q15_to_f16
+params:
+  n: 35
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0
+---
+schema: hct/descriptor/1
+name: support_q15_to_f16_n255_edges
+entry: arm_q15_to_f16
+params:
+  n: 255
+  values: edges
+comparison:
+  atol: 0
+  rtol: 0

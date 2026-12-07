@@ -1,0 +1,719 @@
+schema: hct/descriptor/1
+name: dist_dtw_distance_1x1_none0_unit
+entry: arm_dtw_distance_f32
+params:
+  rows: 1
+  cols: 1
+  window: none
+  size: 0
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_1x1_none0_wide
+entry: arm_dtw_distance_f32
+params:
+  rows: 1
+  cols: 1
+  window: none
+  size: 0
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_1x1_none0_edges
+entry: arm_dtw_distance_f32
+params:
+  rows: 1
+  cols: 1
+  window: none
+  size: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_1x1_sakoe1_unit
+entry: arm_dtw_distance_f32
+params:
+  rows: 1
+  cols: 1
+  window: sakoe
+  size: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_1x1_sakoe1_wide
+entry: arm_dtw_distance_f32
+params:
+  rows: 1
+  cols: 1
+  window: sakoe
+  size: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_1x1_sakoe1_edges
+entry: arm_dtw_distance_f32
+params:
+  rows: 1
+  cols: 1
+  window: sakoe
+  size: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_1x1_sakoe3_unit
+entry: arm_dtw_distance_f32
+params:
+  rows: 1
+  cols: 1
+  window: sakoe
+  size: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_1x1_sakoe3_wide
+entry: arm_dtw_distance_f32
+params:
+  rows: 1
+  cols: 1
+  window: sakoe
+  size: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_1x1_sakoe3_edges
+entry: arm_dtw_distance_f32
+params:
+  rows: 1
+  cols: 1
+  window: sakoe
+  size: 3
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_1x1_slanted1_unit
+entry: arm_dtw_distance_f32
+params:
+  rows: 1
+  cols: 1
+  window: slanted
+  size: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_1x1_slanted1_wide
+entry: arm_dtw_distance_f32
+params:
+  rows: 1
+  cols: 1
+  window: slanted
+  size: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_1x1_slanted1_edges
+entry: arm_dtw_distance_f32
+params:
+  rows: 1
+  cols: 1
+  window: slanted
+  size: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_1x1_slanted2_unit
+entry: arm_dtw_distance_f32
+params:
+  rows: 1
+  cols: 1
+  window: slanted
+  size: 2
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_1x1_slanted2_wide
+entry: arm_dtw_distance_f32
+params:
+  rows: 1
+  cols: 1
+  window: slanted
+  size: 2
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_1x1_slanted2_edges
+entry: arm_dtw_distance_f32
+params:
+  rows: 1
+  cols: 1
+  window: slanted
+  size: 2
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_3x3_none0_unit
+entry: arm_dtw_distance_f32
+params:
+  rows: 3
+  cols: 3
+  window: none
+  size: 0
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_3x3_none0_wide
+entry: arm_dtw_distance_f32
+params:
+  rows: 3
+  cols: 3
+  window: none
+  size: 0
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_3x3_none0_edges
+entry: arm_dtw_distance_f32
+params:
+  rows: 3
+  cols: 3
+  window: none
+  size: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_3x3_sakoe1_unit
+entry: arm_dtw_distance_f32
+params:
+  rows: 3
+  cols: 3
+  window: sakoe
+  size: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_3x3_sakoe1_wide
+entry: arm_dtw_distance_f32
+params:
+  rows: 3
+  cols: 3
+  window: sakoe
+  size: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_3x3_sakoe1_edges
+entry: arm_dtw_distance_f32
+params:
+  rows: 3
+  cols: 3
+  window: sakoe
+  size: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_3x3_sakoe3_unit
+entry: arm_dtw_distance_f32
+params:
+  rows: 3
+  cols: 3
+  window: sakoe
+  size: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_3x3_sakoe3_wide
+entry: arm_dtw_distance_f32
+params:
+  rows: 3
+  cols: 3
+  window: sakoe
+  size: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_3x3_sakoe3_edges
+entry: arm_dtw_distance_f32
+params:
+  rows: 3
+  cols: 3
+  window: sakoe
+  size: 3
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_3x3_slanted1_unit
+entry: arm_dtw_distance_f32
+params:
+  rows: 3
+  cols: 3
+  window: slanted
+  size: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_3x3_slanted1_wide
+entry: arm_dtw_distance_f32
+params:
+  rows: 3
+  cols: 3
+  window: slanted
+  size: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_3x3_slanted1_edges
+entry: arm_dtw_distance_f32
+params:
+  rows: 3
+  cols: 3
+  window: slanted
+  size: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_3x3_slanted2_unit
+entry: arm_dtw_distance_f32
+params:
+  rows: 3
+  cols: 3
+  window: slanted
+  size: 2
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_3x3_slanted2_wide
+entry: arm_dtw_distance_f32
+params:
+  rows: 3
+  cols: 3
+  window: slanted
+  size: 2
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_3x3_slanted2_edges
+entry: arm_dtw_distance_f32
+params:
+  rows: 3
+  cols: 3
+  window: slanted
+  size: 2
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_4x7_none0_unit
+entry: arm_dtw_distance_f32
+params:
+  rows: 4
+  cols: 7
+  window: none
+  size: 0
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_4x7_none0_wide
+entry: arm_dtw_distance_f32
+params:
+  rows: 4
+  cols: 7
+  window: none
+  size: 0
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_4x7_none0_edges
+entry: arm_dtw_distance_f32
+params:
+  rows: 4
+  cols: 7
+  window: none
+  size: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_4x7_sakoe3_unit
+entry: arm_dtw_distance_f32
+params:
+  rows: 4
+  cols: 7
+  window: sakoe
+  size: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_4x7_sakoe3_wide
+entry: arm_dtw_distance_f32
+params:
+  rows: 4
+  cols: 7
+  window: sakoe
+  size: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_4x7_sakoe3_edges
+entry: arm_dtw_distance_f32
+params:
+  rows: 4
+  cols: 7
+  window: sakoe
+  size: 3
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_4x7_slanted1_unit
+entry: arm_dtw_distance_f32
+params:
+  rows: 4
+  cols: 7
+  window: slanted
+  size: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_4x7_slanted1_wide
+entry: arm_dtw_distance_f32
+params:
+  rows: 4
+  cols: 7
+  window: slanted
+  size: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_4x7_slanted1_edges
+entry: arm_dtw_distance_f32
+params:
+  rows: 4
+  cols: 7
+  window: slanted
+  size: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_4x7_slanted2_unit
+entry: arm_dtw_distance_f32
+params:
+  rows: 4
+  cols: 7
+  window: slanted
+  size: 2
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_4x7_slanted2_wide
+entry: arm_dtw_distance_f32
+params:
+  rows: 4
+  cols: 7
+  window: slanted
+  size: 2
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_4x7_slanted2_edges
+entry: arm_dtw_distance_f32
+params:
+  rows: 4
+  cols: 7
+  window: slanted
+  size: 2
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_7x4_none0_unit
+entry: arm_dtw_distance_f32
+params:
+  rows: 7
+  cols: 4
+  window: none
+  size: 0
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_7x4_none0_wide
+entry: arm_dtw_distance_f32
+params:
+  rows: 7
+  cols: 4
+  window: none
+  size: 0
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_7x4_none0_edges
+entry: arm_dtw_distance_f32
+params:
+  rows: 7
+  cols: 4
+  window: none
+  size: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_7x4_sakoe3_unit
+entry: arm_dtw_distance_f32
+params:
+  rows: 7
+  cols: 4
+  window: sakoe
+  size: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_7x4_sakoe3_wide
+entry: arm_dtw_distance_f32
+params:
+  rows: 7
+  cols: 4
+  window: sakoe
+  size: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_7x4_sakoe3_edges
+entry: arm_dtw_distance_f32
+params:
+  rows: 7
+  cols: 4
+  window: sakoe
+  size: 3
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_7x4_slanted1_unit
+entry: arm_dtw_distance_f32
+params:
+  rows: 7
+  cols: 4
+  window: slanted
+  size: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_7x4_slanted1_wide
+entry: arm_dtw_distance_f32
+params:
+  rows: 7
+  cols: 4
+  window: slanted
+  size: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_7x4_slanted1_edges
+entry: arm_dtw_distance_f32
+params:
+  rows: 7
+  cols: 4
+  window: slanted
+  size: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_7x4_slanted2_unit
+entry: arm_dtw_distance_f32
+params:
+  rows: 7
+  cols: 4
+  window: slanted
+  size: 2
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_7x4_slanted2_wide
+entry: arm_dtw_distance_f32
+params:
+  rows: 7
+  cols: 4
+  window: slanted
+  size: 2
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_7x4_slanted2_edges
+entry: arm_dtw_distance_f32
+params:
+  rows: 7
+  cols: 4
+  window: slanted
+  size: 2
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_5x16_none0_unit
+entry: arm_dtw_distance_f32
+params:
+  rows: 5
+  cols: 16
+  window: none
+  size: 0
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_5x16_none0_wide
+entry: arm_dtw_distance_f32
+params:
+  rows: 5
+  cols: 16
+  window: none
+  size: 0
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_5x16_none0_edges
+entry: arm_dtw_distance_f32
+params:
+  rows: 5
+  cols: 16
+  window: none
+  size: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_16x17_none0_unit
+entry: arm_dtw_distance_f32
+params:
+  rows: 16
+  cols: 17
+  window: none
+  size: 0
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_16x17_none0_wide
+entry: arm_dtw_distance_f32
+params:
+  rows: 16
+  cols: 17
+  window: none
+  size: 0
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_16x17_none0_edges
+entry: arm_dtw_distance_f32
+params:
+  rows: 16
+  cols: 17
+  window: none
+  size: 0
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_16x17_sakoe1_unit
+entry: arm_dtw_distance_f32
+params:
+  rows: 16
+  cols: 17
+  window: sakoe
+  size: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_16x17_sakoe1_wide
+entry: arm_dtw_distance_f32
+params:
+  rows: 16
+  cols: 17
+  window: sakoe
+  size: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_16x17_sakoe1_edges
+entry: arm_dtw_distance_f32
+params:
+  rows: 16
+  cols: 17
+  window: sakoe
+  size: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_16x17_sakoe3_unit
+entry: arm_dtw_distance_f32
+params:
+  rows: 16
+  cols: 17
+  window: sakoe
+  size: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_16x17_sakoe3_wide
+entry: arm_dtw_distance_f32
+params:
+  rows: 16
+  cols: 17
+  window: sakoe
+  size: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_16x17_sakoe3_edges
+entry: arm_dtw_distance_f32
+params:
+  rows: 16
+  cols: 17
+  window: sakoe
+  size: 3
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_16x17_slanted1_unit
+entry: arm_dtw_distance_f32
+params:
+  rows: 16
+  cols: 17
+  window: slanted
+  size: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_16x17_slanted1_wide
+entry: arm_dtw_distance_f32
+params:
+  rows: 16
+  cols: 17
+  window: slanted
+  size: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_16x17_slanted1_edges
+entry: arm_dtw_distance_f32
+params:
+  rows: 16
+  cols: 17
+  window: slanted
+  size: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_16x17_slanted2_unit
+entry: arm_dtw_distance_f32
+params:
+  rows: 16
+  cols: 17
+  window: slanted
+  size: 2
+  values: unit
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_16x17_slanted2_wide
+entry: arm_dtw_distance_f32
+params:
+  rows: 16
+  cols: 17
+  window: slanted
+  size: 2
+  values: wide
+---
+schema: hct/descriptor/1
+name: dist_dtw_distance_16x17_slanted2_edges
+entry: arm_dtw_distance_f32
+params:
+  rows: 16
+  cols: 17
+  window: slanted
+  size: 2
+  values: edges

@@ -755,6 +755,132 @@ params:
   high: 0
 ---
 schema: hct/descriptor/1
+name: clip_f16_n0_unit_narrow
+entry: arm_clip_f16
+params:
+  n: 0
+  values: unit
+  low: -0.25
+  high: 0.5
+---
+schema: hct/descriptor/1
+name: clip_f16_n1_unit_narrow
+entry: arm_clip_f16
+params:
+  n: 1
+  values: unit
+  low: -0.25
+  high: 0.5
+---
+schema: hct/descriptor/1
+name: clip_f16_n7_unit_narrow
+entry: arm_clip_f16
+params:
+  n: 7
+  values: unit
+  low: -0.25
+  high: 0.5
+---
+schema: hct/descriptor/1
+name: clip_f16_n8_unit_narrow
+entry: arm_clip_f16
+params:
+  n: 8
+  values: unit
+  low: -0.25
+  high: 0.5
+---
+schema: hct/descriptor/1
+name: clip_f16_n9_unit_narrow
+entry: arm_clip_f16
+params:
+  n: 9
+  values: unit
+  low: -0.25
+  high: 0.5
+---
+schema: hct/descriptor/1
+name: clip_f16_n35_unit_narrow
+entry: arm_clip_f16
+params:
+  n: 35
+  values: unit
+  low: -0.25
+  high: 0.5
+---
+schema: hct/descriptor/1
+name: clip_f16_n255_unit_narrow
+entry: arm_clip_f16
+params:
+  n: 255
+  values: unit
+  low: -0.25
+  high: 0.5
+---
+schema: hct/descriptor/1
+name: clip_f16_n0_wide_narrow
+entry: arm_clip_f16
+params:
+  n: 0
+  values: wide
+  low: -0.25
+  high: 0.5
+---
+schema: hct/descriptor/1
+name: clip_f16_n1_wide_narrow
+entry: arm_clip_f16
+params:
+  n: 1
+  values: wide
+  low: -0.25
+  high: 0.5
+---
+schema: hct/descriptor/1
+name: clip_f16_n7_wide_narrow
+entry: arm_clip_f16
+params:
+  n: 7
+  values: wide
+  low: -0.25
+  high: 0.5
+---
+schema: hct/descriptor/1
+name: clip_f16_n8_wide_narrow
+entry: arm_clip_f16
+params:
+  n: 8
+  values: wide
+  low: -0.25
+  high: 0.5
+---
+schema: hct/descriptor/1
+name: clip_f16_n9_wide_narrow
+entry: arm_clip_f16
+params:
+  n: 9
+  values: wide
+  low: -0.25
+  high: 0.5
+---
+schema: hct/descriptor/1
+name: clip_f16_n35_wide_narrow
+entry: arm_clip_f16
+params:
+  n: 35
+  values: wide
+  low: -0.25
+  high: 0.5
+---
+schema: hct/descriptor/1
+name: clip_f16_n255_wide_narrow
+entry: arm_clip_f16
+params:
+  n: 255
+  values: wide
+  low: -0.25
+  high: 0.5
+---
+schema: hct/descriptor/1
 name: clip_f32_n0_unit_narrow
 entry: arm_clip_f32
 params:
