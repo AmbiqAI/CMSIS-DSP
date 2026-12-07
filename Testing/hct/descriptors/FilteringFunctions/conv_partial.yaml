@@ -107,15 +107,6 @@ params:
   values: unit
 ---
 schema: hct/descriptor/1
-name: conv_partial_f32_a9_b17_end_unit
-entry: arm_conv_partial_f32
-params:
-  a: 9
-  b: 17
-  window: end
-  values: unit
----
-schema: hct/descriptor/1
 name: conv_partial_f32_a1_b1_start_wide
 entry: arm_conv_partial_f32
 params:
@@ -212,15 +203,6 @@ params:
   a: 9
   b: 17
   window: start
-  values: wide
----
-schema: hct/descriptor/1
-name: conv_partial_f32_a9_b17_end_wide
-entry: arm_conv_partial_f32
-params:
-  a: 9
-  b: 17
-  window: end
   values: wide
 ---
 schema: hct/descriptor/1
@@ -342,15 +324,6 @@ params:
   values: full
 ---
 schema: hct/descriptor/1
-name: conv_partial_q7_a9_b17_end_full
-entry: arm_conv_partial_q7
-params:
-  a: 9
-  b: 17
-  window: end
-  values: full
----
-schema: hct/descriptor/1
 name: conv_partial_q7_a1_b1_start_edges
 entry: arm_conv_partial_q7
 params:
@@ -456,15 +429,6 @@ params:
   a: 9
   b: 17
   window: middle
-  values: edges
----
-schema: hct/descriptor/1
-name: conv_partial_q7_a9_b17_end_edges
-entry: arm_conv_partial_q7
-params:
-  a: 9
-  b: 17
-  window: end
   values: edges
 ---
 schema: hct/descriptor/1
@@ -586,15 +550,6 @@ params:
   values: full
 ---
 schema: hct/descriptor/1
-name: conv_partial_q15_a9_b17_end_full
-entry: arm_conv_partial_q15
-params:
-  a: 9
-  b: 17
-  window: end
-  values: full
----
-schema: hct/descriptor/1
 name: conv_partial_q15_a1_b1_start_edges
 entry: arm_conv_partial_q15
 params:
@@ -691,15 +646,6 @@ params:
   a: 9
   b: 17
   window: middle
-  values: edges
----
-schema: hct/descriptor/1
-name: conv_partial_q15_a9_b17_end_edges
-entry: arm_conv_partial_q15
-params:
-  a: 9
-  b: 17
-  window: end
   values: edges
 ---
 schema: hct/descriptor/1
@@ -821,15 +767,6 @@ params:
   values: full
 ---
 schema: hct/descriptor/1
-name: conv_partial_q31_a9_b17_end_full
-entry: arm_conv_partial_q31
-params:
-  a: 9
-  b: 17
-  window: end
-  values: full
----
-schema: hct/descriptor/1
 name: conv_partial_q31_a1_b1_start_edges
 entry: arm_conv_partial_q31
 params:
@@ -935,15 +872,6 @@ params:
   a: 9
   b: 17
   window: middle
-  values: edges
----
-schema: hct/descriptor/1
-name: conv_partial_q31_a9_b17_end_edges
-entry: arm_conv_partial_q31
-params:
-  a: 9
-  b: 17
-  window: end
   values: edges
 ---
 schema: hct/descriptor/1
@@ -1065,15 +993,6 @@ params:
   values: full
 ---
 schema: hct/descriptor/1
-name: conv_partial_fast_q15_a9_b17_end_full
-entry: arm_conv_partial_fast_q15
-params:
-  a: 9
-  b: 17
-  window: end
-  values: full
----
-schema: hct/descriptor/1
 name: conv_partial_fast_q15_a1_b1_start_edges
 entry: arm_conv_partial_fast_q15
 params:
@@ -1179,15 +1098,6 @@ params:
   a: 9
   b: 17
   window: middle
-  values: edges
----
-schema: hct/descriptor/1
-name: conv_partial_fast_q15_a9_b17_end_edges
-entry: arm_conv_partial_fast_q15
-params:
-  a: 9
-  b: 17
-  window: end
   values: edges
 ---
 schema: hct/descriptor/1
@@ -1309,15 +1219,6 @@ params:
   values: full
 ---
 schema: hct/descriptor/1
-name: conv_partial_fast_q31_a9_b17_end_full
-entry: arm_conv_partial_fast_q31
-params:
-  a: 9
-  b: 17
-  window: end
-  values: full
----
-schema: hct/descriptor/1
 name: conv_partial_fast_q31_a1_b1_start_edges
 entry: arm_conv_partial_fast_q31
 params:
@@ -1423,15 +1324,6 @@ params:
   a: 9
   b: 17
   window: middle
-  values: edges
----
-schema: hct/descriptor/1
-name: conv_partial_fast_q31_a9_b17_end_edges
-entry: arm_conv_partial_fast_q31
-params:
-  a: 9
-  b: 17
-  window: end
   values: edges
 ---
 schema: hct/descriptor/1

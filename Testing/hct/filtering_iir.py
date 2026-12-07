@@ -2,11 +2,15 @@
 host reference.
 
 A processing case is one call of a streamed filter. "init" cases start from the state the public init function
-clears, as the first block of a stream does; "resume" cases start from a non-zero state set field by field, as a
-later block does. Both compare the output. The state a call leaves for the next block is not compared: the
-processing functions take a const instance, and a pack case compares fields of writable instances only. The init
-functions are also called as entries and compared on the state they clear (and, for the biquads, the scalar
-fields they set; arm_iir_lattice_init_* document their instance as [in], so its fields are not compared).
+clears, as the first block of a stream does: the init is given a state buffer filled with non-zero sentinels
+(SENTINELS), so a missing or incomplete clear changes the output. "resume" cases start from a non-zero state set
+field by field, as a later block does. Both compare the output. The state a call leaves for the next block is not
+compared: the processing functions take a const instance, and a pack case compares fields of writable instances
+only. The init functions are also called as entries, which compare the biquads' scalar fields and check that the
+state writes stay within the buffer. The pack cannot seed an entry's out pointer (only in and in,out pointers take
+contents), so the state these cases compare starts zeroed and their clearing is checked by the "init" processing
+cases above; arm_iir_lattice_init_* document their instance as [in], so its fields are compared only through those
+processing cases too.
 
 Coefficients are stable sections (poles inside radius 0.95). Inputs follow each kernel's documented scaling: the
 Q31 biquads and arm_biquad_cascade_df1_fast_q15 take inputs in [-0.25, 0.25), arm_iir_lattice_q31 inputs scaled
@@ -30,7 +34,7 @@ import math
 
 import numpy as np
 
-from helia_core_tester.pack import Buffer, CaseSpec, Instance, PackError
+from helia_core_tester.pack import CaseSpec, Instance, PackError
 
 from . import basic_math as bm
 
@@ -67,6 +71,8 @@ FLOAT_KINDS = ("unit", "wide")
 # with Helium, whose goldens come from host_reference/helium_order.
 MVE_COEFFICIENTS = {"arm_biquad_cascade_df1_f32"}
 HELIUM_CPUS = ("cortex-m55",)
+# Non-zero state an init function must clear, by state element type.
+SENTINELS = {"f32": 1234.5, "f64": 1234.5, "q15": 0x5A5A, "q31": 0x5A5A5A5A, "q63": 0x5A5A5A5A5A5A5A5A}
 
 LATTICES = {"f32": "arm_iir_lattice_f32", "q15": "arm_iir_lattice_q15", "q31": "arm_iir_lattice_q31"}
 LATTICE_SIZES = ((1, 0), (1, 1), (2, 4), (3, 5), (4, 8), (5, 9), (8, 16), (10, 17))
@@ -162,6 +168,14 @@ def _mve_coefficients(coefficients):
     return np.ascontiguousarray(np.concatenate(stages).reshape(-1))
 
 
+def _sentinel_state(element, count):
+    """`count` state words of `element` holding SENTINELS[element], for an init function to clear."""
+    if element not in SENTINELS or isinstance(count, bool) or not isinstance(count, int) or count < 1:
+        raise PackError(f"no sentinel state of {count!r} {element!r} words")
+    dtype = np.int64 if element == "q63" else DTYPES[element]
+    return np.full(count, SENTINELS[element], dtype=dtype)
+
+
 def _biquad_state(case, entry, suffix, structure, stages, kind):
     """A state a previous block could have left: samples of the input's range."""
     words = BIQUADS[entry][4] * stages
@@ -199,7 +213,8 @@ def biquad(case):
                  else _biquad_state(case, entry, suffix, structure, stages, kind))
         instance = Instance(args={"numStages": stages, "pState": state, "pCoeffs": _mve_coefficients(coefficients)})
     elif mode == "init":
-        args = {"numStages": stages, "pCoeffs": coefficients, "pState": Buffer(nstate * stages)}
+        element = "q63" if structure == "df1_32x64" else suffix
+        args = {"numStages": stages, "pCoeffs": coefficients, "pState": _sentinel_state(element, nstate * stages)}
         if fixed:
             args["postShift"] = shift
         instance = Instance(init=init, args=args)
@@ -257,7 +272,8 @@ def lattice(case):
     outputs = {"pDst": block}
     if mode == "init":
         instance = Instance(init=f"arm_iir_lattice_init_{suffix}",
-                            args={"numStages": stages, "pkCoeffs": k, "pvCoeffs": v, "pState": Buffer(stages + block),
+                            args={"numStages": stages, "pkCoeffs": k, "pvCoeffs": v,
+                                  "pState": _sentinel_state(suffix, stages + block),
                                   "blockSize": block})
     else:
         state = np.zeros(stages + block, dtype=DTYPES[suffix])

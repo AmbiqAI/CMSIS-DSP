@@ -143,11 +143,43 @@ params:
   values: unit
 ---
 schema: hct/descriptor/1
+name: correlate_f64_a1_b6_unit
+entry: arm_correlate_f64
+params:
+  a: 1
+  b: 6
+  values: unit
+---
+schema: hct/descriptor/1
+name: correlate_f64_a6_b1_unit
+entry: arm_correlate_f64
+params:
+  a: 6
+  b: 1
+  values: unit
+---
+schema: hct/descriptor/1
 name: correlate_f64_a4_b4_unit
 entry: arm_correlate_f64
 params:
   a: 4
   b: 4
+  values: unit
+---
+schema: hct/descriptor/1
+name: correlate_f64_a7_b3_unit
+entry: arm_correlate_f64
+params:
+  a: 7
+  b: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: correlate_f64_a3_b7_unit
+entry: arm_correlate_f64
+params:
+  a: 3
+  b: 7
   values: unit
 ---
 schema: hct/descriptor/1
@@ -159,10 +191,50 @@ params:
   values: unit
 ---
 schema: hct/descriptor/1
+name: correlate_f64_a17_b9_unit
+entry: arm_correlate_f64
+params:
+  a: 17
+  b: 9
+  values: unit
+---
+schema: hct/descriptor/1
+name: correlate_f64_a9_b17_unit
+entry: arm_correlate_f64
+params:
+  a: 9
+  b: 17
+  values: unit
+---
+schema: hct/descriptor/1
+name: correlate_f64_a33_b12_unit
+entry: arm_correlate_f64
+params:
+  a: 33
+  b: 12
+  values: unit
+---
+schema: hct/descriptor/1
 name: correlate_f64_a1_b1_wide
 entry: arm_correlate_f64
 params:
   a: 1
+  b: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: correlate_f64_a1_b6_wide
+entry: arm_correlate_f64
+params:
+  a: 1
+  b: 6
+  values: wide
+---
+schema: hct/descriptor/1
+name: correlate_f64_a6_b1_wide
+entry: arm_correlate_f64
+params:
+  a: 6
   b: 1
   values: wide
 ---
@@ -175,11 +247,51 @@ params:
   values: wide
 ---
 schema: hct/descriptor/1
+name: correlate_f64_a7_b3_wide
+entry: arm_correlate_f64
+params:
+  a: 7
+  b: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: correlate_f64_a3_b7_wide
+entry: arm_correlate_f64
+params:
+  a: 3
+  b: 7
+  values: wide
+---
+schema: hct/descriptor/1
 name: correlate_f64_a8_b8_wide
 entry: arm_correlate_f64
 params:
   a: 8
   b: 8
+  values: wide
+---
+schema: hct/descriptor/1
+name: correlate_f64_a17_b9_wide
+entry: arm_correlate_f64
+params:
+  a: 17
+  b: 9
+  values: wide
+---
+schema: hct/descriptor/1
+name: correlate_f64_a9_b17_wide
+entry: arm_correlate_f64
+params:
+  a: 9
+  b: 17
+  values: wide
+---
+schema: hct/descriptor/1
+name: correlate_f64_a33_b12_wide
+entry: arm_correlate_f64
+params:
+  a: 33
+  b: 12
   values: wide
 ---
 schema: hct/descriptor/1
@@ -655,11 +767,43 @@ params:
   values: full
 ---
 schema: hct/descriptor/1
+name: correlate_fast_q15_a1_b6_full
+entry: arm_correlate_fast_q15
+params:
+  a: 1
+  b: 6
+  values: full
+---
+schema: hct/descriptor/1
+name: correlate_fast_q15_a6_b1_full
+entry: arm_correlate_fast_q15
+params:
+  a: 6
+  b: 1
+  values: full
+---
+schema: hct/descriptor/1
 name: correlate_fast_q15_a4_b4_full
 entry: arm_correlate_fast_q15
 params:
   a: 4
   b: 4
+  values: full
+---
+schema: hct/descriptor/1
+name: correlate_fast_q15_a7_b3_full
+entry: arm_correlate_fast_q15
+params:
+  a: 7
+  b: 3
+  values: full
+---
+schema: hct/descriptor/1
+name: correlate_fast_q15_a3_b7_full
+entry: arm_correlate_fast_q15
+params:
+  a: 3
+  b: 7
   values: full
 ---
 schema: hct/descriptor/1
@@ -671,10 +815,50 @@ params:
   values: full
 ---
 schema: hct/descriptor/1
+name: correlate_fast_q15_a17_b9_full
+entry: arm_correlate_fast_q15
+params:
+  a: 17
+  b: 9
+  values: full
+---
+schema: hct/descriptor/1
+name: correlate_fast_q15_a9_b17_full
+entry: arm_correlate_fast_q15
+params:
+  a: 9
+  b: 17
+  values: full
+---
+schema: hct/descriptor/1
+name: correlate_fast_q15_a33_b12_full
+entry: arm_correlate_fast_q15
+params:
+  a: 33
+  b: 12
+  values: full
+---
+schema: hct/descriptor/1
 name: correlate_fast_q15_a1_b1_edges
 entry: arm_correlate_fast_q15
 params:
   a: 1
+  b: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: correlate_fast_q15_a1_b6_edges
+entry: arm_correlate_fast_q15
+params:
+  a: 1
+  b: 6
+  values: edges
+---
+schema: hct/descriptor/1
+name: correlate_fast_q15_a6_b1_edges
+entry: arm_correlate_fast_q15
+params:
+  a: 6
   b: 1
   values: edges
 ---
@@ -687,6 +871,22 @@ params:
   values: edges
 ---
 schema: hct/descriptor/1
+name: correlate_fast_q15_a7_b3_edges
+entry: arm_correlate_fast_q15
+params:
+  a: 7
+  b: 3
+  values: edges
+---
+schema: hct/descriptor/1
+name: correlate_fast_q15_a3_b7_edges
+entry: arm_correlate_fast_q15
+params:
+  a: 3
+  b: 7
+  values: edges
+---
+schema: hct/descriptor/1
 name: correlate_fast_q15_a8_b8_edges
 entry: arm_correlate_fast_q15
 params:
@@ -695,10 +895,50 @@ params:
   values: edges
 ---
 schema: hct/descriptor/1
+name: correlate_fast_q15_a17_b9_edges
+entry: arm_correlate_fast_q15
+params:
+  a: 17
+  b: 9
+  values: edges
+---
+schema: hct/descriptor/1
+name: correlate_fast_q15_a9_b17_edges
+entry: arm_correlate_fast_q15
+params:
+  a: 9
+  b: 17
+  values: edges
+---
+schema: hct/descriptor/1
+name: correlate_fast_q15_a33_b12_edges
+entry: arm_correlate_fast_q15
+params:
+  a: 33
+  b: 12
+  values: edges
+---
+schema: hct/descriptor/1
 name: correlate_fast_q31_a1_b1_full
 entry: arm_correlate_fast_q31
 params:
   a: 1
+  b: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: correlate_fast_q31_a1_b6_full
+entry: arm_correlate_fast_q31
+params:
+  a: 1
+  b: 6
+  values: full
+---
+schema: hct/descriptor/1
+name: correlate_fast_q31_a6_b1_full
+entry: arm_correlate_fast_q31
+params:
+  a: 6
   b: 1
   values: full
 ---
@@ -711,6 +951,22 @@ params:
   values: full
 ---
 schema: hct/descriptor/1
+name: correlate_fast_q31_a7_b3_full
+entry: arm_correlate_fast_q31
+params:
+  a: 7
+  b: 3
+  values: full
+---
+schema: hct/descriptor/1
+name: correlate_fast_q31_a3_b7_full
+entry: arm_correlate_fast_q31
+params:
+  a: 3
+  b: 7
+  values: full
+---
+schema: hct/descriptor/1
 name: correlate_fast_q31_a8_b8_full
 entry: arm_correlate_fast_q31
 params:
@@ -719,10 +975,50 @@ params:
   values: full
 ---
 schema: hct/descriptor/1
+name: correlate_fast_q31_a17_b9_full
+entry: arm_correlate_fast_q31
+params:
+  a: 17
+  b: 9
+  values: full
+---
+schema: hct/descriptor/1
+name: correlate_fast_q31_a9_b17_full
+entry: arm_correlate_fast_q31
+params:
+  a: 9
+  b: 17
+  values: full
+---
+schema: hct/descriptor/1
+name: correlate_fast_q31_a33_b12_full
+entry: arm_correlate_fast_q31
+params:
+  a: 33
+  b: 12
+  values: full
+---
+schema: hct/descriptor/1
 name: correlate_fast_q31_a1_b1_edges
 entry: arm_correlate_fast_q31
 params:
   a: 1
+  b: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: correlate_fast_q31_a1_b6_edges
+entry: arm_correlate_fast_q31
+params:
+  a: 1
+  b: 6
+  values: edges
+---
+schema: hct/descriptor/1
+name: correlate_fast_q31_a6_b1_edges
+entry: arm_correlate_fast_q31
+params:
+  a: 6
   b: 1
   values: edges
 ---
@@ -735,6 +1031,22 @@ params:
   values: edges
 ---
 schema: hct/descriptor/1
+name: correlate_fast_q31_a7_b3_edges
+entry: arm_correlate_fast_q31
+params:
+  a: 7
+  b: 3
+  values: edges
+---
+schema: hct/descriptor/1
+name: correlate_fast_q31_a3_b7_edges
+entry: arm_correlate_fast_q31
+params:
+  a: 3
+  b: 7
+  values: edges
+---
+schema: hct/descriptor/1
 name: correlate_fast_q31_a8_b8_edges
 entry: arm_correlate_fast_q31
 params:
@@ -743,10 +1055,50 @@ params:
   values: edges
 ---
 schema: hct/descriptor/1
+name: correlate_fast_q31_a17_b9_edges
+entry: arm_correlate_fast_q31
+params:
+  a: 17
+  b: 9
+  values: edges
+---
+schema: hct/descriptor/1
+name: correlate_fast_q31_a9_b17_edges
+entry: arm_correlate_fast_q31
+params:
+  a: 9
+  b: 17
+  values: edges
+---
+schema: hct/descriptor/1
+name: correlate_fast_q31_a33_b12_edges
+entry: arm_correlate_fast_q31
+params:
+  a: 33
+  b: 12
+  values: edges
+---
+schema: hct/descriptor/1
 name: correlate_opt_q7_a1_b1_full
 entry: arm_correlate_opt_q7
 params:
   a: 1
+  b: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: correlate_opt_q7_a1_b6_full
+entry: arm_correlate_opt_q7
+params:
+  a: 1
+  b: 6
+  values: full
+---
+schema: hct/descriptor/1
+name: correlate_opt_q7_a6_b1_full
+entry: arm_correlate_opt_q7
+params:
+  a: 6
   b: 1
   values: full
 ---
@@ -759,6 +1111,22 @@ params:
   values: full
 ---
 schema: hct/descriptor/1
+name: correlate_opt_q7_a7_b3_full
+entry: arm_correlate_opt_q7
+params:
+  a: 7
+  b: 3
+  values: full
+---
+schema: hct/descriptor/1
+name: correlate_opt_q7_a3_b7_full
+entry: arm_correlate_opt_q7
+params:
+  a: 3
+  b: 7
+  values: full
+---
+schema: hct/descriptor/1
 name: correlate_opt_q7_a8_b8_full
 entry: arm_correlate_opt_q7
 params:
@@ -767,10 +1135,50 @@ params:
   values: full
 ---
 schema: hct/descriptor/1
+name: correlate_opt_q7_a17_b9_full
+entry: arm_correlate_opt_q7
+params:
+  a: 17
+  b: 9
+  values: full
+---
+schema: hct/descriptor/1
+name: correlate_opt_q7_a9_b17_full
+entry: arm_correlate_opt_q7
+params:
+  a: 9
+  b: 17
+  values: full
+---
+schema: hct/descriptor/1
+name: correlate_opt_q7_a33_b12_full
+entry: arm_correlate_opt_q7
+params:
+  a: 33
+  b: 12
+  values: full
+---
+schema: hct/descriptor/1
 name: correlate_opt_q7_a1_b1_edges
 entry: arm_correlate_opt_q7
 params:
   a: 1
+  b: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: correlate_opt_q7_a1_b6_edges
+entry: arm_correlate_opt_q7
+params:
+  a: 1
+  b: 6
+  values: edges
+---
+schema: hct/descriptor/1
+name: correlate_opt_q7_a6_b1_edges
+entry: arm_correlate_opt_q7
+params:
+  a: 6
   b: 1
   values: edges
 ---
@@ -783,6 +1191,22 @@ params:
   values: edges
 ---
 schema: hct/descriptor/1
+name: correlate_opt_q7_a7_b3_edges
+entry: arm_correlate_opt_q7
+params:
+  a: 7
+  b: 3
+  values: edges
+---
+schema: hct/descriptor/1
+name: correlate_opt_q7_a3_b7_edges
+entry: arm_correlate_opt_q7
+params:
+  a: 3
+  b: 7
+  values: edges
+---
+schema: hct/descriptor/1
 name: correlate_opt_q7_a8_b8_edges
 entry: arm_correlate_opt_q7
 params:
@@ -791,10 +1215,50 @@ params:
   values: edges
 ---
 schema: hct/descriptor/1
+name: correlate_opt_q7_a17_b9_edges
+entry: arm_correlate_opt_q7
+params:
+  a: 17
+  b: 9
+  values: edges
+---
+schema: hct/descriptor/1
+name: correlate_opt_q7_a9_b17_edges
+entry: arm_correlate_opt_q7
+params:
+  a: 9
+  b: 17
+  values: edges
+---
+schema: hct/descriptor/1
+name: correlate_opt_q7_a33_b12_edges
+entry: arm_correlate_opt_q7
+params:
+  a: 33
+  b: 12
+  values: edges
+---
+schema: hct/descriptor/1
 name: correlate_opt_q15_a1_b1_full
 entry: arm_correlate_opt_q15
 params:
   a: 1
+  b: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: correlate_opt_q15_a1_b6_full
+entry: arm_correlate_opt_q15
+params:
+  a: 1
+  b: 6
+  values: full
+---
+schema: hct/descriptor/1
+name: correlate_opt_q15_a6_b1_full
+entry: arm_correlate_opt_q15
+params:
+  a: 6
   b: 1
   values: full
 ---
@@ -807,6 +1271,22 @@ params:
   values: full
 ---
 schema: hct/descriptor/1
+name: correlate_opt_q15_a7_b3_full
+entry: arm_correlate_opt_q15
+params:
+  a: 7
+  b: 3
+  values: full
+---
+schema: hct/descriptor/1
+name: correlate_opt_q15_a3_b7_full
+entry: arm_correlate_opt_q15
+params:
+  a: 3
+  b: 7
+  values: full
+---
+schema: hct/descriptor/1
 name: correlate_opt_q15_a8_b8_full
 entry: arm_correlate_opt_q15
 params:
@@ -815,10 +1295,50 @@ params:
   values: full
 ---
 schema: hct/descriptor/1
+name: correlate_opt_q15_a17_b9_full
+entry: arm_correlate_opt_q15
+params:
+  a: 17
+  b: 9
+  values: full
+---
+schema: hct/descriptor/1
+name: correlate_opt_q15_a9_b17_full
+entry: arm_correlate_opt_q15
+params:
+  a: 9
+  b: 17
+  values: full
+---
+schema: hct/descriptor/1
+name: correlate_opt_q15_a33_b12_full
+entry: arm_correlate_opt_q15
+params:
+  a: 33
+  b: 12
+  values: full
+---
+schema: hct/descriptor/1
 name: correlate_opt_q15_a1_b1_edges
 entry: arm_correlate_opt_q15
 params:
   a: 1
+  b: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: correlate_opt_q15_a1_b6_edges
+entry: arm_correlate_opt_q15
+params:
+  a: 1
+  b: 6
+  values: edges
+---
+schema: hct/descriptor/1
+name: correlate_opt_q15_a6_b1_edges
+entry: arm_correlate_opt_q15
+params:
+  a: 6
   b: 1
   values: edges
 ---
@@ -831,6 +1351,22 @@ params:
   values: edges
 ---
 schema: hct/descriptor/1
+name: correlate_opt_q15_a7_b3_edges
+entry: arm_correlate_opt_q15
+params:
+  a: 7
+  b: 3
+  values: edges
+---
+schema: hct/descriptor/1
+name: correlate_opt_q15_a3_b7_edges
+entry: arm_correlate_opt_q15
+params:
+  a: 3
+  b: 7
+  values: edges
+---
+schema: hct/descriptor/1
 name: correlate_opt_q15_a8_b8_edges
 entry: arm_correlate_opt_q15
 params:
@@ -839,10 +1375,50 @@ params:
   values: edges
 ---
 schema: hct/descriptor/1
+name: correlate_opt_q15_a17_b9_edges
+entry: arm_correlate_opt_q15
+params:
+  a: 17
+  b: 9
+  values: edges
+---
+schema: hct/descriptor/1
+name: correlate_opt_q15_a9_b17_edges
+entry: arm_correlate_opt_q15
+params:
+  a: 9
+  b: 17
+  values: edges
+---
+schema: hct/descriptor/1
+name: correlate_opt_q15_a33_b12_edges
+entry: arm_correlate_opt_q15
+params:
+  a: 33
+  b: 12
+  values: edges
+---
+schema: hct/descriptor/1
 name: correlate_fast_opt_q15_a1_b1_full
 entry: arm_correlate_fast_opt_q15
 params:
   a: 1
+  b: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: correlate_fast_opt_q15_a1_b6_full
+entry: arm_correlate_fast_opt_q15
+params:
+  a: 1
+  b: 6
+  values: full
+---
+schema: hct/descriptor/1
+name: correlate_fast_opt_q15_a6_b1_full
+entry: arm_correlate_fast_opt_q15
+params:
+  a: 6
   b: 1
   values: full
 ---
@@ -855,6 +1431,22 @@ params:
   values: full
 ---
 schema: hct/descriptor/1
+name: correlate_fast_opt_q15_a7_b3_full
+entry: arm_correlate_fast_opt_q15
+params:
+  a: 7
+  b: 3
+  values: full
+---
+schema: hct/descriptor/1
+name: correlate_fast_opt_q15_a3_b7_full
+entry: arm_correlate_fast_opt_q15
+params:
+  a: 3
+  b: 7
+  values: full
+---
+schema: hct/descriptor/1
 name: correlate_fast_opt_q15_a8_b8_full
 entry: arm_correlate_fast_opt_q15
 params:
@@ -863,10 +1455,50 @@ params:
   values: full
 ---
 schema: hct/descriptor/1
+name: correlate_fast_opt_q15_a17_b9_full
+entry: arm_correlate_fast_opt_q15
+params:
+  a: 17
+  b: 9
+  values: full
+---
+schema: hct/descriptor/1
+name: correlate_fast_opt_q15_a9_b17_full
+entry: arm_correlate_fast_opt_q15
+params:
+  a: 9
+  b: 17
+  values: full
+---
+schema: hct/descriptor/1
+name: correlate_fast_opt_q15_a33_b12_full
+entry: arm_correlate_fast_opt_q15
+params:
+  a: 33
+  b: 12
+  values: full
+---
+schema: hct/descriptor/1
 name: correlate_fast_opt_q15_a1_b1_edges
 entry: arm_correlate_fast_opt_q15
 params:
   a: 1
+  b: 1
+  values: edges
+---
+schema: hct/descriptor/1
+name: correlate_fast_opt_q15_a1_b6_edges
+entry: arm_correlate_fast_opt_q15
+params:
+  a: 1
+  b: 6
+  values: edges
+---
+schema: hct/descriptor/1
+name: correlate_fast_opt_q15_a6_b1_edges
+entry: arm_correlate_fast_opt_q15
+params:
+  a: 6
   b: 1
   values: edges
 ---
@@ -879,9 +1511,49 @@ params:
   values: edges
 ---
 schema: hct/descriptor/1
+name: correlate_fast_opt_q15_a7_b3_edges
+entry: arm_correlate_fast_opt_q15
+params:
+  a: 7
+  b: 3
+  values: edges
+---
+schema: hct/descriptor/1
+name: correlate_fast_opt_q15_a3_b7_edges
+entry: arm_correlate_fast_opt_q15
+params:
+  a: 3
+  b: 7
+  values: edges
+---
+schema: hct/descriptor/1
 name: correlate_fast_opt_q15_a8_b8_edges
 entry: arm_correlate_fast_opt_q15
 params:
   a: 8
   b: 8
+  values: edges
+---
+schema: hct/descriptor/1
+name: correlate_fast_opt_q15_a17_b9_edges
+entry: arm_correlate_fast_opt_q15
+params:
+  a: 17
+  b: 9
+  values: edges
+---
+schema: hct/descriptor/1
+name: correlate_fast_opt_q15_a9_b17_edges
+entry: arm_correlate_fast_opt_q15
+params:
+  a: 9
+  b: 17
+  values: edges
+---
+schema: hct/descriptor/1
+name: correlate_fast_opt_q15_a33_b12_edges
+entry: arm_correlate_fast_opt_q15
+params:
+  a: 33
+  b: 12
   values: edges

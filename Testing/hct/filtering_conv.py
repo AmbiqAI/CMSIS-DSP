@@ -8,24 +8,19 @@ window. Inputs follow the documented scaling: the q31 kernels and the fast q15 o
 log2(min(srcALen, srcBLen)) bits (at least 1). Fixed-point outputs compare bit-exactly; the opt kernels' scratch
 is given at its documented size.
 
-Excluded (UNWRITTEN_PADDING): the correlations below with srcALen != srcBLen. Their output is
-2 * max(srcALen, srcBLen) - 1 samples of which |srcALen - srcBLen| are zero padding, and these kernels leave that
-padding unwritten (a kernel defect). The harness's output buffer starts zeroed, so the cases would pass without
-testing it.
-- arm_correlate_fast_q15, arm_correlate_fast_q31, arm_correlate_opt_q15, arm_correlate_fast_opt_q15,
-  arm_correlate_opt_q7: padding unwritten (known defect).
-- arm_correlate_f64: padding unwritten, as above; it has no other path.
-The scalar paths (plain C and DSP) of arm_correlate_f32, _q7, _q15 and _q31 leave the padding unwritten too; only
-their Helium paths write it. Their unequal-length cases are kept for the samples they do write, but pass on the
-padding only because the output starts zeroed.
+The correlations' output is 2 * max(srcALen, srcBLen) - 1 samples, of which |srcALen - srcBLen| are zero padding.
+The Corr group documentation requires pDst to be initialised to zeros before the call, and several kernels leave the
+padding unwritten; the harness's output buffer starts zeroed, which meets that precondition, so unequal lengths are
+kept for every variant.
 
 Excluded (EXCLUDED, by case name): cases on which a target diverges from the plain C reference (kernel defects,
 reported; the harness cannot skip per CPU, so they are dropped everywhere):
 - arm_conv_f32/_q7/_q15/_q31, short or unequal lengths: the Helium path reads before and past the inputs and
   faults on cortex-m55 when an input starts at the beginning of RAM.
-- arm_conv_partial_f32/_q7/_q15/_q31/_fast_q15/_fast_q31, window at the end with firstIndex >= srcALen (a5_b5,
-  a17_b9): the DSP path starts its last stage at the end of the window regardless of firstIndex and writes wrong
-  samples.
+- arm_conv_partial_f32/_q7/_q15/_q31/_fast_q15/_fast_q31, window at the end with firstIndex past the longer input
+  (a5_b5, a17_b9, a9_b17; the kernels first swap the inputs so that srcALen is the longer): the DSP path, the
+  fast kernels' only one, starts its last stage at firstIndex - (srcBLen - 1) but still performs srcBLen - 1 MACs,
+  reading past the longer input (out of bounds) and writing wrong samples.
 - arm_conv_partial_q15_a17_b9_start_edges, arm_conv_q15 a7_b3/a17_b9/a33_b12 edges, arm_correlate_q15 a3_b7/a9_b17
   edges: the DSP paths' short stages use SMLALD on single sign-extended samples, adding hi * hi (1 when both are
   negative); seen on cortex-m4 and cortex-m55-dsp.
@@ -55,12 +50,10 @@ CONV = ("f32", "q7", "q15", "q31", "fast_q15", "fast_q31", "opt_q7", "opt_q15", 
 CORRELATE = ("f32", "f64", "q7", "q15", "q31", "fast_q15", "fast_q31", "opt_q7", "opt_q15", "fast_opt_q15")
 # Variants whose documentation asks for an input scaled down by log2(min(srcALen, srcBLen)) bits.
 SCALED = ("q31", "fast_q31", "fast_q15", "fast_opt_q15")
-# Correlations that leave the zero padding of unequal lengths unwritten.
-UNWRITTEN_PADDING = ("fast_q15", "fast_q31", "opt_q15", "fast_opt_q15", "opt_q7", "f64")
 FIXED_KINDS = ("full", "edges")
 FLOAT_KINDS = ("unit", "wide")
 _OVERREAD = "Helium path reads outside the inputs and faults on cortex-m55"
-_LATE_WINDOW = "DSP path writes wrong samples when firstIndex >= srcALen"
+_LATE_WINDOW = "DSP path reads past the longer input and writes wrong samples when firstIndex > max(srcALen, srcBLen)"
 _SMLALD = "DSP path's SMLALD on single samples adds hi * hi (1 when both are negative)"
 _ORDER = "vectorised summation order exceeds the float tolerance on wide-range data"
 EXCLUDED = {
@@ -71,7 +64,7 @@ EXCLUDED = {
                         ("q7", ((1, 1), (1, 6), (3, 7), (4, 4), (6, 1), (7, 3), (8, 8), (9, 17))))
        for a, b in pairs for k in (FLOAT_KINDS if v == "f32" else FIXED_KINDS)},
     **{f"conv_partial_{v}_a{a}_b{b}_end_{k}": _LATE_WINDOW
-       for v in ("f32", "q7", "q15", "q31", "fast_q15", "fast_q31") for a, b in ((5, 5), (17, 9))
+       for v in ("f32", "q7", "q15", "q31", "fast_q15", "fast_q31") for a, b in ((5, 5), (17, 9), (9, 17))
        for k in (FLOAT_KINDS if v == "f32" else FIXED_KINDS)},
     **{name: _SMLALD for name in ("conv_partial_q15_a17_b9_start_edges", "conv_q15_a7_b3_edges",
                                   "conv_q15_a17_b9_edges", "conv_q15_a33_b12_edges", "correlate_q15_a3_b7_edges",
@@ -174,8 +167,6 @@ def correlate(case):
     _check_excluded(case)
     variant, suffix = _variant(case.entry, "arm_correlate_", CORRELATE)
     a, b = _lengths(case)
-    if variant in UNWRITTEN_PADDING and a != b:
-        raise PackError(f"{case.name}: {case.entry} leaves the padding of unequal lengths unwritten (excluded)")
     arrays = _inputs(case, variant, suffix, a, b)
     names = ("pScratch",) if variant in ("opt_q15", "fast_opt_q15") else ("pScratch1", "pScratch2")
     _scratch(arrays, variant, a, b, names)
@@ -212,8 +203,6 @@ def descriptors(contracts):
         suffix = variant.rsplit("_", 1)[-1]
         for kind in FLOAT_KINDS if suffix in FLOATS else FIXED_KINDS:
             for a, b in PAIRS:
-                if variant in UNWRITTEN_PADDING and a != b:
-                    continue
                 add("correlate", f"correlate_{variant}_a{a}_b{b}_{kind}", f"arm_correlate_{variant}", a=a, b=b,
                     values=kind)
     return files
