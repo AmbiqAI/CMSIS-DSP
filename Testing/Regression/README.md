@@ -1656,6 +1656,47 @@ kernel with every special pair in a lane of a vector, in the tail after a vector
 vector (780 and 832 calls); both are in `Testing/cmake/ci_suites.txt` and, with Arm's `StatsTestsF16` and
 `StatsTestsF32`, run every changed line of the two kernels on the Helium variant.
 
+## Jensen-Shannon special-input regression
+
+`mve_jensenshannon_special.c` checks `arm_jensenshannon_distance_f16` and `arm_jensenshannon_distance_f32` at the
+inputs their Helium loops cannot compute. The loops take t = (pA + pB) / 2, multiply each input by
+`vrecip_medprec_f32(t)` (`_f16`) and take `vlogq` of the quotient. Helium flushes float32 subnormals, the
+reciprocal is below the normals from t = 2^126 (2^14 in float16, where it also reads a subnormal t as a normal),
+and a quotient that underflows is flushed too: a zero quotient has a logarithm of −inf, the sum becomes −inf or
+NaN, and `arm_sqrt` returns 0 for it. The kernels returned 0 where the plain C path returns the distance. The
+loops now note, from the bits, a lane whose t is not a normal below 2^126 (2^14) or whose quotients are not
+positive normals, and a call with such a lane is computed as the plain C path computes it, by the same function.
+
+The image holds each kernel and, built from the same source with `ARM_MATH_AUTOVECTORIZE` under another name, its
+plain C path as the reference. Each call puts one pair of `PAIRS` into ordinary probabilities in [0.05, 1) (four
+rows per input, followed by eight NaN elements), at every position of blockSize 1-5, 7-9 and 15-17 and at 0, 15,
+16, 31 and 32 of blockSize 33; 19 calls (blockSize 0-17 and 33) have no pair. A pair marked exact (subnormals in
+either input or both, the smallest normal against 2^125, 2^127, the largest value, t = 2^126 and just below it,
+zeros, +inf, a negative and NaN; in float16 the subnormal, 32768, 65504 and t = 2^14 counterparts) must give the
+reference's bits. Every other call (t = 1.5 · 2^125, or 16368 in float16, ordinary pairs, no pair) takes the
+Helium loop and must give a finite result, within 1e-3 + 1e-4 · |reference| in float32 (the absolute bound of
+`DistanceTestsF32` for this kernel); the float16 loop's precision is not checked here. Each image prints
+`INFO: <kernel> exact reference hash 0x<FNV-1a>` of the reference bits of the exact calls, and the runner
+requires the two images to agree: the reference in the Helium image is the shipped plain C path.
+
+`run_mve_jensenshannon_special.py` builds the image for Helium (`-mcpu=cortex-m55`) and for the plain C paths
+(`-mcpu=cortex-m55+nomve`; the float16 kernel and reference for `-mcpu=cortex-m55` with `ARM_MATH_AUTOVECTORIZE`,
+as the test framework's variant F builds them) with the library's `-ffast-math`, takes the options of the
+min/max runner (`--compiler`, `--linker`, `--opt`, `--source`) and expects `PASS: 3258 Jensen-Shannon calls
+(helium)` and `(scalar)`. The negative control passes the upstream `arm_jensenshannon_distance_f16.c` and
+`arm_jensenshannon_distance_f32.c` through `--source`; the Helium image must print, for each replaced kernel,
+exactly `FAIL: arm_jensenshannon_distance_f16 551 of 1288 exact calls (183 returned 0), 0 of 203 ordinary calls`
+and `FAIL: arm_jensenshannon_distance_f32 920 of 1564 exact calls (920 returned 0), 0 of 203 ordinary calls`
+(the same with Arm GNU 14.3.1 and ATfE 20.1.0 at `-O2` and `-O3`; the float16 kernel fails the others through its
+loop's precision), no other `FAIL:` line and no `PASS:`, and the scalar image must pass.
+`test_run_mve_jensenshannon_special.py` pins the plan and the verdict.
+
+The coverage gate reads the framework suites only. `DistanceClassF16` and `DistanceClassF32` (`Testing/Source/Tests`,
+patterns from `PatternGeneration/DistanceClass.py`, which imports the pairs and ordinary values here) call each
+kernel with every exact pair whose plain C sum is finite in a lane of a vector, in a second vector, in the
+predicated tail and alone (24 and 40 calls), against a model of the plain C path within the bound of Arm's
+`DistanceTests` suites; both are in `Testing/cmake/ci_suites.txt` and run the changed lines on the Helium variant.
+
 ## Q31 Clarke and Park sum saturation
 
 `clarke_park_q31_saturation.c` checks both outputs of the four Q31 Clarke and Park transforms against the

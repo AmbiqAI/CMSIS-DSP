@@ -152,6 +152,12 @@ class Plan(unittest.TestCase):
         for own in ('Testing/Regression/mve_kullback_leibler_special.c',
                     'Testing/Regression/run_mve_kullback_leibler_special.py'):
             self.assertEqual(run_changed([own]), ['mve_kullback_leibler_special'])
+        for kind in ('f16', 'f32'):
+            self.assertEqual(run_changed([f'Source/DistanceFunctions/arm_jensenshannon_distance_{kind}.c']),
+                             ['mve_jensenshannon_special'])
+        for own in ('Testing/Regression/mve_jensenshannon_special.c',
+                    'Testing/Regression/run_mve_jensenshannon_special.py'):
+            self.assertEqual(run_changed([own]), ['mve_jensenshannon_special'])
         self.assertEqual(run_changed(['Testing/Regression/run_mve_matvec_tail.py']), ['mve_matvec_tail'])
         self.assertEqual(run_changed(['Source/FilteringFunctions/arm_fir_interpolate_q31.c']), ['mve_q31_filter_exact'])
         self.assertEqual(run_changed(['Source/FilteringFunctions/arm_fir_decimate_q31.c']),
@@ -257,11 +263,13 @@ class Plan(unittest.TestCase):
                                  ['mve_rfft_input_bound'])
         self.assertEqual(run_changed(['Source/CommonTables/arm_common_tables.c']),
                          ['mve_sin_cos_q31', 'cmplx_mag_mult_real_exact', 'mve_cmplx_mag_q31_exact', 'mve_fast_math_exact',
-                          'mve_kullback_leibler_special', 'mve_cfft_q31_guard', 'mve_cfft_q15_unaligned',
+                          'mve_kullback_leibler_special', 'mve_jensenshannon_special', 'mve_cfft_q31_guard',
+                          'mve_cfft_q15_unaligned',
                           'mve_cfft_overread', 'mve_fixed_fft_reference', 'mve_rfft_input_bound',
                           'mve_svm_predict_exact', 'mve_rfft_table_guards'])
         self.assertEqual(run_changed(['Source/CommonTables/arm_common_tables_f16.c']),
-                         ['mve_fast_math_f16_exact', 'mve_kullback_leibler_special', 'mve_cfft_overread',
+                         ['mve_fast_math_f16_exact', 'mve_kullback_leibler_special', 'mve_jensenshannon_special',
+                          'mve_cfft_overread',
                           'mve_svm_predict_exact'])
         for own in ('Scripts/genFixedRFFTTwiddleCoefs.py', 'Testing/Regression/mve_rfft_input_bound.c',
                     'Testing/Regression/run_mve_rfft_input_bound.py'):
