@@ -551,6 +551,7 @@ ARM_DSP_ATTRIBUTE arm_status arm_conv_partial_f32(
     if (firstIndex > srcALen)
     {
        pSrc1 = (pIn1 + firstIndex) - (srcBLen - 1U);
+       count = (srcBLen - 1U) - (firstIndex - srcALen);
     }
     else
     {

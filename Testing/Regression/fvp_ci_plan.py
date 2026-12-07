@@ -55,6 +55,7 @@ BAYES = S + 'BayesFunctions/'
 BAYES_KERNELS = [f'arm_gaussian_naive_bayes_predict_{t}.c' for t in ('f32', 'f16')]
 BIQUADF16 = 'Testing/Patterns/DSP/Filtering/BIQUAD/BIQUADF16/'
 BIQUADF16_COEFS = ['BiquadCoefs1_f16.txt', 'AllBiquadCoefs2_f16.txt']
+CONV_PARTIAL_TYPES = ['f32', 'q7', 'q15', 'q31', 'fast_q15', 'fast_q31']
 
 
 def mve_tail_loads(group, sources, control):
@@ -279,6 +280,9 @@ RUNNERS = [
      'opts': FIXED, 'compilers': GCC,
      'paths': [CT + 'arm_common_tables.c', TR + 'arm_rfft_q15.c', TR + 'arm_rfft_q31.c'],
      'control': ['--tables-source', '@' + CT + 'arm_common_tables.c', '--tables-include', '@Include']},
+    {'name': 'dsp_conv_partial_late_window', 'script': 'run_dsp_conv_partial_late_window.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH, 'paths': [FI + f'arm_conv_partial_{t}.c' for t in CONV_PARTIAL_TYPES],
+     'control': [a for t in CONV_PARTIAL_TYPES for a in ('--source', '@' + FI + f'arm_conv_partial_{t}.c')]},
     mve_tail_loads('f32', [BM + '*_f32.c', BM + '*_u32.c', MA + 'arm_mat_*_f32.c', ST + '*_f32.c'],
                    BM + 'arm_abs_f32.c'),
     mve_tail_loads('fixed', [BM + '*_q7.c', BM + '*_q15.c', BM + '*_q31.c', BM + '*_u8.c', BM + '*_u16.c',

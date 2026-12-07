@@ -1718,3 +1718,27 @@ upstream kernels must report `shift exponent 32`, and any mismatch must be at po
 where the host's shift by 32 leaves the high word in place (`FAIL: post_shift masks q15 lms=0x8000 ...`).
 `test_run_lms_post_shift.py` checks the model against the upstream expression with target shift semantics at
 every postShift, the case plan and both verdicts.
+## Partial convolution late-window regression
+
+`dsp_conv_partial_late_window.c` checks `arm_conv_partial_f32`, `_q7`, `_q15`, `_q31`, `_fast_q15` and
+`_fast_q31` against the convolution sum computed from its definition, with each kernel's own scaling: a 64-bit sum
+shifted and saturated (q7, q15), shifted and truncated (q31), wrapped to 32 bits (fast q15), the high word of each
+product (fast q31), and exact sums of small nonzero integers for f32. Every pair of lengths 1-9, 12 and 17 (both
+orders) runs every firstIndex with 1, 2, 3, 5 and all remaining points, and one call per pair with one point too
+many, which must return `ARM_MATH_ARGUMENT_ERROR`; output samples outside the window must stay untouched. The words
+after each input are nonzero, so a product read past an input changes the result. Before the fix, the last stage of
+these kernels' DSP path (the fast kernels' only path) started at `firstIndex - (srcBLen - 1)` when firstIndex
+was past the longer input but still performed `srcBLen - 1` MACs, reading past that input and writing wrong samples.
+
+`run_dsp_conv_partial_late_window.py` takes the common Corstone-300 options, `--compiler`, `--linker`, `--opt` and
+`--source`, builds Helium (`-mcpu=cortex-m55`, which runs the DSP path: these kernels have no Helium one), DSP
+(`+nomve`) and plain C (`+nomve+nodsp`) images, and expects `PASS: 38100 partial convolution calls (<image>)` from
+each. For the negative control pass the upstream kernels through `--source`: the DSP image must print one
+`FAIL: arm_conv_partial_<type> <n> of 6229 windows, <n> late` line for each replaced kernel, every failure in a
+window with firstIndex > max(srcALen, srcBLen), and no `PASS:`. `test_run_dsp_conv_partial_late_window.py` pins the
+case plan, the inputs and the verdict. The q15 kernel's `pSrcB` is nonnegative here; the q15 exactness regression
+covers negative products.
+
+The coverage gate reads the framework suites only: `MISCF32`, `MISCQ7`, `MISCQ15` and `MISCQ31` call each of the six
+kernels with srcALen 6, srcBLen 8 and firstIndex 9, which runs the changed line. They also pass with the upstream
+kernels, so they do not detect the defect; this regression does.
