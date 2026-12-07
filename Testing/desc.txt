@@ -3946,6 +3946,10 @@ group Root {
                 Pattern DECIMATEFASTQ31REFS_Q31_ID : DecimateFastQ31Refs_q31.txt
                 Pattern BIQUADFASTQ15REFS_Q15_ID : BiquadFastQ15Refs_q15.txt
                 Pattern BIQUADFASTQ31REFS_Q31_ID : BiquadFastQ31Refs_q31.txt
+                Pattern INPUTSEXACT_Q15_ID : InputsExactQ15.txt
+                Pattern CONVQ15REFS_Q15_ID : ConvQ15Refs_q15.txt
+                Pattern CORRELATEQ15REFS_Q15_ID : CorrelateQ15Refs_q15.txt
+                Pattern CONVPARTIALQ15REFS_Q15_ID : ConvPartialQ15Refs_q15.txt
 
                 Output OUT_Q15_ID : OutputQ15
                 Output OUT_Q31_ID : OutputQ31
@@ -3968,6 +3972,9 @@ group Root {
                   arm_fir_decimate_fast_q31:test_arm_fir_decimate_fast_q31
                   arm_biquad_cascade_df1_fast_q15:test_arm_biquad_cascade_df1_fast_q15
                   arm_biquad_cascade_df1_fast_q31:test_arm_biquad_cascade_df1_fast_q31
+                  arm_conv_q15:test_arm_conv_q15
+                  arm_correlate_q15:test_arm_correlate_q15
+                  arm_conv_partial_q15:test_arm_conv_partial_q15
                 }
              }
            }

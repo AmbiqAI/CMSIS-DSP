@@ -470,6 +470,115 @@ void FilterFastOpt::test_arm_biquad_cascade_df1_fast_q31()
     ASSERT_EQ(outputQ31, biquadFastQ31Refs);
 }
 
+namespace
+{
+const uint32_t EXACT_SETS[] = {0U, 80U};
+
+static uint32_t partialWindows(uint32_t full, uint32_t *first, uint32_t *points)
+{
+    const int64_t candidates[] = {0, 1, 2, full / 2U, (int64_t)full - 2, (int64_t)full - 1};
+    int64_t chosen[6];
+    uint32_t nChosen = 0, count = 0;
+    for (int64_t f : candidates)
+    {
+        if (f < 0 || f >= (int64_t)full || std::find(chosen, chosen + nChosen, f) != chosen + nChosen)
+        {
+            continue;
+        }
+        chosen[nChosen++] = f;
+    }
+    std::sort(chosen, chosen + nChosen);
+    for (uint32_t i = 0; i < nChosen; i++)
+    {
+        const uint32_t f = (uint32_t)chosen[i], rest = full - f;
+        first[count] = f;
+        points[count++] = 1U;
+        if (rest != 1U)
+        {
+            first[count] = f;
+            points[count++] = rest;
+        }
+    }
+    return count;
+}
+}
+
+void FilterFastOpt::test_arm_conv_q15()
+{
+    outputQ15.create(convQ15Refs.nbSamples(), OUT_Q15_ID, manager);
+    unsigned long pos = 0;
+    for (uint32_t base : EXACT_SETS)
+    {
+        const uint32_t *cfg = pairs.ptr();
+        for (unsigned long i = 0; i < pairs.nbSamples() / 2U; i++, cfg += 2)
+        {
+            const uint32_t a = cfg[0], b = cfg[1], n = a + b - 1U;
+            std::vector<q15_t> result(n + 2U, canary<q15_t>());
+            arm_conv_q15(inputsExactQ15.ptr() + base, a, inputsExactQ15.ptr() + base + 40U, b, result.data() + 1U);
+            ASSERT_TRUE(record(outputQ15, &pos, result, n));
+        }
+    }
+    ASSERT_TRUE(pos == convQ15Refs.nbSamples());
+    ASSERT_EQ(outputQ15, convQ15Refs);
+}
+
+void FilterFastOpt::test_arm_correlate_q15()
+{
+    outputQ15.create(correlateQ15Refs.nbSamples(), OUT_Q15_ID, manager);
+    unsigned long pos = 0;
+    for (uint32_t base : EXACT_SETS)
+    {
+        const uint32_t *cfg = pairs.ptr();
+        for (unsigned long i = 0; i < pairs.nbSamples() / 2U; i++, cfg += 2)
+        {
+            const uint32_t a = cfg[0], b = cfg[1], n = 2U * std::max(a, b) - 1U;
+            std::vector<q15_t> result = zeroResult<q15_t>(n);
+            arm_correlate_q15(inputsExactQ15.ptr() + base, a, inputsExactQ15.ptr() + base + 40U, b,
+                              result.data() + 1U);
+            ASSERT_TRUE(record(outputQ15, &pos, result, n));
+        }
+    }
+    ASSERT_TRUE(pos == correlateQ15Refs.nbSamples());
+    ASSERT_EQ(outputQ15, correlateQ15Refs);
+}
+
+void FilterFastOpt::test_arm_conv_partial_q15()
+{
+    outputQ15.create(convPartialQ15Refs.nbSamples(), OUT_Q15_ID, manager);
+    unsigned long pos = 0;
+    for (uint32_t base : EXACT_SETS)
+    {
+        const uint32_t *cfg = pairs.ptr();
+        for (unsigned long i = 0; i < pairs.nbSamples() / 2U; i++, cfg += 2)
+        {
+            const uint32_t a = cfg[0], b = cfg[1], full = a + b - 1U;
+            uint32_t first[12], points[12];
+            const uint32_t count = partialWindows(full, first, points);
+            for (uint32_t w = 0; w < count; w++)
+            {
+                std::vector<q15_t> result(full + 2U, canary<q15_t>());
+                arm_status status = arm_conv_partial_q15(inputsExactQ15.ptr() + base, a,
+                                                         inputsExactQ15.ptr() + base + 40U, b, result.data() + 1U,
+                                                         first[w], points[w]);
+                ASSERT_TRUE(status == ARM_MATH_SUCCESS);
+                for (uint32_t k = 0; k < full + 2U; k++)
+                {
+                    if (k < first[w] + 1U || k >= first[w] + points[w] + 1U)
+                    {
+                        ASSERT_TRUE(result[k] == canary<q15_t>());
+                    }
+                }
+                std::vector<q15_t> window(points[w] + 2U, canary<q15_t>());
+                std::copy(result.begin() + 1 + first[w], result.begin() + 1 + first[w] + points[w],
+                          window.begin() + 1);
+                ASSERT_TRUE(record(outputQ15, &pos, window, points[w]));
+            }
+        }
+    }
+    ASSERT_TRUE(pos == convPartialQ15Refs.nbSamples());
+    ASSERT_EQ(outputQ15, convPartialQ15Refs);
+}
+
 void FilterFastOpt::setUp(Testing::testID_t id, std::vector<Testing::param_t>& params, Client::PatternMgr *mgr)
 {
     (void)id;
@@ -499,6 +608,10 @@ void FilterFastOpt::setUp(Testing::testID_t id, std::vector<Testing::param_t>& p
     decimateFastQ31Refs.reload(DECIMATEFASTQ31REFS_Q31_ID, mgr);
     biquadFastQ15Refs.reload(BIQUADFASTQ15REFS_Q15_ID, mgr);
     biquadFastQ31Refs.reload(BIQUADFASTQ31REFS_Q31_ID, mgr);
+    inputsExactQ15.reload(INPUTSEXACT_Q15_ID, mgr);
+    convQ15Refs.reload(CONVQ15REFS_Q15_ID, mgr);
+    correlateQ15Refs.reload(CORRELATEQ15REFS_Q15_ID, mgr);
+    convPartialQ15Refs.reload(CONVPARTIALQ15REFS_Q15_ID, mgr);
 }
 
 void FilterFastOpt::tearDown(Testing::testID_t id, Client::PatternMgr *mgr)

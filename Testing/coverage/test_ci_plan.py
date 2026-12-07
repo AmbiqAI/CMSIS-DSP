@@ -484,6 +484,11 @@ class Shipped(unittest.TestCase):
         for path in ("Testing/Source/Tests/FilterFastOpt.cpp", "Testing/Include/Tests/FilterFastOpt.h"):
             self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], ["FilterFastOpt"])
 
+    def test_exact_q15_convolutions_run_the_fast_opt_suite(self):
+        for kernel in ("conv", "correlate", "conv_partial"):
+            path = f"Source/FilteringFunctions/arm_{kernel}_q15.c"
+            self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], ["FilterFastOpt", "MISCQ15"])
+
     def test_sparse_fir_kernels_run_the_sparse_suite(self):
         for kind in ("f32", "q31", "q15", "q7"):
             for name in (f"arm_fir_sparse_{kind}.c", f"arm_fir_sparse_init_{kind}.c"):

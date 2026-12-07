@@ -38,6 +38,10 @@ private:
     Client::Pattern<q31_t> decimateFastQ31Refs;
     Client::Pattern<q15_t> biquadFastQ15Refs;
     Client::Pattern<q31_t> biquadFastQ31Refs;
+    Client::Pattern<q15_t> inputsExactQ15;
+    Client::Pattern<q15_t> convQ15Refs;
+    Client::Pattern<q15_t> correlateQ15Refs;
+    Client::Pattern<q15_t> convPartialQ15Refs;
 
     Client::LocalPattern<q15_t> outputQ15;
     Client::LocalPattern<q31_t> outputQ31;
