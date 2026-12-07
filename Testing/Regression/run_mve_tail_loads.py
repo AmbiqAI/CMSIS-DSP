@@ -8,7 +8,8 @@ links with an Arm GNU toolchain, so that one runner serves both compiler
 families. A group is available when its test file mve_tail_loads_<group>.c
 is present next to this runner; the groups arrive in separate pull requests. For the negative control, pass unmodified upstream copies of one
 or more kernels through --source; each replaces the checkout's file of the
-same name.
+same name. A group may also name headers ('headers'): an upstream copy passed
+through --source is put in an include directory searched before the checkout's.
 """
 import argparse
 import os
@@ -85,6 +86,19 @@ GROUPS = {
             'SupportFunctions/arm_q15_to_f16.c',
         ],
     },
+    'conv': {
+        'test': 'mve_tail_loads_conv.c',
+        'expected': 'PASS: 8736 MVE convolution and correlation tail-load cases',
+        'defines': [],
+        'sources': [
+            'FilteringFunctions/arm_conv_f32.c', 'FilteringFunctions/arm_conv_q15.c',
+            'FilteringFunctions/arm_conv_q31.c', 'FilteringFunctions/arm_conv_q7.c',
+            'FilteringFunctions/arm_correlate_f16.c', 'FilteringFunctions/arm_correlate_f32.c',
+            'FilteringFunctions/arm_correlate_q15.c', 'FilteringFunctions/arm_correlate_q31.c',
+            'FilteringFunctions/arm_correlate_q7.c',
+        ],
+        'headers': ['arm_vec_filtering.h'],
+    },
     'remainder': {
         'test': 'mve_tail_loads_remainder.c',
         'expected': 'PASS: 112 MVE remainder tail-load cases',
@@ -131,9 +145,19 @@ build = args.build_dir.resolve()
 build.mkdir(parents=True, exist_ok=True)
 device = args.cortex_dfp.resolve() / 'Device/ARMCM55'
 replacements = {s.name: s.resolve() for s in args.source}
-unknown = set(replacements) - {Path(s).name for s in group['sources']}
+headers = set(group.get('headers', []))
+unknown = set(replacements) - {Path(s).name for s in group['sources']} - headers
 if unknown:
     parser.error(f'--source names not in group {args.group}: {sorted(unknown)}')
+missing = [str(p) for p in replacements.values() if not p.is_file()]
+if missing:
+    parser.error(f'--source files not found: {missing}')
+override = build / 'upstream-include'
+override.mkdir(exist_ok=True)
+for name in headers:
+    (override / name).unlink(missing_ok=True)
+    if name in replacements:
+        (override / name).write_bytes(replacements[name].read_bytes())
 sources = [replacements.get(Path(s).name, repo / 'Source' / s) for s in group['sources']]
 sources += [here / group['test'], here / 'corstone300_console.c']
 is_clang = 'clang' in Path(args.compiler).name
@@ -144,7 +168,7 @@ if args.control:
 cflags += group['defines']
 if is_clang:
     cflags = ['--target=arm-none-eabihf'] + cflags
-for include in [repo / 'Include', repo / 'PrivateInclude', args.cmsis_core / 'Include', device / 'Include']:
+for include in [override, repo / 'Include', repo / 'PrivateInclude', args.cmsis_core / 'Include', device / 'Include']:
     cflags += ['-I' + str(include.resolve())]
 objects = []
 for source in sources:
@@ -174,7 +198,7 @@ for setting in ['mps3_board.visualisation.disable-visualisation=1',
     cmd += ['-C', setting]
 for port in [0, 1, 2, 5]:
     cmd += ['-C', f'mps3_board.telnetterminal{port}.start_telnet=0']
-result = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=300)
+result = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=900)
 log = result.stdout + result.stderr
 (build / 'run.log').write_text(log)
 print(log)

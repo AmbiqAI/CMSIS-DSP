@@ -275,6 +275,19 @@ class Plan(unittest.TestCase):
                     'Testing/Regression/run_mve_cfft_q15_unaligned.py'):
             self.assertEqual(run_changed([own]), ['mve_cfft_q15_unaligned'])
 
+    def test_conv_tail_loads_and_their_control(self):
+        for kernel in ('conv', 'correlate'):
+            for kind in ('f32', 'q31', 'q15', 'q7'):
+                self.assertEqual(run_changed([f'Source/FilteringFunctions/arm_{kernel}_{kind}.c']),
+                                 ['mve_tail_loads_conv'])
+        self.assertEqual(run_changed(['Source/FilteringFunctions/arm_correlate_f16.c']), ['mve_tail_loads_conv'])
+        self.assertEqual(run_changed(['Testing/Regression/mve_tail_loads_conv.c']), ['mve_tail_loads_conv'])
+        self.assertIn('mve_tail_loads_conv', run_changed(['PrivateInclude/arm_vec_filtering.h']))
+        entry = next(r for r in plan.RUNNERS if r['name'] == 'mve_tail_loads_conv')
+        self.assertEqual(entry['args'], ['--group', 'conv'])
+        self.assertEqual(entry['control'], ['--source', '@PrivateInclude/arm_vec_filtering.h',
+                                            '--source', '@Source/FilteringFunctions/arm_correlate_f16.c'])
+
     def test_unrelated_change_selects_nothing(self):
         self.assertEqual(run_changed(['README.md', 'Source/DistanceFunctions/DistanceFunctions.c']), [])
         self.assertEqual(run_changed([]), [])
