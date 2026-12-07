@@ -1704,3 +1704,33 @@ not winning; the value and, where the kernel returns one, the index are compared
 through `--source`: every case of a replaced kernel whose length leaves a partial vector must print
 `FAIL: <kernel> n=<n> <first|last> read past its end` (542 for all eighteen), with no other `FAIL:` line and no
 `PASS:`. `test_run_mve_stats_tail_loads.py` pins the verdict.
+## LMS post-shift regression
+
+`arm_lms_q15`, `arm_lms_norm_q15`, `arm_lms_q31` and `arm_lms_norm_q31` form each output from the 64-bit
+accumulator. Upstream does it as `(uint32_t) acc_l >> lShift | acc_h << uShift` on the two 32-bit halves, which
+shifts by 32 at postShift 15 (q15) or 31 (q31) and shifts a negative high half left at every postShift; both are
+undefined. The kernels now take the low 32 bits of `acc >> lShift`, the value the upstream expression gives on the
+target wherever it is defined, and at 15 and 31 the low word of the accumulator, which a Cortex-M register shift by
+32 (result 0) gives too.
+
+`lms_post_shift.c` runs each kernel at every postShift (0 to 15 for q15, 0 to 31 for q31) with numTaps 1, 2, 3, 4,
+5 and 8, a block of 6 samples and five kinds of data: seeded full-range, endpoint values, values scaled to the
+postShift, and every product at its largest positive or negative magnitude. With mu = 0 the coefficients do not
+change, so `run_lms_post_shift.py` computes every output and error in Python and the image checks them and the
+coefficients exactly: 960 q15 and 1920 q31 cases. Q31 coefficients are limited so that a sum of products stays
+within 64 bits, and the normalized cases never pass 0 or the most negative value to `arm_recip_q15` or
+`arm_recip_q31`, whose shifts are undefined there.
+
+The runner builds four Corstone-300 images (`helium_unroll`, `cortex-m55` with `-DARM_MATH_LOOPUNROLL`;
+`dsp_unroll` and `dsp`, `+nomve` with and without it; `plain_c`, `+nomve+nodsp`), each expecting
+`PASS: 960 q15 and 1920 q31 LMS post-shift cases (<image>)`. It then builds the same cases for the host with
+`--host-cc` (default `cc`) and `-fsanitize=shift-exponent`, with and without loop unrolling (`host_unroll`,
+`host`), which must pass with no sanitizer report. It takes the common Corstone-300 options, `--compiler`,
+`--linker`, `--opt` and `--build-dir`.
+
+For the negative control, pass all four upstream kernels through `--source`. On the target the upstream kernels
+must pass every case: there they compute what the fix does, at every postShift. On the host each of the four
+upstream kernels must report `shift exponent 32`, and any mismatch must be at postShift 15 (q15) or 31 (q31),
+where the host's shift by 32 leaves the high word in place (`FAIL: post_shift masks q15 lms=0x8000 ...`).
+`test_run_lms_post_shift.py` checks the model against the upstream expression with target shift semantics at
+every postShift, the case plan and both verdicts.

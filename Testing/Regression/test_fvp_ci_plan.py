@@ -107,6 +107,16 @@ class Plan(unittest.TestCase):
                          ['iir_lattice_state_copy'])
         self.assertEqual(run_changed(['Testing/Regression/test_run_iir_lattice_state_copy.py']), [])
         self.assertEqual(run_changed(['Source/FilteringFunctions/arm_iir_lattice_f32.c']), [])
+        for name in ('arm_lms_q15.c', 'arm_lms_norm_q15.c', 'arm_lms_q31.c', 'arm_lms_norm_q31.c',
+                     'arm_lms_init_q15.c', 'arm_lms_norm_init_q15.c', 'arm_lms_init_q31.c', 'arm_lms_norm_init_q31.c'):
+            self.assertEqual(run_changed(['Source/FilteringFunctions/' + name]), ['lms_post_shift'])
+        for own in ('Testing/Regression/lms_post_shift.c', 'Testing/Regression/run_lms_post_shift.py'):
+            self.assertEqual(run_changed([own]), ['lms_post_shift'])
+        self.assertEqual(run_changed(['Source/FilteringFunctions/arm_lms_f32.c']), [])
+        entry = next(r for r in plan.RUNNERS if r['name'] == 'lms_post_shift')
+        self.assertEqual(entry['control'], [a for k in ('arm_lms_q15.c', 'arm_lms_norm_q15.c', 'arm_lms_q31.c',
+                                                         'arm_lms_norm_q31.c')
+                                            for a in ('--source', '@Source/FilteringFunctions/' + k)])
         self.assertEqual(run_changed(['Source/StatisticsFunctions/arm_mse_q31.c']),
                          ['mve_mse_q31_exact', 'mve_tail_loads_fixed'])
         self.assertEqual(run_changed(['Source/ComplexMathFunctions/arm_cmplx_dot_prod_q31.c']),
