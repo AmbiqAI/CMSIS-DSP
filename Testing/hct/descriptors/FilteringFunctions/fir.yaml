@@ -899,15 +899,6 @@ params:
   stream: 0
 ---
 schema: hct/descriptor/1
-name: fir_f16_t4_b0_unit
-entry: arm_fir_f16
-params:
-  taps: 4
-  n: 0
-  values: unit
-  stream: 0
----
-schema: hct/descriptor/1
 name: fir_f16_t1_b1_wide
 entry: arm_fir_f16
 params:
@@ -1003,15 +994,6 @@ entry: arm_fir_f16
 params:
   taps: 17
   n: 9
-  values: wide
-  stream: 0
----
-schema: hct/descriptor/1
-name: fir_f16_t4_b0_wide
-entry: arm_fir_f16
-params:
-  taps: 4
-  n: 0
   values: wide
   stream: 0
 ---

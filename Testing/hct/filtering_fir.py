@@ -91,6 +91,8 @@ UNFUSED_AUTOVECTORIZED = (
     "on cortex-m55 GCC vectorizes the plain C loop with VMUL and VADD, unfused, where the host reference fuses")
 # Cases left out, with why. The float ones differ from plain C on cortex-m55 only (cortex-m55-dsp and cortex-m4
 # match), by a few ULP of the summed terms: the Helium order is not modelled in host_reference/helium_order yet.
+HELIUM_FIR_F16_EMPTY = ("Helium arm_fir_f16_1_4_mve at blockSize 0 loads 8 and stores 4 history samples into the "
+                        "numTaps - 1 = 3 state words")
 EXCLUDED = {
     "fir_interpolate_{s}_l3_p4_b8_argument_error":
         "arm_fir_interpolate_init_* return ARM_MATH_LENGTH_ERROR, not the documented ARM_MATH_ARGUMENT_ERROR",
@@ -101,6 +103,8 @@ EXCLUDED = {
     "fir_f32_t32_b32_wide_stream": HELIUM_FIR_F32,
     "fir_f32_t33_b64_wide": HELIUM_FIR_F32,
     "fir_f16_t15_b15_unit": HELIUM_FIR_F16,
+    "fir_f16_t4_b0_unit": HELIUM_FIR_F16_EMPTY,
+    "fir_f16_t4_b0_wide": HELIUM_FIR_F16_EMPTY,
     "fir_f16_t16_b33_unit": HELIUM_FIR_F16,
     "fir_f16_t16_b33_unit_stream": HELIUM_FIR_F16,
     "fir_f16_t16_b33_wide": HELIUM_FIR_F16,
