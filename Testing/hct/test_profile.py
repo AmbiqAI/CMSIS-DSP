@@ -178,7 +178,7 @@ class ProfileTest(unittest.TestCase):
         self.assertIn('CMSISDSP_HOST_REFERENCE_ORDER MATCHES "^(source|helium)$"', text)
         self.assertIn('\\"reference_definitions\\": {${reference_definitions}}', text)
         kernels = re.search(r"set\(HOST_REFERENCE_HELIUM_ORDER_KERNELS\s+([^)]*)\)", text).group(1).split()
-        self.assertEqual(len(kernels), 7)
+        self.assertEqual(len(kernels), 8)
         for kernel in kernels:
             self.assertTrue(os.path.isfile(os.path.join(self.root, "Source", kernel + ".c")), kernel)
             self.assertTrue(os.path.isfile(os.path.join(project, "helium_order", os.path.basename(kernel) + ".c")),
