@@ -87,9 +87,7 @@ ARM_DSP_ATTRIBUTE void arm_lms_norm_q15(
         q15_t errorXmu, oneByEnergy;                   /* Temporary variables to store error and mu product and reciprocal of energy */
         q15_t postShift;                               /* Post shift to be applied to weight after reciprocal calculation */
         q31_t coef;                                    /* Temporary variable for coefficient */
-        q31_t acc_l, acc_h;                            /* Temporary input */
         int32_t lShift = (15 - (int32_t) S->postShift);       /*  Post shift  */
-        int32_t uShift = (32 - lShift);
 
   energy = S->energy;
   x0 = S->x0;
@@ -158,14 +156,7 @@ ARM_DSP_ATTRIBUTE void arm_lms_norm_q15(
       tapCnt--;
     }
 
-    /* Calc lower part of acc */
-    acc_l = acc & 0xffffffff;
-
-    /* Calc upper part of acc */
-    acc_h = (acc >> 32) & 0xffffffff;
-
-    /* Apply shift for lower part of acc and upper part of acc */
-    acc = (uint32_t) acc_l >> lShift | acc_h << uShift;
+    acc = (q31_t) (acc >> lShift);
 
     /* Converting the result to 1.15 format and saturate the output */
     acc = __SSAT(acc, 16U);

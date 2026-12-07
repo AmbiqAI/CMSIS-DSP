@@ -85,9 +85,7 @@ ARM_DSP_ATTRIBUTE void arm_lms_norm_q31(
         q31_t errorXmu, oneByEnergy;                   /* Temporary variables to store error and mu product and reciprocal of energy */
         q31_t postShift;                               /* Post shift to be applied to weight after reciprocal calculation */
         q31_t coef;                                    /* Temporary variable for coef */
-        q31_t acc_l, acc_h;                            /* Temporary input */
-        uint32_t uShift = ((uint32_t) S->postShift + 1U);
-        uint32_t lShift = 32U - uShift;                /*  Shift to be applied to the output */
+        uint32_t lShift = 31U - (uint32_t) S->postShift;    /*  Shift to be applied to the output */
 
   energy = S->energy;
   x0 = S->x0;
@@ -165,13 +163,7 @@ ARM_DSP_ATTRIBUTE void arm_lms_norm_q31(
     }
 
     /* Converting the result to 1.31 format */
-    /* Calc lower part of acc */
-    acc_l = acc & 0xffffffff;
-
-    /* Calc upper part of acc */
-    acc_h = (acc >> 32) & 0xffffffff;
-
-    acc = (uint32_t) acc_l >> lShift | acc_h << uShift;
+    acc = (q31_t) (acc >> lShift);
 
     /* Store the result from accumulator into the destination buffer. */
     *pOut++ = (q31_t) acc;
