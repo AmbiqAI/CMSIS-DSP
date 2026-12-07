@@ -1,0 +1,818 @@
+schema: hct/descriptor/1
+name: fir_lattice_f32_s1_b1_unit
+entry: arm_fir_lattice_f32
+params:
+  stages: 1
+  n: 1
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_f32_s1_b4_unit
+entry: arm_fir_lattice_f32
+params:
+  stages: 1
+  n: 4
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_f32_s2_b5_unit
+entry: arm_fir_lattice_f32
+params:
+  stages: 2
+  n: 5
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_f32_s3_b8_unit
+entry: arm_fir_lattice_f32
+params:
+  stages: 3
+  n: 8
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_f32_s4_b4_unit
+entry: arm_fir_lattice_f32
+params:
+  stages: 4
+  n: 4
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_f32_s5_b16_unit
+entry: arm_fir_lattice_f32
+params:
+  stages: 5
+  n: 16
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_f32_s8_b17_unit
+entry: arm_fir_lattice_f32
+params:
+  stages: 8
+  n: 17
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_f32_s9_b33_unit
+entry: arm_fir_lattice_f32
+params:
+  stages: 9
+  n: 33
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_f32_s17_b15_unit
+entry: arm_fir_lattice_f32
+params:
+  stages: 17
+  n: 15
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_f32_s32_b64_unit
+entry: arm_fir_lattice_f32
+params:
+  stages: 32
+  n: 64
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_f32_s4_b0_unit
+entry: arm_fir_lattice_f32
+params:
+  stages: 4
+  n: 0
+  values: unit
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_f32_s1_b1_wide
+entry: arm_fir_lattice_f32
+params:
+  stages: 1
+  n: 1
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_f32_s1_b4_wide
+entry: arm_fir_lattice_f32
+params:
+  stages: 1
+  n: 4
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_f32_s2_b5_wide
+entry: arm_fir_lattice_f32
+params:
+  stages: 2
+  n: 5
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_f32_s3_b8_wide
+entry: arm_fir_lattice_f32
+params:
+  stages: 3
+  n: 8
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_f32_s4_b4_wide
+entry: arm_fir_lattice_f32
+params:
+  stages: 4
+  n: 4
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_f32_s5_b16_wide
+entry: arm_fir_lattice_f32
+params:
+  stages: 5
+  n: 16
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_f32_s8_b17_wide
+entry: arm_fir_lattice_f32
+params:
+  stages: 8
+  n: 17
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_f32_s9_b33_wide
+entry: arm_fir_lattice_f32
+params:
+  stages: 9
+  n: 33
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_f32_s17_b15_wide
+entry: arm_fir_lattice_f32
+params:
+  stages: 17
+  n: 15
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_f32_s32_b64_wide
+entry: arm_fir_lattice_f32
+params:
+  stages: 32
+  n: 64
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_f32_s4_b0_wide
+entry: arm_fir_lattice_f32
+params:
+  stages: 4
+  n: 0
+  values: wide
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_f32_s3_b8_unit_stream
+entry: arm_fir_lattice_f32
+params:
+  stages: 3
+  n: 8
+  values: unit
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_lattice_f32_s9_b16_unit_stream
+entry: arm_fir_lattice_f32
+params:
+  stages: 9
+  n: 16
+  values: unit
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_lattice_f32_s17_b33_unit_stream
+entry: arm_fir_lattice_f32
+params:
+  stages: 17
+  n: 33
+  values: unit
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_lattice_f32_s3_b8_wide_stream
+entry: arm_fir_lattice_f32
+params:
+  stages: 3
+  n: 8
+  values: wide
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_lattice_f32_s9_b16_wide_stream
+entry: arm_fir_lattice_f32
+params:
+  stages: 9
+  n: 16
+  values: wide
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_lattice_f32_s17_b33_wide_stream
+entry: arm_fir_lattice_f32
+params:
+  stages: 17
+  n: 33
+  values: wide
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_lattice_q31_s1_b1_full
+entry: arm_fir_lattice_q31
+params:
+  stages: 1
+  n: 1
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q31_s1_b4_full
+entry: arm_fir_lattice_q31
+params:
+  stages: 1
+  n: 4
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q31_s2_b5_full
+entry: arm_fir_lattice_q31
+params:
+  stages: 2
+  n: 5
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q31_s3_b8_full
+entry: arm_fir_lattice_q31
+params:
+  stages: 3
+  n: 8
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q31_s4_b4_full
+entry: arm_fir_lattice_q31
+params:
+  stages: 4
+  n: 4
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q31_s5_b16_full
+entry: arm_fir_lattice_q31
+params:
+  stages: 5
+  n: 16
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q31_s8_b17_full
+entry: arm_fir_lattice_q31
+params:
+  stages: 8
+  n: 17
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q31_s9_b33_full
+entry: arm_fir_lattice_q31
+params:
+  stages: 9
+  n: 33
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q31_s17_b15_full
+entry: arm_fir_lattice_q31
+params:
+  stages: 17
+  n: 15
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q31_s32_b64_full
+entry: arm_fir_lattice_q31
+params:
+  stages: 32
+  n: 64
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q31_s4_b0_full
+entry: arm_fir_lattice_q31
+params:
+  stages: 4
+  n: 0
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q31_s1_b1_edges
+entry: arm_fir_lattice_q31
+params:
+  stages: 1
+  n: 1
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q31_s1_b4_edges
+entry: arm_fir_lattice_q31
+params:
+  stages: 1
+  n: 4
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q31_s2_b5_edges
+entry: arm_fir_lattice_q31
+params:
+  stages: 2
+  n: 5
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q31_s3_b8_edges
+entry: arm_fir_lattice_q31
+params:
+  stages: 3
+  n: 8
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q31_s4_b4_edges
+entry: arm_fir_lattice_q31
+params:
+  stages: 4
+  n: 4
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q31_s5_b16_edges
+entry: arm_fir_lattice_q31
+params:
+  stages: 5
+  n: 16
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q31_s8_b17_edges
+entry: arm_fir_lattice_q31
+params:
+  stages: 8
+  n: 17
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q31_s9_b33_edges
+entry: arm_fir_lattice_q31
+params:
+  stages: 9
+  n: 33
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q31_s17_b15_edges
+entry: arm_fir_lattice_q31
+params:
+  stages: 17
+  n: 15
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q31_s32_b64_edges
+entry: arm_fir_lattice_q31
+params:
+  stages: 32
+  n: 64
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q31_s4_b0_edges
+entry: arm_fir_lattice_q31
+params:
+  stages: 4
+  n: 0
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q31_s3_b8_full_stream
+entry: arm_fir_lattice_q31
+params:
+  stages: 3
+  n: 8
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_lattice_q31_s9_b16_full_stream
+entry: arm_fir_lattice_q31
+params:
+  stages: 9
+  n: 16
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_lattice_q31_s17_b33_full_stream
+entry: arm_fir_lattice_q31
+params:
+  stages: 17
+  n: 33
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_lattice_q31_s3_b8_edges_stream
+entry: arm_fir_lattice_q31
+params:
+  stages: 3
+  n: 8
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_lattice_q31_s9_b16_edges_stream
+entry: arm_fir_lattice_q31
+params:
+  stages: 9
+  n: 16
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_lattice_q31_s17_b33_edges_stream
+entry: arm_fir_lattice_q31
+params:
+  stages: 17
+  n: 33
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_lattice_q15_s1_b1_full
+entry: arm_fir_lattice_q15
+params:
+  stages: 1
+  n: 1
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q15_s1_b4_full
+entry: arm_fir_lattice_q15
+params:
+  stages: 1
+  n: 4
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q15_s2_b5_full
+entry: arm_fir_lattice_q15
+params:
+  stages: 2
+  n: 5
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q15_s3_b8_full
+entry: arm_fir_lattice_q15
+params:
+  stages: 3
+  n: 8
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q15_s4_b4_full
+entry: arm_fir_lattice_q15
+params:
+  stages: 4
+  n: 4
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q15_s5_b16_full
+entry: arm_fir_lattice_q15
+params:
+  stages: 5
+  n: 16
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q15_s8_b17_full
+entry: arm_fir_lattice_q15
+params:
+  stages: 8
+  n: 17
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q15_s9_b33_full
+entry: arm_fir_lattice_q15
+params:
+  stages: 9
+  n: 33
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q15_s17_b15_full
+entry: arm_fir_lattice_q15
+params:
+  stages: 17
+  n: 15
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q15_s32_b64_full
+entry: arm_fir_lattice_q15
+params:
+  stages: 32
+  n: 64
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q15_s4_b0_full
+entry: arm_fir_lattice_q15
+params:
+  stages: 4
+  n: 0
+  values: full
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q15_s1_b1_edges
+entry: arm_fir_lattice_q15
+params:
+  stages: 1
+  n: 1
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q15_s1_b4_edges
+entry: arm_fir_lattice_q15
+params:
+  stages: 1
+  n: 4
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q15_s2_b5_edges
+entry: arm_fir_lattice_q15
+params:
+  stages: 2
+  n: 5
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q15_s3_b8_edges
+entry: arm_fir_lattice_q15
+params:
+  stages: 3
+  n: 8
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q15_s4_b4_edges
+entry: arm_fir_lattice_q15
+params:
+  stages: 4
+  n: 4
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q15_s5_b16_edges
+entry: arm_fir_lattice_q15
+params:
+  stages: 5
+  n: 16
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q15_s8_b17_edges
+entry: arm_fir_lattice_q15
+params:
+  stages: 8
+  n: 17
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q15_s9_b33_edges
+entry: arm_fir_lattice_q15
+params:
+  stages: 9
+  n: 33
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q15_s17_b15_edges
+entry: arm_fir_lattice_q15
+params:
+  stages: 17
+  n: 15
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q15_s32_b64_edges
+entry: arm_fir_lattice_q15
+params:
+  stages: 32
+  n: 64
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q15_s4_b0_edges
+entry: arm_fir_lattice_q15
+params:
+  stages: 4
+  n: 0
+  values: edges
+  stream: 0
+---
+schema: hct/descriptor/1
+name: fir_lattice_q15_s3_b8_full_stream
+entry: arm_fir_lattice_q15
+params:
+  stages: 3
+  n: 8
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_lattice_q15_s9_b16_full_stream
+entry: arm_fir_lattice_q15
+params:
+  stages: 9
+  n: 16
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_lattice_q15_s17_b33_full_stream
+entry: arm_fir_lattice_q15
+params:
+  stages: 17
+  n: 33
+  values: full
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_lattice_q15_s3_b8_edges_stream
+entry: arm_fir_lattice_q15
+params:
+  stages: 3
+  n: 8
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_lattice_q15_s9_b16_edges_stream
+entry: arm_fir_lattice_q15
+params:
+  stages: 9
+  n: 16
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_lattice_q15_s17_b33_edges_stream
+entry: arm_fir_lattice_q15
+params:
+  stages: 17
+  n: 33
+  values: edges
+  stream: 1
+---
+schema: hct/descriptor/1
+name: fir_lattice_init_f32_s1
+entry: arm_fir_lattice_init_f32
+params:
+  stages: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: fir_lattice_init_f32_s4
+entry: arm_fir_lattice_init_f32
+params:
+  stages: 4
+  values: unit
+---
+schema: hct/descriptor/1
+name: fir_lattice_init_f32_s17
+entry: arm_fir_lattice_init_f32
+params:
+  stages: 17
+  values: unit
+---
+schema: hct/descriptor/1
+name: fir_lattice_init_q31_s1
+entry: arm_fir_lattice_init_q31
+params:
+  stages: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: fir_lattice_init_q31_s4
+entry: arm_fir_lattice_init_q31
+params:
+  stages: 4
+  values: full
+---
+schema: hct/descriptor/1
+name: fir_lattice_init_q31_s17
+entry: arm_fir_lattice_init_q31
+params:
+  stages: 17
+  values: full
+---
+schema: hct/descriptor/1
+name: fir_lattice_init_q15_s1
+entry: arm_fir_lattice_init_q15
+params:
+  stages: 1
+  values: full
+---
+schema: hct/descriptor/1
+name: fir_lattice_init_q15_s4
+entry: arm_fir_lattice_init_q15
+params:
+  stages: 4
+  values: full
+---
+schema: hct/descriptor/1
+name: fir_lattice_init_q15_s17
+entry: arm_fir_lattice_init_q15
+params:
+  stages: 17
+  values: full
