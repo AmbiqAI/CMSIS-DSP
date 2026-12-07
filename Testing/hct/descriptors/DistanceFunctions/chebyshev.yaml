@@ -125,6 +125,13 @@ params:
   values: edges
 ---
 schema: hct/descriptor/1
+name: dist_chebyshev_f16_n0_unit
+entry: arm_chebyshev_distance_f16
+params:
+  n: 0
+  values: unit
+---
+schema: hct/descriptor/1
 name: dist_chebyshev_f32_n1_unit
 entry: arm_chebyshev_distance_f32
 params:
@@ -251,6 +258,13 @@ params:
   values: edges
 ---
 schema: hct/descriptor/1
+name: dist_chebyshev_f32_n0_unit
+entry: arm_chebyshev_distance_f32
+params:
+  n: 0
+  values: unit
+---
+schema: hct/descriptor/1
 name: dist_chebyshev_f64_n1_unit
 entry: arm_chebyshev_distance_f64
 params:
@@ -354,3 +368,10 @@ entry: arm_chebyshev_distance_f64
 params:
   n: 255
   values: edges
+---
+schema: hct/descriptor/1
+name: dist_chebyshev_f64_n0_unit
+entry: arm_chebyshev_distance_f64
+params:
+  n: 0
+  values: unit

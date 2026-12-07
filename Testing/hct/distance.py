@@ -1,15 +1,16 @@
 """DistanceFunctions for helia-core-tester, recorded from the plain C host reference.
 
 Float distances return their result, which is compared; arm_correlation_distance_* also subtracts the mean from both
-inputs in place, and those are compared too. Sizes sweep the Helium lane count of the element type (1, lanes-1, lanes,
-lanes+1, a typical block and a long one); a distance of empty vectors is not defined (arm_chebyshev_distance_* reads
-the first element and runs away on 0), so 0 is left out. float16 runs where ARM_FLOAT16_SUPPORTED is set, which the
-target build sets on cortex-m55 only; its wide values stay within +-4 so that sums of squares and cubes do not
-overflow float16. Jensen-Shannon takes probabilities: positive values, as its documentation requires, including
-spread, subnormal, very large and equal vectors; the subnormal and very large cases force their boundary value into pA
-only, so pB differs from pA at every size. In the dominant cases pB is the smallest normal number, so the mean of pA
-and pB is pA / 2 and the distance is about sqrt(sum(pA) * ln 2 / 2); float16 pA is drawn from [0.25, 1], where pA + pB
-rounds back to pA (below 0.25 it can round up by an ulp).
+inputs in place, and those are compared too. Sizes sweep the Helium lane count of the element type (1, lanes-1,
+lanes, lanes+1, a typical block and a long one). arm_chebyshev_distance_* also takes empty vectors, for which it
+returns 0 without reading an element (one case per type); the other distances of empty vectors are not defined.
+float16 runs where ARM_FLOAT16_SUPPORTED is set, which the target build sets on cortex-m55 only; its wide values
+stay within +-4 so that sums of squares and cubes do not overflow float16. Jensen-Shannon takes probabilities:
+positive values, as its documentation requires, including spread, subnormal, very large and equal vectors; the
+subnormal and very large cases force their boundary value into pA only, so pB differs from pA at every size. In the
+dominant cases pB is the smallest normal number, so the mean of pA and pB is pA / 2 and the distance is about
+sqrt(sum(pA) * ln 2 / 2); float16 pA is drawn from [0.25, 1], where pA + pB rounds back to pA (below 0.25 it can
+round up by an ulp).
 
 Boolean distances take packed words. Every kernel reads the word after the last full one even when numberOfBools is a
 multiple of 32 (it then uses none of its bits), so each vector is given numberOfBools / 32 + 1 words.
@@ -276,7 +277,7 @@ def _probabilities(case, suffix, kind, n, boundary=True):
 
 def float_distance(case):
     op, suffix = _float_op(case.entry)
-    n = _int(case, "n", 1, 4096)
+    n = _int(case, "n", 0 if op == "chebyshev" else 1, 4096)
     kind = case.values.get("values")
     if op == "jensenshannon":
         kind = _choice(case, "values", JS_KINDS)
@@ -488,6 +489,8 @@ def descriptors(contracts):
                         extra = {} if order is None else {"order": order}
                         tag = "" if order is None else f"_p{order}"
                         add(op, _doc(f"dist_{op}_{suffix}_n{n}_{kind}{tag}", entry, n=n, values=kind, **extra))
+            if op == "chebyshev":
+                add(op, _doc(f"dist_{op}_{suffix}_n0_unit", entry, n=0, values="unit"))
     for op in BOOLEAN_OPS:
         entry = f"arm_{op}_distance"
         for kind in BOOL_KINDS:
