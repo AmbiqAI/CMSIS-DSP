@@ -288,6 +288,9 @@ RUNNERS = [
     mve_tail_loads('remainder', [CM + 'arm_cmplx_mag_f16.c', CM + 'arm_cmplx_mag_squared_f16.c',
                                  MA + 'arm_mat_add_f32.c', MA + 'arm_mat_sub_f32.c', SU + 'arm_float_to_f16.c'],
                    CM + 'arm_cmplx_mag_f16.c'),
+    {**mve_tail_loads('conv', [FI + f'arm_{k}_{t}.c' for k in ('conv', 'correlate')
+                               for t in ('f32', 'q31', 'q15', 'q7')] + [FI + 'arm_correlate_f16.c'], ''),
+     'control': ['--source', '@PrivateInclude/arm_vec_filtering.h', '--source', '@' + FI + 'arm_correlate_f16.c']},
 ]
 
 
