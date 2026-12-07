@@ -128,6 +128,9 @@ class Plan(unittest.TestCase):
         self.assertEqual(run_changed(['Source/FastMathFunctions/arm_vlog_f16.c']), ['mve_fast_math_f16_exact'])
         self.assertEqual(run_changed(['Source/FastMathFunctions/arm_vexp_f16.c']), ['mve_fast_math_f16_exact'])
         self.assertEqual(run_changed(['Testing/Regression/mve_fast_math_f16_exact.c']), ['mve_fast_math_f16_exact'])
+        for changed in ('Source/FastMathFunctions/arm_vinverse_f16.c', 'Testing/Regression/mve_vinverse_f16.c',
+                        'Testing/Regression/run_mve_vinverse_f16.py'):
+            self.assertEqual(run_changed([changed]), ['mve_vinverse_f16'])
         self.assertEqual(run_changed(['Source/SVMFunctions/arm_svm_sigmoid_predict_f16.c']),
                          ['mve_fast_math_f16_exact', 'mve_svm_predict_exact'])
         for kernel in ('linear', 'polynomial', 'rbf', 'sigmoid'):

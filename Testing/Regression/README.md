@@ -1718,3 +1718,28 @@ upstream kernels must report `shift exponent 32`, and any mismatch must be at po
 where the host's shift by 32 leaves the high word in place (`FAIL: post_shift masks q15 lms=0x8000 ...`).
 `test_run_lms_post_shift.py` checks the model against the upstream expression with target shift semantics at
 every postShift, the case plan and both verdicts.
+## Float16 vinverse regression
+
+`mve_vinverse_f16.c` checks `arm_vinverse_f16` on every float16 input. Its Helium loop took 1/x from
+`vrecip_hiprec_f16`, a Newton iteration that returned 65504 for ±0, −inf or wrong values for subnormals and for
+magnitudes from 2^14, and was one unit from the rounded reciprocal for many normals. The loop now sends a vector
+holding a zero, a subnormal, a magnitude from 2^14, an infinity or a NaN through the plain C division. For the
+others it no longer uses `vrecip_hiprec_f16`: a linear estimate of the reciprocal of the significand, two Newton
+steps and one fused residual step, adding one unit where the significand is all ones (the reciprocal then lies
+just above a tie). Every path returns 1/x rounded to float16.
+
+`run_mve_vinverse_f16.py` computes that reciprocal exactly for every magnitude (+inf for zero, zero for infinity,
+any NaN for a NaN) and builds the image twice, for Helium (`-mcpu=cortex-m55`) and for the plain C path, with the
+library's `-ffast-math`; the images must report `PASS: 65536 vinverse inputs (helium)` and `(scalar)`. Every bit
+pattern is an input three times: in order, in blocks of 8, 16, 24 and 248 so that each meets the Helium loop; in
+an order that puts zeros, subnormals, large values, infinities and NaNs into vectors of normals; and in place.
+Blocks of every remainder up to 9 and of 15 to 17 and 23 take the tail. Each output block is followed by a canary.
+The scalar image builds the kernel for `-mcpu=cortex-m55` with `ARM_MATH_AUTOVECTORIZE`, as the test framework's
+variant F builds it: under `-mcpu=cortex-m55+nomve` Arm GNU 14.3.1 cannot run scalar float16 code.
+
+It takes the options of the min/max runner (`--compiler`, `--linker`, `--opt`, `--source`). For the negative
+control, pass the upstream `arm_vinverse_f16.c` through `--source`: the Helium image must print one
+`FAIL: arm_vinverse_f16 <n> of 65536 inputs (<k> of <j> outputs)` line with n above zero and no other `FAIL:` or
+`PASS:` line, and the scalar image must pass. At `-O3` n is 20680 with Arm GNU 14.3.1 and 13094 with ATfE 20.1.0.
+`test_run_mve_vinverse_f16.py` pins the model and the verdict. The framework suite `FastMathClassF16` checks the
+same contract bit for bit on 52 inputs (`test_vinverse_class_f16`).
