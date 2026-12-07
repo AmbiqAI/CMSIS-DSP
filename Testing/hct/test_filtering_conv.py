@@ -31,9 +31,8 @@ def _first_index(a, b, window):
 
 
 def _reads_past_longer_input(a, b, window):
-    """Whether the DSP path's last stage of a partial convolution reads past the longer input: after the swap
-    srcALen = max(a, b), and Stage3 starts at firstIndex - (srcBLen - 1) for srcBLen - 1 MACs when firstIndex >
-    srcALen."""
+    """Whether the window starts past the longer input (firstIndex > max(a, b), srcBLen > 1), where the DSP path's
+    last stage once started at firstIndex - (srcBLen - 1) but still performed srcBLen - 1 MACs."""
     return min(a, b) > 1 and _first_index(a, b, window) > max(a, b)
 
 
@@ -53,17 +52,17 @@ def _load(name):
 
 
 class CommittedDescriptorsTest(unittest.TestCase):
-    def test_no_retained_late_window_reads_past_the_input(self):
+    def test_late_windows_are_kept(self):
         names = [d["name"] for d in _docs("conv_partial")]
         self.assertTrue(names)
-        checked = 0
+        late = set()
         for name in names:
             match = PARTIAL.fullmatch(name)
             self.assertIsNotNone(match, name)
-            if match["variant"] in LATE_WINDOW_VARIANTS and match["window"] != "past_end":
-                checked += 1
-                self.assertFalse(_reads_past_longer_input(int(match["a"]), int(match["b"]), match["window"]), name)
-        self.assertGreater(checked, 0)
+            if (match["variant"] in LATE_WINDOW_VARIANTS and match["window"] != "past_end"
+                    and _reads_past_longer_input(int(match["a"]), int(match["b"]), match["window"])):
+                late.add((match["variant"], int(match["a"]), int(match["b"])))
+        self.assertEqual(late, {(v, a, b) for v in LATE_WINDOW_VARIANTS for a, b in ((5, 5), (17, 9), (9, 17))})
 
     def test_late_window_model(self):
         for a, b in ((5, 5), (17, 9), (9, 17)):
@@ -97,22 +96,28 @@ class GeneratorTest(unittest.TestCase):
             self.assertEqual(text, (HERE / "descriptors" / path).read_text(), path)
             self.assertEqual(len(docs), len({d["name"] for d in docs}), path)
 
-    def test_every_late_window_case_is_excluded(self):
+    def test_late_window_cases_build(self):
         module = self.module
+        seen = built = 0
         for variant in LATE_WINDOW_VARIANTS:
             kinds = module.FLOAT_KINDS if variant == "f32" else module.FIXED_KINDS
             for a, b in module.PARTIAL_PAIRS:
-                for window in module.WINDOWS:
-                    for kind in kinds:
-                        name = f"conv_partial_{variant}_a{a}_b{b}_{window}_{kind}"
-                        late = module.EXCLUDED.get(name) == module._LATE_WINDOW
-                        self.assertEqual(late, _reads_past_longer_input(a, b, window), name)
-                        if late:
-                            case = types.SimpleNamespace(name=name, entry=f"arm_conv_partial_{variant}",
-                                                         values={"a": a, "b": b, "window": window, "values": kind},
-                                                         rng=np.random.default_rng(0))
-                            with self.assertRaises(ValueError):
-                                module.conv_partial(case)
+                for kind in kinds:
+                    name = f"conv_partial_{variant}_a{a}_b{b}_end_{kind}"
+                    if not _reads_past_longer_input(a, b, "end"):
+                        continue
+                    seen += 1
+                    if name in module.EXCLUDED:
+                        self.assertIn("SMLALD", module.EXCLUDED[name], name)
+                        continue
+                    case = types.SimpleNamespace(name=name, entry=f"arm_conv_partial_{variant}",
+                                                 values={"a": a, "b": b, "window": "end", "values": kind},
+                                                 rng=np.random.default_rng(0))
+                    spec = module.conv_partial(case)
+                    self.assertGreater(spec["scalars"]["firstIndex"], max(a, b), name)
+                    built += 1
+        self.assertEqual(seen, 36)
+        self.assertGreaterEqual(built, 35)
 
     def test_window_scalars_follow_the_model(self):
         for a, b in self.module.PARTIAL_PAIRS:

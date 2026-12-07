@@ -17,13 +17,10 @@ Excluded (EXCLUDED, by case name): cases on which a target diverges from the pla
 reported; the harness cannot skip per CPU, so they are dropped everywhere):
 - arm_conv_f32/_q7/_q15/_q31, short or unequal lengths: the Helium path reads before and past the inputs and
   faults on cortex-m55 when an input starts at the beginning of RAM.
-- arm_conv_partial_f32/_q7/_q15/_q31/_fast_q15/_fast_q31, window at the end with firstIndex past the longer input
-  (a5_b5, a17_b9, a9_b17; the kernels first swap the inputs so that srcALen is the longer): the DSP path, the
-  fast kernels' only one, starts its last stage at firstIndex - (srcBLen - 1) but still performs srcBLen - 1 MACs,
-  reading past the longer input (out of bounds) and writing wrong samples.
-- arm_conv_partial_q15_a17_b9_start_edges, arm_conv_q15 a7_b3/a17_b9/a33_b12 edges, arm_correlate_q15 a3_b7/a9_b17
-  edges: the DSP paths' short stages use SMLALD on single sign-extended samples, adding hi * hi (1 when both are
-  negative); seen on cortex-m4 and cortex-m55-dsp.
+- arm_conv_partial_q15 a17_b9 start and a5_b5 end edges, arm_conv_q15 a7_b3/a17_b9/a33_b12 edges, arm_correlate_q15
+  a3_b7/a9_b17 edges: the DSP paths' short stages use SMLALD on single sign-extended samples, adding hi * hi (1 when
+  both are negative); seen on cortex-m4 and cortex-m55-dsp, and for arm_conv_partial_q15 (no Helium path) on
+  cortex-m55.
 - arm_conv_f32_a33_b12_wide and _a9_b17_wide (also excluded above), arm_correlate_f32 a8_b8/a9_b17/a33_b12 wide,
   arm_conv_partial_f32_a9_b17_middle_wide: the Helium and DSP paths sum in an order whose error on wide-range data
   exceeds the float tolerance.
@@ -53,7 +50,6 @@ SCALED = ("q31", "fast_q31", "fast_q15", "fast_opt_q15")
 FIXED_KINDS = ("full", "edges")
 FLOAT_KINDS = ("unit", "wide")
 _OVERREAD = "Helium path reads outside the inputs and faults on cortex-m55"
-_LATE_WINDOW = "DSP path reads past the longer input and writes wrong samples when firstIndex > max(srcALen, srcBLen)"
 _SMLALD = "DSP path's SMLALD on single samples adds hi * hi (1 when both are negative)"
 _ORDER = "vectorised summation order exceeds the float tolerance on wide-range data"
 EXCLUDED = {
@@ -63,12 +59,9 @@ EXCLUDED = {
                         ("q15", ((1, 1), (1, 6), (3, 7), (4, 4), (6, 1), (9, 17))),
                         ("q7", ((1, 1), (1, 6), (3, 7), (4, 4), (6, 1), (7, 3), (8, 8), (9, 17))))
        for a, b in pairs for k in (FLOAT_KINDS if v == "f32" else FIXED_KINDS)},
-    **{f"conv_partial_{v}_a{a}_b{b}_end_{k}": _LATE_WINDOW
-       for v in ("f32", "q7", "q15", "q31", "fast_q15", "fast_q31") for a, b in ((5, 5), (17, 9), (9, 17))
-       for k in (FLOAT_KINDS if v == "f32" else FIXED_KINDS)},
-    **{name: _SMLALD for name in ("conv_partial_q15_a17_b9_start_edges", "conv_q15_a7_b3_edges",
-                                  "conv_q15_a17_b9_edges", "conv_q15_a33_b12_edges", "correlate_q15_a3_b7_edges",
-                                  "correlate_q15_a9_b17_edges")},
+    **{name: _SMLALD for name in ("conv_partial_q15_a17_b9_start_edges", "conv_partial_q15_a5_b5_end_edges",
+                                  "conv_q15_a7_b3_edges", "conv_q15_a17_b9_edges", "conv_q15_a33_b12_edges",
+                                  "correlate_q15_a3_b7_edges", "correlate_q15_a9_b17_edges")},
     "conv_f32_a33_b12_wide": _ORDER,
     "conv_f32_a9_b17_wide": _OVERREAD + "; on the DSP path, " + _ORDER,
     "conv_partial_f32_a9_b17_middle_wide": _ORDER,
