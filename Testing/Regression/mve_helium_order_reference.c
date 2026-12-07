@@ -10,6 +10,7 @@
  */
 #include "ARMCM55.h"
 #include "dsp/complex_math_functions.h"
+#include "dsp/filtering_functions.h"
 #include "dsp/matrix_functions.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -27,9 +28,12 @@ extern void helium_order_arm_mat_vec_mult_f32(const arm_matrix_instance_f32 *pSr
 extern arm_status helium_order_arm_mat_cmplx_mult_f32(const arm_matrix_instance_f32 *pSrcA,
                                                       const arm_matrix_instance_f32 *pSrcB,
                                                       arm_matrix_instance_f32 *pDst);
+extern void helium_order_arm_biquad_cascade_df1_f32(const arm_biquad_casd_df1_inst_f32 *S, const float32_t *pSrc,
+                                                    float32_t *pDst, uint32_t blockSize);
 
 #define MAX_DIM 17U
 #define MAX_SAMPLES 255U
+#define MAX_STAGES 8U
 /* Two floats of slack: the Helium complex matrix product reads that far past an odd-width row. */
 #define MATRIX_FLOATS (2U * MAX_DIM * MAX_DIM + 2U)
 #define CANARY_BITS 0x5A5A5A5AU
@@ -43,6 +47,11 @@ static float32_t in_b[MATRIX_FLOATS];
 /* One canary word on each side of the output. */
 static float32_t out_kernel[2U * MAX_DIM * MAX_DIM + 2U];
 static float32_t out_model[2U * MAX_DIM * MAX_DIM + 2U];
+static float32_t coefs[5U * MAX_STAGES];
+static arm_biquad_mod_coef_f32 coefs_mod[MAX_STAGES];
+/* One canary word after the state. */
+static float32_t state_kernel[4U * MAX_STAGES + 1U];
+static float32_t state_model[4U * MAX_STAGES + 1U];
 static uint32_t rng_state = 0x1234ABCDU;
 static uint32_t lowest_exponent = 127U - 12U;
 static unsigned source_order_calls;
@@ -76,16 +85,28 @@ static uint32_t next_u32(void)
     return rng_state;
 }
 
-/* A normal float of either sign with an exponent in a range of 25, [-12, 12] unless a pass moves it: sums of
-   such products cancel and round. */
-static float32_t next_float(void)
+static float32_t random_float(uint32_t lowest, uint32_t span)
 {
     const uint32_t r = next_u32();
-    const uint32_t bits = (r & 0x80000000U) | ((lowest_exponent + ((r >> 23) & 0xFFU) % 25U) << 23) | (r & 0x007FFFFFU);
+    const uint32_t bits = (r & 0x80000000U) | ((lowest + ((r >> 23) & 0xFFU) % span) << 23) | (r & 0x007FFFFFU);
     float32_t value;
 
     memcpy(&value, &bits, sizeof value);
     return value;
+}
+
+/* A normal float of either sign with an exponent in a range of 25, [-12, 12] unless a pass moves it: sums of
+   such products cancel and round. */
+static float32_t next_float(void)
+{
+    return random_float(lowest_exponent, 25U);
+}
+
+/* Exponents [-8, -2] keep every coefficient below 0.5 in magnitude, so that every stage is stable; the tiny pass
+   draws them as it draws the inputs. */
+static float32_t next_coef(void)
+{
+    return (lowest_exponent == 127U - 12U) ? random_float(127U - 8U, 7U) : next_float();
 }
 
 static uint32_t bits_of(const float32_t *value)
@@ -191,13 +212,68 @@ static void mat_cmplx_mult(tally_t *tally, unsigned rows_a, unsigned cols_a, uns
     judge(tally, 2U * rows_a * cols_b, rows_a, cols_a, cols_b);
 }
 
+/* Compares the outputs, then the final state, as one case. */
+static void biquad_cascade_df1(tally_t *tally, unsigned stages, unsigned n)
+{
+    const uint32_t canary = CANARY_BITS;
+    const unsigned failed_before = tally->failed_cases;
+    arm_biquad_casd_df1_inst_f32 kernel, model;
+    unsigned i, wrong = 0U;
+
+    for (i = 0U; i < 5U * stages; i++)
+    {
+        coefs[i] = next_coef();
+    }
+    fill(in_a, n);
+    arm_biquad_cascade_df1_mve_init_f32(&kernel, (uint8_t)stages, coefs, coefs_mod, state_kernel);
+    model = kernel;
+    model.pState = state_model;
+#if defined(HELIUM_ORDER_CONTROL_SOURCE_ORDER)
+    /* The plain C kernel reads the coefficients as given. */
+    model.pCoeffs = coefs;
+#endif
+    for (i = 0U; i < 4U * stages; i++)
+    {
+        state_kernel[i] = next_float();
+        state_model[i] = state_kernel[i];
+    }
+    memcpy(&state_kernel[4U * stages], &canary, sizeof canary);
+    memcpy(&state_model[4U * stages], &canary, sizeof canary);
+    arm_outputs(n);
+    arm_biquad_cascade_df1_f32(&kernel, in_a, &out_kernel[1], n);
+    helium_order_arm_biquad_cascade_df1_f32(&model, in_a, &out_model[1], n);
+    judge(tally, n, stages, n, 0U);
+    if (bits_of(&state_kernel[4U * stages]) != CANARY_BITS || bits_of(&state_model[4U * stages]) != CANARY_BITS)
+    {
+        printf("FAIL: %s %ux%u wrote outside its state\n", tally->name, stages, n);
+        wrong = 4U * stages;
+    }
+    for (i = 0U; i < 4U * stages && wrong < 4U * stages; i++)
+    {
+        if (bits_of(&state_kernel[i]) != bits_of(&state_model[i]))
+        {
+            if (tally->failed_elements + wrong < SHOWN)
+            {
+                printf("  %s %ux%u state[%u] helium 0x%08lX model 0x%08lX\n", tally->name, stages, n, i,
+                       (unsigned long)bits_of(&state_kernel[i]), (unsigned long)bits_of(&state_model[i]));
+            }
+            wrong++;
+        }
+    }
+    tally->elements += 4U * stages;
+    tally->failed_elements += wrong;
+    tally->failed_cases += (wrong != 0U && tally->failed_cases == failed_before) ? 1U : 0U;
+}
+
 int main(void)
 {
     static const unsigned lengths[] = {31U, 32U, 33U, 64U, 127U, MAX_SAMPLES};
     static const unsigned shapes[][3] = {{16U, 17U, 9U}, {8U, 9U, 7U}, {9U, 8U, 7U}, {17U, 16U, 17U}, {5U, 15U, 4U}};
-    tally_t tallies[3] = {{"arm_cmplx_mult_cmplx_f32", 0U, 0U, 0U, 0U},
+    static const unsigned filters[][2] = {{1U, 64U}, {3U, 127U}, {5U, 33U}, {MAX_STAGES, MAX_SAMPLES}};
+    tally_t tallies[4] = {{"arm_cmplx_mult_cmplx_f32", 0U, 0U, 0U, 0U},
                           {"arm_mat_vec_mult_f32", 0U, 0U, 0U, 0U},
-                          {"arm_mat_cmplx_mult_f32", 0U, 0U, 0U, 0U}};
+                          {"arm_mat_cmplx_mult_f32", 0U, 0U, 0U, 0U},
+                          {"arm_biquad_cascade_df1_f32", 0U, 0U, 0U, 0U}};
     unsigned seed, i, j, k, failed = 0U, cases = 0U, elements = 0U;
 
     regression_console_init();
@@ -241,13 +317,24 @@ int main(void)
         {
             mat_cmplx_mult(&tallies[2], shapes[i][0], shapes[i][1], shapes[i][2]);
         }
+        for (i = 1U; i <= MAX_STAGES; i++)
+        {
+            for (j = 1U; j <= 20U; j++)
+            {
+                biquad_cascade_df1(&tallies[3], i, j);
+            }
+        }
+        for (i = 0U; i < sizeof filters / sizeof filters[0]; i++)
+        {
+            biquad_cascade_df1(&tallies[3], filters[i][0], filters[i][1]);
+        }
     }
     if (source_order_calls != 0U)
     {
         printf("FAIL: the model called the plain C kernel %u times\n", source_order_calls);
         failed = 1U;
     }
-    for (i = 0U; i < 3U; i++)
+    for (i = 0U; i < sizeof tallies / sizeof tallies[0]; i++)
     {
         cases += tallies[i].cases;
         elements += tallies[i].elements;

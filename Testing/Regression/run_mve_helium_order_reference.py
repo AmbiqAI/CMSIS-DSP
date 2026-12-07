@@ -3,13 +3,15 @@
 # SPDX-License-Identifier: Apache-2.0
 """Build/run the helium-order host reference regression on Corstone-300 (M55).
 
-helia-core-tester records the cortex-m55 goldens of three float kernels from plain C sources that round and sum
+helia-core-tester records the cortex-m55 goldens of four float kernels from plain C sources that round and sum
 as their Helium paths do (Testing/hct/host_reference/helium_order, the host reference built with
 CMSISDSP_HOST_REFERENCE_ORDER=helium), because the plain C kernels sum in another order and differ by more than
 the float tolerance on wide inputs. This regression holds those sources to the Helium kernels: the image links
 each one next to its kernel as helium_order_<kernel>, runs both on the same random inputs (normal floats of
 either sign, exponents -12 to 12, and one pass with exponents -112 to -88, where every product is a signed
-zero) and requires the same bits in every output element.
+zero) and requires the same bits in every output element and, for the biquad cascade, in its final state. The
+biquad's coefficients are below 0.5 in magnitude outside the tiny pass, and its Helium kernel and model both read
+the coefficients arm_biquad_cascade_df1_mve_init_f32 writes.
 
 The kernels are built as hct builds the library, with -ffast-math and -fno-associative-math (Testing/hct/target):
 the sources stand for the order the Helium code is written in, which a compiler free to reassociate may change.
@@ -17,7 +19,8 @@ The plain C sources are built without fast math, as the host reference builds th
 the given compiler (Arm GNU or an ATfE clang) and links with an Arm GNU toolchain.
 
 Negative control (--control source-order): the plain C kernels of Source/ take the place of the helium-order
-sources. The image must then report every kernel failing and no PASS line (control_verdict).
+sources (the plain C biquad cascade reading the coefficients as given). The image must then report every kernel
+failing and no PASS line (control_verdict).
 """
 import argparse
 import os
@@ -28,12 +31,16 @@ from pathlib import Path
 # (family directory under Source/, kernel)
 KERNELS = (('ComplexMathFunctions', 'arm_cmplx_mult_cmplx_f32'),
            ('MatrixFunctions', 'arm_mat_vec_mult_f32'),
-           ('MatrixFunctions', 'arm_mat_cmplx_mult_f32'))
+           ('MatrixFunctions', 'arm_mat_cmplx_mult_f32'),
+           ('FilteringFunctions', 'arm_biquad_cascade_df1_f32'))
+# Built with the kernels: arm_biquad_cascade_df1_mve_init_f32.
+SUPPORT = (('FilteringFunctions', 'arm_biquad_cascade_df1_init_f32'),)
 CONTROLS = ('source-order',)
 SEEDS = 3
 TINY_PASSES = 1
-# Per pass: lengths 1 to 24 and six longer ones; 9 x 13 shapes and three larger; 6^3 shapes less 1x1x1 and five larger.
-CASES = (SEEDS + TINY_PASSES) * ((24 + 6) + (9 * 13 + 3) + (6 ** 3 - 1 + 5))
+# Per pass: lengths 1 to 24 and six longer ones; 9 x 13 shapes and three larger; 6^3 shapes less 1x1x1 and five larger;
+# 1 to 8 stages by blocks of 1 to 20 and four larger filters.
+CASES = (SEEDS + TINY_PASSES) * ((24 + 6) + (9 * 13 + 3) + (6 ** 3 - 1 + 5) + (8 * 20 + 4))
 FAIL_SUMMARY = re.compile(r'FAIL: (\S+) (\d+) of (\d+) cases \((\d+) of (\d+) elements\)')
 PASS_LINE = re.compile(r'PASS: (\d+) helium-order cases, (\d+) elements')
 # The host reference's floating-point flags (Testing/hct/host_reference/CMakeLists.txt) that exist on the target.
@@ -113,7 +120,7 @@ def main():
     kernel_flags = common + [f'-{args.opt}', '-ffast-math', '-fno-associative-math']
     # (source, object, flags): the Helium kernels, what they are compared with, the test and the console.
     units = [(repo / 'Source' / family / f'{kernel}.c', build / f'{kernel}.o', kernel_flags)
-             for family, kernel in KERNELS]
+             for family, kernel in KERNELS + SUPPORT]
     for family, kernel in KERNELS:
         rename = [f'-D{kernel}=helium_order_{kernel}']
         if args.control == 'source-order':
@@ -122,7 +129,9 @@ def main():
         else:
             units.append((models / f'{kernel}.c', build / f'helium_order_{kernel}.o',
                           common + model_flags(is_clang) + rename + ['-DCMSISDSP_HOST_REFERENCE_ORDER_HELIUM']))
-    units += [(here / 'mve_helium_order_reference.c', build / 'mve_helium_order_reference.o', common + ['-O2']),
+    control = ['-DHELIUM_ORDER_CONTROL_SOURCE_ORDER'] if args.control == 'source-order' else []
+    units += [(here / 'mve_helium_order_reference.c', build / 'mve_helium_order_reference.o',
+               common + ['-O2'] + control),
               (here / 'corstone300_console.c', build / 'corstone300_console.o', common + ['-O2'])]
     for source, obj, flags in units:
         subprocess.run([args.compiler, *flags, '-c', str(source), '-o', str(obj)], check=True)

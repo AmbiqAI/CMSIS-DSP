@@ -17,9 +17,11 @@
 # -DCMSISDSP_HOST_REFERENCE_ORDER=helium builds the variant the cortex-m55 goldens are recorded from (the
 # profile's host_reference.variants). It differs in the kernels of HOST_REFERENCE_HELIUM_ORDER_KERNELS only: their
 # Helium paths sum floats in lane order, which the plain C kernels cannot match within the float tolerance on
-# wide inputs, or round a fixed-point FFT at other places. Each is built from helium_order/<kernel>.c, plain C that
-# rounds and sums as the Helium path does (run_mve_helium_order_reference.py and run_mve_fixed_fft_reference.py of
-# Testing/Regression hold each to its kernel bit for bit on the Corstone-300 model), and the plain C kernel stays in
+# wide inputs, or round a fixed-point FFT at other places, or (arm_biquad_cascade_df1_f32) compute four outputs at a
+# time from the coefficients arm_biquad_cascade_df1_mve_init_f32 derives. Each is built from helium_order/<kernel>.c,
+# plain C that rounds and sums as the Helium path does (run_mve_helium_order_reference.py and
+# run_mve_fixed_fft_reference.py of Testing/Regression hold the others to their kernels bit for bit on the
+# Corstone-300 model; the hct pack's cortex-m55 cases hold the biquad to its), and the plain C kernel stays in
 # the archive as <kernel>_source_order. The manifest's
 # reference_definitions says which build it describes.
 cmake_minimum_required(VERSION 3.23)
@@ -60,7 +62,7 @@ set(CMSISDSP_HOST_REFERENCE_ORDER "source" CACHE STRING
     "The order float sums take: source (the plain C kernels) or helium (as the Helium paths of a few kernels)")
 set(HOST_REFERENCE_HELIUM_ORDER_KERNELS
     ComplexMathFunctions/arm_cmplx_mult_cmplx_f32 MatrixFunctions/arm_mat_cmplx_mult_f32
-    MatrixFunctions/arm_mat_vec_mult_f32
+    MatrixFunctions/arm_mat_vec_mult_f32 FilteringFunctions/arm_biquad_cascade_df1_f32
     TransformFunctions/arm_cfft_q15 TransformFunctions/arm_cfft_q31
     TransformFunctions/arm_rfft_q15 TransformFunctions/arm_rfft_q31)
 if(NOT CMSISDSP_HOST_REFERENCE_ORDER MATCHES "^(source|helium)$")

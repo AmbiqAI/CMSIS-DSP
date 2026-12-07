@@ -1,0 +1,3995 @@
+schema: hct/descriptor/1
+name: biquad_cascade_df1_f32_st1_n0_unit_init
+entry: arm_biquad_cascade_df1_f32
+params:
+  mode: init
+  stages: 1
+  block: 0
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_f32_st1_n1_unit_init
+entry: arm_biquad_cascade_df1_f32
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_f32_st1_n4_unit_init
+entry: arm_biquad_cascade_df1_f32
+params:
+  mode: init
+  stages: 1
+  block: 4
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_f32_st2_n3_unit_init
+entry: arm_biquad_cascade_df1_f32
+params:
+  mode: init
+  stages: 2
+  block: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_f32_st2_n8_unit_init
+entry: arm_biquad_cascade_df1_f32
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_f32_st3_n5_unit_init
+entry: arm_biquad_cascade_df1_f32
+params:
+  mode: init
+  stages: 3
+  block: 5
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_f32_st1_n16_unit_init
+entry: arm_biquad_cascade_df1_f32
+params:
+  mode: init
+  stages: 1
+  block: 16
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_f32_st4_n17_unit_init
+entry: arm_biquad_cascade_df1_f32
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_f32_st2_n33_unit_init
+entry: arm_biquad_cascade_df1_f32
+params:
+  mode: init
+  stages: 2
+  block: 33
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_f32_st1_n1_unit_resume
+entry: arm_biquad_cascade_df1_f32
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_f32_st2_n3_unit_resume
+entry: arm_biquad_cascade_df1_f32
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_f32_st1_n4_unit_resume
+entry: arm_biquad_cascade_df1_f32
+params:
+  mode: resume
+  stages: 1
+  block: 4
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_f32_st3_n9_unit_resume
+entry: arm_biquad_cascade_df1_f32
+params:
+  mode: resume
+  stages: 3
+  block: 9
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_f32_st2_n18_unit_resume
+entry: arm_biquad_cascade_df1_f32
+params:
+  mode: resume
+  stages: 2
+  block: 18
+  values: unit
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_f32_st1_n0_wide_init
+entry: arm_biquad_cascade_df1_f32
+params:
+  mode: init
+  stages: 1
+  block: 0
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_f32_st1_n1_wide_init
+entry: arm_biquad_cascade_df1_f32
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_f32_st1_n4_wide_init
+entry: arm_biquad_cascade_df1_f32
+params:
+  mode: init
+  stages: 1
+  block: 4
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_f32_st2_n3_wide_init
+entry: arm_biquad_cascade_df1_f32
+params:
+  mode: init
+  stages: 2
+  block: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_f32_st2_n8_wide_init
+entry: arm_biquad_cascade_df1_f32
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_f32_st3_n5_wide_init
+entry: arm_biquad_cascade_df1_f32
+params:
+  mode: init
+  stages: 3
+  block: 5
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_f32_st1_n16_wide_init
+entry: arm_biquad_cascade_df1_f32
+params:
+  mode: init
+  stages: 1
+  block: 16
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_f32_st4_n17_wide_init
+entry: arm_biquad_cascade_df1_f32
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_f32_st2_n33_wide_init
+entry: arm_biquad_cascade_df1_f32
+params:
+  mode: init
+  stages: 2
+  block: 33
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_f32_st1_n1_wide_resume
+entry: arm_biquad_cascade_df1_f32
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_f32_st2_n3_wide_resume
+entry: arm_biquad_cascade_df1_f32
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_f32_st1_n4_wide_resume
+entry: arm_biquad_cascade_df1_f32
+params:
+  mode: resume
+  stages: 1
+  block: 4
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_f32_st3_n9_wide_resume
+entry: arm_biquad_cascade_df1_f32
+params:
+  mode: resume
+  stages: 3
+  block: 9
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_f32_st2_n18_wide_resume
+entry: arm_biquad_cascade_df1_f32
+params:
+  mode: resume
+  stages: 2
+  block: 18
+  values: wide
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st1_n1_full_s0_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: full
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st2_n8_full_s0_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: full
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st4_n17_full_s0_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: full
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st1_n1_full_s0_resume
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: full
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st2_n3_full_s0_resume
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: full
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st1_n0_full_s1_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 1
+  block: 0
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st1_n1_full_s1_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st1_n4_full_s1_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 1
+  block: 4
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st2_n3_full_s1_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 2
+  block: 3
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st2_n8_full_s1_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st3_n5_full_s1_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 3
+  block: 5
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st1_n16_full_s1_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 1
+  block: 16
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st4_n17_full_s1_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st2_n33_full_s1_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 2
+  block: 33
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st1_n1_full_s1_resume
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st2_n3_full_s1_resume
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st1_n4_full_s1_resume
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: resume
+  stages: 1
+  block: 4
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st3_n9_full_s1_resume
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: resume
+  stages: 3
+  block: 9
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st2_n18_full_s1_resume
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: resume
+  stages: 2
+  block: 18
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st1_n1_full_s2_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: full
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st2_n8_full_s2_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: full
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st4_n17_full_s2_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: full
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st1_n1_full_s2_resume
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: full
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st2_n3_full_s2_resume
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: full
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st1_n1_small_s0_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: small
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st2_n8_small_s0_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: small
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st4_n17_small_s0_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: small
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st1_n1_small_s0_resume
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: small
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st2_n3_small_s0_resume
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: small
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st1_n0_small_s1_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 1
+  block: 0
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st1_n1_small_s1_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st1_n4_small_s1_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 1
+  block: 4
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st2_n3_small_s1_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 2
+  block: 3
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st2_n8_small_s1_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st3_n5_small_s1_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 3
+  block: 5
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st1_n16_small_s1_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 1
+  block: 16
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st4_n17_small_s1_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st2_n33_small_s1_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 2
+  block: 33
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st1_n1_small_s1_resume
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st2_n3_small_s1_resume
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st1_n4_small_s1_resume
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: resume
+  stages: 1
+  block: 4
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st3_n9_small_s1_resume
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: resume
+  stages: 3
+  block: 9
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st2_n18_small_s1_resume
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: resume
+  stages: 2
+  block: 18
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st1_n1_small_s2_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: small
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st2_n8_small_s2_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: small
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st4_n17_small_s2_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: small
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st1_n1_small_s2_resume
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: small
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st2_n3_small_s2_resume
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: small
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st1_n1_edges_s0_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: edges
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st2_n8_edges_s0_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: edges
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st4_n17_edges_s0_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: edges
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st1_n1_edges_s0_resume
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: edges
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st2_n3_edges_s0_resume
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: edges
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st1_n0_edges_s1_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 1
+  block: 0
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st1_n1_edges_s1_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st1_n4_edges_s1_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 1
+  block: 4
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st2_n3_edges_s1_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 2
+  block: 3
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st2_n8_edges_s1_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st3_n5_edges_s1_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 3
+  block: 5
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st1_n16_edges_s1_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 1
+  block: 16
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st4_n17_edges_s1_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st2_n33_edges_s1_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 2
+  block: 33
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st1_n1_edges_s1_resume
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st2_n3_edges_s1_resume
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st1_n4_edges_s1_resume
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: resume
+  stages: 1
+  block: 4
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st3_n9_edges_s1_resume
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: resume
+  stages: 3
+  block: 9
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st2_n18_edges_s1_resume
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: resume
+  stages: 2
+  block: 18
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st1_n1_edges_s2_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: edges
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st2_n8_edges_s2_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: edges
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st4_n17_edges_s2_init
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: edges
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st1_n1_edges_s2_resume
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: edges
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q15_st2_n3_edges_s2_resume
+entry: arm_biquad_cascade_df1_q15
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: edges
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st1_n1_full_s0_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: full
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st2_n8_full_s0_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: full
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st4_n17_full_s0_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: full
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st1_n1_full_s0_resume
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: full
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st2_n3_full_s0_resume
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: full
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st1_n0_full_s1_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 1
+  block: 0
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st1_n1_full_s1_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st1_n4_full_s1_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 1
+  block: 4
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st2_n3_full_s1_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 2
+  block: 3
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st2_n8_full_s1_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st3_n5_full_s1_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 3
+  block: 5
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st1_n16_full_s1_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 1
+  block: 16
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st4_n17_full_s1_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st2_n33_full_s1_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 2
+  block: 33
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st1_n1_full_s1_resume
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st2_n3_full_s1_resume
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st1_n4_full_s1_resume
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: resume
+  stages: 1
+  block: 4
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st3_n9_full_s1_resume
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: resume
+  stages: 3
+  block: 9
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st2_n18_full_s1_resume
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: resume
+  stages: 2
+  block: 18
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st1_n1_full_s2_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: full
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st2_n8_full_s2_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: full
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st4_n17_full_s2_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: full
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st1_n1_full_s2_resume
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: full
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st2_n3_full_s2_resume
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: full
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st1_n1_small_s0_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: small
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st2_n8_small_s0_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: small
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st4_n17_small_s0_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: small
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st1_n1_small_s0_resume
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: small
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st2_n3_small_s0_resume
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: small
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st1_n0_small_s1_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 1
+  block: 0
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st1_n1_small_s1_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st1_n4_small_s1_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 1
+  block: 4
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st2_n3_small_s1_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 2
+  block: 3
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st2_n8_small_s1_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st3_n5_small_s1_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 3
+  block: 5
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st1_n16_small_s1_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 1
+  block: 16
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st4_n17_small_s1_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st2_n33_small_s1_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 2
+  block: 33
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st1_n1_small_s1_resume
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st2_n3_small_s1_resume
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st1_n4_small_s1_resume
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: resume
+  stages: 1
+  block: 4
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st3_n9_small_s1_resume
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: resume
+  stages: 3
+  block: 9
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st2_n18_small_s1_resume
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: resume
+  stages: 2
+  block: 18
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st1_n1_small_s2_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: small
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st2_n8_small_s2_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: small
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st4_n17_small_s2_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: small
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st1_n1_small_s2_resume
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: small
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st2_n3_small_s2_resume
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: small
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st1_n1_edges_s0_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: edges
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st2_n8_edges_s0_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: edges
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st4_n17_edges_s0_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: edges
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st1_n1_edges_s0_resume
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: edges
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st2_n3_edges_s0_resume
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: edges
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st1_n0_edges_s1_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 1
+  block: 0
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st1_n1_edges_s1_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st1_n4_edges_s1_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 1
+  block: 4
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st2_n3_edges_s1_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 2
+  block: 3
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st2_n8_edges_s1_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st3_n5_edges_s1_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 3
+  block: 5
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st1_n16_edges_s1_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 1
+  block: 16
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st4_n17_edges_s1_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st2_n33_edges_s1_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 2
+  block: 33
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st1_n1_edges_s1_resume
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st2_n3_edges_s1_resume
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st1_n4_edges_s1_resume
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: resume
+  stages: 1
+  block: 4
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st3_n9_edges_s1_resume
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: resume
+  stages: 3
+  block: 9
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st2_n18_edges_s1_resume
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: resume
+  stages: 2
+  block: 18
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st1_n1_edges_s2_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: edges
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st2_n8_edges_s2_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: edges
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st4_n17_edges_s2_init
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: edges
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st1_n1_edges_s2_resume
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: edges
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q15_st2_n3_edges_s2_resume
+entry: arm_biquad_cascade_df1_fast_q15
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: edges
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st1_n1_full_s0_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: full
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st2_n8_full_s0_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: full
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st4_n17_full_s0_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: full
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st1_n1_full_s0_resume
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: full
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st2_n3_full_s0_resume
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: full
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st1_n0_full_s1_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 1
+  block: 0
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st1_n1_full_s1_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st1_n4_full_s1_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 1
+  block: 4
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st2_n3_full_s1_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 2
+  block: 3
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st2_n8_full_s1_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st3_n5_full_s1_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 3
+  block: 5
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st1_n16_full_s1_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 1
+  block: 16
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st4_n17_full_s1_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st2_n33_full_s1_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 2
+  block: 33
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st1_n1_full_s1_resume
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st2_n3_full_s1_resume
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st1_n4_full_s1_resume
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: resume
+  stages: 1
+  block: 4
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st3_n9_full_s1_resume
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: resume
+  stages: 3
+  block: 9
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st2_n18_full_s1_resume
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: resume
+  stages: 2
+  block: 18
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st1_n1_full_s2_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: full
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st2_n8_full_s2_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: full
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st4_n17_full_s2_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: full
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st1_n1_full_s2_resume
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: full
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st2_n3_full_s2_resume
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: full
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st1_n1_small_s0_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: small
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st2_n8_small_s0_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: small
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st4_n17_small_s0_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: small
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st1_n1_small_s0_resume
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: small
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st2_n3_small_s0_resume
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: small
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st1_n0_small_s1_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 1
+  block: 0
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st1_n1_small_s1_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st1_n4_small_s1_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 1
+  block: 4
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st2_n3_small_s1_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 2
+  block: 3
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st2_n8_small_s1_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st3_n5_small_s1_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 3
+  block: 5
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st1_n16_small_s1_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 1
+  block: 16
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st4_n17_small_s1_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st2_n33_small_s1_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 2
+  block: 33
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st1_n1_small_s1_resume
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st2_n3_small_s1_resume
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st1_n4_small_s1_resume
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: resume
+  stages: 1
+  block: 4
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st3_n9_small_s1_resume
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: resume
+  stages: 3
+  block: 9
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st2_n18_small_s1_resume
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: resume
+  stages: 2
+  block: 18
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st1_n1_small_s2_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: small
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st2_n8_small_s2_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: small
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st4_n17_small_s2_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: small
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st1_n1_small_s2_resume
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: small
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st2_n3_small_s2_resume
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: small
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st1_n1_edges_s0_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: edges
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st2_n8_edges_s0_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: edges
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st4_n17_edges_s0_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: edges
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st1_n1_edges_s0_resume
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: edges
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st2_n3_edges_s0_resume
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: edges
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st1_n0_edges_s1_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 1
+  block: 0
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st1_n1_edges_s1_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st1_n4_edges_s1_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 1
+  block: 4
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st2_n3_edges_s1_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 2
+  block: 3
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st2_n8_edges_s1_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st3_n5_edges_s1_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 3
+  block: 5
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st1_n16_edges_s1_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 1
+  block: 16
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st4_n17_edges_s1_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st2_n33_edges_s1_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 2
+  block: 33
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st1_n1_edges_s1_resume
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st2_n3_edges_s1_resume
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st1_n4_edges_s1_resume
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: resume
+  stages: 1
+  block: 4
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st3_n9_edges_s1_resume
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: resume
+  stages: 3
+  block: 9
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st2_n18_edges_s1_resume
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: resume
+  stages: 2
+  block: 18
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st1_n1_edges_s2_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: edges
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st2_n8_edges_s2_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: edges
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st4_n17_edges_s2_init
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: edges
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st1_n1_edges_s2_resume
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: edges
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_q31_st2_n3_edges_s2_resume
+entry: arm_biquad_cascade_df1_q31
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: edges
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st1_n1_full_s0_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: full
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st2_n8_full_s0_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: full
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st4_n17_full_s0_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: full
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st1_n1_full_s0_resume
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: full
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st2_n3_full_s0_resume
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: full
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st1_n0_full_s1_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 1
+  block: 0
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st1_n1_full_s1_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st1_n4_full_s1_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 1
+  block: 4
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st2_n3_full_s1_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 2
+  block: 3
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st2_n8_full_s1_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st3_n5_full_s1_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 3
+  block: 5
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st1_n16_full_s1_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 1
+  block: 16
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st4_n17_full_s1_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st2_n33_full_s1_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 2
+  block: 33
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st1_n1_full_s1_resume
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st2_n3_full_s1_resume
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st1_n4_full_s1_resume
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: resume
+  stages: 1
+  block: 4
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st3_n9_full_s1_resume
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: resume
+  stages: 3
+  block: 9
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st2_n18_full_s1_resume
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: resume
+  stages: 2
+  block: 18
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st1_n1_full_s2_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: full
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st2_n8_full_s2_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: full
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st4_n17_full_s2_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: full
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st1_n1_full_s2_resume
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: full
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st2_n3_full_s2_resume
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: full
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st1_n1_small_s0_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: small
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st2_n8_small_s0_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: small
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st4_n17_small_s0_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: small
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st1_n1_small_s0_resume
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: small
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st2_n3_small_s0_resume
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: small
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st1_n0_small_s1_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 1
+  block: 0
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st1_n1_small_s1_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st1_n4_small_s1_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 1
+  block: 4
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st2_n3_small_s1_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 2
+  block: 3
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st2_n8_small_s1_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st3_n5_small_s1_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 3
+  block: 5
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st1_n16_small_s1_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 1
+  block: 16
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st4_n17_small_s1_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st2_n33_small_s1_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 2
+  block: 33
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st1_n1_small_s1_resume
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st2_n3_small_s1_resume
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st1_n4_small_s1_resume
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: resume
+  stages: 1
+  block: 4
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st3_n9_small_s1_resume
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: resume
+  stages: 3
+  block: 9
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st2_n18_small_s1_resume
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: resume
+  stages: 2
+  block: 18
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st1_n1_small_s2_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: small
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st2_n8_small_s2_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: small
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st4_n17_small_s2_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: small
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st1_n1_small_s2_resume
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: small
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st2_n3_small_s2_resume
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: small
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st1_n1_edges_s0_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: edges
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st2_n8_edges_s0_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: edges
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st4_n17_edges_s0_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: edges
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st1_n1_edges_s0_resume
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: edges
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st2_n3_edges_s0_resume
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: edges
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st1_n0_edges_s1_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 1
+  block: 0
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st1_n1_edges_s1_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st1_n4_edges_s1_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 1
+  block: 4
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st2_n3_edges_s1_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 2
+  block: 3
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st2_n8_edges_s1_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st3_n5_edges_s1_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 3
+  block: 5
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st1_n16_edges_s1_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 1
+  block: 16
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st4_n17_edges_s1_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st2_n33_edges_s1_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 2
+  block: 33
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st1_n1_edges_s1_resume
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st2_n3_edges_s1_resume
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st1_n4_edges_s1_resume
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: resume
+  stages: 1
+  block: 4
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st3_n9_edges_s1_resume
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: resume
+  stages: 3
+  block: 9
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st2_n18_edges_s1_resume
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: resume
+  stages: 2
+  block: 18
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st1_n1_edges_s2_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: edges
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st2_n8_edges_s2_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: edges
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st4_n17_edges_s2_init
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: edges
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st1_n1_edges_s2_resume
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: edges
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_fast_q31_st2_n3_edges_s2_resume
+entry: arm_biquad_cascade_df1_fast_q31
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: edges
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st1_n1_full_s0_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: full
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st2_n8_full_s0_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: full
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st4_n17_full_s0_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: full
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st1_n1_full_s0_resume
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: full
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st2_n3_full_s0_resume
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: full
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st1_n0_full_s1_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 1
+  block: 0
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st1_n1_full_s1_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st1_n4_full_s1_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 1
+  block: 4
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st2_n3_full_s1_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 2
+  block: 3
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st2_n8_full_s1_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st3_n5_full_s1_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 3
+  block: 5
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st1_n16_full_s1_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 1
+  block: 16
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st4_n17_full_s1_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st2_n33_full_s1_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 2
+  block: 33
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st1_n1_full_s1_resume
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st2_n3_full_s1_resume
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st1_n4_full_s1_resume
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: resume
+  stages: 1
+  block: 4
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st3_n9_full_s1_resume
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: resume
+  stages: 3
+  block: 9
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st2_n18_full_s1_resume
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: resume
+  stages: 2
+  block: 18
+  values: full
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st1_n1_full_s2_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: full
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st2_n8_full_s2_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: full
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st4_n17_full_s2_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: full
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st1_n1_full_s2_resume
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: full
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st2_n3_full_s2_resume
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: full
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st1_n1_small_s0_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: small
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st2_n8_small_s0_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: small
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st4_n17_small_s0_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: small
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st1_n1_small_s0_resume
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: small
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st2_n3_small_s0_resume
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: small
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st1_n0_small_s1_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 1
+  block: 0
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st1_n1_small_s1_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st1_n4_small_s1_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 1
+  block: 4
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st2_n3_small_s1_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 2
+  block: 3
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st2_n8_small_s1_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st3_n5_small_s1_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 3
+  block: 5
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st1_n16_small_s1_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 1
+  block: 16
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st4_n17_small_s1_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st2_n33_small_s1_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 2
+  block: 33
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st1_n1_small_s1_resume
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st2_n3_small_s1_resume
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st1_n4_small_s1_resume
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: resume
+  stages: 1
+  block: 4
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st3_n9_small_s1_resume
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: resume
+  stages: 3
+  block: 9
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st2_n18_small_s1_resume
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: resume
+  stages: 2
+  block: 18
+  values: small
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st1_n1_small_s2_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: small
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st2_n8_small_s2_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: small
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st4_n17_small_s2_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: small
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st1_n1_small_s2_resume
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: small
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st2_n3_small_s2_resume
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: small
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st1_n1_edges_s0_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: edges
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st2_n8_edges_s0_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: edges
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st4_n17_edges_s0_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: edges
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st1_n1_edges_s0_resume
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: edges
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st2_n3_edges_s0_resume
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: edges
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st1_n0_edges_s1_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 1
+  block: 0
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st1_n1_edges_s1_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st1_n4_edges_s1_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 1
+  block: 4
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st2_n3_edges_s1_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 2
+  block: 3
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st2_n8_edges_s1_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st3_n5_edges_s1_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 3
+  block: 5
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st1_n16_edges_s1_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 1
+  block: 16
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st4_n17_edges_s1_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st2_n33_edges_s1_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 2
+  block: 33
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st1_n1_edges_s1_resume
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st2_n3_edges_s1_resume
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st1_n4_edges_s1_resume
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: resume
+  stages: 1
+  block: 4
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st3_n9_edges_s1_resume
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: resume
+  stages: 3
+  block: 9
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st2_n18_edges_s1_resume
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: resume
+  stages: 2
+  block: 18
+  values: edges
+  shift: 1
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st1_n1_edges_s2_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 1
+  block: 1
+  values: edges
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st2_n8_edges_s2_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 2
+  block: 8
+  values: edges
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st4_n17_edges_s2_init
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: init
+  stages: 4
+  block: 17
+  values: edges
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st1_n1_edges_s2_resume
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: resume
+  stages: 1
+  block: 1
+  values: edges
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_q31_st2_n3_edges_s2_resume
+entry: arm_biquad_cas_df1_32x64_q31
+params:
+  mode: resume
+  stages: 2
+  block: 3
+  values: edges
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_init_f32_st1
+entry: arm_biquad_cascade_df1_init_f32
+params:
+  stages: 1
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_init_f32_st3
+entry: arm_biquad_cascade_df1_init_f32
+params:
+  stages: 3
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_init_f32_st8
+entry: arm_biquad_cascade_df1_init_f32
+params:
+  stages: 8
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_init_q15_st1_s0
+entry: arm_biquad_cascade_df1_init_q15
+params:
+  stages: 1
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_init_q15_st1_s2
+entry: arm_biquad_cascade_df1_init_q15
+params:
+  stages: 1
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_init_q15_st3_s0
+entry: arm_biquad_cascade_df1_init_q15
+params:
+  stages: 3
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_init_q15_st3_s2
+entry: arm_biquad_cascade_df1_init_q15
+params:
+  stages: 3
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_init_q15_st8_s0
+entry: arm_biquad_cascade_df1_init_q15
+params:
+  stages: 8
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_init_q15_st8_s2
+entry: arm_biquad_cascade_df1_init_q15
+params:
+  stages: 8
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_init_q31_st1_s0
+entry: arm_biquad_cascade_df1_init_q31
+params:
+  stages: 1
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_init_q31_st1_s2
+entry: arm_biquad_cascade_df1_init_q31
+params:
+  stages: 1
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_init_q31_st3_s0
+entry: arm_biquad_cascade_df1_init_q31
+params:
+  stages: 3
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_init_q31_st3_s2
+entry: arm_biquad_cascade_df1_init_q31
+params:
+  stages: 3
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_init_q31_st8_s0
+entry: arm_biquad_cascade_df1_init_q31
+params:
+  stages: 8
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cascade_df1_init_q31_st8_s2
+entry: arm_biquad_cascade_df1_init_q31
+params:
+  stages: 8
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_init_q31_st1_s0
+entry: arm_biquad_cas_df1_32x64_init_q31
+params:
+  stages: 1
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_init_q31_st1_s2
+entry: arm_biquad_cas_df1_32x64_init_q31
+params:
+  stages: 1
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_init_q31_st3_s0
+entry: arm_biquad_cas_df1_32x64_init_q31
+params:
+  stages: 3
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_init_q31_st3_s2
+entry: arm_biquad_cas_df1_32x64_init_q31
+params:
+  stages: 3
+  shift: 2
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_init_q31_st8_s0
+entry: arm_biquad_cas_df1_32x64_init_q31
+params:
+  stages: 8
+  shift: 0
+---
+schema: hct/descriptor/1
+name: biquad_cas_df1_32x64_init_q31_st8_s2
+entry: arm_biquad_cas_df1_32x64_init_q31
+params:
+  stages: 8
+  shift: 2
