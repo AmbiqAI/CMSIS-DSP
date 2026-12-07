@@ -1,0 +1,22 @@
+B
+10
+// low -60
+0xC4
+// high 50
+0x32
+// low -128
+0x80
+// high 127
+0x7F
+// low 5
+0x05
+// high 5
+0x05
+// low -1
+0xFF
+// high 0
+0x00
+// low -100
+0x9C
+// high -20
+0xEC
