@@ -55,11 +55,10 @@ COPY_FILL = ("f16", "f32", "f64", "q7", "q15", "q31")
 AVERAGE_FLOATS = ("f16", "f32")
 # float16 cases whose cortex-m55 result differs from the plain C reference, left out until the kernels are fixed.
 F16_DIVERGENT = {
-    # The Helium loop loads eight values but advances pIn and pW by four, so it averages the wrong elements.
-    **dict.fromkeys((
-        "support_weighted_average_f16_n255_unit", "support_weighted_average_f16_n255_wide",
-        "support_weighted_average_f16_n35_unit", "support_weighted_average_f16_n35_wide",
-        "support_weighted_average_f16_n9_unit", "support_weighted_average_f16_n9_wide"), "pointer step"),
+    # The Helium loop sums eight float16 lanes and reduces them at the end; plain C sums in order. With values of
+    # +-16 the two roundings differ by more than the float16 tolerance here.
+    "support_weighted_average_f16_n9_wide": "lane order",
+    "support_weighted_average_f16_n35_wide": "lane order",
     # The Helium path fuses each weighted add in half precision (vfmaq, four vectors per pass), which rounds
     # differently from plain C by more than 1 ulp here.
     "support_barycenter_f16_v9_d8_unit": "lane order",

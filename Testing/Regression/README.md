@@ -1688,6 +1688,27 @@ expects `PASS: 60 Gaussian Bayes tail cases`. For the negative control, pass the
 every case of a replaced kernel must print `FAIL: <type> vectorDimension=<n> <buffer> read past its end` (18 for
 float32, 42 for float16), with no other `FAIL:` line and no `PASS:`. `test_run_mve_bayes_tail.py` pins the verdict.
 
+## Float16 weighted average regression
+
+`mve_weighted_average_f16.c` checks `arm_weighted_average_f16`. Its Helium loop loaded eight values and eight
+weights but advanced both pointers by four, so from blockSize 8 it summed elements 4 to 7 of each eight twice, the
+last ones not at all, and started the tail in the middle of the block.
+
+`run_mve_weighted_average_f16.py` builds it twice, for Helium (`-mcpu=cortex-m55`) and for the plain C path, with
+the library's `-ffast-math`; the images must report `PASS: 69 weighted average cases (helium)` and `(scalar)`. The
+cases are blockSize 1 to 40 and 63 to 65, 127 to 129, 255 and 256, with small integer values and weights (−2 to 2
+and 1 to 2; up to blockSize 21 also −16 to 16 and 1 to 3) whose products and sums are exact in float16 in any order,
+so every path must return, bit for bit, the float16 nearest to the exact quotient, which the runner computes. Each
+block is followed by eight values that would change the result if a path read them. The scalar image builds the
+kernel, and a caller that returns its result as bits, for `-mcpu=cortex-m55` with `ARM_MATH_AUTOVECTORIZE`, as the
+test framework's variant F builds it: under `-mcpu=cortex-m55+nomve` Arm GNU 14.3.1 loads a float16 with the
+Advanced SIMD `VLD1`, which is undefined on the M55.
+
+It takes the options of the min/max runner (`--compiler`, `--linker`, `--opt`, `--source`). For the negative
+control, pass the upstream `arm_weighted_average_f16.c` through `--source`: the Helium image must print
+`FAIL: arm_weighted_average_f16 52 of 69 cases`, the number of cases whose result the runner's model of the
+upstream loop changes (every one from blockSize 9 but `n11a`, and none below), and the scalar image must pass.
+`test_run_mve_weighted_average_f16.py` pins the model, the case plan and the verdict.
 ## LMS post-shift regression
 
 `arm_lms_q15`, `arm_lms_norm_q15`, `arm_lms_q31` and `arm_lms_norm_q31` form each output from the 64-bit
