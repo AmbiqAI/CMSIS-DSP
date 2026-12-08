@@ -370,6 +370,23 @@ group Root {
               }
            }
 
+           // Ambiq: arm_clip_f16 against its scalar path, bit for bit, at every remainder.
+           suite Clip Exact F16 {
+              class = ClipExactF16
+              folder = ClipExactF16
+
+              Pattern CONFIGS_U32_ID : Configs1_u32.txt
+              Pattern INPUTS_F16_ID : Inputs1_f16.txt
+              Pattern BOUNDS_F16_ID : Bounds1_f16.txt
+              Pattern REF_F16_ID : Ref1_f16.txt
+
+              Output  OUT_ID : Output
+
+              Functions {
+                arm_clip_f16:test_clip_f16
+              }
+           }
+
         }
 
         group Complex Tests {

@@ -42,6 +42,8 @@ project:
         - file: ../Source/Tests/BIQUADF64.cpp
         - file: ../Source/Tests/BIQUADQ15.cpp
         - file: ../Source/Tests/BIQUADQ31.cpp
+        - file: ../Source/Tests/ClipExact.cpp
+        - file: ../Source/Tests/ClipExactF16.cpp
         - file: ../Source/Tests/ComplexTestsF16.cpp
         - file: ../Source/Tests/ComplexTestsF32.cpp
         - file: ../Source/Tests/ComplexTestsF64.cpp

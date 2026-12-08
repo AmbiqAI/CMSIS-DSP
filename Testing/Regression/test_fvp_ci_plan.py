@@ -146,6 +146,12 @@ class Plan(unittest.TestCase):
                         'Source/BayesFunctions/arm_gaussian_naive_bayes_predict_f16.c',
                         'Testing/Regression/mve_bayes_tail.c', 'Testing/Regression/run_mve_bayes_tail.py'):
             self.assertEqual(run_changed([changed]), ['mve_bayes_tail'])
+        for kind, group in (('q7', 'fixed'), ('q15', 'fixed'), ('q31', 'fixed'), ('f32', 'f32'), ('f16', 'f16')):
+            self.assertEqual(run_changed([f'Source/BasicMathFunctions/arm_clip_{kind}.c']),
+                             ['mve_clip_tail_loads', f'mve_tail_loads_{group}'])
+        for own in ('Testing/Regression/mve_clip_tail_loads.c', 'Testing/Regression/run_mve_clip_tail_loads.py'):
+            self.assertEqual(run_changed([own]), ['mve_clip_tail_loads'])
+        self.assertEqual(run_changed(['Testing/Regression/test_run_mve_clip_tail_loads.py']), [])
         for kind in ('f16', 'f32'):
             self.assertEqual(run_changed([f'Source/StatisticsFunctions/arm_kullback_leibler_{kind}.c']),
                              ['mve_kullback_leibler_special', f'mve_tail_loads_{kind}'])

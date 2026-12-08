@@ -1897,6 +1897,35 @@ group Root {
                 Test 3       arm_clip_q7:test_clip_q7
               }
            }
+
+           // Ambiq: the Helium clip kernels against their scalar path, bit for bit, at every remainder.
+           suite Clip Exact {
+              class = ClipExact
+              folder = ClipExact
+
+              Pattern CONFIGS_U32_ID : Configs1_u32.txt
+              Pattern INPUTS_Q7_ID : Inputs1_q7.txt
+              Pattern BOUNDS_Q7_ID : Bounds1_q7.txt
+              Pattern REF_Q7_ID : Ref1_q7.txt
+              Pattern INPUTS_Q15_ID : Inputs1_q15.txt
+              Pattern BOUNDS_Q15_ID : Bounds1_q15.txt
+              Pattern REF_Q15_ID : Ref1_q15.txt
+              Pattern INPUTS_Q31_ID : Inputs1_q31.txt
+              Pattern BOUNDS_Q31_ID : Bounds1_q31.txt
+              Pattern REF_Q31_ID : Ref1_q31.txt
+              Pattern INPUTS_F32_ID : Inputs1_f32.txt
+              Pattern BOUNDS_F32_ID : Bounds1_f32.txt
+              Pattern REF_F32_ID : Ref1_f32.txt
+
+              Output  OUT_ID : Output
+
+              Functions {
+                arm_clip_q7:test_clip_q7
+                arm_clip_q15:test_clip_q15
+                arm_clip_q31:test_clip_q31
+                arm_clip_f32:test_clip_f32
+              }
+           }
         }
 
         group Complex Tests {
