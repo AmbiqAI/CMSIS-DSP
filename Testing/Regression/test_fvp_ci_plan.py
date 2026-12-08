@@ -128,6 +128,9 @@ class Plan(unittest.TestCase):
         self.assertEqual(run_changed(['Source/FastMathFunctions/arm_vlog_f16.c']), ['mve_fast_math_f16_exact'])
         self.assertEqual(run_changed(['Source/FastMathFunctions/arm_vexp_f16.c']), ['mve_fast_math_f16_exact'])
         self.assertEqual(run_changed(['Testing/Regression/mve_fast_math_f16_exact.c']), ['mve_fast_math_f16_exact'])
+        for changed in ('Source/FastMathFunctions/arm_atan2_f16.c', 'Testing/Regression/fast_math_atan2_f16_zero.c',
+                        'Testing/Regression/run_fast_math_atan2_f16_zero.py'):
+            self.assertEqual(run_changed([changed]), ['fast_math_atan2_f16_zero'])
         self.assertEqual(run_changed(['Source/SVMFunctions/arm_svm_sigmoid_predict_f16.c']),
                          ['mve_fast_math_f16_exact', 'mve_svm_predict_exact'])
         for kernel in ('linear', 'polynomial', 'rbf', 'sigmoid'):
@@ -163,22 +166,22 @@ class Plan(unittest.TestCase):
         self.assertEqual(run_changed(['Source/FilteringFunctions/arm_fir_decimate_q31.c']),
                          ['mve_q31_filter_exact', 'mve_fir_decimate_fixed_state'])
         self.assertEqual(run_changed(['Source/FilteringFunctions/arm_fir_q31.c']),
-                         ['mve_q31_filter_exact', 'mve_fir_q31_state_bound'])
+                         ['mve_q31_filter_exact', 'mve_fir_q31_state_bound', 'filter_zero_length'])
         self.assertEqual(run_changed(['Source/FilteringFunctions/arm_biquad_cascade_df1_q31.c']),
-                         ['mve_q31_filter_exact'])
+                         ['mve_q31_filter_exact', 'filter_zero_length'])
         self.assertEqual(run_changed(['Source/FilteringFunctions/arm_fir_init_q31.c']),
-                         ['mve_q31_filter_exact', 'mve_fir_q31_state_bound'])
+                         ['mve_q31_filter_exact', 'mve_fir_q31_state_bound', 'filter_zero_length'])
         # The state-bound runner takes its integer model from the exactness runner.
         self.assertEqual(run_changed(['Testing/Regression/run_mve_q31_filter_exact.py']),
                          ['mve_q31_filter_exact', 'mve_fir_q31_state_bound'])
         self.assertEqual(run_changed(['Testing/Regression/mve_fir_q31_state_bound.c']), ['mve_fir_q31_state_bound'])
         self.assertEqual(run_changed(['Testing/Regression/mve_q31_filter_exact.c']), ['mve_q31_filter_exact'])
         self.assertEqual(run_changed(['Source/FilteringFunctions/arm_biquad_cascade_df1_init_q31.c']),
-                         ['mve_q31_filter_exact'])
+                         ['mve_q31_filter_exact', 'filter_zero_length'])
         self.assertEqual(run_changed(['Source/FilteringFunctions/arm_biquad_cascade_df1_q15.c']),
-                         ['mve_biquad_q15_exact'])
+                         ['mve_biquad_q15_exact', 'filter_zero_length'])
         self.assertEqual(run_changed(['Source/FilteringFunctions/arm_biquad_cascade_df1_init_q15.c']),
-                         ['mve_biquad_q15_exact'])
+                         ['mve_biquad_q15_exact', 'filter_zero_length'])
         self.assertEqual(run_changed(['Testing/Regression/mve_biquad_q15_exact.c']), ['mve_biquad_q15_exact'])
         for kernel in ('InterpolationFunctions/arm_spline_interp_f32.c',
                        'InterpolationFunctions/arm_spline_interp_init_f32.c', 'SupportFunctions/arm_sort_f32.c',
@@ -195,7 +198,7 @@ class Plan(unittest.TestCase):
                 self.assertEqual(run_changed([f'Source/FilteringFunctions/arm_biquad_cascade_df1{i}_{t}.c']),
                                  ['mve_biquad_df1_float_state']
                                  + (['mve_biquad_df1_f16_init_coeffs'] if (i, t) == ('_init', 'f16') else [])
-                                 + (['mve_helium_order_reference'] if t == 'f32' else []))
+                                 + (['mve_helium_order_reference'] if t == 'f32' else []) + ['filter_zero_length'])
         self.assertEqual(run_changed(['Testing/Regression/mve_biquad_df1_float_state.c']),
                          ['mve_biquad_df1_float_state'])
         for changed in ('Testing/Regression/mve_biquad_df1_f16_init_coeffs.c',
@@ -207,7 +210,8 @@ class Plan(unittest.TestCase):
         for changed in ('Source/FilteringFunctions/arm_fir_q15.c', 'Source/FilteringFunctions/arm_fir_q7.c',
                         'Source/FilteringFunctions/arm_fir_init_q15.c', 'Source/FilteringFunctions/arm_fir_init_q7.c',
                         'Testing/Regression/mve_fir_q15_q7_exact.c'):
-            self.assertEqual(run_changed([changed]), ['mve_fir_q15_q7_exact'])
+            self.assertEqual(run_changed([changed]), ['mve_fir_q15_q7_exact']
+                             + (['filter_zero_length'] if changed.endswith(('_q7.c', 'init_q15.c')) else []))
         for kernel in ('arm_float_to_q7.c', 'arm_float_to_q15.c', 'arm_float_to_q31.c', 'arm_f16_to_q15.c'):
             self.assertEqual(run_changed(['Source/SupportFunctions/' + kernel]), ['mve_float_to_q_exact'])
         self.assertEqual(run_changed(['Testing/Regression/mve_float_to_q_exact.c']), ['mve_float_to_q_exact'])
@@ -280,6 +284,13 @@ class Plan(unittest.TestCase):
         for own in ('Testing/Regression/mve_cfft_q15_unaligned.c',
                     'Testing/Regression/run_mve_cfft_q15_unaligned.py'):
             self.assertEqual(run_changed([own]), ['mve_cfft_q15_unaligned'])
+
+        for own in plan.ZERO_LENGTH_FILES:
+            self.assertIn('filter_zero_length', run_changed(['Source/FilteringFunctions/' + own]), own)
+        for own in ('Testing/Regression/filter_zero_length.c', 'Testing/Regression/run_filter_zero_length.py'):
+            self.assertEqual(run_changed([own]), ['filter_zero_length'])
+        for other in ('arm_fir_q15.c', 'arm_fir_decimate_f32.c', 'arm_lms_f32.c', 'arm_fir_sparse_f32.c'):
+            self.assertNotIn('filter_zero_length', run_changed(['Source/FilteringFunctions/' + other]), other)
 
     def test_unrelated_change_selects_nothing(self):
         self.assertEqual(run_changed(['README.md', 'Source/DistanceFunctions/DistanceFunctions.c']), [])

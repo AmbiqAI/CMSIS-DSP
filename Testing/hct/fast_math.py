@@ -60,8 +60,6 @@ VECTOR = ("vlog", "vexp", "vinverse")
 DRAWS = 8
 # float16 cases whose cortex-m55 result differs from the plain C reference, left out until the kernels are fixed.
 F16_DIVERGENT = {
-    # Under -Ofast (-fno-signed-zeros) the compiler drops signbit(y), so atan2(-0, x < 0) gives +pi, not -pi.
-    "fastmath_atan2_f16_y_mzero_x_m2p5": "signed zero",
     # vexpq_f16 is more than 1 ulp from the plain C expf and flushes results below the smallest normal to 0.
     **dict.fromkeys((
         "fastmath_vexp_f16_n255_edges", "fastmath_vexp_f16_n255_wide", "fastmath_vexp_f16_n35_edges",

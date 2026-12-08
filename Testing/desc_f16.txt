@@ -881,6 +881,16 @@ group Root {
              }
            }
 
+           suite Filter Zero Length F16 {
+              class = FilterZeroLengthF16
+              folder = FilterZeroLengthF16
+
+              Functions {
+                 biquad zero stages f16:test_biquad_zero_stages_f16
+                 fir zero taps f16:test_fir_zero_taps_f16
+              }
+           }
+
 
         }
 

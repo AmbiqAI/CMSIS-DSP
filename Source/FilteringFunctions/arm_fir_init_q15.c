@@ -98,7 +98,7 @@ ARM_DSP_ATTRIBUTE arm_status arm_fir_init_q15(
 #if defined (ARM_MATH_LOOPUNROLL)
 
   /* The Number of filter coefficients in the filter must be even and at least 4 */
-  if (numTaps & 0x1U)
+  if ((numTaps == 0U) || (numTaps & 0x1U))
   {
     status = ARM_MATH_ARGUMENT_ERROR;
   }
@@ -122,6 +122,11 @@ ARM_DSP_ATTRIBUTE arm_status arm_fir_init_q15(
   return (status);
 
 #else
+
+  if (numTaps == 0U)
+  {
+    return ARM_MATH_ARGUMENT_ERROR;
+  }
 
   /* Assign filter taps */
   S->numTaps = numTaps;

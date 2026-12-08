@@ -3686,6 +3686,19 @@ group Root {
               }
            }
 
+           suite Filter Zero Length {
+              class = FilterZeroLength
+              folder = FilterZeroLength
+
+              Functions {
+                 biquad df1 zero stages:test_biquad_df1_zero_stages
+                 biquad df2T zero stages:test_biquad_df2T_zero_stages
+                 fir zero taps:test_fir_zero_taps
+                 fir init empty:test_fir_init_empty
+                 fir status init zero taps:test_fir_status_init_zero_taps
+              }
+           }
+
            group BIQUAD {
              class = BIQUAD 
              folder = BIQUAD

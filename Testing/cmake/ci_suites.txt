@@ -93,6 +93,8 @@ FIRQ15
 FIRQ7
 # Sparse FIR f32, q31, q15 and q7 with varied tap delays and state carry
 SparseFIR
+# Biquad cascades with no stage and FIR filters with no tap return at once; the FIR inits handle 0 taps
+FilterZeroLength
 # LMS and normalized LMS outputs, errors and coefficients across calls
 LMSF32
 LMSQ15
@@ -164,6 +166,7 @@ BinaryExactF16
 # E17: Filtering float16 (FIR, biquad, correlate and levinson)
 FIRF16
 BIQUADF16
+FilterZeroLengthF16
 MISCF16
 # E02: the remaining float16 suites
 # UnaryTestsF16 and BinaryTestsF16 are left out: on F and H at -O0 the scalar float16 Cholesky and complex
