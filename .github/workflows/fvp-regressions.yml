@@ -4,10 +4,30 @@ name: FVP regressions
 # files to the runners they affect and deals them into at most four shard jobs; in each,
 # Testing/Regression/fvp_ci_run.py builds every runner at -O2 and -O3 with Arm GNU and, where it takes
 # --compiler and --linker, with ATfE clang, then runs its negative control against the upstream base.
+# Each merge into ambiq/integration and a manual run run every runner.
 on:
   pull_request:
     branches: [ambiq/integration]
     types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'Source/**'
+      - 'Include/**'
+      - 'PrivateInclude/**'
+      - 'Testing/Regression/**'
+      - 'Testing/hct/host_reference/helium_order/**'
+      - 'Scripts/genFixedRFFTTwiddleCoefs.py'
+      - 'Testing/Patterns/DSP/Filtering/BIQUAD/BIQUADF16/BiquadCoefs1_f16.txt'
+      - 'Testing/Patterns/DSP/Filtering/BIQUAD/BIQUADF16/AllBiquadCoefs2_f16.txt'
+      - 'Testing/PatternGeneration/SupportExact*.py'
+      - 'Testing/Patterns/DSP/Support/SupportExact*/**'
+      - 'Testing/Source/Tests/mfccdata*.c'
+      - 'Testing/Include/Tests/mfccdata*.h'
+      - 'Testing/cmake/target/corstone300_tests.ld'
+      - 'Testing/cmake/target/tests_sections.ld'
+      - 'Testing/cmake/vcpkg-configuration.json'
+      - '.github/workflows/fvp-regressions.yml'
+  push:
+    branches: [ambiq/integration]
     paths:
       - 'Source/**'
       - 'Include/**'
@@ -32,7 +52,7 @@ permissions:
 
 concurrency:
   group: fvp-regressions-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   ARM_GCC_URL: https://artifacts.tools.arm.com/arm-none-eabi-gcc/14.3.1/arm-gnu-toolchain-x86_64-arm-none-eabi.tar.xz

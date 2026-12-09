@@ -6,19 +6,21 @@ name: Ambiq tests
 # A variant without float16 (Testing/cmake/variants.cmake) skips the float16 suites: ctest lists them as
 # skipped, and a variant left with no suite reports the lines it compiled as not run.
 #
-# A full run (nightly, a tag, a manual run, or a pull request labelled ci-full) runs every listed suite on
-# all nine variants, both instrumented at -O0 and at the shipped flags, and gates the whole merged report; a
-# labelled pull request is also gated on its changed lines. Adding any other label runs nothing and, being in
-# a concurrency group of its own, cancels nothing.
+# A full run (each merge into ambiq/integration, a tag, a manual run, or a pull request labelled ci-full) runs
+# every listed suite on all nine variants, both instrumented at -O0 and at the shipped flags, and gates the
+# whole merged report; a labelled pull request is also gated on its changed lines. Adding any other label runs
+# nothing and, being in a concurrency group of its own, cancels nothing.
 # A draft pull request runs none of this, nor the other heavy workflows (FVP regressions, hct FVP replay, hct
-# host reference, the GCC 15 canary, the pack build); marking it ready for review starts them.
-# A schedule here would never fire, since GitHub schedules only the default branch (main): heliaDSP's
-# cmsis-dsp-nightly workflow starts the nightly run through workflow_dispatch on ambiq/integration.
+# host reference, the GCC 15 canary, the pack build); marking it ready for review starts them, except the hct
+# FVP replay and the hct host reference, which a pull request runs only when labelled ci-full.
+# A schedule here would never fire, since GitHub schedules only the default branch (main), so the full runs
+# follow each merge into ambiq/integration instead of a nightly.
 on:
   pull_request:
     branches: [ambiq/integration]
     types: [opened, synchronize, reopened, ready_for_review, labeled]
   push:
+    branches: [ambiq/integration]
     tags: ['**']
   workflow_dispatch:
 
@@ -29,7 +31,7 @@ concurrency:
   group: >-
     ambiq-tests-${{ github.ref }}${{ github.event.action == 'labeled' && github.event.label.name != 'ci-full'
     && format('-label-{0}', github.run_id) || '' }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   # The toolchain, CMSIS_6 and Cortex_DFP the target variants were verified with.

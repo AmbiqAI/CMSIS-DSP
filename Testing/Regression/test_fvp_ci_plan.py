@@ -84,6 +84,17 @@ class Plan(unittest.TestCase):
                 for f in (f for f in TRACKED if fnmatch.fnmatchcase(f, pattern)):
                     self.assertTrue(any(fnmatch.fnmatchcase(f, w) for w in filters), (r['name'], f))
 
+    def test_merge_runs_use_the_pull_request_path_filter(self):
+        # A merge into ambiq/integration runs every runner; it must start on the same files a pull request does.
+        text = (plan.REPO / '.github/workflows/fvp-regressions.yml').read_text()
+        blocks = {}
+        for event in ('pull_request', 'push'):
+            m = re.search(r"  %s:\n(?:    .*\n)*?    paths:\n((?:      - '.*'\n)+)" % event, text)
+            self.assertIsNotNone(m, event)
+            blocks[event] = m.group(1)
+        self.assertEqual(blocks['push'], blocks['pull_request'])
+        self.assertRegex(text, r"  push:\n    branches: \[ambiq/integration\]\n")
+
     def test_control_paths_exist_and_builds_are_valid(self):
         for r in plan.RUNNERS:
             self.assertTrue(set(r['opts']) <= {'O2', 'O3', 'default'} and r['opts'], r['name'])

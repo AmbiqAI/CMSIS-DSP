@@ -3,18 +3,25 @@ name: hct host reference
 # The plain C host build of CMSIS-DSP that helia-core-tester records goldens from (Testing/hct/host_reference):
 # it builds, refuses every configuration that would change it, gives exact results to a caller built from its
 # manifest alone, and helia-core-tester reads that manifest.
+# It runs after each merge into ambiq/integration, on a manual run, and on a ready pull request labelled ci-full.
 on:
   pull_request:
     branches: [ambiq/integration]
-    types: [opened, synchronize, reopened, ready_for_review]
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
+  push:
+    branches: [ambiq/integration]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: hct-host-reference-${{ github.ref }}
-  cancel-in-progress: true
+  group: >-
+    hct-host-reference-${{ github.ref }}${{ github.event.action == 'labeled' && github.event.label.name != 'ci-full'
+    && format('-label-{0}', github.run_id) || '' }}
+  # A pull request's newer push replaces its run; merges queue, so every merge into ambiq/integration that is
+  # still the latest when the previous run ends gets a full run.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   # The helia-core-tester commit that reads the manifest: the dev/kernel-contracts-dsp merge of E15
@@ -23,7 +30,10 @@ env:
 
 jobs:
   host-reference:
-    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    if: >-
+      github.event_name != 'pull_request' ||
+      (!github.event.pull_request.draft && contains(github.event.pull_request.labels.*.name, 'ci-full') &&
+      (github.event.action != 'labeled' || github.event.label.name == 'ci-full'))
     strategy:
       fail-fast: false
       matrix:
