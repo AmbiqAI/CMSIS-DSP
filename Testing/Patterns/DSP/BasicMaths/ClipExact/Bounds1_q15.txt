@@ -1,0 +1,22 @@
+H
+10
+// low -15000
+0xC568
+// high 12500
+0x30D4
+// low -32768
+0x8000
+// high 32767
+0x7FFF
+// low 1234
+0x04D2
+// high 1234
+0x04D2
+// low -1
+0xFFFF
+// high 0
+0x0000
+// low -30000
+0x8AD0
+// high -2000
+0xF830

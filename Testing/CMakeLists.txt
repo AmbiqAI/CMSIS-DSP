@@ -58,6 +58,7 @@ add_executable(test main.cpp
     Source/Tests/BIQUADF64.cpp
     Source/Tests/BIQUADQ15.cpp
     Source/Tests/BIQUADQ31.cpp
+    Source/Tests/ClipExact.cpp
     Source/Tests/ComplexTestsF32.cpp
     Source/Tests/ComplexTestsF64.cpp
     Source/Tests/ComplexTestsQ15.cpp
@@ -93,6 +94,7 @@ add_executable(test main.cpp
     Source/Tests/FIRQ15.cpp
     Source/Tests/FIRQ31.cpp
     Source/Tests/SparseFIR.cpp
+    Source/Tests/FilterZeroLength.cpp
     Source/Tests/FilterExactQ31.cpp
     Source/Tests/FilterExactQ15.cpp
     Source/Tests/FilterFastOpt.cpp
@@ -181,11 +183,13 @@ if (NOT DISABLEFLOAT16)
            Source/Tests/BinaryExactF16.cpp
            Source/Tests/BinaryTestsF16.cpp
            Source/Tests/BIQUADF16.cpp
+           Source/Tests/ClipExactF16.cpp
            Source/Tests/ComplexTestsF16.cpp
            Source/Tests/DistanceTestsF16.cpp
            Source/Tests/FastMathClassF16.cpp
            Source/Tests/FastMathF16.cpp
            Source/Tests/FIRF16.cpp
+           Source/Tests/FilterZeroLengthF16.cpp
            Source/Tests/InterpolationTestsF16.cpp
            Source/Tests/MatInitF16.cpp
            Source/Tests/MatrixTrackGF16.cpp

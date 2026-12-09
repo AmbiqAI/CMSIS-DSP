@@ -46,6 +46,9 @@
   @param[in]     pSrc      points to the block of input data
   @param[out]    pDst      points to the block of output data
   @param[in]     blockSize  number of samples to process
+  @par           Number of stages
+                   <code>S->numStages</code> must be at least 1. With 0 stages the function returns without
+                   writing <code>pDst</code> or the state.
  */
 #if defined(ARM_MATH_MVE_FLOAT16) && !defined(ARM_MATH_AUTOVECTORIZE)
 
@@ -68,6 +71,11 @@ ARM_DSP_ATTRIBUTE void arm_biquad_cascade_df1_f16(
   f16x8_t coeffs;
   f16x8_t accVec;                        /* accumultor vector */
   uint32_t sample, stage = S->numStages; /*  loop counters             */
+
+  if (S->numStages == 0U)
+  {
+    return;
+  }
 
   do
   {
@@ -424,6 +432,11 @@ ARM_DSP_ATTRIBUTE void arm_biquad_cascade_df1_f16(
   _Float16 Xn1, Xn2, Yn1, Yn2;           /* Filter pState variables */
   _Float16 Xn;                           /* Temporary input */
   uint32_t sample, stage = S->numStages; /* Loop counters */
+
+  if (S->numStages == 0U)
+  {
+    return;
+  }
 
   do
   {

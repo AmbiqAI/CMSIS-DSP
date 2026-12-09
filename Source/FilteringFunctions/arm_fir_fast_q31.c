@@ -46,6 +46,9 @@
   @param[in]     pSrc       points to the block of input data
   @param[out]    pDst       points to the block of output data
   @param[in]     blockSize  number of samples to process
+  @par           Number of taps
+                   <code>S->numTaps</code> must be at least 1. With 0 taps the function returns without writing
+                   <code>pDst</code> or the state.
 
   @par           Scaling and Overflow Behavior
                    This function is optimized for speed at the expense of fixed-point precision and overflow protection.
@@ -79,6 +82,11 @@ ARM_DSP_ATTRIBUTE void arm_fir_fast_q31(
         q31_t acc1, acc2, acc3;                        /* Accumulators */
         q31_t x0, x1, x2, x3, c0;                      /* Temporary variables to hold state and coefficient values */
 #endif
+
+  if (numTaps == 0U)
+  {
+    return;
+  }
 
   /* S->pState points to state array which contains previous frame (numTaps - 1) samples */
   /* pStateCurnt points to the location where the new input data should be written */

@@ -8,6 +8,7 @@ BasicTestsF32
 BasicTestsQ31
 BasicTestsQ15
 BasicTestsQ7
+ClipExact # the Helium clip kernels against their scalar path at every remainder, bit for bit
 ControllerSinCosF32 # G02: degree inputs, table nodes and neighbors against NumPy
 ControllerSinCosQ31 # G02: scaled angles against NumPy and plain C q31 arithmetic, exactly
 # E03: Complex Math
@@ -92,6 +93,8 @@ FIRQ15
 FIRQ7
 # Sparse FIR f32, q31, q15 and q7 with varied tap delays and state carry
 SparseFIR
+# Biquad cascades with no stage and FIR filters with no tap return at once; the FIR inits handle 0 taps
+FilterZeroLength
 # LMS and normalized LMS outputs, errors and coefficients across calls
 LMSF32
 LMSQ15
@@ -163,12 +166,15 @@ BinaryExactF16
 # E17: Filtering float16 (FIR, biquad, correlate and levinson)
 FIRF16
 BIQUADF16
+FilterZeroLengthF16
 MISCF16
 # E02: the remaining float16 suites
 # UnaryTestsF16 and BinaryTestsF16 are left out: on F and H at -O0 the scalar float16 Cholesky and complex
 # matrix product, built without fused multiply-add, fail their tests.
 # abs, add, clip, dot product, mult, negate, offset, scale and sub
 BasicTestsF16
+# arm_clip_f16 against its scalar path at every remainder, bit for bit
+ClipExactF16
 # max, min, absmax, absmin, mean, power, rms, std, var, mse, accumulate, entropy, logsumexp and Kullback-Leibler
 StatsTestsF16
 # copy, fill, weighted average and the conversions between float16 and q15, float32 and float64

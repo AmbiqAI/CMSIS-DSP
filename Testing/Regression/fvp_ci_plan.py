@@ -53,8 +53,19 @@ HO = 'Testing/hct/host_reference/helium_order/'
 SVM_KERNELS = [f'arm_svm_{k}_predict_{t}.c' for t in ('f32', 'f16') for k in ('polynomial', 'rbf', 'sigmoid')]
 BAYES = S + 'BayesFunctions/'
 BAYES_KERNELS = [f'arm_gaussian_naive_bayes_predict_{t}.c' for t in ('f32', 'f16')]
+ZERO_LENGTH_BIQUADS = (('df1', ('f32', 'f16', 'q31', 'q15')), ('df2T', ('f64', 'f32', 'f16')),
+                       ('stereo_df2T', ('f32', 'f16')))
+ZERO_LENGTH_FILES = sorted(
+    [f'arm_biquad_cascade_{k}{i}_{t}.c' for k, ts in ZERO_LENGTH_BIQUADS for t in ts for i in ('', '_init')]
+    + [f'arm_biquad_cascade_df1_fast_{t}.c' for t in ('q31', 'q15')]
+    + [f'arm_biquad_cascade_df1_32x64{i}_q31.c' for i in ('', '_init')]
+    + [f'arm_fir{i}_{t}.c' for t in ('f64', 'f32', 'f16', 'q31', 'q7') for i in ('', '_init')]
+    + ['arm_fir_fast_q31.c', 'arm_fir_init_q15.c']
+    + [f'arm_fir_decimate_init_{t}.c' for t in ('f64', 'f32', 'q31', 'q15')]
+    + [f'arm_fir_interpolate_init_{t}.c' for t in ('f32', 'q31', 'q15')])
 BIQUADF16 = 'Testing/Patterns/DSP/Filtering/BIQUAD/BIQUADF16/'
 BIQUADF16_COEFS = ['BiquadCoefs1_f16.txt', 'AllBiquadCoefs2_f16.txt']
+CLIP = [f'arm_clip_{t}.c' for t in ('q7', 'q15', 'q31', 'f32', 'f16')]
 
 
 def mve_tail_loads(group, sources, control):
@@ -169,6 +180,10 @@ RUNNERS = [
                                                  S + 'SVMFunctions/arm_svm_sigmoid_predict_f16.c'],
      'control': [a for f in FAST_MATH_F16 for a in ('--source', '@' + FM + f)]
      + ['--vec-math-header', '@Include/arm_vec_math_f16.h']},
+    # The upstream kernel passes with ATfE, which keeps the signbit(y) test; the runner expects that.
+    {'name': 'fast_math_atan2_f16_zero', 'script': 'run_fast_math_atan2_f16_zero.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH, 'paths': [FM + 'arm_atan2_f16.c'],
+     'control': ['--source', '@' + FM + 'arm_atan2_f16.c']},
     # The Helium loops take the logarithm of arm_vec_math.h and arm_vec_math_f16.h (Include/**, which selects
     # every runner) with the tables of CommonTables.
     {'name': 'mve_kullback_leibler_special', 'script': 'run_mve_kullback_leibler_special.py', 'args': [],
@@ -268,6 +283,9 @@ RUNNERS = [
     {'name': 'mve_bayes_tail', 'script': 'run_mve_bayes_tail.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH, 'paths': [BAYES + f for f in BAYES_KERNELS],
      'control': [a for f in BAYES_KERNELS for a in ('--source', '@' + BAYES + f)]},
+    {'name': 'mve_clip_tail_loads', 'script': 'run_mve_clip_tail_loads.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH, 'paths': [BM + f for f in CLIP],
+     'control': [a for f in CLIP for a in ('--source', '@' + BM + f)]},
     {'name': 'mve_fir_decimate_f32_state', 'script': 'run_mve_fir_decimate_f32_state.py', 'args': [],
      'opts': O2_O3, 'compilers': BOTH, 'paths': [FI + 'arm_fir_decimate_f32.c', FI + 'arm_fir_decimate_init_f32.c'],
      'control': ['--decimate-source', '@' + FI + 'arm_fir_decimate_f32.c']},
@@ -279,6 +297,10 @@ RUNNERS = [
      'opts': FIXED, 'compilers': GCC,
      'paths': [CT + 'arm_common_tables.c', TR + 'arm_rfft_q15.c', TR + 'arm_rfft_q31.c'],
      'control': ['--tables-source', '@' + CT + 'arm_common_tables.c', '--tables-include', '@Include']},
+    {'name': 'filter_zero_length', 'script': 'run_filter_zero_length.py', 'args': [],
+     'opts': O2_O3, 'compilers': BOTH, 'paths': [FI + f for f in ZERO_LENGTH_FILES],
+     'control': [a for f in ('arm_biquad_cascade_df1_f32.c', 'arm_fir_f32.c', 'arm_fir_init_f32.c',
+                             'arm_fir_decimate_init_f32.c') for a in ('--source', '@' + FI + f)]},
     mve_tail_loads('f32', [BM + '*_f32.c', BM + '*_u32.c', MA + 'arm_mat_*_f32.c', ST + '*_f32.c'],
                    BM + 'arm_abs_f32.c'),
     mve_tail_loads('fixed', [BM + '*_q7.c', BM + '*_q15.c', BM + '*_q31.c', BM + '*_u8.c', BM + '*_u16.c',

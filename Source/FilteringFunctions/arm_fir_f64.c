@@ -46,6 +46,9 @@
   @param[in]     pSrc       points to the block of input data
   @param[out]    pDst       points to the block of output data
   @param[in]     blockSize  number of samples to process
+  @par           Number of taps
+                   <code>S->numTaps</code> must be at least 1. With 0 taps the function returns without writing
+                   <code>pDst</code> or the state.
  */
 #if defined(ARM_MATH_NEON) && defined(__aarch64__) 
 ARM_DSP_ATTRIBUTE void arm_fir_f64(
@@ -163,6 +166,11 @@ ARM_DSP_ATTRIBUTE void arm_fir_f64(
         float64_t x0, x1, x2, x3, x4, x5, x6, x7;               /* Temporary variables to hold state values */
         float64_t c0;                                           /* Temporary variable to hold coefficient value */
 #endif
+
+  if (numTaps == 0U)
+  {
+    return;
+  }
 
   /* S->pState points to state array which contains previous frame (numTaps - 1) samples */
   /* pStateCurnt points to the location where the new input data should be written */

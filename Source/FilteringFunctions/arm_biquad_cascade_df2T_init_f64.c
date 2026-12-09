@@ -43,7 +43,7 @@
 /**
   @brief         Initialization function for the floating-point transposed direct form II Biquad cascade filter.
   @param[in,out] S           points to an instance of the filter data structure
-  @param[in]     numStages   number of 2nd order stages in the filter
+  @param[in]     numStages   number of 2nd order stages in the filter, at least 1
   @param[in]     pCoeffs     points to the filter coefficients
   @param[in]     pState      points to the state buffer
 

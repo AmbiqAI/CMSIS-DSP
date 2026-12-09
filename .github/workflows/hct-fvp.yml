@@ -7,6 +7,7 @@ name: hct FVP replay
 on:
   pull_request:
     branches: [ambiq/integration]
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'Source/**'
       - 'Include/**'
@@ -29,6 +30,7 @@ env:
 
 jobs:
   replay:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     strategy:
       fail-fast: false
       matrix:

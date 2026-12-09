@@ -47,6 +47,9 @@
   @param[in]     pSrc      points to the block of input data
   @param[out]    pDst      points to the block of output data
   @param[in]     blockSize number of samples to process
+  @par           Number of stages
+                   <code>S->numStages</code> must be at least 1. With 0 stages the function returns without
+                   writing <code>pDst</code> or the state.
  */
 #if (defined(ARM_MATH_MVE_FLOAT16) && defined(ARM_MATH_HELIUM_EXPERIMENTAL)) && !defined(ARM_MATH_AUTOVECTORIZE)
 ARM_DSP_ATTRIBUTE void arm_biquad_cascade_stereo_df2T_f16(
@@ -69,6 +72,11 @@ ARM_DSP_ATTRIBUTE void arm_biquad_cascade_stereo_df2T_f16(
     uint16_t  startIdx = 0;
     f16x8_t stateVec0, stateVec1;
     f16x8_t inVec;
+
+    if (S->numStages == 0U)
+    {
+        return;
+    }
 
     /*
      * {0, 1, 0, 1, 0, 1, 0, 1} generator
@@ -205,6 +213,11 @@ ARM_DSP_ATTRIBUTE void arm_biquad_cascade_stereo_df2T_f16(
         _Float16 Xn1a, Xn1b;                          /* Temporary input */
         _Float16 d1a, d2a, d1b, d2b;                  /* State variables */
         uint32_t sample, stage = S->numStages;         /* Loop counters */
+
+    if (S->numStages == 0U)
+    {
+        return;
+    }
 
     do
     {

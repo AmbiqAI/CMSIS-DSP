@@ -10,12 +10,14 @@ name: Ambiq tests
 # all nine variants, both instrumented at -O0 and at the shipped flags, and gates the whole merged report; a
 # labelled pull request is also gated on its changed lines. Adding any other label runs nothing and, being in
 # a concurrency group of its own, cancels nothing.
+# A draft pull request runs none of this, nor the other heavy workflows (FVP regressions, hct FVP replay, hct
+# host reference, the GCC 15 canary, the pack build); marking it ready for review starts them.
 # A schedule here would never fire, since GitHub schedules only the default branch (main): heliaDSP's
 # cmsis-dsp-nightly workflow starts the nightly run through workflow_dispatch on ambiq/integration.
 on:
   pull_request:
     branches: [ambiq/integration]
-    types: [opened, synchronize, reopened, labeled]
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
   push:
     tags: ['**']
   workflow_dispatch:
@@ -39,7 +41,9 @@ env:
 
 jobs:
   plan:
-    if: github.event.action != 'labeled' || github.event.label.name == 'ci-full'
+    if: >-
+      (github.event_name != 'pull_request' || !github.event.pull_request.draft) &&
+      (github.event.action != 'labeled' || github.event.label.name == 'ci-full')
     runs-on: ubuntu-24.04
     outputs:
       host_suites: ${{ steps.plan.outputs.host_suites }}

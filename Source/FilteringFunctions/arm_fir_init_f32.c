@@ -43,7 +43,7 @@
 /**
   @brief         Initialization function for the floating-point FIR filter.
   @param[in,out] S          points to an instance of the floating-point FIR filter structure
-  @param[in]     numTaps    number of filter coefficients in the filter
+  @param[in]     numTaps    number of filter coefficients in the filter, at least 1
   @param[in]     pCoeffs    points to the filter coefficients buffer
   @param[in]     pState     points to the state buffer
   @param[in]     blockSize  number of samples processed per call
@@ -92,13 +92,17 @@ ARM_DSP_ATTRIBUTE void arm_fir_init_f32(
   S->pCoeffs = pCoeffs;
 
   /* Clear the state buffer; its length depends on the configuration. */
+  /* numTaps + blockSize - 1 wraps when both are 0. */
+  if ((numTaps > 0U) || (blockSize > 0U))
+  {
 #if defined(ARM_MATH_MVEF) && !defined(ARM_MATH_AUTOVECTORIZE)
-  /* The vector kernel evaluates numTaps rounded up to a multiple of four
-     taps, so the state it reads extends that far; clear all of it. */
-  memset(pState, 0, (((numTaps + 3U) & ~3U) + (blockSize - 1U) + blockSize) * sizeof(float32_t));
+    /* The vector kernel evaluates numTaps rounded up to a multiple of four
+       taps, so the state it reads extends that far; clear all of it. */
+    memset(pState, 0, (((numTaps + 3U) & ~3U) + (blockSize - 1U) + blockSize) * sizeof(float32_t));
 #else
-  memset(pState, 0, (numTaps + (blockSize - 1U)) * sizeof(float32_t));
+    memset(pState, 0, (numTaps + (blockSize - 1U)) * sizeof(float32_t));
 #endif
+  }
   /* Assign state pointer */
   S->pState = pState;
 }
