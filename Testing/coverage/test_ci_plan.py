@@ -174,17 +174,20 @@ class Plan(Tree):
 
 
 FILTERING_F16 = {
-    "arm_biquad_cascade_df1_f16.c": "BIQUADF16",
-    "arm_biquad_cascade_df1_init_f16.c": "BIQUADF16",
-    "arm_biquad_cascade_df2T_f16.c": "BIQUADF16",
-    "arm_biquad_cascade_df2T_init_f16.c": "BIQUADF16",
-    "arm_biquad_cascade_stereo_df2T_f16.c": "BIQUADF16",
-    "arm_biquad_cascade_stereo_df2T_init_f16.c": "BIQUADF16",
-    "arm_fir_f16.c": "FIRF16",
-    "arm_fir_init_f16.c": "FIRF16",
-    "arm_correlate_f16.c": "MISCF16",
-    "arm_levinson_durbin_f16.c": "MISCF16",
+    "arm_biquad_cascade_df1_f16.c": ["BIQUADF16", "FilterZeroLengthF16"],
+    "arm_biquad_cascade_df1_init_f16.c": ["BIQUADF16", "FilterZeroLengthF16"],
+    "arm_biquad_cascade_df2T_f16.c": ["BIQUADF16", "FilterZeroLengthF16"],
+    "arm_biquad_cascade_df2T_init_f16.c": ["BIQUADF16", "FilterZeroLengthF16"],
+    "arm_biquad_cascade_stereo_df2T_f16.c": ["BIQUADF16", "FilterZeroLengthF16"],
+    "arm_biquad_cascade_stereo_df2T_init_f16.c": ["BIQUADF16", "FilterZeroLengthF16"],
+    "arm_fir_f16.c": ["FIRF16", "FilterZeroLengthF16"],
+    "arm_fir_init_f16.c": ["FIRF16", "FilterZeroLengthF16"],
+    "arm_correlate_f16.c": ["MISCF16"],
+    "arm_levinson_durbin_f16.c": ["MISCF16"],
 }
+
+# The fast kernels that FilterZeroLength also runs, with no stage or no tap.
+ZERO_LENGTH_FAST = ("arm_biquad_cascade_df1_fast_q15.c", "arm_biquad_cascade_df1_fast_q31.c", "arm_fir_fast_q31.c")
 
 # The float16 kernels outside FilteringFunctions: the suite that tests each, by folder under Source. A changed
 # kernel may run other float16 suites as well (arm_add_f16.c also runs StatsTestsF16).
@@ -299,11 +302,11 @@ class Shipped(unittest.TestCase):
         folder = "Source/FilteringFunctions"
         kernels = sorted(name for name in os.listdir(os.path.join(self.root, folder)) if name.endswith("_f16.c"))
         self.assertEqual(kernels, sorted(FILTERING_F16))
-        for name, suite in FILTERING_F16.items():
+        for name, suites in FILTERING_F16.items():
             with self.subTest(kernel=name):
                 targets, mapped = ci_plan.plan(self.inventory, self.enabled, [f"{folder}/{name}"])
-                self.assertEqual(targets, [suite])
-                self.assertEqual(mapped, {f"{folder}/{name}": [suite]})
+                self.assertEqual(targets, suites)
+                self.assertEqual(mapped, {f"{folder}/{name}": suites})
 
     def test_float16_complex_magnitude_runs_its_suites(self):
         # ComplexTestsF16 calls the kernel in whole vectors and remainders; MFCCF16 reaches it through arm_mfcc_f16.
@@ -327,7 +330,7 @@ class Shipped(unittest.TestCase):
                     self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [changed])[0], [suite])
 
     def test_float16_suite_sources_run_only_their_suite(self):
-        for suite in sorted(set(FILTERING_F16.values())):
+        for suite in sorted({suite for suites in FILTERING_F16.values() for suite in suites}):
             for path in (f"Testing/Source/Tests/{suite}.cpp", f"Testing/Include/Tests/{suite}.h"):
                 with self.subTest(path=path):
                     self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], [suite])
@@ -359,7 +362,7 @@ class Shipped(unittest.TestCase):
     def test_change_outside_the_float16_kernels_runs_no_float16_suite(self):
         targets, _ = ci_plan.plan(self.inventory, self.enabled, ["Source/FilteringFunctions/arm_fir_f32.c"])
         self.assertTrue(targets)
-        self.assertFalse(set(targets) & set(FILTERING_F16.values()))
+        self.assertFalse(set(targets) & {suite for suites in FILTERING_F16.values() for suite in suites})
         for kernel in ("BasicMathFunctions/arm_add_f32.c", "StatisticsFunctions/arm_mean_f32.c",
                        "SupportFunctions/arm_float_to_q15.c", "InterpolationFunctions/arm_linear_interp_f32.c",
                        "DistanceFunctions/arm_cosine_distance_f32.c", "MatrixFunctions/arm_mat_mult_f32.c",
@@ -480,7 +483,8 @@ class Shipped(unittest.TestCase):
             path = "Source/FilteringFunctions/" + kernel
             with self.subTest(kernel=kernel):
                 targets, _ = ci_plan.plan(self.inventory, self.enabled, [path])
-                self.assertEqual(targets, ["FilterFastOpt"])
+                zero = ["FilterZeroLength"] if kernel in ZERO_LENGTH_FAST else []
+                self.assertEqual(targets, zero + ["FilterFastOpt"])
         for path in ("Testing/Source/Tests/FilterFastOpt.cpp", "Testing/Include/Tests/FilterFastOpt.h"):
             self.assertEqual(ci_plan.plan(self.inventory, self.enabled, [path])[0], ["FilterFastOpt"])
 

@@ -1688,6 +1688,35 @@ expects `PASS: 60 Gaussian Bayes tail cases`. For the negative control, pass the
 every case of a replaced kernel must print `FAIL: <type> vectorDimension=<n> <buffer> read past its end` (18 for
 float32, 42 for float16), with no other `FAIL:` line and no `PASS:`. `test_run_mve_bayes_tail.py` pins the verdict.
 
+## Clip tail-load regression
+
+`mve_clip_tail_loads.c` checks that the Helium `arm_clip_q7`, `_q15`, `_q31`, `_f32` and `_f16` read no element past
+the source. The kernels load one vector ahead of the one they clip; before the fix, the first load, the look-ahead
+load of the last pair of vectors and that of the tail read a whole vector, so every length, 0 and whole multiples of
+the vector included, read past the source. For n = 0 to three vectors and 64, 100, 255 and 257 elements (145 cases),
+the source ends at an MPU guard; a fault in the guard is recovered and reported. The output is compared bit for bit
+with a scalar clip, and the element on each side of it must keep its canary.
+
+`run_mve_clip_tail_loads.py` takes the common Corstone-300 options, `--compiler`, `--linker`, `--opt` and `--source`,
+and expects `PASS: 145 MVE clip tail-load cases`. For the negative control, pass upstream `arm_clip_<type>.c` files
+through `--source`: every case of a replaced kernel must print `FAIL: arm_clip_<type> n=<n> read past its end` (53
+for q7, 29 for q15 and f16, 17 for q31 and f32), with no other `FAIL:` line and no `PASS:`.
+`test_run_mve_clip_tail_loads.py` pins the verdict.
+## Float16 atan2 signed-zero regression
+
+`fast_math_atan2_f16_zero.c` checks the zero operands of `arm_atan2_f16`, which has one path, plain C. For x < 0 and
+y = −0 it returned +π: under the library's `-ffast-math` (`-fno-signed-zeros`) Arm GNU drops its `signbit(y)` test.
+The kernel now takes the sign of y from its bits, as `arm_atan2_f32` does since #125.
+
+`run_fast_math_atan2_f16_zero.py` builds it for `-mcpu=cortex-m55` with the library's `-ffast-math` (under
+`+nomve` Arm GNU 14.3.1 cannot run scalar float16 code) and expects `PASS: 18 atan2_f16 zero-operand cases`:
+(±0, x < 0) gives ±`PIF16` (0x4248) exactly for x = −2^−24, −2^−14, −1, −2.5 and −65504; (±0, ±0) returns
+`ARM_MATH_NANINF` and leaves the output untouched; (±1.25, ±0) gives ±`PI16HALF`. It takes the options of the
+min/max runner (`--compiler`, `--linker`, `--opt`, `--source`). For the negative control, pass the upstream
+`arm_atan2_f16.c` through `--source`: with Arm GNU the image must print
+`FAIL: atan2_f16 (0x8000, <x>): expected 0 0xC248, got 0 0x4248` for each of the five negative x and nothing else.
+ATfE keeps the `signbit(y)` test, so with it the upstream kernel passes and the control expects the `PASS:` line.
+`test_run_fast_math_atan2_f16_zero.py` pins the cases and the verdict.
 ## LMS post-shift regression
 
 `arm_lms_q15`, `arm_lms_norm_q15`, `arm_lms_q31` and `arm_lms_norm_q31` form each output from the 64-bit
@@ -1718,3 +1747,21 @@ upstream kernels must report `shift exponent 32`, and any mismatch must be at po
 where the host's shift by 32 leaves the high word in place (`FAIL: post_shift masks q15 lms=0x8000 ...`).
 `test_run_lms_post_shift.py` checks the model against the upstream expression with target shift semantics at
 every postShift, the case plan and both verdicts.
+## Zero-length filter regression
+
+`filter_zero_length.c` runs each biquad cascade (`df1` f32, q31, q15, fast q31 and q15, `df1_32x64` q31, `df2T` f64
+and f32, stereo `df2T` f32, and the float16 `df1`, `df2T` and stereo `df2T`) with no stage, and `arm_fir_f64`,
+`_f32`, `_f16`, `_q31`, `_q7` and `arm_fir_fast_q31` with no tap, at block sizes 4 and 17: each must return and leave
+the state, the source and the destination as they were. The void FIR inits (f64, f32, f16, q31, q7) given 0 taps
+and a block size of 0 must write nothing and set the fields; `arm_fir_init_q15`, the decimator inits (f64, f32, q31,
+q15) and the interpolator inits (f32, q31, q15) must return `ARM_MATH_ARGUMENT_ERROR` for 0 taps and leave the
+instance and the state alone. The state, source and destination sit between MPU guards and the coefficient pointer
+points into one; a fault, or a case that does not return within a SysTick budget, is recovered and reported. Four
+images: plain C and the DSP extension with `ARM_MATH_LOOPUNROLL` (both without float16, 40 cases), and Helium and
+the auto-vectorized plain C build (`ARM_MATH_AUTOVECTORIZE`), both with `ARM_MATH_LOOPUNROLL` and float16 (49 cases).
+
+`run_filter_zero_length.py` takes the common Corstone-300 options, `--compiler`, `--linker`, `--opt` and `--source`,
+and expects `PASS: <n> zero-length filter cases (<image>)` from each image. For the negative control, pass upstream
+kernel or init files through `--source`: every case of a replaced file must print `FAIL: <case> blockSize=<n>
+(<reason>)` (a fault, a timeout, a write, or the wrong status), followed by the count, and no other case may fail.
+`test_run_filter_zero_length.py` pins the case list and the verdict.

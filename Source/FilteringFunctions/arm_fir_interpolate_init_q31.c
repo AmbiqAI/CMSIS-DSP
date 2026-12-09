@@ -50,6 +50,7 @@
   @param[in]     blockSize number of input samples to process per call
   @return        execution status
                    - \ref ARM_MATH_SUCCESS        : Operation successful
+                   - \ref ARM_MATH_ARGUMENT_ERROR : <code>numTaps</code> is 0
                    - \ref ARM_MATH_ARGUMENT_ERROR : filter length <code>numTaps</code> is not a multiple of the interpolation factor <code>L</code>
  
   @par           Details
@@ -74,8 +75,12 @@ ARM_DSP_ATTRIBUTE arm_status arm_fir_interpolate_init_q31(
 {
   arm_status status;
 
+  if (numTaps == 0U)
+  {
+    status = ARM_MATH_ARGUMENT_ERROR;
+  }
   /* The filter length must be a multiple of the interpolation factor */
-  if ((numTaps % L) != 0U)
+  else if ((numTaps % L) != 0U)
   {
     /* Set status as ARM_MATH_LENGTH_ERROR */
     status = ARM_MATH_LENGTH_ERROR;

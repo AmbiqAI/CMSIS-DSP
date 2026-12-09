@@ -46,6 +46,9 @@
   @param[in]     pSrc      points to the block of input data
   @param[out]    pDst      points to the location where the output result is written
   @param[in]     blockSize number of samples to process
+  @par           Number of stages
+                   <code>S->numStages</code> must be at least 1. With 0 stages the function returns without
+                   writing <code>pDst</code> or the state.
 
   @par           Scaling and Overflow Behavior
                    The function is implemented using a 64-bit internal accumulator.
@@ -117,6 +120,11 @@ ARM_DSP_ATTRIBUTE void arm_biquad_cascade_df1_q15(
     const q15_t    *pCoeffs = S->pCoeffs;
     q31_t           yn1, yn2;
     q15_t           last[8];
+
+    if (S->numStages == 0U)
+    {
+        return;
+    }
 
     if (blockSize == 0U)
     {
@@ -277,6 +285,11 @@ ARM_DSP_ATTRIBUTE void arm_biquad_cascade_df1_q15(
         int32_t lShift = (15 - (int32_t) S->postShift);       /* Post shift */
         uint32_t sample, stage = (uint32_t) S->numStages;     /* Stage loop counter */
         int32_t uShift = (32 - lShift);
+
+  if (S->numStages == 0U)
+  {
+    return;
+  }
 
   do
   {
@@ -474,6 +487,11 @@ ARM_DSP_ATTRIBUTE void arm_biquad_cascade_df1_q15(
         q15_t *pState = S->pState;                     /* State pointer */
   const q15_t *pCoeffs = S->pCoeffs;                   /* Coefficient pointer */
         uint32_t sample, stage = (uint32_t) S->numStages;     /* Stage loop counter */
+
+  if (S->numStages == 0U)
+  {
+    return;
+  }
 
   do
   {

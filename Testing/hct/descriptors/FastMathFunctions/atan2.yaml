@@ -27,6 +27,13 @@ params:
   x: 1.25
 ---
 schema: hct/descriptor/1
+name: fastmath_atan2_f16_y_mzero_x_m2p5
+entry: arm_atan2_f16
+params:
+  y: -0.0
+  x: -2.5
+---
+schema: hct/descriptor/1
 name: fastmath_atan2_f16_y_mzero_x_mzero
 entry: arm_atan2_f16
 params:

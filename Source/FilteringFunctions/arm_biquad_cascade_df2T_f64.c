@@ -140,6 +140,9 @@
  @param[in]     pSrc      points to the block of input data
  @param[out]    pDst      points to the block of output data
  @param[in]     blockSize number of samples to process
+  @par           Number of stages
+                   <code>S->numStages</code> must be at least 1. With 0 stages the function returns without
+                   writing <code>pDst</code> or the state.
  */
 
 
@@ -320,6 +323,11 @@ ARM_DSP_ATTRIBUTE void arm_biquad_cascade_df2T_f64(
     uint32_t sample, stage = S->numStages;         /* Loop counters */
     
     
+    if (S->numStages == 0U)
+    {
+        return;
+    }
+
     do
     {
         /* Reading the coefficients */
