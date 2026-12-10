@@ -1,0 +1,629 @@
+schema: hct/descriptor/1
+name: kullback_leibler_f16_n0_prob
+entry: arm_kullback_leibler_f16
+params:
+  n: 0
+  values: prob
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f16_n1_prob
+entry: arm_kullback_leibler_f16
+params:
+  n: 1
+  values: prob
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f16_n7_prob
+entry: arm_kullback_leibler_f16
+params:
+  n: 7
+  values: prob
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f16_n1_dist
+entry: arm_kullback_leibler_f16
+params:
+  n: 1
+  values: dist
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f16_n7_dist
+entry: arm_kullback_leibler_f16
+params:
+  n: 7
+  values: dist
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f16_n1_spread
+entry: arm_kullback_leibler_f16
+params:
+  n: 1
+  values: spread
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f16_n7_spread
+entry: arm_kullback_leibler_f16
+params:
+  n: 7
+  values: spread
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f16_n8_spread
+entry: arm_kullback_leibler_f16
+params:
+  n: 8
+  values: spread
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f16_n9_spread
+entry: arm_kullback_leibler_f16
+params:
+  n: 9
+  values: spread
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f16_n1_equal
+entry: arm_kullback_leibler_f16
+params:
+  n: 1
+  values: equal
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f16_n7_equal
+entry: arm_kullback_leibler_f16
+params:
+  n: 7
+  values: equal
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f16_n1_subnormal
+entry: arm_kullback_leibler_f16
+params:
+  n: 1
+  values: subnormal
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f16_n7_subnormal
+entry: arm_kullback_leibler_f16
+params:
+  n: 7
+  values: subnormal
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f16_n8_subnormal
+entry: arm_kullback_leibler_f16
+params:
+  n: 8
+  values: subnormal
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f16_n9_subnormal
+entry: arm_kullback_leibler_f16
+params:
+  n: 9
+  values: subnormal
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f16_n35_subnormal
+entry: arm_kullback_leibler_f16
+params:
+  n: 35
+  values: subnormal
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f16_n255_subnormal
+entry: arm_kullback_leibler_f16
+params:
+  n: 255
+  values: subnormal
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f16_n1_huge
+entry: arm_kullback_leibler_f16
+params:
+  n: 1
+  values: huge
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f16_n7_huge
+entry: arm_kullback_leibler_f16
+params:
+  n: 7
+  values: huge
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f16_n8_huge
+entry: arm_kullback_leibler_f16
+params:
+  n: 8
+  values: huge
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f16_n9_huge
+entry: arm_kullback_leibler_f16
+params:
+  n: 9
+  values: huge
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f16_n35_huge
+entry: arm_kullback_leibler_f16
+params:
+  n: 35
+  values: huge
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f16_n255_huge
+entry: arm_kullback_leibler_f16
+params:
+  n: 255
+  values: huge
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n0_prob
+entry: arm_kullback_leibler_f32
+params:
+  n: 0
+  values: prob
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n1_prob
+entry: arm_kullback_leibler_f32
+params:
+  n: 1
+  values: prob
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n3_prob
+entry: arm_kullback_leibler_f32
+params:
+  n: 3
+  values: prob
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n4_prob
+entry: arm_kullback_leibler_f32
+params:
+  n: 4
+  values: prob
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n5_prob
+entry: arm_kullback_leibler_f32
+params:
+  n: 5
+  values: prob
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n19_prob
+entry: arm_kullback_leibler_f32
+params:
+  n: 19
+  values: prob
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n255_prob
+entry: arm_kullback_leibler_f32
+params:
+  n: 255
+  values: prob
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n1_dist
+entry: arm_kullback_leibler_f32
+params:
+  n: 1
+  values: dist
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n3_dist
+entry: arm_kullback_leibler_f32
+params:
+  n: 3
+  values: dist
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n4_dist
+entry: arm_kullback_leibler_f32
+params:
+  n: 4
+  values: dist
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n5_dist
+entry: arm_kullback_leibler_f32
+params:
+  n: 5
+  values: dist
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n19_dist
+entry: arm_kullback_leibler_f32
+params:
+  n: 19
+  values: dist
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n255_dist
+entry: arm_kullback_leibler_f32
+params:
+  n: 255
+  values: dist
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n1_spread
+entry: arm_kullback_leibler_f32
+params:
+  n: 1
+  values: spread
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n3_spread
+entry: arm_kullback_leibler_f32
+params:
+  n: 3
+  values: spread
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n4_spread
+entry: arm_kullback_leibler_f32
+params:
+  n: 4
+  values: spread
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n5_spread
+entry: arm_kullback_leibler_f32
+params:
+  n: 5
+  values: spread
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n19_spread
+entry: arm_kullback_leibler_f32
+params:
+  n: 19
+  values: spread
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n255_spread
+entry: arm_kullback_leibler_f32
+params:
+  n: 255
+  values: spread
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n1_equal
+entry: arm_kullback_leibler_f32
+params:
+  n: 1
+  values: equal
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n3_equal
+entry: arm_kullback_leibler_f32
+params:
+  n: 3
+  values: equal
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n4_equal
+entry: arm_kullback_leibler_f32
+params:
+  n: 4
+  values: equal
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n5_equal
+entry: arm_kullback_leibler_f32
+params:
+  n: 5
+  values: equal
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n19_equal
+entry: arm_kullback_leibler_f32
+params:
+  n: 19
+  values: equal
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n1_subnormal
+entry: arm_kullback_leibler_f32
+params:
+  n: 1
+  values: subnormal
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n3_subnormal
+entry: arm_kullback_leibler_f32
+params:
+  n: 3
+  values: subnormal
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n4_subnormal
+entry: arm_kullback_leibler_f32
+params:
+  n: 4
+  values: subnormal
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n5_subnormal
+entry: arm_kullback_leibler_f32
+params:
+  n: 5
+  values: subnormal
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n19_subnormal
+entry: arm_kullback_leibler_f32
+params:
+  n: 19
+  values: subnormal
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n255_subnormal
+entry: arm_kullback_leibler_f32
+params:
+  n: 255
+  values: subnormal
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n1_huge
+entry: arm_kullback_leibler_f32
+params:
+  n: 1
+  values: huge
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n3_huge
+entry: arm_kullback_leibler_f32
+params:
+  n: 3
+  values: huge
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n4_huge
+entry: arm_kullback_leibler_f32
+params:
+  n: 4
+  values: huge
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n5_huge
+entry: arm_kullback_leibler_f32
+params:
+  n: 5
+  values: huge
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n19_huge
+entry: arm_kullback_leibler_f32
+params:
+  n: 19
+  values: huge
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f32_n255_huge
+entry: arm_kullback_leibler_f32
+params:
+  n: 255
+  values: huge
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f64_n0_prob
+entry: arm_kullback_leibler_f64
+params:
+  n: 0
+  values: prob
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f64_n1_prob
+entry: arm_kullback_leibler_f64
+params:
+  n: 1
+  values: prob
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f64_n2_prob
+entry: arm_kullback_leibler_f64
+params:
+  n: 2
+  values: prob
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f64_n3_prob
+entry: arm_kullback_leibler_f64
+params:
+  n: 3
+  values: prob
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f64_n11_prob
+entry: arm_kullback_leibler_f64
+params:
+  n: 11
+  values: prob
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f64_n255_prob
+entry: arm_kullback_leibler_f64
+params:
+  n: 255
+  values: prob
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f64_n1_dist
+entry: arm_kullback_leibler_f64
+params:
+  n: 1
+  values: dist
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f64_n2_dist
+entry: arm_kullback_leibler_f64
+params:
+  n: 2
+  values: dist
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f64_n3_dist
+entry: arm_kullback_leibler_f64
+params:
+  n: 3
+  values: dist
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f64_n11_dist
+entry: arm_kullback_leibler_f64
+params:
+  n: 11
+  values: dist
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f64_n255_dist
+entry: arm_kullback_leibler_f64
+params:
+  n: 255
+  values: dist
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f64_n1_spread
+entry: arm_kullback_leibler_f64
+params:
+  n: 1
+  values: spread
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f64_n2_spread
+entry: arm_kullback_leibler_f64
+params:
+  n: 2
+  values: spread
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f64_n3_spread
+entry: arm_kullback_leibler_f64
+params:
+  n: 3
+  values: spread
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f64_n11_spread
+entry: arm_kullback_leibler_f64
+params:
+  n: 11
+  values: spread
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f64_n255_spread
+entry: arm_kullback_leibler_f64
+params:
+  n: 255
+  values: spread
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f64_n1_equal
+entry: arm_kullback_leibler_f64
+params:
+  n: 1
+  values: equal
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f64_n2_equal
+entry: arm_kullback_leibler_f64
+params:
+  n: 2
+  values: equal
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f64_n3_equal
+entry: arm_kullback_leibler_f64
+params:
+  n: 3
+  values: equal
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f64_n11_equal
+entry: arm_kullback_leibler_f64
+params:
+  n: 11
+  values: equal
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f64_n255_equal
+entry: arm_kullback_leibler_f64
+params:
+  n: 255
+  values: equal
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f64_n1_subnormal
+entry: arm_kullback_leibler_f64
+params:
+  n: 1
+  values: subnormal
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f64_n2_subnormal
+entry: arm_kullback_leibler_f64
+params:
+  n: 2
+  values: subnormal
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f64_n3_subnormal
+entry: arm_kullback_leibler_f64
+params:
+  n: 3
+  values: subnormal
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f64_n11_subnormal
+entry: arm_kullback_leibler_f64
+params:
+  n: 11
+  values: subnormal
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f64_n255_subnormal
+entry: arm_kullback_leibler_f64
+params:
+  n: 255
+  values: subnormal
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f64_n1_huge
+entry: arm_kullback_leibler_f64
+params:
+  n: 1
+  values: huge
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f64_n2_huge
+entry: arm_kullback_leibler_f64
+params:
+  n: 2
+  values: huge
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f64_n3_huge
+entry: arm_kullback_leibler_f64
+params:
+  n: 3
+  values: huge
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f64_n11_huge
+entry: arm_kullback_leibler_f64
+params:
+  n: 11
+  values: huge
+---
+schema: hct/descriptor/1
+name: kullback_leibler_f64_n255_huge
+entry: arm_kullback_leibler_f64
+params:
+  n: 255
+  values: huge

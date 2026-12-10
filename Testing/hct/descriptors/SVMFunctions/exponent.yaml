@@ -1,0 +1,461 @@
+schema: hct/descriptor/1
+name: exponent_f32_zero_nb1
+entry: arm_exponent_f32
+params:
+  x: 0.0
+  nb: 1
+---
+schema: hct/descriptor/1
+name: exponent_f32_zero_nb2
+entry: arm_exponent_f32
+params:
+  x: 0.0
+  nb: 2
+---
+schema: hct/descriptor/1
+name: exponent_f32_zero_nb3
+entry: arm_exponent_f32
+params:
+  x: 0.0
+  nb: 3
+---
+schema: hct/descriptor/1
+name: exponent_f32_zero_nb5
+entry: arm_exponent_f32
+params:
+  x: 0.0
+  nb: 5
+---
+schema: hct/descriptor/1
+name: exponent_f32_zero_nb8
+entry: arm_exponent_f32
+params:
+  x: 0.0
+  nb: 8
+---
+schema: hct/descriptor/1
+name: exponent_f32_zero_nb16
+entry: arm_exponent_f32
+params:
+  x: 0.0
+  nb: 16
+---
+schema: hct/descriptor/1
+name: exponent_f32_negzero_nb1
+entry: arm_exponent_f32
+params:
+  x: -0.0
+  nb: 1
+---
+schema: hct/descriptor/1
+name: exponent_f32_negzero_nb2
+entry: arm_exponent_f32
+params:
+  x: -0.0
+  nb: 2
+---
+schema: hct/descriptor/1
+name: exponent_f32_negzero_nb3
+entry: arm_exponent_f32
+params:
+  x: -0.0
+  nb: 3
+---
+schema: hct/descriptor/1
+name: exponent_f32_negzero_nb5
+entry: arm_exponent_f32
+params:
+  x: -0.0
+  nb: 5
+---
+schema: hct/descriptor/1
+name: exponent_f32_negzero_nb8
+entry: arm_exponent_f32
+params:
+  x: -0.0
+  nb: 8
+---
+schema: hct/descriptor/1
+name: exponent_f32_negzero_nb16
+entry: arm_exponent_f32
+params:
+  x: -0.0
+  nb: 16
+---
+schema: hct/descriptor/1
+name: exponent_f32_one_nb1
+entry: arm_exponent_f32
+params:
+  x: 1.0
+  nb: 1
+---
+schema: hct/descriptor/1
+name: exponent_f32_one_nb2
+entry: arm_exponent_f32
+params:
+  x: 1.0
+  nb: 2
+---
+schema: hct/descriptor/1
+name: exponent_f32_one_nb3
+entry: arm_exponent_f32
+params:
+  x: 1.0
+  nb: 3
+---
+schema: hct/descriptor/1
+name: exponent_f32_one_nb5
+entry: arm_exponent_f32
+params:
+  x: 1.0
+  nb: 5
+---
+schema: hct/descriptor/1
+name: exponent_f32_one_nb8
+entry: arm_exponent_f32
+params:
+  x: 1.0
+  nb: 8
+---
+schema: hct/descriptor/1
+name: exponent_f32_one_nb16
+entry: arm_exponent_f32
+params:
+  x: 1.0
+  nb: 16
+---
+schema: hct/descriptor/1
+name: exponent_f32_mone_nb1
+entry: arm_exponent_f32
+params:
+  x: -1.0
+  nb: 1
+---
+schema: hct/descriptor/1
+name: exponent_f32_mone_nb2
+entry: arm_exponent_f32
+params:
+  x: -1.0
+  nb: 2
+---
+schema: hct/descriptor/1
+name: exponent_f32_mone_nb3
+entry: arm_exponent_f32
+params:
+  x: -1.0
+  nb: 3
+---
+schema: hct/descriptor/1
+name: exponent_f32_mone_nb5
+entry: arm_exponent_f32
+params:
+  x: -1.0
+  nb: 5
+---
+schema: hct/descriptor/1
+name: exponent_f32_mone_nb8
+entry: arm_exponent_f32
+params:
+  x: -1.0
+  nb: 8
+---
+schema: hct/descriptor/1
+name: exponent_f32_mone_nb16
+entry: arm_exponent_f32
+params:
+  x: -1.0
+  nb: 16
+---
+schema: hct/descriptor/1
+name: exponent_f32_half_nb1
+entry: arm_exponent_f32
+params:
+  x: 0.5
+  nb: 1
+---
+schema: hct/descriptor/1
+name: exponent_f32_half_nb2
+entry: arm_exponent_f32
+params:
+  x: 0.5
+  nb: 2
+---
+schema: hct/descriptor/1
+name: exponent_f32_half_nb3
+entry: arm_exponent_f32
+params:
+  x: 0.5
+  nb: 3
+---
+schema: hct/descriptor/1
+name: exponent_f32_half_nb5
+entry: arm_exponent_f32
+params:
+  x: 0.5
+  nb: 5
+---
+schema: hct/descriptor/1
+name: exponent_f32_half_nb8
+entry: arm_exponent_f32
+params:
+  x: 0.5
+  nb: 8
+---
+schema: hct/descriptor/1
+name: exponent_f32_half_nb16
+entry: arm_exponent_f32
+params:
+  x: 0.5
+  nb: 16
+---
+schema: hct/descriptor/1
+name: exponent_f32_m1p5_nb1
+entry: arm_exponent_f32
+params:
+  x: -1.5
+  nb: 1
+---
+schema: hct/descriptor/1
+name: exponent_f32_m1p5_nb2
+entry: arm_exponent_f32
+params:
+  x: -1.5
+  nb: 2
+---
+schema: hct/descriptor/1
+name: exponent_f32_m1p5_nb3
+entry: arm_exponent_f32
+params:
+  x: -1.5
+  nb: 3
+---
+schema: hct/descriptor/1
+name: exponent_f32_m1p5_nb5
+entry: arm_exponent_f32
+params:
+  x: -1.5
+  nb: 5
+---
+schema: hct/descriptor/1
+name: exponent_f32_m1p5_nb8
+entry: arm_exponent_f32
+params:
+  x: -1.5
+  nb: 8
+---
+schema: hct/descriptor/1
+name: exponent_f32_m1p5_nb16
+entry: arm_exponent_f32
+params:
+  x: -1.5
+  nb: 16
+---
+schema: hct/descriptor/1
+name: exponent_f32_two_nb1
+entry: arm_exponent_f32
+params:
+  x: 2.0
+  nb: 1
+---
+schema: hct/descriptor/1
+name: exponent_f32_two_nb2
+entry: arm_exponent_f32
+params:
+  x: 2.0
+  nb: 2
+---
+schema: hct/descriptor/1
+name: exponent_f32_two_nb3
+entry: arm_exponent_f32
+params:
+  x: 2.0
+  nb: 3
+---
+schema: hct/descriptor/1
+name: exponent_f32_two_nb5
+entry: arm_exponent_f32
+params:
+  x: 2.0
+  nb: 5
+---
+schema: hct/descriptor/1
+name: exponent_f32_two_nb8
+entry: arm_exponent_f32
+params:
+  x: 2.0
+  nb: 8
+---
+schema: hct/descriptor/1
+name: exponent_f32_two_nb16
+entry: arm_exponent_f32
+params:
+  x: 2.0
+  nb: 16
+---
+schema: hct/descriptor/1
+name: exponent_f32_near1_nb1
+entry: arm_exponent_f32
+params:
+  x: 1.0000001192092896
+  nb: 1
+---
+schema: hct/descriptor/1
+name: exponent_f32_near1_nb2
+entry: arm_exponent_f32
+params:
+  x: 1.0000001192092896
+  nb: 2
+---
+schema: hct/descriptor/1
+name: exponent_f32_near1_nb3
+entry: arm_exponent_f32
+params:
+  x: 1.0000001192092896
+  nb: 3
+---
+schema: hct/descriptor/1
+name: exponent_f32_near1_nb5
+entry: arm_exponent_f32
+params:
+  x: 1.0000001192092896
+  nb: 5
+---
+schema: hct/descriptor/1
+name: exponent_f32_near1_nb8
+entry: arm_exponent_f32
+params:
+  x: 1.0000001192092896
+  nb: 8
+---
+schema: hct/descriptor/1
+name: exponent_f32_near1_nb16
+entry: arm_exponent_f32
+params:
+  x: 1.0000001192092896
+  nb: 16
+---
+schema: hct/descriptor/1
+name: exponent_f32_m3p25_nb1
+entry: arm_exponent_f32
+params:
+  x: -3.25
+  nb: 1
+---
+schema: hct/descriptor/1
+name: exponent_f32_m3p25_nb2
+entry: arm_exponent_f32
+params:
+  x: -3.25
+  nb: 2
+---
+schema: hct/descriptor/1
+name: exponent_f32_m3p25_nb3
+entry: arm_exponent_f32
+params:
+  x: -3.25
+  nb: 3
+---
+schema: hct/descriptor/1
+name: exponent_f32_m3p25_nb5
+entry: arm_exponent_f32
+params:
+  x: -3.25
+  nb: 5
+---
+schema: hct/descriptor/1
+name: exponent_f32_m3p25_nb8
+entry: arm_exponent_f32
+params:
+  x: -3.25
+  nb: 8
+---
+schema: hct/descriptor/1
+name: exponent_f32_m3p25_nb16
+entry: arm_exponent_f32
+params:
+  x: -3.25
+  nb: 16
+---
+schema: hct/descriptor/1
+name: exponent_f32_tiny_nb1
+entry: arm_exponent_f32
+params:
+  x: 9.999999682655225e-21
+  nb: 1
+---
+schema: hct/descriptor/1
+name: exponent_f32_tiny_nb2
+entry: arm_exponent_f32
+params:
+  x: 9.999999682655225e-21
+  nb: 2
+---
+schema: hct/descriptor/1
+name: exponent_f32_tiny_nb3
+entry: arm_exponent_f32
+params:
+  x: 9.999999682655225e-21
+  nb: 3
+---
+schema: hct/descriptor/1
+name: exponent_f32_tiny_nb5
+entry: arm_exponent_f32
+params:
+  x: 9.999999682655225e-21
+  nb: 5
+---
+schema: hct/descriptor/1
+name: exponent_f32_tiny_nb8
+entry: arm_exponent_f32
+params:
+  x: 9.999999682655225e-21
+  nb: 8
+---
+schema: hct/descriptor/1
+name: exponent_f32_tiny_nb16
+entry: arm_exponent_f32
+params:
+  x: 9.999999682655225e-21
+  nb: 16
+---
+schema: hct/descriptor/1
+name: exponent_f32_huge_nb1
+entry: arm_exponent_f32
+params:
+  x: 3.0000000054977558e+38
+  nb: 1
+---
+schema: hct/descriptor/1
+name: exponent_f32_huge_nb2
+entry: arm_exponent_f32
+params:
+  x: 3.0000000054977558e+38
+  nb: 2
+---
+schema: hct/descriptor/1
+name: exponent_f32_huge_nb3
+entry: arm_exponent_f32
+params:
+  x: 3.0000000054977558e+38
+  nb: 3
+---
+schema: hct/descriptor/1
+name: exponent_f32_huge_nb5
+entry: arm_exponent_f32
+params:
+  x: 3.0000000054977558e+38
+  nb: 5
+---
+schema: hct/descriptor/1
+name: exponent_f32_huge_nb8
+entry: arm_exponent_f32
+params:
+  x: 3.0000000054977558e+38
+  nb: 8
+---
+schema: hct/descriptor/1
+name: exponent_f32_huge_nb16
+entry: arm_exponent_f32
+params:
+  x: 3.0000000054977558e+38
+  nb: 16
