@@ -1,7 +1,8 @@
 name: FVP regressions
 
 # The Corstone-300 regressions under Testing/Regression. Testing/Regression/fvp_ci_plan.py maps the changed
-# files to the runners they affect; each runner builds at -O2 and -O3 with Arm GNU and, where it takes
+# files to the runners they affect and deals them into at most four shard jobs; in each,
+# Testing/Regression/fvp_ci_run.py builds every runner at -O2 and -O3 with Arm GNU and, where it takes
 # --compiler and --linker, with ATfE clang, then runs its negative control against the upstream base.
 # Each merge into ambiq/integration and a manual run run every runner.
 on:
@@ -55,6 +56,7 @@ concurrency:
 
 env:
   ARM_GCC_URL: https://artifacts.tools.arm.com/arm-none-eabi-gcc/14.3.1/arm-gnu-toolchain-x86_64-arm-none-eabi.tar.xz
+  ARM_GCC_SHA256: 8f6903f8ceb084d9227b9ef991490413014d991874a1e34074443c2a72b14dbd
   ATFE_URL: https://github.com/arm/arm-toolchain/releases/download/release-20.1.0-ATfE/ATfE-20.1.0-Linux-x86_64.tar.xz
   ATFE_SHA256: c1179396608c07bf68f3014923cfdfcd11c8402a3732f310c23d07c9a726b275
   CMSIS_6_REF: 8753b993c7544f0329b2ccc61bfbc967fdb3b112
@@ -72,14 +74,16 @@ jobs:
         with:
           fetch-depth: 2
       - name: Test the planner and the runners' case plans
-        run: python3 -m unittest Testing/Regression/test_fvp_ci_plan.py Testing/Regression/test_run_*.py -v
+        run: |
+          python3 -m unittest Testing/Regression/test_fvp_ci_plan.py Testing/Regression/test_fvp_ci_run.py \
+            Testing/Regression/test_run_*.py -v
       - name: Choose the runners
         id: plan
         run: |
           if [ "${{ github.event_name }}" = pull_request ]; then
             # The pull request's merge commit: its first parent is the base branch.
             git diff --name-only HEAD^1 HEAD > "$RUNNER_TEMP/changed.txt"
-            scope=(--changed "$RUNNER_TEMP/changed.txt")
+            scope=(--changed "$RUNNER_TEMP/changed.txt" --base HEAD^1)
           else
             scope=(--all)
           fi
@@ -116,20 +120,40 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Cache the Arm GNU toolchain download
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/download/arm-gcc
+          key: arm-gcc-${{ env.ARM_GCC_URL }}-${{ env.ARM_GCC_SHA256 }}
       - name: Install the Arm GNU toolchain
         run: |
+          archive="$RUNNER_TEMP/download/arm-gcc/arm-gcc.tar.xz"
+          if [ ! -f "$archive" ]; then
+            mkdir -p "$(dirname "$archive")"
+            curl -sSfL -o "$archive" "$ARM_GCC_URL"
+          fi
+          echo "$ARM_GCC_SHA256  $archive" | sha256sum -c - || { rm -f "$archive"; exit 1; }
           mkdir -p "$RUNNER_TEMP/arm-gcc"
-          curl -sSfL "$ARM_GCC_URL" | tar -xJ -C "$RUNNER_TEMP/arm-gcc" --strip-components=1
+          tar -xJf "$archive" -C "$RUNNER_TEMP/arm-gcc" --strip-components=1
           echo "$RUNNER_TEMP/arm-gcc/bin" >> "$GITHUB_PATH"
           "$RUNNER_TEMP/arm-gcc/bin/arm-none-eabi-gcc" --version | head -1
+      - name: Cache the ATfE download
+        if: matrix.clang
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/download/atfe
+          key: atfe-${{ env.ATFE_URL }}-${{ env.ATFE_SHA256 }}
       - name: Install ATfE
-        if: contains(matrix.compilers, 'clang')
+        if: matrix.clang
         run: |
-          curl -sSfL -o "$RUNNER_TEMP/atfe.tar.xz" "$ATFE_URL"
-          echo "$ATFE_SHA256  $RUNNER_TEMP/atfe.tar.xz" | sha256sum -c -
+          archive="$RUNNER_TEMP/download/atfe/atfe.tar.xz"
+          if [ ! -f "$archive" ]; then
+            mkdir -p "$(dirname "$archive")"
+            curl -sSfL -o "$archive" "$ATFE_URL"
+          fi
+          echo "$ATFE_SHA256  $archive" | sha256sum -c - || { rm -f "$archive"; exit 1; }
           mkdir -p "$RUNNER_TEMP/atfe"
-          tar -xJf "$RUNNER_TEMP/atfe.tar.xz" -C "$RUNNER_TEMP/atfe" --strip-components=1
-          rm "$RUNNER_TEMP/atfe.tar.xz"
+          tar -xJf "$archive" -C "$RUNNER_TEMP/atfe" --strip-components=1
           "$RUNNER_TEMP/atfe/bin/clang" --version | head -1
       - name: Install the Corstone-300 FVP
         uses: ARM-software/cmsis-actions/vcpkg@v1
@@ -141,48 +165,22 @@ jobs:
           fvp="$AVH_FVP_PLUGINS/../bin/FVP_Corstone_SSE-300_Ethos-U55"
           test -x "$fvp" || { echo "no Corstone-300 FVP at $fvp"; exit 1; }
           echo "FVP=$(realpath "$fvp")" >> "$GITHUB_ENV"
-      - name: Run ${{ matrix.script }} ${{ matrix.args }}
-        env:
-          SCRIPT: ${{ matrix.script }}
-          ARGS: ${{ matrix.args }}
-          OPTS: ${{ matrix.opts }}
-          COMPILERS: ${{ matrix.compilers }}
-        run: |
-          common=(--cmsis-core "$PWD/ci-deps/CMSIS_6/CMSIS/Core" --cortex-dfp "$PWD/ci-deps/Cortex_DFP" --fvp "$FVP")
-          read -ra extra <<< "$ARGS"
-          failed=()
-          for compiler in $COMPILERS; do
-            for opt in $OPTS; do
-              tool=(--compiler arm-none-eabi-gcc)
-              if [ "$compiler" = clang ]; then
-                tool=(--compiler "$RUNNER_TEMP/atfe/bin/clang" --linker arm-none-eabi-gcc)
-              fi
-              level=()
-              if [ "$opt" != default ]; then level=(--opt "$opt"); fi
-              echo "::group::$compiler $opt"
-              if ! python3 "Testing/Regression/$SCRIPT" "${common[@]}" "${extra[@]}" "${tool[@]}" "${level[@]}" \
-                  --build-dir "build/$compiler-$opt"; then
-                failed+=("$compiler $opt")
-              fi
-              echo "::endgroup::"
-            done
-          done
-          if [ ${#failed[@]} -ne 0 ]; then
-            echo "::error::failed builds: ${failed[*]}"
-            exit 1
-          fi
-      - name: Negative control against the upstream base
-        if: matrix.control != ''
-        env:
-          SCRIPT: ${{ matrix.script }}
-          ARGS: ${{ matrix.args }}
-          CONTROL: ${{ matrix.control }}
+      - name: Check out the upstream base
+        if: matrix.upstream
         run: |
           base=$(git merge-base HEAD origin/main)
           echo "upstream base: $(git log -1 --format='%h %s' "$base")"
           git worktree add --detach "$RUNNER_TEMP/upstream" "$base"
-          read -ra extra <<< "$ARGS"
-          read -ra control <<< "$CONTROL"
-          control=("${control[@]/#@/$RUNNER_TEMP/upstream/}")
-          python3 "Testing/Regression/$SCRIPT" --cmsis-core "$PWD/ci-deps/CMSIS_6/CMSIS/Core" \
-            --cortex-dfp "$PWD/ci-deps/Cortex_DFP" --fvp "$FVP" "${extra[@]}" "${control[@]}" --build-dir build/control
+      - name: Run the shard's runners
+        env:
+          RUNNERS: ${{ matrix.runners }}
+          CLANG: ${{ matrix.clang }}
+          UPSTREAM: ${{ matrix.upstream }}
+        run: |
+          printf '%s' "$RUNNERS" > "$RUNNER_TEMP/runners.json"
+          optional=()
+          if [ "$CLANG" = true ]; then optional+=(--atfe-clang "$RUNNER_TEMP/atfe/bin/clang"); fi
+          if [ "$UPSTREAM" = true ]; then optional+=(--upstream "$RUNNER_TEMP/upstream"); fi
+          python3 Testing/Regression/fvp_ci_run.py --runners-file "$RUNNER_TEMP/runners.json" \
+            --cmsis-core "$PWD/ci-deps/CMSIS_6/CMSIS/Core" --cortex-dfp "$PWD/ci-deps/Cortex_DFP" --fvp "$FVP" \
+            "${optional[@]}" --build-root build

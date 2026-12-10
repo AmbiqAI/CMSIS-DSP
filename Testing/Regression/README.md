@@ -51,6 +51,19 @@ each runner that a pull request touches at `-O2` and `-O3` with Arm GNU
 14.3.1 and, where the runner takes `--linker`, ATfE 20.1.0, then its negative
 control against the upstream base; `fvp_ci_plan.py` holds the mapping.
 
+The planner deals the selected runners, sorted by name, round-robin into at
+most `--shards` jobs (default 4), and `fvp_ci_run.py` runs one job's runners
+in turn, going on after a failure and printing a line per runner. A pull
+request that changes `fvp_ci_plan.py` selects the runners whose `RUNNERS`
+entry is new or differs from the one at `--base` (the base branch). If
+anything else that decides selection differs, such as `SHARED` or a
+function, or the base file cannot be read, it selects every runner. A change
+to `fvp_ci_run.py` or the workflow selects every runner. To see a plan:
+
+    python3 Testing/Regression/fvp_ci_plan.py --all
+    git diff --name-only origin/ambiq/integration > changed.txt
+    python3 Testing/Regression/fvp_ci_plan.py --changed changed.txt --base origin/ambiq/integration
+
 For the negative control, save the unpatched `arm_mat_vec_mult_f32.c` outside
 the checkout and pass its absolute path through `--matrix-source`. It must
 report `FAIL: matrix tail access rows=1 cols=1`; the patched source must report
