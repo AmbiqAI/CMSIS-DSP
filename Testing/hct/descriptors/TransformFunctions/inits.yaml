@@ -1,0 +1,2135 @@
+schema: hct/descriptor/1
+name: init_cfft_f64_n16
+entry: arm_cfft_init_16_f64
+params:
+  kind: cfft
+  n: 16
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_f64_n16_generic
+entry: arm_cfft_init_f64
+params:
+  kind: cfft
+  n: 16
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_cfft_f64_n32
+entry: arm_cfft_init_32_f64
+params:
+  kind: cfft
+  n: 32
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_f64_n32_generic
+entry: arm_cfft_init_f64
+params:
+  kind: cfft
+  n: 32
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_cfft_f64_n64
+entry: arm_cfft_init_64_f64
+params:
+  kind: cfft
+  n: 64
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_f64_n64_generic
+entry: arm_cfft_init_f64
+params:
+  kind: cfft
+  n: 64
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_cfft_f64_n128
+entry: arm_cfft_init_128_f64
+params:
+  kind: cfft
+  n: 128
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_f64_n128_generic
+entry: arm_cfft_init_f64
+params:
+  kind: cfft
+  n: 128
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_cfft_f64_n256
+entry: arm_cfft_init_256_f64
+params:
+  kind: cfft
+  n: 256
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_f64_n256_generic
+entry: arm_cfft_init_f64
+params:
+  kind: cfft
+  n: 256
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_cfft_f64_n512
+entry: arm_cfft_init_512_f64
+params:
+  kind: cfft
+  n: 512
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_f64_n512_generic
+entry: arm_cfft_init_f64
+params:
+  kind: cfft
+  n: 512
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_cfft_f64_n1024
+entry: arm_cfft_init_1024_f64
+params:
+  kind: cfft
+  n: 1024
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_f64_n1024_generic
+entry: arm_cfft_init_f64
+params:
+  kind: cfft
+  n: 1024
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_cfft_f64_n2048
+entry: arm_cfft_init_2048_f64
+params:
+  kind: cfft
+  n: 2048
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_f64_n2048_generic
+entry: arm_cfft_init_f64
+params:
+  kind: cfft
+  n: 2048
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_cfft_f64_n4096
+entry: arm_cfft_init_4096_f64
+params:
+  kind: cfft
+  n: 4096
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_f64_n4096_generic
+entry: arm_cfft_init_f64
+params:
+  kind: cfft
+  n: 4096
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_cfft_f32_n16
+entry: arm_cfft_init_16_f32
+params:
+  kind: cfft
+  n: 16
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_f32_n16_generic
+entry: arm_cfft_init_f32
+params:
+  kind: cfft
+  n: 16
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_cfft_f32_n32
+entry: arm_cfft_init_32_f32
+params:
+  kind: cfft
+  n: 32
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_f32_n32_generic
+entry: arm_cfft_init_f32
+params:
+  kind: cfft
+  n: 32
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_cfft_f32_n64
+entry: arm_cfft_init_64_f32
+params:
+  kind: cfft
+  n: 64
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_f32_n64_generic
+entry: arm_cfft_init_f32
+params:
+  kind: cfft
+  n: 64
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_cfft_f32_n128
+entry: arm_cfft_init_128_f32
+params:
+  kind: cfft
+  n: 128
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_f32_n128_generic
+entry: arm_cfft_init_f32
+params:
+  kind: cfft
+  n: 128
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_cfft_f32_n256
+entry: arm_cfft_init_256_f32
+params:
+  kind: cfft
+  n: 256
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_f32_n256_generic
+entry: arm_cfft_init_f32
+params:
+  kind: cfft
+  n: 256
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_cfft_f32_n512
+entry: arm_cfft_init_512_f32
+params:
+  kind: cfft
+  n: 512
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_f32_n512_generic
+entry: arm_cfft_init_f32
+params:
+  kind: cfft
+  n: 512
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_cfft_f32_n1024
+entry: arm_cfft_init_1024_f32
+params:
+  kind: cfft
+  n: 1024
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_f32_n1024_generic
+entry: arm_cfft_init_f32
+params:
+  kind: cfft
+  n: 1024
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_cfft_f32_n2048
+entry: arm_cfft_init_2048_f32
+params:
+  kind: cfft
+  n: 2048
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_f32_n2048_generic
+entry: arm_cfft_init_f32
+params:
+  kind: cfft
+  n: 2048
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_cfft_f32_n4096
+entry: arm_cfft_init_4096_f32
+params:
+  kind: cfft
+  n: 4096
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_f32_n4096_generic
+entry: arm_cfft_init_f32
+params:
+  kind: cfft
+  n: 4096
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_cfft_q31_n16
+entry: arm_cfft_init_16_q31
+params:
+  kind: cfft
+  n: 16
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_q31_n16_generic
+entry: arm_cfft_init_q31
+params:
+  kind: cfft
+  n: 16
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_cfft_q31_n32
+entry: arm_cfft_init_32_q31
+params:
+  kind: cfft
+  n: 32
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_q31_n32_generic
+entry: arm_cfft_init_q31
+params:
+  kind: cfft
+  n: 32
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_cfft_q31_n64
+entry: arm_cfft_init_64_q31
+params:
+  kind: cfft
+  n: 64
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_q31_n64_generic
+entry: arm_cfft_init_q31
+params:
+  kind: cfft
+  n: 64
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_cfft_q31_n128
+entry: arm_cfft_init_128_q31
+params:
+  kind: cfft
+  n: 128
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_q31_n128_generic
+entry: arm_cfft_init_q31
+params:
+  kind: cfft
+  n: 128
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_cfft_q31_n256
+entry: arm_cfft_init_256_q31
+params:
+  kind: cfft
+  n: 256
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_q31_n256_generic
+entry: arm_cfft_init_q31
+params:
+  kind: cfft
+  n: 256
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_cfft_q31_n512
+entry: arm_cfft_init_512_q31
+params:
+  kind: cfft
+  n: 512
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_q31_n512_generic
+entry: arm_cfft_init_q31
+params:
+  kind: cfft
+  n: 512
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_cfft_q31_n1024
+entry: arm_cfft_init_1024_q31
+params:
+  kind: cfft
+  n: 1024
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_q31_n1024_generic
+entry: arm_cfft_init_q31
+params:
+  kind: cfft
+  n: 1024
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_cfft_q31_n2048
+entry: arm_cfft_init_2048_q31
+params:
+  kind: cfft
+  n: 2048
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_q31_n2048_generic
+entry: arm_cfft_init_q31
+params:
+  kind: cfft
+  n: 2048
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_cfft_q31_n4096
+entry: arm_cfft_init_4096_q31
+params:
+  kind: cfft
+  n: 4096
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_q31_n4096_generic
+entry: arm_cfft_init_q31
+params:
+  kind: cfft
+  n: 4096
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_cfft_q15_n16
+entry: arm_cfft_init_16_q15
+params:
+  kind: cfft
+  n: 16
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_q15_n16_generic
+entry: arm_cfft_init_q15
+params:
+  kind: cfft
+  n: 16
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_cfft_q15_n32
+entry: arm_cfft_init_32_q15
+params:
+  kind: cfft
+  n: 32
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_q15_n32_generic
+entry: arm_cfft_init_q15
+params:
+  kind: cfft
+  n: 32
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_cfft_q15_n64
+entry: arm_cfft_init_64_q15
+params:
+  kind: cfft
+  n: 64
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_q15_n64_generic
+entry: arm_cfft_init_q15
+params:
+  kind: cfft
+  n: 64
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_cfft_q15_n128
+entry: arm_cfft_init_128_q15
+params:
+  kind: cfft
+  n: 128
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_q15_n128_generic
+entry: arm_cfft_init_q15
+params:
+  kind: cfft
+  n: 128
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_cfft_q15_n256
+entry: arm_cfft_init_256_q15
+params:
+  kind: cfft
+  n: 256
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_q15_n256_generic
+entry: arm_cfft_init_q15
+params:
+  kind: cfft
+  n: 256
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_cfft_q15_n512
+entry: arm_cfft_init_512_q15
+params:
+  kind: cfft
+  n: 512
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_q15_n512_generic
+entry: arm_cfft_init_q15
+params:
+  kind: cfft
+  n: 512
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_cfft_q15_n1024
+entry: arm_cfft_init_1024_q15
+params:
+  kind: cfft
+  n: 1024
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_q15_n1024_generic
+entry: arm_cfft_init_q15
+params:
+  kind: cfft
+  n: 1024
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_cfft_q15_n2048
+entry: arm_cfft_init_2048_q15
+params:
+  kind: cfft
+  n: 2048
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_q15_n2048_generic
+entry: arm_cfft_init_q15
+params:
+  kind: cfft
+  n: 2048
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_cfft_q15_n4096
+entry: arm_cfft_init_4096_q15
+params:
+  kind: cfft
+  n: 4096
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_cfft_q15_n4096_generic
+entry: arm_cfft_init_q15
+params:
+  kind: cfft
+  n: 4096
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_rfft_fast_f64_n32
+entry: arm_rfft_fast_init_32_f64
+params:
+  kind: rfft_fast
+  n: 32
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_rfft_fast_f64_n32_generic
+entry: arm_rfft_fast_init_f64
+params:
+  kind: rfft_fast
+  n: 32
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_rfft_fast_f64_n64
+entry: arm_rfft_fast_init_64_f64
+params:
+  kind: rfft_fast
+  n: 64
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_rfft_fast_f64_n64_generic
+entry: arm_rfft_fast_init_f64
+params:
+  kind: rfft_fast
+  n: 64
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_rfft_fast_f64_n128
+entry: arm_rfft_fast_init_128_f64
+params:
+  kind: rfft_fast
+  n: 128
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_rfft_fast_f64_n128_generic
+entry: arm_rfft_fast_init_f64
+params:
+  kind: rfft_fast
+  n: 128
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_rfft_fast_f64_n256
+entry: arm_rfft_fast_init_256_f64
+params:
+  kind: rfft_fast
+  n: 256
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_rfft_fast_f64_n256_generic
+entry: arm_rfft_fast_init_f64
+params:
+  kind: rfft_fast
+  n: 256
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_rfft_fast_f64_n512
+entry: arm_rfft_fast_init_512_f64
+params:
+  kind: rfft_fast
+  n: 512
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_rfft_fast_f64_n512_generic
+entry: arm_rfft_fast_init_f64
+params:
+  kind: rfft_fast
+  n: 512
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_rfft_fast_f64_n1024
+entry: arm_rfft_fast_init_1024_f64
+params:
+  kind: rfft_fast
+  n: 1024
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_rfft_fast_f64_n1024_generic
+entry: arm_rfft_fast_init_f64
+params:
+  kind: rfft_fast
+  n: 1024
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_rfft_fast_f64_n2048
+entry: arm_rfft_fast_init_2048_f64
+params:
+  kind: rfft_fast
+  n: 2048
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_rfft_fast_f64_n2048_generic
+entry: arm_rfft_fast_init_f64
+params:
+  kind: rfft_fast
+  n: 2048
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_rfft_fast_f64_n4096
+entry: arm_rfft_fast_init_4096_f64
+params:
+  kind: rfft_fast
+  n: 4096
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_rfft_fast_f64_n4096_generic
+entry: arm_rfft_fast_init_f64
+params:
+  kind: rfft_fast
+  n: 4096
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_rfft_fast_f32_n32
+entry: arm_rfft_fast_init_32_f32
+params:
+  kind: rfft_fast
+  n: 32
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_rfft_fast_f32_n32_generic
+entry: arm_rfft_fast_init_f32
+params:
+  kind: rfft_fast
+  n: 32
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_rfft_fast_f32_n64
+entry: arm_rfft_fast_init_64_f32
+params:
+  kind: rfft_fast
+  n: 64
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_rfft_fast_f32_n64_generic
+entry: arm_rfft_fast_init_f32
+params:
+  kind: rfft_fast
+  n: 64
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_rfft_fast_f32_n128
+entry: arm_rfft_fast_init_128_f32
+params:
+  kind: rfft_fast
+  n: 128
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_rfft_fast_f32_n128_generic
+entry: arm_rfft_fast_init_f32
+params:
+  kind: rfft_fast
+  n: 128
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_rfft_fast_f32_n256
+entry: arm_rfft_fast_init_256_f32
+params:
+  kind: rfft_fast
+  n: 256
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_rfft_fast_f32_n256_generic
+entry: arm_rfft_fast_init_f32
+params:
+  kind: rfft_fast
+  n: 256
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_rfft_fast_f32_n512
+entry: arm_rfft_fast_init_512_f32
+params:
+  kind: rfft_fast
+  n: 512
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_rfft_fast_f32_n512_generic
+entry: arm_rfft_fast_init_f32
+params:
+  kind: rfft_fast
+  n: 512
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_rfft_fast_f32_n1024
+entry: arm_rfft_fast_init_1024_f32
+params:
+  kind: rfft_fast
+  n: 1024
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_rfft_fast_f32_n1024_generic
+entry: arm_rfft_fast_init_f32
+params:
+  kind: rfft_fast
+  n: 1024
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_rfft_fast_f32_n2048
+entry: arm_rfft_fast_init_2048_f32
+params:
+  kind: rfft_fast
+  n: 2048
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_rfft_fast_f32_n2048_generic
+entry: arm_rfft_fast_init_f32
+params:
+  kind: rfft_fast
+  n: 2048
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_rfft_fast_f32_n4096
+entry: arm_rfft_fast_init_4096_f32
+params:
+  kind: rfft_fast
+  n: 4096
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_rfft_fast_f32_n4096_generic
+entry: arm_rfft_fast_init_f32
+params:
+  kind: rfft_fast
+  n: 4096
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_rfft_q31_n32_i0_b0
+entry: arm_rfft_init_32_q31
+params:
+  kind: rfft
+  n: 32
+  generic: 0
+  ifft: 0
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_rfft_q31_n32_generic_i0_b0
+entry: arm_rfft_init_q31
+params:
+  kind: rfft
+  n: 32
+  generic: 1
+  ifft: 0
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_rfft_q31_n64_i1_b0
+entry: arm_rfft_init_64_q31
+params:
+  kind: rfft
+  n: 64
+  generic: 0
+  ifft: 1
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_rfft_q31_n64_generic_i1_b0
+entry: arm_rfft_init_q31
+params:
+  kind: rfft
+  n: 64
+  generic: 1
+  ifft: 1
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_rfft_q31_n128_i0_b1
+entry: arm_rfft_init_128_q31
+params:
+  kind: rfft
+  n: 128
+  generic: 0
+  ifft: 0
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_rfft_q31_n128_generic_i0_b1
+entry: arm_rfft_init_q31
+params:
+  kind: rfft
+  n: 128
+  generic: 1
+  ifft: 0
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_rfft_q31_n256_i1_b1
+entry: arm_rfft_init_256_q31
+params:
+  kind: rfft
+  n: 256
+  generic: 0
+  ifft: 1
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_rfft_q31_n256_generic_i1_b1
+entry: arm_rfft_init_q31
+params:
+  kind: rfft
+  n: 256
+  generic: 1
+  ifft: 1
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_rfft_q31_n512_i0_b0
+entry: arm_rfft_init_512_q31
+params:
+  kind: rfft
+  n: 512
+  generic: 0
+  ifft: 0
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_rfft_q31_n512_generic_i0_b0
+entry: arm_rfft_init_q31
+params:
+  kind: rfft
+  n: 512
+  generic: 1
+  ifft: 0
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_rfft_q31_n1024_i1_b0
+entry: arm_rfft_init_1024_q31
+params:
+  kind: rfft
+  n: 1024
+  generic: 0
+  ifft: 1
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_rfft_q31_n1024_generic_i1_b0
+entry: arm_rfft_init_q31
+params:
+  kind: rfft
+  n: 1024
+  generic: 1
+  ifft: 1
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_rfft_q31_n2048_i0_b1
+entry: arm_rfft_init_2048_q31
+params:
+  kind: rfft
+  n: 2048
+  generic: 0
+  ifft: 0
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_rfft_q31_n2048_generic_i0_b1
+entry: arm_rfft_init_q31
+params:
+  kind: rfft
+  n: 2048
+  generic: 1
+  ifft: 0
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_rfft_q31_n4096_i1_b1
+entry: arm_rfft_init_4096_q31
+params:
+  kind: rfft
+  n: 4096
+  generic: 0
+  ifft: 1
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_rfft_q31_n4096_generic_i1_b1
+entry: arm_rfft_init_q31
+params:
+  kind: rfft
+  n: 4096
+  generic: 1
+  ifft: 1
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_rfft_q31_n8192_i0_b0
+entry: arm_rfft_init_8192_q31
+params:
+  kind: rfft
+  n: 8192
+  generic: 0
+  ifft: 0
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_rfft_q31_n8192_generic_i0_b0
+entry: arm_rfft_init_q31
+params:
+  kind: rfft
+  n: 8192
+  generic: 1
+  ifft: 0
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_rfft_q15_n32_i0_b0
+entry: arm_rfft_init_32_q15
+params:
+  kind: rfft
+  n: 32
+  generic: 0
+  ifft: 0
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_rfft_q15_n32_generic_i0_b0
+entry: arm_rfft_init_q15
+params:
+  kind: rfft
+  n: 32
+  generic: 1
+  ifft: 0
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_rfft_q15_n64_i1_b0
+entry: arm_rfft_init_64_q15
+params:
+  kind: rfft
+  n: 64
+  generic: 0
+  ifft: 1
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_rfft_q15_n64_generic_i1_b0
+entry: arm_rfft_init_q15
+params:
+  kind: rfft
+  n: 64
+  generic: 1
+  ifft: 1
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_rfft_q15_n128_i0_b1
+entry: arm_rfft_init_128_q15
+params:
+  kind: rfft
+  n: 128
+  generic: 0
+  ifft: 0
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_rfft_q15_n128_generic_i0_b1
+entry: arm_rfft_init_q15
+params:
+  kind: rfft
+  n: 128
+  generic: 1
+  ifft: 0
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_rfft_q15_n256_i1_b1
+entry: arm_rfft_init_256_q15
+params:
+  kind: rfft
+  n: 256
+  generic: 0
+  ifft: 1
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_rfft_q15_n256_generic_i1_b1
+entry: arm_rfft_init_q15
+params:
+  kind: rfft
+  n: 256
+  generic: 1
+  ifft: 1
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_rfft_q15_n512_i0_b0
+entry: arm_rfft_init_512_q15
+params:
+  kind: rfft
+  n: 512
+  generic: 0
+  ifft: 0
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_rfft_q15_n512_generic_i0_b0
+entry: arm_rfft_init_q15
+params:
+  kind: rfft
+  n: 512
+  generic: 1
+  ifft: 0
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_rfft_q15_n1024_i1_b0
+entry: arm_rfft_init_1024_q15
+params:
+  kind: rfft
+  n: 1024
+  generic: 0
+  ifft: 1
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_rfft_q15_n1024_generic_i1_b0
+entry: arm_rfft_init_q15
+params:
+  kind: rfft
+  n: 1024
+  generic: 1
+  ifft: 1
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_rfft_q15_n2048_i0_b1
+entry: arm_rfft_init_2048_q15
+params:
+  kind: rfft
+  n: 2048
+  generic: 0
+  ifft: 0
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_rfft_q15_n2048_generic_i0_b1
+entry: arm_rfft_init_q15
+params:
+  kind: rfft
+  n: 2048
+  generic: 1
+  ifft: 0
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_rfft_q15_n4096_i1_b1
+entry: arm_rfft_init_4096_q15
+params:
+  kind: rfft
+  n: 4096
+  generic: 0
+  ifft: 1
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_rfft_q15_n4096_generic_i1_b1
+entry: arm_rfft_init_q15
+params:
+  kind: rfft
+  n: 4096
+  generic: 1
+  ifft: 1
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_rfft_q15_n8192_i0_b0
+entry: arm_rfft_init_8192_q15
+params:
+  kind: rfft
+  n: 8192
+  generic: 0
+  ifft: 0
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_rfft_q15_n8192_generic_i0_b0
+entry: arm_rfft_init_q15
+params:
+  kind: rfft
+  n: 8192
+  generic: 1
+  ifft: 0
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_mfcc_f32_n32
+entry: arm_mfcc_init_32_f32
+params:
+  kind: mfcc
+  n: 32
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_mfcc_f32_n32_generic
+entry: arm_mfcc_init_f32
+params:
+  kind: mfcc
+  n: 32
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_mfcc_f32_n64
+entry: arm_mfcc_init_64_f32
+params:
+  kind: mfcc
+  n: 64
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_mfcc_f32_n64_generic
+entry: arm_mfcc_init_f32
+params:
+  kind: mfcc
+  n: 64
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_mfcc_f32_n128
+entry: arm_mfcc_init_128_f32
+params:
+  kind: mfcc
+  n: 128
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_mfcc_f32_n128_generic
+entry: arm_mfcc_init_f32
+params:
+  kind: mfcc
+  n: 128
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_mfcc_f32_n256
+entry: arm_mfcc_init_256_f32
+params:
+  kind: mfcc
+  n: 256
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_mfcc_f32_n256_generic
+entry: arm_mfcc_init_f32
+params:
+  kind: mfcc
+  n: 256
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_mfcc_f32_n512
+entry: arm_mfcc_init_512_f32
+params:
+  kind: mfcc
+  n: 512
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_mfcc_f32_n512_generic
+entry: arm_mfcc_init_f32
+params:
+  kind: mfcc
+  n: 512
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_mfcc_f32_n1024
+entry: arm_mfcc_init_1024_f32
+params:
+  kind: mfcc
+  n: 1024
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_mfcc_f32_n1024_generic
+entry: arm_mfcc_init_f32
+params:
+  kind: mfcc
+  n: 1024
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_mfcc_f32_n2048
+entry: arm_mfcc_init_2048_f32
+params:
+  kind: mfcc
+  n: 2048
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_mfcc_f32_n2048_generic
+entry: arm_mfcc_init_f32
+params:
+  kind: mfcc
+  n: 2048
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_mfcc_f32_n4096
+entry: arm_mfcc_init_4096_f32
+params:
+  kind: mfcc
+  n: 4096
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_mfcc_f32_n4096_generic
+entry: arm_mfcc_init_f32
+params:
+  kind: mfcc
+  n: 4096
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_mfcc_q31_n32
+entry: arm_mfcc_init_32_q31
+params:
+  kind: mfcc
+  n: 32
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_mfcc_q31_n32_generic
+entry: arm_mfcc_init_q31
+params:
+  kind: mfcc
+  n: 32
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_mfcc_q31_n64
+entry: arm_mfcc_init_64_q31
+params:
+  kind: mfcc
+  n: 64
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_mfcc_q31_n64_generic
+entry: arm_mfcc_init_q31
+params:
+  kind: mfcc
+  n: 64
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_mfcc_q31_n128
+entry: arm_mfcc_init_128_q31
+params:
+  kind: mfcc
+  n: 128
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_mfcc_q31_n128_generic
+entry: arm_mfcc_init_q31
+params:
+  kind: mfcc
+  n: 128
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_mfcc_q31_n256
+entry: arm_mfcc_init_256_q31
+params:
+  kind: mfcc
+  n: 256
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_mfcc_q31_n256_generic
+entry: arm_mfcc_init_q31
+params:
+  kind: mfcc
+  n: 256
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_mfcc_q31_n512
+entry: arm_mfcc_init_512_q31
+params:
+  kind: mfcc
+  n: 512
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_mfcc_q31_n512_generic
+entry: arm_mfcc_init_q31
+params:
+  kind: mfcc
+  n: 512
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_mfcc_q31_n1024
+entry: arm_mfcc_init_1024_q31
+params:
+  kind: mfcc
+  n: 1024
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_mfcc_q31_n1024_generic
+entry: arm_mfcc_init_q31
+params:
+  kind: mfcc
+  n: 1024
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_mfcc_q31_n2048
+entry: arm_mfcc_init_2048_q31
+params:
+  kind: mfcc
+  n: 2048
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_mfcc_q31_n2048_generic
+entry: arm_mfcc_init_q31
+params:
+  kind: mfcc
+  n: 2048
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_mfcc_q31_n4096
+entry: arm_mfcc_init_4096_q31
+params:
+  kind: mfcc
+  n: 4096
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_mfcc_q31_n4096_generic
+entry: arm_mfcc_init_q31
+params:
+  kind: mfcc
+  n: 4096
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_mfcc_q15_n32
+entry: arm_mfcc_init_32_q15
+params:
+  kind: mfcc
+  n: 32
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_mfcc_q15_n32_generic
+entry: arm_mfcc_init_q15
+params:
+  kind: mfcc
+  n: 32
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_mfcc_q15_n64
+entry: arm_mfcc_init_64_q15
+params:
+  kind: mfcc
+  n: 64
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_mfcc_q15_n64_generic
+entry: arm_mfcc_init_q15
+params:
+  kind: mfcc
+  n: 64
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_mfcc_q15_n128
+entry: arm_mfcc_init_128_q15
+params:
+  kind: mfcc
+  n: 128
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_mfcc_q15_n128_generic
+entry: arm_mfcc_init_q15
+params:
+  kind: mfcc
+  n: 128
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_mfcc_q15_n256
+entry: arm_mfcc_init_256_q15
+params:
+  kind: mfcc
+  n: 256
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_mfcc_q15_n256_generic
+entry: arm_mfcc_init_q15
+params:
+  kind: mfcc
+  n: 256
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_mfcc_q15_n512
+entry: arm_mfcc_init_512_q15
+params:
+  kind: mfcc
+  n: 512
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_mfcc_q15_n512_generic
+entry: arm_mfcc_init_q15
+params:
+  kind: mfcc
+  n: 512
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_mfcc_q15_n1024
+entry: arm_mfcc_init_1024_q15
+params:
+  kind: mfcc
+  n: 1024
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_mfcc_q15_n1024_generic
+entry: arm_mfcc_init_q15
+params:
+  kind: mfcc
+  n: 1024
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_mfcc_q15_n2048
+entry: arm_mfcc_init_2048_q15
+params:
+  kind: mfcc
+  n: 2048
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_mfcc_q15_n2048_generic
+entry: arm_mfcc_init_q15
+params:
+  kind: mfcc
+  n: 2048
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_mfcc_q15_n4096
+entry: arm_mfcc_init_4096_q15
+params:
+  kind: mfcc
+  n: 4096
+  generic: 0
+---
+schema: hct/descriptor/1
+name: init_mfcc_q15_n4096_generic
+entry: arm_mfcc_init_q15
+params:
+  kind: mfcc
+  n: 4096
+  generic: 1
+---
+schema: hct/descriptor/1
+name: init_radix2_f32_n16_i0_b0
+entry: arm_cfft_radix2_init_f32
+params:
+  kind: radix2
+  n: 16
+  generic: 1
+  ifft: 0
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_radix2_f32_n32_i1_b0
+entry: arm_cfft_radix2_init_f32
+params:
+  kind: radix2
+  n: 32
+  generic: 1
+  ifft: 1
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_radix2_f32_n64_i0_b1
+entry: arm_cfft_radix2_init_f32
+params:
+  kind: radix2
+  n: 64
+  generic: 1
+  ifft: 0
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_radix2_f32_n128_i1_b1
+entry: arm_cfft_radix2_init_f32
+params:
+  kind: radix2
+  n: 128
+  generic: 1
+  ifft: 1
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_radix2_f32_n256_i0_b0
+entry: arm_cfft_radix2_init_f32
+params:
+  kind: radix2
+  n: 256
+  generic: 1
+  ifft: 0
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_radix2_f32_n512_i1_b0
+entry: arm_cfft_radix2_init_f32
+params:
+  kind: radix2
+  n: 512
+  generic: 1
+  ifft: 1
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_radix2_f32_n1024_i0_b1
+entry: arm_cfft_radix2_init_f32
+params:
+  kind: radix2
+  n: 1024
+  generic: 1
+  ifft: 0
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_radix2_f32_n2048_i1_b1
+entry: arm_cfft_radix2_init_f32
+params:
+  kind: radix2
+  n: 2048
+  generic: 1
+  ifft: 1
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_radix2_f32_n4096_i0_b0
+entry: arm_cfft_radix2_init_f32
+params:
+  kind: radix2
+  n: 4096
+  generic: 1
+  ifft: 0
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_radix2_f16_n16_i0_b0
+entry: arm_cfft_radix2_init_f16
+params:
+  kind: radix2
+  n: 16
+  generic: 1
+  ifft: 0
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_radix2_f16_n32_i1_b0
+entry: arm_cfft_radix2_init_f16
+params:
+  kind: radix2
+  n: 32
+  generic: 1
+  ifft: 1
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_radix2_f16_n64_i0_b1
+entry: arm_cfft_radix2_init_f16
+params:
+  kind: radix2
+  n: 64
+  generic: 1
+  ifft: 0
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_radix2_f16_n128_i1_b1
+entry: arm_cfft_radix2_init_f16
+params:
+  kind: radix2
+  n: 128
+  generic: 1
+  ifft: 1
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_radix2_f16_n256_i0_b0
+entry: arm_cfft_radix2_init_f16
+params:
+  kind: radix2
+  n: 256
+  generic: 1
+  ifft: 0
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_radix2_f16_n512_i1_b0
+entry: arm_cfft_radix2_init_f16
+params:
+  kind: radix2
+  n: 512
+  generic: 1
+  ifft: 1
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_radix2_f16_n1024_i0_b1
+entry: arm_cfft_radix2_init_f16
+params:
+  kind: radix2
+  n: 1024
+  generic: 1
+  ifft: 0
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_radix2_f16_n2048_i1_b1
+entry: arm_cfft_radix2_init_f16
+params:
+  kind: radix2
+  n: 2048
+  generic: 1
+  ifft: 1
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_radix2_f16_n4096_i0_b0
+entry: arm_cfft_radix2_init_f16
+params:
+  kind: radix2
+  n: 4096
+  generic: 1
+  ifft: 0
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_radix2_q31_n16_i0_b0
+entry: arm_cfft_radix2_init_q31
+params:
+  kind: radix2
+  n: 16
+  generic: 1
+  ifft: 0
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_radix2_q31_n32_i1_b0
+entry: arm_cfft_radix2_init_q31
+params:
+  kind: radix2
+  n: 32
+  generic: 1
+  ifft: 1
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_radix2_q31_n64_i0_b1
+entry: arm_cfft_radix2_init_q31
+params:
+  kind: radix2
+  n: 64
+  generic: 1
+  ifft: 0
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_radix2_q31_n128_i1_b1
+entry: arm_cfft_radix2_init_q31
+params:
+  kind: radix2
+  n: 128
+  generic: 1
+  ifft: 1
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_radix2_q31_n256_i0_b0
+entry: arm_cfft_radix2_init_q31
+params:
+  kind: radix2
+  n: 256
+  generic: 1
+  ifft: 0
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_radix2_q31_n512_i1_b0
+entry: arm_cfft_radix2_init_q31
+params:
+  kind: radix2
+  n: 512
+  generic: 1
+  ifft: 1
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_radix2_q31_n1024_i0_b1
+entry: arm_cfft_radix2_init_q31
+params:
+  kind: radix2
+  n: 1024
+  generic: 1
+  ifft: 0
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_radix2_q31_n2048_i1_b1
+entry: arm_cfft_radix2_init_q31
+params:
+  kind: radix2
+  n: 2048
+  generic: 1
+  ifft: 1
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_radix2_q31_n4096_i0_b0
+entry: arm_cfft_radix2_init_q31
+params:
+  kind: radix2
+  n: 4096
+  generic: 1
+  ifft: 0
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_radix2_q15_n16_i0_b0
+entry: arm_cfft_radix2_init_q15
+params:
+  kind: radix2
+  n: 16
+  generic: 1
+  ifft: 0
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_radix2_q15_n32_i1_b0
+entry: arm_cfft_radix2_init_q15
+params:
+  kind: radix2
+  n: 32
+  generic: 1
+  ifft: 1
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_radix2_q15_n64_i0_b1
+entry: arm_cfft_radix2_init_q15
+params:
+  kind: radix2
+  n: 64
+  generic: 1
+  ifft: 0
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_radix2_q15_n128_i1_b1
+entry: arm_cfft_radix2_init_q15
+params:
+  kind: radix2
+  n: 128
+  generic: 1
+  ifft: 1
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_radix2_q15_n256_i0_b0
+entry: arm_cfft_radix2_init_q15
+params:
+  kind: radix2
+  n: 256
+  generic: 1
+  ifft: 0
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_radix2_q15_n512_i1_b0
+entry: arm_cfft_radix2_init_q15
+params:
+  kind: radix2
+  n: 512
+  generic: 1
+  ifft: 1
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_radix2_q15_n1024_i0_b1
+entry: arm_cfft_radix2_init_q15
+params:
+  kind: radix2
+  n: 1024
+  generic: 1
+  ifft: 0
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_radix2_q15_n2048_i1_b1
+entry: arm_cfft_radix2_init_q15
+params:
+  kind: radix2
+  n: 2048
+  generic: 1
+  ifft: 1
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_radix2_q15_n4096_i0_b0
+entry: arm_cfft_radix2_init_q15
+params:
+  kind: radix2
+  n: 4096
+  generic: 1
+  ifft: 0
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_radix4_f32_n16_i0_b0
+entry: arm_cfft_radix4_init_f32
+params:
+  kind: radix4
+  n: 16
+  generic: 1
+  ifft: 0
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_radix4_f32_n64_i1_b0
+entry: arm_cfft_radix4_init_f32
+params:
+  kind: radix4
+  n: 64
+  generic: 1
+  ifft: 1
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_radix4_f32_n256_i0_b1
+entry: arm_cfft_radix4_init_f32
+params:
+  kind: radix4
+  n: 256
+  generic: 1
+  ifft: 0
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_radix4_f32_n1024_i1_b1
+entry: arm_cfft_radix4_init_f32
+params:
+  kind: radix4
+  n: 1024
+  generic: 1
+  ifft: 1
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_radix4_f32_n4096_i0_b0
+entry: arm_cfft_radix4_init_f32
+params:
+  kind: radix4
+  n: 4096
+  generic: 1
+  ifft: 0
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_radix4_f16_n16_i0_b0
+entry: arm_cfft_radix4_init_f16
+params:
+  kind: radix4
+  n: 16
+  generic: 1
+  ifft: 0
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_radix4_f16_n64_i1_b0
+entry: arm_cfft_radix4_init_f16
+params:
+  kind: radix4
+  n: 64
+  generic: 1
+  ifft: 1
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_radix4_f16_n256_i0_b1
+entry: arm_cfft_radix4_init_f16
+params:
+  kind: radix4
+  n: 256
+  generic: 1
+  ifft: 0
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_radix4_f16_n1024_i1_b1
+entry: arm_cfft_radix4_init_f16
+params:
+  kind: radix4
+  n: 1024
+  generic: 1
+  ifft: 1
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_radix4_f16_n4096_i0_b0
+entry: arm_cfft_radix4_init_f16
+params:
+  kind: radix4
+  n: 4096
+  generic: 1
+  ifft: 0
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_radix4_q31_n16_i0_b0
+entry: arm_cfft_radix4_init_q31
+params:
+  kind: radix4
+  n: 16
+  generic: 1
+  ifft: 0
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_radix4_q31_n64_i1_b0
+entry: arm_cfft_radix4_init_q31
+params:
+  kind: radix4
+  n: 64
+  generic: 1
+  ifft: 1
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_radix4_q31_n256_i0_b1
+entry: arm_cfft_radix4_init_q31
+params:
+  kind: radix4
+  n: 256
+  generic: 1
+  ifft: 0
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_radix4_q31_n1024_i1_b1
+entry: arm_cfft_radix4_init_q31
+params:
+  kind: radix4
+  n: 1024
+  generic: 1
+  ifft: 1
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_radix4_q31_n4096_i0_b0
+entry: arm_cfft_radix4_init_q31
+params:
+  kind: radix4
+  n: 4096
+  generic: 1
+  ifft: 0
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_radix4_q15_n16_i0_b0
+entry: arm_cfft_radix4_init_q15
+params:
+  kind: radix4
+  n: 16
+  generic: 1
+  ifft: 0
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_radix4_q15_n64_i1_b0
+entry: arm_cfft_radix4_init_q15
+params:
+  kind: radix4
+  n: 64
+  generic: 1
+  ifft: 1
+  bitrev: 0
+---
+schema: hct/descriptor/1
+name: init_radix4_q15_n256_i0_b1
+entry: arm_cfft_radix4_init_q15
+params:
+  kind: radix4
+  n: 256
+  generic: 1
+  ifft: 0
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_radix4_q15_n1024_i1_b1
+entry: arm_cfft_radix4_init_q15
+params:
+  kind: radix4
+  n: 1024
+  generic: 1
+  ifft: 1
+  bitrev: 1
+---
+schema: hct/descriptor/1
+name: init_radix4_q15_n4096_i0_b0
+entry: arm_cfft_radix4_init_q15
+params:
+  kind: radix4
+  n: 4096
+  generic: 1
+  ifft: 0
+  bitrev: 0

@@ -231,11 +231,31 @@ class ProfileTest(unittest.TestCase):
             docs = list(yaml.load_all(handle, Loader=_UniqueLoader))
         sizes = (32, 64, 128, 256, 512, 1024, 2048, 4096, 8192)
         expected = set(product(("q15", "q31"), sizes, (0, 1), (0, 1), ("full", "near_zero", "edges")))
-        expected |= {(suffix, 100, 0, 1, "full") for suffix in ("q15", "q31")}
+        expected = {key + (0,) for key in expected}
+        expected |= {(suffix, 100, 0, 1, "full", 0) for suffix in ("q15", "q31")}
+        expected |= {(suffix, n, ifft, 1, "full", 1) for suffix in ("q15", "q31") for n in sizes for ifft in (0, 1)}
         actual = {(doc["entry"].removeprefix("arm_rfft_"), doc["params"]["n"], doc["params"]["ifft"],
-                   doc["params"]["bitrev"], doc["params"]["values"]) for doc in docs}
+                   doc["params"]["bitrev"], doc["params"]["values"], doc["params"].get("generic", 0))
+                  for doc in docs}
         self.assertEqual(len(docs), len(expected))
         self.assertEqual(actual, expected)
+
+    def test_transform_init_descriptor_coverage(self):
+        path = os.path.join(HERE, "descriptors", "TransformFunctions", "inits.yaml")
+        with open(path, encoding="utf-8") as handle:
+            docs = list(yaml.load_all(handle, Loader=_UniqueLoader))
+        names = [doc["name"] for doc in docs]
+        self.assertEqual(len(names), len(set(names)))
+        with open(os.path.join(HERE, "kernel_contracts.json"), encoding="utf-8") as handle:
+            functions = {f["name"] for f in json.load(handle)["functions"]}
+        inits = {f for f in functions
+                 if re.fullmatch(r"arm_(cfft|rfft_fast|rfft|mfcc)_init(_\d+)?_(f64|f32|q31|q15)", f)
+                 or re.fullmatch(r"arm_cfft_radix[24]_init_(f32|f16|q31|q15)", f)}
+        # transform_init.py says why the f16 CFFT, RFFT and MFCC initialisers have no case.
+        self.assertEqual({doc["entry"] for doc in docs}, inits)
+        for doc in docs:
+            generic = re.fullmatch(r"arm_\w+_init_(f64|f32|f16|q31|q15)", doc["entry"]) is not None
+            self.assertEqual(doc["params"]["generic"], int(generic), doc["name"])
 
     def test_transform_descriptor_coverage(self):
         docs = []
