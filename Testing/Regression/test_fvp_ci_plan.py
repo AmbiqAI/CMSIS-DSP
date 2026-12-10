@@ -12,28 +12,47 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fvp_ci_plan as plan  # noqa: E402
 
-TRACKED = subprocess.run(['git', 'ls-files'], cwd=plan.REPO, capture_output=True, text=True,
-                         check=True).stdout.splitlines()
+# Untracked files count so that a new file passes before it is committed.
+TRACKED = subprocess.run(['git', 'ls-files', '--cached', '--others', '--exclude-standard'], cwd=plan.REPO,
+                         capture_output=True, text=True, check=True).stdout.splitlines()
+EVERY = [r['name'] for r in plan.RUNNERS]
+SOURCE = (plan.REPO / plan.PLAN).read_text()
+
+
+def matrix(argv):
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+        assert plan.main(argv) == 0
+    return json.loads(out.getvalue())['include']
 
 
 def run(argv):
-    out = io.StringIO()
-    with contextlib.redirect_stdout(out):
-        assert plan.main(argv) == 0
-    return [e['name'] for e in json.loads(out.getvalue())['include']]
+    """The selected runners' names in RUNNERS order, whatever shards they are in."""
+    names = [r['name'] for shard in matrix(argv) for r in json.loads(shard['runners'])]
+    assert len(names) == len(set(names)), names
+    return sorted(names, key=EVERY.index)
 
 
-def run_changed(paths):
+def run_changed(paths, base='HEAD'):
     with tempfile.NamedTemporaryFile('w', suffix='.txt', delete=False) as f:
         f.write('\n'.join(paths) + '\n')
     try:
-        return run(['--changed', f.name])
+        return run(['--changed', f.name, '--base', base])
     finally:
         Path(f.name).unlink()
+
+
+def without_runner(source, name):
+    """source with the RUNNERS entry named name removed."""
+    entry = r"\n    \{'name': '" + name + r"'.*?(?=\n    (?:\{'name'|mve_tail_loads\(|# ))"
+    edited = re.sub(entry, '', source, count=1, flags=re.S)
+    assert edited != source, name
+    return edited
 
 
 class Plan(unittest.TestCase):
@@ -64,6 +83,17 @@ class Plan(unittest.TestCase):
             for pattern in r['paths'] + plan.own_files(r) + plan.SHARED:
                 for f in (f for f in TRACKED if fnmatch.fnmatchcase(f, pattern)):
                     self.assertTrue(any(fnmatch.fnmatchcase(f, w) for w in filters), (r['name'], f))
+
+    def test_merge_runs_use_the_pull_request_path_filter(self):
+        # A merge into ambiq/integration runs every runner; it must start on the same files a pull request does.
+        text = (plan.REPO / '.github/workflows/fvp-regressions.yml').read_text()
+        blocks = {}
+        for event in ('pull_request', 'push'):
+            m = re.search(r"  %s:\n(?:    .*\n)*?    paths:\n((?:      - '.*'\n)+)" % event, text)
+            self.assertIsNotNone(m, event)
+            blocks[event] = m.group(1)
+        self.assertEqual(blocks['push'], blocks['pull_request'])
+        self.assertRegex(text, r"  push:\n    branches: \[ambiq/integration\]\n")
 
     def test_control_paths_exist_and_builds_are_valid(self):
         for r in plan.RUNNERS:
@@ -297,15 +327,178 @@ class Plan(unittest.TestCase):
         self.assertEqual(run_changed([]), [])
 
     def test_shared_change_selects_everything(self):
-        every = [r['name'] for r in plan.RUNNERS]
-        self.assertEqual(run_changed(['Include/arm_math.h']), every)
-        self.assertEqual(run_changed(['.github/workflows/fvp-regressions.yml']), every)
-        self.assertEqual(run_changed(['Testing/cmake/vcpkg-configuration.json']), every)
-        self.assertEqual(run(['--all']), every)
+        self.assertEqual(run_changed(['Include/arm_math.h']), EVERY)
+        self.assertEqual(run_changed(['.github/workflows/fvp-regressions.yml']), EVERY)
+        self.assertEqual(run_changed(['Testing/Regression/fvp_ci_run.py']), EVERY)
+        self.assertEqual(run_changed(['Testing/cmake/vcpkg-configuration.json']), EVERY)
+        self.assertEqual(run(['--all']), EVERY)
+
+    def test_planner_tests_select_nothing(self):
+        self.assertEqual(run_changed(['Testing/Regression/test_fvp_ci_plan.py',
+                                      'Testing/Regression/test_fvp_ci_run.py']), [])
+
+    def test_plan_is_not_shared(self):
+        self.assertNotIn(plan.PLAN, plan.SHARED)
+        self.assertIn('.github/workflows/fvp-regressions.yml', plan.SHARED)
+
+
+class Arguments(unittest.TestCase):
+    def rejected(self, argv):
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as raised:
+            plan.main(argv)
+        self.assertEqual(raised.exception.code, 2)
 
     def test_scope_is_required(self):
-        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
-            plan.main([])
+        self.rejected([])
+        self.rejected(['--base', 'HEAD'])
+
+    def test_changed_needs_base(self):
+        with tempfile.NamedTemporaryFile('w', suffix='.txt') as f:
+            self.rejected(['--changed', f.name])
+            self.rejected(['--changed', f.name, '--base', ''])
+
+    def test_all_takes_no_base(self):
+        self.rejected(['--all', '--base', 'HEAD'])
+
+    def test_shards_must_be_a_positive_integer(self):
+        for bad in ('0', '-1', 'x', '1.5', ''):
+            with self.subTest(shards=bad):
+                self.rejected(['--all', '--shards', bad])
+        self.assertEqual(len(matrix(['--all', '--shards', '1'])), 1)
+
+
+class Shards(unittest.TestCase):
+    def test_default_is_four_balanced_shards(self):
+        shards = matrix(['--all'])
+        self.assertEqual([s['name'] for s in shards], [f'shard {i} of 4' for i in range(1, 5)])
+        sizes = [len(json.loads(s['runners'])) for s in shards]
+        self.assertLessEqual(max(sizes) - min(sizes), 1)
+        self.assertEqual(sum(sizes), len(plan.RUNNERS))
+
+    def test_round_robin_over_sorted_names(self):
+        ordered = sorted(EVERY)
+        for count in (1, 2, 3, 4, 7):
+            shards = matrix(['--all', '--shards', str(count)])
+            for i, shard in enumerate(shards):
+                self.assertEqual([r['name'] for r in json.loads(shard['runners'])], ordered[i::count])
+
+    def test_deterministic_and_independent_of_order(self):
+        self.assertEqual(matrix(['--all']), matrix(['--all']))
+        self.assertEqual(plan.shards(list(reversed(plan.RUNNERS)), 4), plan.shards(plan.RUNNERS, 4))
+
+    def test_capped_by_the_selection(self):
+        shards = matrix(['--all', '--shards', str(len(plan.RUNNERS) + 10)])
+        self.assertEqual(len(shards), len(plan.RUNNERS))
+        self.assertTrue(all(len(json.loads(s['runners'])) == 1 for s in shards))
+        self.assertEqual([s['name'] for s in matrix(['--all', '--shards', '1'])], ['shard 1 of 1'])
+        two = [r for r in plan.RUNNERS if r['name'] in ('mve_sin_cos_q31', 'mve_bayes_tail')]
+        self.assertEqual(len(plan.shards(two, 4)), 2)
+
+    def test_empty_selection_emits_no_jobs(self):
+        self.assertEqual(plan.shards([], 4), [])
+        with tempfile.NamedTemporaryFile('w', suffix='.txt') as f:
+            f.write('README.md\n')
+            f.flush()
+            self.assertEqual(matrix(['--changed', f.name, '--base', 'HEAD']), [])
+
+    def test_entries_carry_what_the_driver_needs(self):
+        by_name = {r['name']: r for r in plan.RUNNERS}
+        for shard in matrix(['--all', '--shards', '3']):
+            runners = json.loads(shard['runners'])
+            self.assertEqual(set(shard), {'name', 'clang', 'upstream', 'runners'})
+            self.assertEqual(shard['clang'], any('clang' in r['compilers'] for r in runners))
+            self.assertEqual(shard['upstream'], any(r['control'] for r in runners))
+            for r in runners:
+                self.assertEqual(set(r), {'name', 'script', 'args', 'opts', 'compilers', 'control'})
+                self.assertEqual(r, {k: by_name[r['name']][k] for k in r})
+
+    def test_flags_follow_the_shard(self):
+        gcc_only = [r for r in plan.RUNNERS if r['compilers'] == plan.GCC]
+        self.assertTrue(gcc_only)
+        self.assertEqual({s['clang'] for s in plan.shards(gcc_only, 4)}, {False})
+        guard = [r for r in plan.RUNNERS if r['name'] == 'mve_cfft_q31_guard']
+        self.assertEqual(guard[0]['control'], None)
+        self.assertEqual([(s['clang'], s['upstream']) for s in plan.shards(guard, 4)], [(True, False)])
+
+
+class PlanChange(unittest.TestCase):
+    """A change to fvp_ci_plan.py, against a base whose source the tests supply."""
+
+    def against(self, base_source, extra=()):
+        with mock.patch.object(plan, 'git_show', return_value=base_source):
+            return run_changed([plan.PLAN, *extra], base='base')
+
+    def test_identical_base_selects_nothing(self):
+        self.assertEqual(self.against(SOURCE), [])
+
+    def test_added_runner_selects_only_it(self):
+        self.assertEqual(self.against(without_runner(SOURCE, 'mve_bayes_tail')), ['mve_bayes_tail'])
+
+    def test_added_runner_and_its_new_constants(self):
+        base = without_runner(SOURCE, 'mve_bayes_tail')
+        base = re.sub(r"\nBAYES_KERNELS = .*\n", '\n', base, count=1)
+        self.assertNotIn('BAYES_KERNELS =', base)
+        self.assertEqual(self.against(base), ['mve_bayes_tail'])
+
+    def test_added_runners_and_a_kernel_change(self):
+        base = without_runner(without_runner(SOURCE, 'mve_bayes_tail'), 'mve_sin_cos_q31')
+        self.assertEqual(self.against(base, ['Source/StatisticsFunctions/arm_mse_q31.c']),
+                         ['mve_sin_cos_q31', 'mve_mse_q31_exact', 'mve_bayes_tail', 'mve_tail_loads_fixed'])
+
+    def test_changed_entry_selects_only_it(self):
+        old = "'opts': O2_O3, 'compilers': BOTH, 'paths': [ST + 'arm_mse_q31.c'],"
+        self.assertEqual(SOURCE.count(old), 1)
+        base = SOURCE.replace(old, "'opts': ['O3'], 'compilers': BOTH, 'paths': [ST + 'arm_mse_q31.c'],")
+        self.assertEqual(self.against(base), ['mve_mse_q31_exact'])
+
+    def test_removed_runner_selects_nothing(self):
+        extra = "    {'name': 'gone', 'script': 'run_gone.py', 'args': [], 'opts': O2_O3, 'compilers': BOTH,\n" \
+                "     'paths': [], 'control': None},\n"
+        base = SOURCE.replace('RUNNERS = [\n', 'RUNNERS = [\n' + extra, 1)
+        self.assertEqual(self.against(base), [])
+
+    def test_shared_change_selects_everything(self):
+        base = SOURCE.replace("'Testing/Regression/fvp_ci_run.py', ", '', 1)
+        self.assertNotEqual(base, SOURCE)
+        self.assertEqual(self.against(base), EVERY)
+
+    def test_selection_code_change_selects_everything(self):
+        old = '    return any(fnmatch.fnmatchcase(f, p) for f in changed for p in patterns)\n'
+        self.assertEqual(SOURCE.count(old), 1)
+        self.assertEqual(self.against(SOURCE.replace(old, old.replace('any(', 'all('))), EVERY)
+        self.assertEqual(self.against(SOURCE + '\nselected = own_files\n'), EVERY)
+        self.assertEqual(self.against(SOURCE.replace('import json\n', '')), EVERY)
+
+    def test_value_the_selection_reads_selects_everything(self):
+        self.assertEqual(self.against(SOURCE.replace("PLAN = 'Testing/Regression/fvp_ci_plan.py'",
+                                                     "PLAN = 'Testing/Regression/other.py'", 1)), EVERY)
+
+    def test_unloadable_base_selects_everything(self):
+        for base in ('this is not python', SOURCE + '\nraise RuntimeError("no")\n', SOURCE + '\nRUNNERS = 3\n',
+                     SOURCE + '\nRUNNERS = RUNNERS + RUNNERS[:1]\n', SOURCE + '\nRUNNERS[0][0] = 1\n', ''):
+            with self.subTest(base=base[-40:]):
+                self.assertEqual(self.against(base), EVERY)
+
+    def test_missing_base_revision_selects_everything(self):
+        error = subprocess.CalledProcessError(128, ['git', 'show'])
+        with mock.patch.object(plan, 'git_show', side_effect=error):
+            self.assertEqual(run_changed([plan.PLAN], base='base'), EVERY)
+        self.assertEqual(run_changed([plan.PLAN], base='no-such-revision-' + '0' * 40), EVERY)
+
+    def test_base_is_not_loaded_without_a_plan_change(self):
+        with mock.patch.object(plan, 'git_show', side_effect=AssertionError('read the base')):
+            self.assertEqual(run_changed(['Source/StatisticsFunctions/arm_mse_q31.c'], base='base'),
+                             ['mve_mse_q31_exact', 'mve_tail_loads_fixed'])
+
+    def test_base_does_not_touch_the_tree(self):
+        before = subprocess.run(['git', 'status', '--porcelain'], cwd=plan.REPO, capture_output=True, text=True,
+                                check=True).stdout
+        self.against(without_runner(SOURCE, 'mve_bayes_tail'))
+        self.assertIs(sys.modules['fvp_ci_plan'], plan)
+        self.assertEqual(len(plan.RUNNERS), len(EVERY))
+        after = subprocess.run(['git', 'status', '--porcelain'], cwd=plan.REPO, capture_output=True, text=True,
+                               check=True).stdout
+        self.assertEqual(before, after)
 
 
 if __name__ == '__main__':

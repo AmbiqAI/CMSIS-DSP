@@ -1,0 +1,251 @@
+schema: hct/descriptor/1
+name: logsumexp_f16_n1_unit
+entry: arm_logsumexp_f16
+params:
+  n: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: logsumexp_f16_n7_unit
+entry: arm_logsumexp_f16
+params:
+  n: 7
+  values: unit
+---
+schema: hct/descriptor/1
+name: logsumexp_f16_n8_unit
+entry: arm_logsumexp_f16
+params:
+  n: 8
+  values: unit
+---
+schema: hct/descriptor/1
+name: logsumexp_f16_n9_unit
+entry: arm_logsumexp_f16
+params:
+  n: 9
+  values: unit
+---
+schema: hct/descriptor/1
+name: logsumexp_f16_n35_unit
+entry: arm_logsumexp_f16
+params:
+  n: 35
+  values: unit
+---
+schema: hct/descriptor/1
+name: logsumexp_f16_n255_unit
+entry: arm_logsumexp_f16
+params:
+  n: 255
+  values: unit
+---
+schema: hct/descriptor/1
+name: logsumexp_f16_n1_wide
+entry: arm_logsumexp_f16
+params:
+  n: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: logsumexp_f16_n7_wide
+entry: arm_logsumexp_f16
+params:
+  n: 7
+  values: wide
+---
+schema: hct/descriptor/1
+name: logsumexp_f16_n8_wide
+entry: arm_logsumexp_f16
+params:
+  n: 8
+  values: wide
+---
+schema: hct/descriptor/1
+name: logsumexp_f16_n9_wide
+entry: arm_logsumexp_f16
+params:
+  n: 9
+  values: wide
+---
+schema: hct/descriptor/1
+name: logsumexp_f16_n35_wide
+entry: arm_logsumexp_f16
+params:
+  n: 35
+  values: wide
+---
+schema: hct/descriptor/1
+name: logsumexp_f16_n255_wide
+entry: arm_logsumexp_f16
+params:
+  n: 255
+  values: wide
+---
+schema: hct/descriptor/1
+name: logsumexp_f16_n1_equal
+entry: arm_logsumexp_f16
+params:
+  n: 1
+  values: equal
+---
+schema: hct/descriptor/1
+name: logsumexp_f16_n7_equal
+entry: arm_logsumexp_f16
+params:
+  n: 7
+  values: equal
+---
+schema: hct/descriptor/1
+name: logsumexp_f16_n8_equal
+entry: arm_logsumexp_f16
+params:
+  n: 8
+  values: equal
+---
+schema: hct/descriptor/1
+name: logsumexp_f16_n9_equal
+entry: arm_logsumexp_f16
+params:
+  n: 9
+  values: equal
+---
+schema: hct/descriptor/1
+name: logsumexp_f16_n35_equal
+entry: arm_logsumexp_f16
+params:
+  n: 35
+  values: equal
+---
+schema: hct/descriptor/1
+name: logsumexp_f16_n255_equal
+entry: arm_logsumexp_f16
+params:
+  n: 255
+  values: equal
+---
+schema: hct/descriptor/1
+name: logsumexp_f32_n1_unit
+entry: arm_logsumexp_f32
+params:
+  n: 1
+  values: unit
+---
+schema: hct/descriptor/1
+name: logsumexp_f32_n3_unit
+entry: arm_logsumexp_f32
+params:
+  n: 3
+  values: unit
+---
+schema: hct/descriptor/1
+name: logsumexp_f32_n4_unit
+entry: arm_logsumexp_f32
+params:
+  n: 4
+  values: unit
+---
+schema: hct/descriptor/1
+name: logsumexp_f32_n5_unit
+entry: arm_logsumexp_f32
+params:
+  n: 5
+  values: unit
+---
+schema: hct/descriptor/1
+name: logsumexp_f32_n19_unit
+entry: arm_logsumexp_f32
+params:
+  n: 19
+  values: unit
+---
+schema: hct/descriptor/1
+name: logsumexp_f32_n255_unit
+entry: arm_logsumexp_f32
+params:
+  n: 255
+  values: unit
+---
+schema: hct/descriptor/1
+name: logsumexp_f32_n1_wide
+entry: arm_logsumexp_f32
+params:
+  n: 1
+  values: wide
+---
+schema: hct/descriptor/1
+name: logsumexp_f32_n3_wide
+entry: arm_logsumexp_f32
+params:
+  n: 3
+  values: wide
+---
+schema: hct/descriptor/1
+name: logsumexp_f32_n4_wide
+entry: arm_logsumexp_f32
+params:
+  n: 4
+  values: wide
+---
+schema: hct/descriptor/1
+name: logsumexp_f32_n5_wide
+entry: arm_logsumexp_f32
+params:
+  n: 5
+  values: wide
+---
+schema: hct/descriptor/1
+name: logsumexp_f32_n19_wide
+entry: arm_logsumexp_f32
+params:
+  n: 19
+  values: wide
+---
+schema: hct/descriptor/1
+name: logsumexp_f32_n255_wide
+entry: arm_logsumexp_f32
+params:
+  n: 255
+  values: wide
+---
+schema: hct/descriptor/1
+name: logsumexp_f32_n1_equal
+entry: arm_logsumexp_f32
+params:
+  n: 1
+  values: equal
+---
+schema: hct/descriptor/1
+name: logsumexp_f32_n3_equal
+entry: arm_logsumexp_f32
+params:
+  n: 3
+  values: equal
+---
+schema: hct/descriptor/1
+name: logsumexp_f32_n4_equal
+entry: arm_logsumexp_f32
+params:
+  n: 4
+  values: equal
+---
+schema: hct/descriptor/1
+name: logsumexp_f32_n5_equal
+entry: arm_logsumexp_f32
+params:
+  n: 5
+  values: equal
+---
+schema: hct/descriptor/1
+name: logsumexp_f32_n19_equal
+entry: arm_logsumexp_f32
+params:
+  n: 19
+  values: equal
+---
+schema: hct/descriptor/1
+name: logsumexp_f32_n255_equal
+entry: arm_logsumexp_f32
+params:
+  n: 255
+  values: equal

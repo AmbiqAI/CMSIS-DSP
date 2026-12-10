@@ -4,10 +4,20 @@ name: hct FVP replay
 # recorded from the host reference (Testing/hct/host_reference; cortex-m55 from its helium_order variant), and the
 # cases are built against this checkout through Testing/hct/target and run on the model. Any failing case fails
 # the job. Only changes that can move a kernel's bits or the pack start it; a manual run replays everything.
+# It runs after each merge into ambiq/integration, on a manual run, and on a ready pull request labelled ci-full;
+# other pull requests rely on the full local run (Testing/hct) made before they are marked ready.
 on:
   pull_request:
     branches: [ambiq/integration]
-    types: [opened, synchronize, reopened, ready_for_review]
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
+    paths:
+      - 'Source/**'
+      - 'Include/**'
+      - 'PrivateInclude/**'
+      - 'Testing/hct/**'
+      - '.github/workflows/hct-fvp.yml'
+  push:
+    branches: [ambiq/integration]
     paths:
       - 'Source/**'
       - 'Include/**'
@@ -20,8 +30,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: hct-fvp-${{ github.ref }}
-  cancel-in-progress: true
+  group: >-
+    hct-fvp-${{ github.ref }}${{ github.event.action == 'labeled' && github.event.label.name != 'ci-full'
+    && format('-label-{0}', github.run_id) || '' }}
+  # A pull request's newer push replaces its run; merges queue, so every merge into ambiq/integration that is
+  # still the latest when the previous run ends gets a full run.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   # The same helia-core-tester commit as hct-contracts.yml and hct-host-reference.yml.
@@ -30,7 +44,10 @@ env:
 
 jobs:
   replay:
-    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    if: >-
+      github.event_name != 'pull_request' ||
+      (!github.event.pull_request.draft && contains(github.event.pull_request.labels.*.name, 'ci-full') &&
+      (github.event.action != 'labeled' || github.event.label.name == 'ci-full'))
     strategy:
       fail-fast: false
       matrix:

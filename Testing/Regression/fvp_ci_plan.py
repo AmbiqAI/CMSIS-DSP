@@ -4,22 +4,26 @@
 """Choose the Corstone-300 FVP regressions a change needs, for .github/workflows/fvp-regressions.yml.
 
 Each entry names a runner, the files whose change selects it, the builds it runs and its negative control.
-A control argument starting with '@' is a path in a checkout of the upstream base, which the workflow
-substitutes. Prints the GitHub Actions matrix as JSON: {"include": [...]}, empty when nothing is selected.
+A control argument starting with '@' is a path in a checkout of the upstream base, which fvp_ci_run.py
+substitutes. A change to this file selects the runners whose entry is new or differs from the one at --base,
+and every runner when anything else that decides selection differs or the base cannot be read. Prints the
+GitHub Actions matrix as JSON: {"include": [...]}, at most --shards jobs, empty when nothing is selected.
 """
 import argparse
+import ast
 import fnmatch
 import json
 from pathlib import Path
+import subprocess
 import sys
+import types
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 SHARED = ['Include/**', 'PrivateInclude/**', 'Testing/Regression/corstone300_console.c',
           'Testing/Regression/regression_checks.h', 'Testing/cmake/target/corstone300_tests.ld',
           'Testing/cmake/target/tests_sections.ld', 'Testing/cmake/vcpkg-configuration.json',
-          'Testing/Regression/fvp_ci_plan.py',
-          '.github/workflows/fvp-regressions.yml']
+          'Testing/Regression/fvp_ci_run.py', '.github/workflows/fvp-regressions.yml']
 GCC = ['gcc']
 BOTH = ['gcc', 'clang']
 O2_O3 = ['O2', 'O3']
@@ -323,20 +327,140 @@ def selected(runner, changed):
     return any(fnmatch.fnmatchcase(f, p) for f in changed for p in patterns)
 
 
+PLAN = 'Testing/Regression/fvp_ci_plan.py'
+
+
+def git_show(rev):
+    return subprocess.run(['git', 'show', f'{rev}:{PLAN}'], cwd=REPO, capture_output=True, text=True,
+                          check=True).stdout
+
+
+def load_base(rev):
+    """The plan at rev, run in its own module namespace, and its source; raises on any failure."""
+    source = git_show(rev)
+    module = types.ModuleType('fvp_ci_plan_base')
+    module.__file__ = str(REPO / PLAN)
+    exec(compile(source, f'{rev}:{PLAN}', 'exec'), module.__dict__)
+    return module, source
+
+
+def assigned_names(node):
+    if isinstance(node, ast.Name):
+        return [node.id]
+    if isinstance(node, (ast.Tuple, ast.List)):
+        return [n for e in node.elts for n in assigned_names(e)]
+    raise ValueError(f'unsupported assignment target {ast.dump(node)}')
+
+
+def selection_inputs(source):
+    """Split a plan into the top-level functions, the other non-assignment statements, and the assigned names."""
+    functions, others, names = {}, [], set()
+    for node in ast.parse(source).body:
+        if isinstance(node, ast.FunctionDef):
+            if node.name in functions:
+                raise ValueError(f'{node.name} is defined twice')
+            functions[node.name] = ast.dump(node)
+        elif isinstance(node, ast.Assign):
+            for target in node.targets:
+                names.update(assigned_names(target))
+        elif isinstance(node, (ast.AnnAssign, ast.AugAssign)):
+            names.update(assigned_names(node.target))
+        else:
+            others.append(ast.dump(node))
+    loaded = {n.id for f in ast.parse(source).body if isinstance(f, ast.FunctionDef)
+              for n in ast.walk(f) if isinstance(n, ast.Name)}
+    return functions, others, names, loaded
+
+
+def runner_map(runners):
+    if not isinstance(runners, list) or not all(isinstance(r, dict) and isinstance(r.get('name'), str)
+                                                for r in runners):
+        raise ValueError('RUNNERS is not a list of named entries')
+    named = {r['name']: r for r in runners}
+    if len(named) != len(runners):
+        raise ValueError('RUNNERS has a repeated name')
+    return named
+
+
+def plan_changes(base, base_source):
+    """The names of the runners whose entry is new or differs from base's; None when every runner must run."""
+    try:
+        new_source = (REPO / PLAN).read_text()
+        functions, others, names, loaded = selection_inputs(new_source)
+        base_functions, base_others, base_names, _ = selection_inputs(base_source)
+        if others != base_others or any(functions.get(n) != f for n, f in base_functions.items()):
+            return None
+        if (names | base_names) & (set(functions) | set(base_functions)):
+            return None
+        current = sys.modules[__name__]
+        for name in (names | base_names) & (loaded | {'SHARED'}):
+            if name == 'RUNNERS':
+                continue
+            if not hasattr(base, name) or not hasattr(current, name) or getattr(base, name) != getattr(current, name):
+                return None
+        old = runner_map(base.RUNNERS)
+        return {n for n, r in runner_map(RUNNERS).items() if old.get(n) != r}
+    except Exception:  # anything unexpected selects every runner
+        return None
+
+
+def choose(changed, base_rev):
+    if not any(fnmatch.fnmatchcase(f, p) for f in changed for p in SHARED) and PLAN in changed:
+        try:
+            base, source = load_base(base_rev)
+        except Exception as e:  # any failure to load the base selects every runner
+            print(f'cannot load {PLAN} at {base_rev}: {e}; selecting every runner', file=sys.stderr)
+            return list(RUNNERS)
+        edited = plan_changes(base, source)
+        if edited is None:
+            print(f'{PLAN} differs from {base_rev} outside RUNNERS; selecting every runner', file=sys.stderr)
+            return list(RUNNERS)
+    else:
+        edited = set()
+    return [r for r in RUNNERS if r['name'] in edited or selected(r, changed)]
+
+
+def shards(chosen, count):
+    """At most count shards: the runners sorted by name, dealt round-robin."""
+    ordered = sorted(chosen, key=lambda r: r['name'])
+    used = min(count, len(ordered))
+    groups = [ordered[i::used] for i in range(used)]
+    return [{'name': f'shard {i + 1} of {used}',
+             'clang': any('clang' in r['compilers'] for r in group),
+             'upstream': any(bool(r['control']) for r in group),
+             'runners': json.dumps([{k: r[k] for k in ('name', 'script', 'args', 'opts', 'compilers', 'control')}
+                                    for r in group])}
+            for i, group in enumerate(groups)]
+
+
+def positive(text):
+    try:
+        value = int(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f'not an integer: {text!r}') from None
+    if value < 1:
+        raise argparse.ArgumentTypeError(f'must be at least 1: {value}')
+    return value
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     scope = parser.add_mutually_exclusive_group(required=True)
     scope.add_argument('--all', action='store_true', help='Select every runner')
     scope.add_argument('--changed', type=Path, help='File listing the changed paths, one per line')
+    parser.add_argument('--base', help='Revision to compare this file with; required with --changed')
+    parser.add_argument('--shards', type=positive, default=4, help='Most jobs to emit (default 4)')
     args = parser.parse_args(argv)
+    if args.changed is not None and not args.base:
+        parser.error('--changed needs --base')
+    if args.all and args.base:
+        parser.error('--base applies only with --changed')
     if args.all:
         chosen = RUNNERS
     else:
         changed = [line.strip() for line in args.changed.read_text().splitlines() if line.strip()]
-        chosen = [r for r in RUNNERS if selected(r, changed)]
-    include = [{'name': r['name'], 'script': r['script'], 'args': ' '.join(r['args']), 'opts': ' '.join(r['opts']),
-                'compilers': ' '.join(r['compilers']), 'control': ' '.join(r['control'] or [])} for r in chosen]
-    print(json.dumps({'include': include}))
+        chosen = choose(changed, args.base)
+    print(json.dumps({'include': shards(chosen, args.shards)}))
     return 0
 
 
