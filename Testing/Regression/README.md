@@ -652,7 +652,8 @@ expected 1073741824` (`vmulhq`, a saturating add and a final shift instead of tr
 `cmplx_mag_f32_exact.c` checks the scalar `arm_cmplx_mag_f32` bit for bit against `cmplx_mag_f32_reference.c`, Arm's
 one-sample loop (`arm_sqrt_f32` of `re * re + im * im`), compiled with the kernel's flags so that a fused multiply-add
 or `-ffast-math` applies to both alike. The unrolled path takes four square roots without `arm_sqrt_f32`'s test and
-sets NaN outputs to 0 afterwards, so the inputs aim at that: every pair of 20 special values (signed zeros,
+sets NaN outputs to 0 afterwards (not under `-ffinite-math-only`, where the compiler may drop Arm's test as well), so
+the inputs aim at that: every pair of 20 special values (signed zeros,
 subnormals, sums that overflow or underflow, infinities, quiet and signalling NaNs), random bit patterns, random
 values at three scales, a NaN at each position of lengths 1–9, every length 0–17, and in-place calls; a canary after
 the output catches a write past it. `run_cmplx_mag_f32_exact.py` builds five images and runs them on the Corstone-300

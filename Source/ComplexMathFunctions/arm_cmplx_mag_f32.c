@@ -157,6 +157,7 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mag_f32(
 
 #else
 
+#if !defined(ARM_MATH_NEON) && defined(ARM_MATH_LOOPUNROLL) && !defined(ARM_MATH_AUTOVECTORIZE)
 /* Square root as arm_sqrt_f32 computes it, without its test for a negative or NaN input. */
 __STATIC_FORCEINLINE float32_t arm_cmplx_mag_sqrt_unchecked_f32(float32_t in)
 {
@@ -182,6 +183,12 @@ __STATIC_FORCEINLINE int arm_cmplx_mag_isnan_f32(float32_t x)
   memcpy(&bits, &x, sizeof(bits));
   return (bits & 0x7FFFFFFFU) > 0x7F800000U;
 }
+
+/* -ffinite-math-only lets the compiler drop arm_sqrt_f32's test, so a NaN passes through there too. */
+#if !defined(__FINITE_MATH_ONLY__) || (__FINITE_MATH_ONLY__ == 0)
+#define ARM_CMPLX_MAG_NAN_FIXUP
+#endif
+#endif
 
 ARM_DSP_ATTRIBUTE void arm_cmplx_mag_f32(
   const float32_t * pSrc,
@@ -240,14 +247,17 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mag_f32(
 #else
 
 #if defined (ARM_MATH_LOOPUNROLL) && !defined(ARM_MATH_AUTOVECTORIZE)
+#if defined(ARM_CMPLX_MAG_NAN_FIXUP)
   float32_t *pOut = pDst;
   float32_t nanCheck = 0.0f;
+#endif
   float32_t sum0, sum1, sum2, sum3;
 
   /* Loop unrolling: Compute 4 outputs at a time.
      The four square roots are taken without arm_sqrt_f32's test. The sums are never
      negative, so the test only turns a NaN result into 0: nanCheck becomes NaN when a
-     sum is NaN, and those outputs are set to 0 after the loop, as arm_sqrt_f32 does. */
+     sum is NaN, and those outputs are set to 0 after the loop, as arm_sqrt_f32 does
+     (unless the compiler assumes finite math, as it then may for arm_sqrt_f32). */
   blkCnt = numSamples >> 2U;
 
   while (blkCnt > 0U)
@@ -258,7 +268,9 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mag_f32(
     sum2 = (pSrc[4] * pSrc[4]) + (pSrc[5] * pSrc[5]);
     sum3 = (pSrc[6] * pSrc[6]) + (pSrc[7] * pSrc[7]);
     pSrc += 8;
+#if defined(ARM_CMPLX_MAG_NAN_FIXUP)
     nanCheck += (sum0 + sum1) + (sum2 + sum3);
+#endif
 
     /* store result in destination buffer. */
     pDst[0] = arm_cmplx_mag_sqrt_unchecked_f32(sum0);
@@ -271,6 +283,7 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mag_f32(
     blkCnt--;
   }
 
+#if defined(ARM_CMPLX_MAG_NAN_FIXUP)
   if (arm_cmplx_mag_isnan_f32(nanCheck))
   {
     for (; pOut < pDst; pOut++)
@@ -281,6 +294,7 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mag_f32(
       }
     }
   }
+#endif
 
   /* Loop unrolling: Compute remaining outputs */
   blkCnt = numSamples % 0x4U;
