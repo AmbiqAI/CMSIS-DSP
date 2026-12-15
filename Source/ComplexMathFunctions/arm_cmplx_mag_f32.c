@@ -30,6 +30,7 @@
 
 
 #include "dsp/complex_math_functions.h"
+#include <string.h>
 
 /**
   @ingroup groupCmplxMath
@@ -155,6 +156,33 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mag_f32(
 }
 
 #else
+
+/* Square root as arm_sqrt_f32 computes it, without its test for a negative or NaN input. */
+__STATIC_FORCEINLINE float32_t arm_cmplx_mag_sqrt_unchecked_f32(float32_t in)
+{
+  float32_t out;
+#if defined ( __CC_ARM ) && defined __TARGET_FPU_VFP
+  out = __sqrtf(in);
+#elif defined ( __ICCARM__ ) && defined __ARMVFP__
+  __ASM("VSQRT.F32 %0,%1" : "=t"(out) : "t"(in));
+#elif defined ( __ARMCC_VERSION ) && ( __ARMCC_VERSION >= 6010050 )
+  out = _sqrtf(in);
+#elif defined ( __GNUC__ ) && !defined(__GNUC_PYTHON__) && defined (__VFP_FP__) && !defined(__SOFTFP__)
+  __ASM("VSQRT.F32 %0,%1" : "=t"(out) : "t"(in));
+#else
+  out = sqrtf(in);
+#endif
+  return out;
+}
+
+/* Nonzero when x is a NaN, read from its bits: -ffast-math may fold x != x to false. */
+__STATIC_FORCEINLINE int arm_cmplx_mag_isnan_f32(float32_t x)
+{
+  uint32_t bits;
+  memcpy(&bits, &x, sizeof(bits));
+  return (bits & 0x7FFFFFFFU) > 0x7F800000U;
+}
+
 ARM_DSP_ATTRIBUTE void arm_cmplx_mag_f32(
   const float32_t * pSrc,
         float32_t * pDst,
@@ -212,34 +240,46 @@ ARM_DSP_ATTRIBUTE void arm_cmplx_mag_f32(
 #else
 
 #if defined (ARM_MATH_LOOPUNROLL) && !defined(ARM_MATH_AUTOVECTORIZE)
+  float32_t *pOut = pDst;
+  float32_t nanCheck = 0.0f;
+  float32_t sum0, sum1, sum2, sum3;
 
-  /* Loop unrolling: Compute 4 outputs at a time */
+  /* Loop unrolling: Compute 4 outputs at a time.
+     The four square roots are taken without arm_sqrt_f32's test. The sums are never
+     negative, so the test only turns a NaN result into 0: nanCheck becomes NaN when a
+     sum is NaN, and those outputs are set to 0 after the loop, as arm_sqrt_f32 does. */
   blkCnt = numSamples >> 2U;
 
   while (blkCnt > 0U)
   {
     /* C[0] = sqrt(A[0] * A[0] + A[1] * A[1]) */
-
-    real = *pSrc++;
-    imag = *pSrc++;
+    sum0 = (pSrc[0] * pSrc[0]) + (pSrc[1] * pSrc[1]);
+    sum1 = (pSrc[2] * pSrc[2]) + (pSrc[3] * pSrc[3]);
+    sum2 = (pSrc[4] * pSrc[4]) + (pSrc[5] * pSrc[5]);
+    sum3 = (pSrc[6] * pSrc[6]) + (pSrc[7] * pSrc[7]);
+    pSrc += 8;
+    nanCheck += (sum0 + sum1) + (sum2 + sum3);
 
     /* store result in destination buffer. */
-    arm_sqrt_f32((real * real) + (imag * imag), pDst++);
-
-    real = *pSrc++;
-    imag = *pSrc++;
-    arm_sqrt_f32((real * real) + (imag * imag), pDst++);
-
-    real = *pSrc++;
-    imag = *pSrc++;
-    arm_sqrt_f32((real * real) + (imag * imag), pDst++);
-
-    real = *pSrc++;
-    imag = *pSrc++;
-    arm_sqrt_f32((real * real) + (imag * imag), pDst++);
+    pDst[0] = arm_cmplx_mag_sqrt_unchecked_f32(sum0);
+    pDst[1] = arm_cmplx_mag_sqrt_unchecked_f32(sum1);
+    pDst[2] = arm_cmplx_mag_sqrt_unchecked_f32(sum2);
+    pDst[3] = arm_cmplx_mag_sqrt_unchecked_f32(sum3);
+    pDst += 4;
 
     /* Decrement loop counter */
     blkCnt--;
+  }
+
+  if (arm_cmplx_mag_isnan_f32(nanCheck))
+  {
+    for (; pOut < pDst; pOut++)
+    {
+      if (arm_cmplx_mag_isnan_f32(*pOut))
+      {
+        *pOut = 0.0f;
+      }
+    }
   }
 
   /* Loop unrolling: Compute remaining outputs */
