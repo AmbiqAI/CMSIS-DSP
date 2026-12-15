@@ -250,7 +250,8 @@ class Plan(unittest.TestCase):
             self.assertEqual(run_changed(['Source/TransformFunctions/' + kernel]), ['mve_mfcc_tmp_buffer'])
         self.assertEqual(run_changed(['Source/TransformFunctions/arm_transform_buffer_sizes.c']),
                          ['mve_mfcc_tmp_buffer', 'mve_rfft_input_bound'])
-        self.assertEqual(run_changed(['Source/ComplexMathFunctions/arm_cmplx_mag_f32.c']), ['mve_mfcc_tmp_buffer'])
+        self.assertEqual(run_changed(['Source/ComplexMathFunctions/arm_cmplx_mag_f32.c']),
+                         ['cmplx_mag_f32_exact', 'mve_mfcc_tmp_buffer'])
         self.assertEqual(run_changed(['Source/ComplexMathFunctions/arm_cmplx_mag_f16.c']),
                          ['mve_cmplx_mag_f16_small', 'mve_mfcc_tmp_buffer', 'mve_tail_loads_remainder'])
         self.assertEqual(run_changed(['Testing/Regression/mve_cmplx_mag_f16_small.c']), ['mve_cmplx_mag_f16_small'])
