@@ -95,6 +95,7 @@ add_executable(test main.cpp
     Source/Tests/FIRQ31.cpp
     Source/Tests/SparseFIR.cpp
     Source/Tests/FilterZeroLength.cpp
+    Source/Tests/CmplxMagNaNF32.cpp
     Source/Tests/FilterExactQ31.cpp
     Source/Tests/FilterExactQ15.cpp
     Source/Tests/FilterFastOpt.cpp

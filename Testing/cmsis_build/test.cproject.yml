@@ -86,6 +86,7 @@ project:
         - file: ../Source/Tests/FIRQ31.cpp
         - file: ../Source/Tests/SparseFIR.cpp
         - file: ../Source/Tests/FilterZeroLength.cpp
+        - file: ../Source/Tests/CmplxMagNaNF32.cpp
         - file: ../Source/Tests/FilterExactQ31.cpp
         - file: ../Source/Tests/FilterExactQ15.cpp
         - file: ../Source/Tests/FilterFastOpt.cpp
