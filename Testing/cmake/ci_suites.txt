@@ -14,7 +14,7 @@ ControllerSinCosQ31 # G02: scaled angles against NumPy and plain C q31 arithmeti
 # E03: Complex Math
 ComplexTestsF64
 ComplexTestsF32
-# arm_cmplx_mag_f32 sets the output of a NaN input to 0 in every block and the tail, in place too
+# scalar arm_cmplx_mag_f32 sets the output of a NaN input to 0 in every block and the tail, in place too
 CmplxMagNaNF32
 ComplexTestsQ31
 ComplexTestsQ15
