@@ -2048,6 +2048,15 @@ group Root {
 
            }
 
+           suite Complex Magnitude NaN F32 {
+              class = CmplxMagNaNF32
+              folder = CmplxMagNaNF32
+
+              Functions {
+                 arm_cmplx_mag_f32 NaN inputs:test_cmplx_mag_nan_f32
+              }
+           }
+
            suite Complex Tests Q31{
               class = ComplexTestsQ31
               folder = ComplexMathsQ31

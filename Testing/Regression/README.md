@@ -647,6 +647,27 @@ the Helium tail, cleared the product's LSB), `FAIL: arm_cmplx_mag_squared_q15 ed
 `INT32_MIN`); the Helium image also reports `FAIL: arm_cmplx_mag_squared_q31 all_min n=4 i=0 got 1073741823
 expected 1073741824` (`vmulhq`, a saturating add and a final shift instead of truncating each square).
 
+## Scalar f32 complex-magnitude regression
+
+`cmplx_mag_f32_exact.c` checks the scalar `arm_cmplx_mag_f32` bit for bit against `cmplx_mag_f32_reference.c`, Arm's
+one-sample loop (`arm_sqrt_f32` of `re * re + im * im`), compiled with the kernel's flags so that a fused multiply-add
+or `-ffast-math` applies to both alike. The unrolled path takes four square roots without `arm_sqrt_f32`'s test and
+sets NaN outputs to 0 afterwards (not under `-ffinite-math-only`, where the compiler may drop Arm's test as well), so
+the inputs aim at that: every pair of 20 special values (signed zeros,
+subnormals, sums that overflow or underflow, infinities, quiet and signalling NaNs), random bit patterns, random
+values at three scales, a NaN at each position of lengths 1–9, every length 0–17, and in-place calls; a canary after
+the output catches a write past it. `run_cmplx_mag_f32_exact.py` builds five images and runs them on the Corstone-300
+model: the kernel compiled for Cortex-M4 (`-mcpu=cortex-m4 -mfpu=fpv4-sp-d16`, `ARM_MATH_LOOPUNROLL`) and for
+`-mcpu=cortex-m55+nomve`, each with `-ffast-math` and with `-fno-fast-math -ffp-contract=off`, and the `+nomve` path
+without `ARM_MATH_LOOPUNROLL`. Under `-ffinite-math-only` the result for a NaN or infinite input is not defined (the
+compiler may drop Arm's test too), so the `-ffast-math` images leave those inputs out and must report
+`PASS: 40 arm_cmplx_mag_f32 runs bit-identical to the reference (<image>)`; the others report 85. It takes
+`--compiler`, `--linker` and `--opt`. Arm's own file passes by design, so the negative controls edit a copy of the
+checkout file: `--control no-nan-fixup` removes the NaN fix-up (`FAIL: specials n=400 i=17 re=00000000
+im=7fc00000 got 7fc00000 expected 00000000`) and `--control fused` forms the first sum of each block with `fmaf`
+(`FAIL: bits n=1027 i=152 ... got 283de860 expected 283de861`). Each control must make both
+`-fno-fast-math` images report `FAIL:` and no `PASS:` line; the option may be repeated.
+
 ## MVE complex Q15/Q31 multiply and Q31 dot-product regression
 
 `mve_cmplx_q31_q15_exact.c` checks the Helium `arm_cmplx_mult_cmplx_q15`, `arm_cmplx_mult_cmplx_q31` and
